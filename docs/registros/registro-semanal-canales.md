@@ -5,6 +5,31 @@ avisos de datos. La entrada más reciente va arriba. Lo escribe la skill registr
 
 ## Semana 46 · del 9 al 15 de noviembre de 2026 (lectura del lunes 16 nov, 12:00 Bali)
 
+> **Actualización del 16 nov, 13:30 Bali (Lucia reconectó Stripe y corrigió cinco puntos). Sustituye a lo que diga lo contrario más abajo.**
+> - **Stripe (Sigma por el conector, datos hasta el 16 nov 02:56 UTC):** **144 pruebas pagadas** del 9 al 15 nov (108 la anterior,
+>   +33 %; por día 22, 26, 25, 20, 13, 16, 22). Origen: Meta 96 (67 %), orgánico 34, Google 7, email 3, directo 2, ChatGPT 2.
+>   **Coste de Meta por prueba pagada £27,7** (£3.986 / 144; la anterior £32,6), el mejor del trimestre. La misma consulta da 108
+>   para la semana 45, idéntico al listado de cargos del 9 nov.
+> - **Guardrail, CAC de medios 1–15 nov: £57,8** = £8.666 / 150 suscripciones creadas en el mes y vivas (74 + 1 del 1 al 8; 72 + 3
+>   del 9 al 15; trialing + active) → entre £50 y £65: **mantener**. Semana 9–15: £58,1 (£4.356 / 75).
+> - **LTV:CAC a 12 meses: 3,7:1** = £248 / (£57,8 + £10 de ventas); octubre 3,4:1. El CAC de medios puede subir hasta £72,7 antes
+>   de bajar de 3:1. Con esto no hay motivo de rendimiento para tratar los ≈ £15.400 como tope de Meta. Propuesta (pendiente de
+>   Lucia): regirse por la regla (CAC Stripe ≤ £65, coste por prueba ≤ £42) y subir un 15 % si la semana 47 repite.
+> - **WhatsApp de cesta abandonada: no ha salido nunca.** Comprobado por la API de n8n (solo lectura): «Cestas › 2 h sin pagar»
+>   (o4o55E7yeIjui0Da) está activo pero tiene 0 ejecuciones desde que se publicó el 4 nov, sin filtro de fechas; los otros tres sí
+>   corren. «Cestas › abierta» falla en 100 de sus 196 ejecuciones y «Cestas › pagada» en 79 de 165, siempre con
+>   `INVALID_CARD: «Cestas» takes no card type` (nodos «Tarjeta en Abierta» y «Crear o encontrar la tarjeta»). Las semanas 45 y
+>   46 son por tanto más línea base, no efecto del mensaje; la lectura del 1 dic no vale hasta que se arregle.
+> - **Google:** los presupuestos no se tocaron. El 12 nov, en el proyecto GOOGLE ADS y con el OK de Lucia, keywords ES, keywords
+>   EN y Francés idioma inglés pasaron de CPA objetivo £65 a Maximizar conversiones (`informes/2026-11-12-caida-volumen-y-puja.md`);
+>   presupuestos £15, £10 y £22 al día. No es un guardrail saltado sin permiso; el dato sigue: Francés idioma inglés £207 / 0
+>   conversiones en 14 días y £43/día. Su revisión del 16 nov ya lo lleva como alerta. En Stripe, 7 pruebas pagadas con origen Google.
+> - **Black Friday: todo montado; solo faltan los anuncios** (Lucia). Entregas 6 y 7 de Marta: hechas.
+> - **Notion:** la página Q4 2026 ya no se usa (Lucia). Las fechas oficiales son las del repo
+>   (docs/planes/q4-seguimiento-objetivos-fechas-2026-10-14.md, decisiones.md y el plan de Marta); skill y rutina actualizadas.
+> - Dashboard rehecho: foco arriba, objetivo con escala legible y altas del trimestre y del mes, bloque de LTV:CAC y coste por
+>   prueba pagada en vez de compras de píxel.
+
 **Objetivo Q4.** 3.000 plazas (suelo) / 3.100 el 31 dic; ≥ 700 altas (oct 261 cerradas; nov ≥ 240, dic ≥ 140). Quedan 46 días (hoy
 incluido; 6 semanas completas y 4 días). Faltan 307 altas para 700 (6,7/día).
 

@@ -23,13 +23,31 @@ necesitas: plazas activas (definición oficial, con pausadas), empezadas, cancel
 activas; por semana, semana anterior y trimestre: plazas nuevas, canceladas netas y brutas, pruebas, no presentados,
 altas (familias), familias nuevas, bajas aprox.; motivos de cancelación, pruebas y nuevas por día; referidos de la
 semana y acumulados desde el 23 sep; pruebas pagadas de Stripe (semana y anterior) si hay `STRIPE_API_KEY` en `.env`.
-Si Stripe sale "sin dato", NO sigas sin él (Lucia, 26 oct): saca las pruebas pagadas con el conector de Stripe de la
+Si Stripe sale "sin dato", NO sigas sin él (Lucia, 26 oct). **Vía preferida desde el 16 nov 2026: Sigma por el conector**
+(`stripe_analytics`, `execute_query_run` y `retrieve_query_run`; las dos consultas de `scripts/stripe-semana.sql` con las
+fechas cambiadas: pruebas pagadas por día y origen de la semana y la anterior, y suscripciones nuevas vivas del mes para el
+guardrail; dos llamadas en vez de siete páginas; comprueba que `frescura` es posterior al domingo; validado: 108 en la
+semana 45, igual que el listado). Con esos datos rellena también el bloque `ltv` y la serie `pruebasPagadas` del dashboard
+(LTV:CAC = 248 ÷ (CAC de medios Stripe + 10)). Si Sigma falla, saca las pruebas pagadas con el conector de Stripe de la
 sesión (vía oficial desde el 2 nov; Lucia no va a poner `STRIPE_API_KEY`: no lo pidas en los pendientes; las respuestas
 de 100 cargos superan el límite de tokens y se procesan con `jq -s` sobre los ficheros de tool-results sin cargarlos) (`stripe_api_read`, `GetCharges` con `created[gte]`/`created[lt]` en hora de Londres, `limit 100`, paginando con
 `starting_after`; mismo filtro que el script: `succeeded`, `metadata.direct_trial = true`, sin reembolso ni pruebas internas de Lucia). Nunca la búsqueda de Stripe
 (el 19 oct dio 51 en vez de 69). Si tampoco se puede, "falta Stripe" va el primero en "Pendientes para Lucia" y Meta y
 el CAC no se juzgan con el píxel: el píxel mete matrículas y se deja pruebas. No uses plazas.sh ni
 referidos.sh en esta rutina: están dentro del script. Definiciones en docs/medicion/fuentes.md.
+
+**Cesta abandonada (WhatsApp a las 2 h, activo desde el 4 nov 2026; Lucia pide su efectividad en cada informe):**
+```bash
+node "$(ls -td ~/.claude/plugins/cache/diluu/diluu-ops/*/ | head -1)scripts/personal-keys.cjs" run -- node scripts/cestas.cjs
+```
+(≈ 30 s; hay varias versiones del plugin en caché y se usa la más reciente; con la clave de n8n lee también las ejecuciones del workflow «Cestas › 2 h sin pagar»). Del resumen, en el
+registro, un bloque "Cesta abandonada" de 3–4 líneas: (a) semana: familias que abrieron cesta de curso directo, % pagadas,
+abiertas a las 2 h y recuperadas tarde (n y %), frente a la línea base sin WhatsApp (sem. 40–44: 90,4 % pagan; 61,5 % de
+las abiertas a las 2 h se recuperan solas); (b) WhatsApp: enviados, PAGADA/DESCARTADA, cuántos pagaron después y en 24 h;
+(c) matrículas atribuibles = recuperadas tarde de la semana − 61,5 % × abiertas a las 2 h (di si la muestra, 5–11
+familias por semana, da para concluir: con menos de 4 semanas, no); (d) cestas del panel en una línea si hay. Si n8n
+sale "sin dato", escribe por qué y da solo la parte de la base. Definición en fuentes.md; mide por familia, nunca con el
+"68 %" por pedido de Stripe.
 
 ## 3. Supermetrics: siete consultas fijas (data_query, compress true; nada de discovery)
 Fechas: M1 = día 1 del mes, D = domingo de la semana, L = lunes. Cuentas en GBP; cost llega sin moneda.
@@ -55,13 +73,12 @@ CTR del núcleo ≥ 1,1 %, frecuencia ≤ 3,5, CAC < £50 / > £65 (base Stripe;
 propuesto el 12 oct), Google: genérica congelada, francés sube solo con CPA 14 d < £90, nada con < 14 días.
 
 ## 4. Marta, plan Q4 y Bárbara (una página de Notion; sin tablero de Marta, sin Chrome; decidido el 19 oct)
-- **Plan Q4 de Lucia, fuente oficial de fechas**: `notion-fetch` de
-  https://app.notion.com/p/Q4-2026-b450218fc6ff822dbda4019e331b3a0d (DILUU › STRATEGY › GOALS › Q4 2026; solo
-  lectura). Las acciones llevan 📅 y las tachadas están hechas. Lista las de esta semana y la siguiente y las vencidas
-  en un bloque "Pendientes para Lucia". Si la lectura falla, usa docs/planes/q4-seguimiento-objetivos-fechas-2026-10-14.md
-  y dilo. Si una fecha cambió en Notion, actualiza esa copia.
-- **Marta**: sus siete entregas de Black Friday están en la sección 8 de esa página con "fecha de Marta (límite real)";
-  las demás, en docs/equipo/marta-plan-entregas.md. No se consulta su tablero de Notion (Lucia, 19 oct). El estado
+- **Plan Q4, fuente oficial de fechas: el repo** (la página de Notion «Q4 2026» ya no se usa; Lucia, 16 nov 2026; no
+  la leas ni la pidas): docs/planes/q4-seguimiento-objetivos-fechas-2026-10-14.md, docs/contexto/decisiones.md (lo más
+  reciente manda) y docs/equipo/marta-plan-entregas.md. Lista las de esta semana y la siguiente y las vencidas en un
+  bloque "Pendientes para Lucia". Si Lucia cambia una fecha, actualiza el fichero de seguimiento.
+- **Marta**: fecha de Marta y límite real en docs/equipo/marta-plan-entregas.md. No se consulta su tablero de Notion
+  (Lucia, 19 oct). El estado
   (hecha o no) lo confirma Lucia; si no consta, "estado: sin confirmar", no "vencida".
 - **Bárbara / SEO**: no la analices aquí. Copia el bloque "Para el registro del lunes" de la última entrada de
   docs/registros/seo-semanal.md (lo escribe seo-lunes el domingo). Si no existe, "sin dato: seo-lunes no ha corrido".
@@ -85,8 +102,8 @@ a la semana anterior. Cada punto con la cifra que lo justifica.
 
 ## 7. Salidas
 1. Nueva entrada al principio de docs/registros/registro-semanal-canales.md con el formato de la anterior (objetivo,
-   plazas, altas, tabla de canales, CAC, detalle de Meta y Google, GA4, guardrails, foco, Marta, Bárbara en tres
-   líneas, avisos de datos).
+   plazas, altas, tabla de canales, CAC, detalle de Meta y Google, GA4, guardrails, cesta abandonada (bloque de la
+   sección 2), foco, Marta, Bárbara en tres líneas, avisos de datos).
 2. Dashboard: edita SOLO `dashboard/semana-cmo-data.js` (el `const D`; añade la semana a las series y quita la más
    antigua para dejar seis). Conserva el bloque `mes:` tal cual: lo escribe la revisión mensual el día 1. Valida con `node -e "new Function(require('fs').readFileSync('dashboard/semana-cmo-data.js','utf8')+';return D')()"`.
    Antes de publicar, lee la versión viva (`Artifact` action `read`, url https://claude.ai/artifact/LsYQbEjQcBu4xcmiTWL5Lw);

@@ -39,11 +39,46 @@ section{display:flex;flex-direction:column;gap:14px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 .chip.good{background:var(--good-soft);color:var(--good)} .chip.warn{background:var(--warn-soft);color:var(--yellow-ink)} .chip.serious{background:var(--serious-soft);color:var(--serious)} .chip.critical{background:var(--critical-soft);color:var(--critical)} .chip.neutral{background:var(--accent-soft);color:var(--accent)} .chip.muted{background:var(--line);color:var(--ink2)}
 /* progreso de plazas */
-.progress{display:flex;flex-direction:column;gap:10px}
-.track{position:relative;height:22px;background:var(--line);border-radius:6px;overflow:visible}
-.fill{position:absolute;left:0;top:0;bottom:0;background:var(--s1);border-radius:6px 0 0 6px}
-.mark{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
-.mark span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:11.5px;white-space:nowrap;color:var(--ink2);font-variant-numeric:tabular-nums}
+.progress{display:flex;flex-direction:column;gap:14px}
+.objhead{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px 16px}
+.objhead .big{font-family:var(--display);font-weight:900;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.objhead .unit{font-size:15px;color:var(--ink2);margin-left:6px}
+.objhead .chips{display:flex;flex-wrap:wrap;gap:6px}
+.objnote{font-size:13.5px;color:var(--ink2);max-width:80ch}
+/* barra con escala ampliada: va del inicio del trimestre al máximo, para que suelo y objetivo no se pisen */
+.scalebar{position:relative;padding:22px 0 22px}
+.track{position:relative;height:18px;background:var(--line);border-radius:9px}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--s1);border-radius:9px}
+.fill.done{background:var(--good)}
+.mark{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.mark span{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;color:var(--ink2);font-variant-numeric:tabular-nums}
+.mark.now{background:transparent}
+.mark.now span{top:auto;bottom:-21px;color:var(--ink);font-weight:700}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 24px;border-top:1px solid var(--line);padding-top:14px}
+.prow{display:flex;flex-direction:column;gap:6px;min-width:0}
+.prow .lab{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
+.prow .lab b{font-variant-numeric:tabular-nums}
+.prow .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.prow .bar i{display:block;height:100%;border-radius:4px;background:var(--s1)}
+.prow .hint{font-size:12.5px;color:var(--ink2)}
+/* rentabilidad: LTV:CAC */
+.ltv{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2fr);gap:18px 28px;align-items:start}
+@media (max-width:760px){.ltv{grid-template-columns:minmax(0,1fr)}}
+.ltv .ratio{font-family:var(--display);font-weight:900;font-size:56px;line-height:1;font-variant-numeric:tabular-nums}
+.ltv .left{display:flex;flex-direction:column;gap:8px}
+.ltv .right{display:flex;flex-direction:column;gap:14px;min-width:0}
+.zones{position:relative;height:18px;border-radius:9px;overflow:hidden;display:flex}
+.zones i{display:block;height:100%}
+.zwrap{position:relative;padding:22px 0 20px}
+.zwrap .pin{position:absolute;top:14px;width:4px;height:34px;border-radius:2px;background:var(--ink);transform:translateX(-50%)}
+.zwrap .pin span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.zwrap .tick{position:absolute;bottom:0;font-size:12px;color:var(--ink2);transform:translateX(-50%);white-space:nowrap}
+.formula{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.formula div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.formula .k{font-size:12px;color:var(--ink2)}
+.formula b{font-size:18px;font-variant-numeric:tabular-nums}
+.formula .d{font-size:12px;color:var(--ink2)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink2)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .sw{width:10px;height:10px;border-radius:2px;display:inline-block}
@@ -97,9 +132,20 @@ footer{color:var(--muted);font-size:12.5px;line-height:1.6}
   </header>
 
   <section>
-    <h2>Objetivo del trimestre: plazas activas el 31 de diciembre</h2>
+    <h2>En qué nos centramos esta semana</h2>
+    <div class="card"><ol class="foco" id="foco"></ol></div>
+  </section>
+
+  <section>
+    <h2>Objetivo del trimestre</h2>
     <div class="card progress" id="progreso"></div>
     <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section id="ltvSec" hidden>
+    <h2>¿Sale rentable crecer? LTV:CAC</h2>
+    <p class="sub">Lo que deja una familia en sus primeros 12 meses dividido entre lo que cuesta captarla. Por debajo de 3:1 no se escala; con 5:1 se escala sin reservas.</p>
+    <div class="card ltv" id="ltv"></div>
   </section>
 
   <section>
@@ -115,7 +161,7 @@ footer{color:var(--muted);font-size:12.5px;line-height:1.6}
         <div class="chart" id="chMetaCost"></div>
       </figure>
       <figure class="card">
-        <figcaption><h3>Meta: compras de píxel por semana</h3><p>Desde agosto incluye matrículas; sirve para la tendencia, no como altas.</p></figcaption>
+        <figcaption><h3>Meta: coste por prueba pagada (£)</h3><p>Gasto de Meta de la semana entre pruebas pagadas en Stripe. Freno: más de £46 dos semanas seguidas.</p></figcaption>
         <div class="chart" id="chMetaPur"></div>
       </figure>
       <figure class="card">
@@ -127,11 +173,6 @@ footer{color:var(--muted);font-size:12.5px;line-height:1.6}
         <div class="hbars" id="ga4"></div>
       </figure>
     </div>
-  </section>
-
-  <section>
-    <h2>En qué nos centramos esta semana</h2>
-    <div class="card"><ol class="foco" id="foco"></ol></div>
   </section>
 
   <section>
@@ -167,7 +208,7 @@ footer{color:var(--muted);font-size:12.5px;line-height:1.6}
 // Los datos viven en semana-cmo-data.js (los actualiza la rutina de los lunes y se publica junto al artefacto con `files`).
 const $ = s => document.querySelector(s);
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const fmt = n => n.toLocaleString("es-ES", { maximumFractionDigits: 0 });
+const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); // el locale es-ES no agrupa los números de 4 cifras (3126)
 const tip = $("#tip");
 function showTip(html, x, y) { tip.innerHTML = html; tip.style.display = "block"; const r = tip.getBoundingClientRect(); tip.style.left = Math.min(x + 12, innerWidth - r.width - 8) + "px"; tip.style.top = Math.max(8, y - r.height - 12) + "px"; }
 function hideTip() { tip.style.display = "none"; }
@@ -176,15 +217,51 @@ $("#periodo").textContent = D.periodo; $("#lede").textContent = D.lede;
 
 // Progreso de plazas
 (function () {
-  const o = D.objetivo, max = o.deseable * 1.02, pct = v => (v / max * 100).toFixed(2) + "%";
-  const faltan = o.suelo - o.plazasDB;
+  const o = D.objetivo, n = o.plazasDB;
+  // Escala ampliada: del inicio del trimestre al mayor de (objetivo, hoy), con un 15 % de aire a la derecha.
+  const min = o.inicio ?? Math.min(n, o.suelo) - 100, top = Math.max(o.deseable, n), max = top + (top - min) * 0.15;
+  const pos = v => Math.max(0, Math.min(100, (v - min) / (max - min) * 100)).toFixed(2) + "%";
+  const estado = n >= o.deseable ? ["good", `${fmt(n - o.deseable)} por encima del objetivo`] : n >= o.suelo ? ["warn", `suelo superado · faltan ${fmt(o.deseable - n)} para el objetivo`] : ["critical", `faltan ${fmt(o.suelo - n)} para el suelo`];
+  const row = (lab, done, target, hint) => { const p = Math.min(100, done / target * 100); return `<div class="prow"><div class="lab"><span>${lab}</span><b>${fmt(done)} de ${fmt(target)}</b></div><div class="bar"><i style="width:${p}%;${done >= target ? "background:var(--good)" : ""}"></i></div><span class="hint">${hint || ""}</span></div>`; };
   $("#progreso").innerHTML = `
-    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h3>Plazas activas: ${fmt(o.plazasDB)} (base, ${o.plazasDBFecha}) · faltan ${fmt(faltan)} para ${fmt(o.suelo)}</h3><span class="chip neutral">${o.diasRestantes} días</span></div>
-    <div style="padding-top:22px"><div class="track"><div class="fill" style="width:${pct(o.plazasDB)}"></div>
-      <div class="mark" style="left:${pct(o.plazasPanel)};background:var(--ink2)"><span>panel ${fmt(o.plazasPanel)} (${o.plazasPanelFecha})</span></div>
-      <div class="mark" style="left:${pct(o.suelo)}"><span>suelo ${fmt(o.suelo)}</span></div>
-      <div class="mark" style="left:${pct(o.deseable)};background:var(--accent)"><span>objetivo ${fmt(o.deseable)}</span></div></div></div>
-    <div class="legend"><span><i class="sw" style="background:var(--s1)"></i>plazas contratadas y no finalizadas, incluidas pausadas y las que empiezan estos días (base de producción)</span><span>Altas del trimestre: ≥ ${o.altasQ4} (${o.mes}: ≥ ${o.altasMes})</span></div>`;
+    <div class="objhead"><div><span class="big">${fmt(n)}</span><span class="unit">plazas activas hoy</span></div>
+      <div class="chips"><span class="chip ${estado[0]}">${estado[1]}</span><span class="chip neutral">quedan ${o.diasRestantes} días</span></div></div>
+    <div class="scalebar"><div class="track"><div class="fill ${n >= o.deseable ? "done" : ""}" style="width:${pos(n)}"></div>
+      <div class="mark" style="left:${pos(o.suelo)}"><span>suelo ${fmt(o.suelo)}</span></div>
+      <div class="mark" style="left:${pos(o.deseable)}"><span>objetivo ${fmt(o.deseable)}</span></div>
+      <div class="mark now" style="left:${pos(n)}"><span>hoy ${fmt(n)}</span></div></div></div>
+    <div class="ends"><span>${o.inicio ? fmt(o.inicio) + " · " + (o.inicioFecha || "inicio") : ""}</span><span>31 dic</span></div>
+    ${o.proyeccion ? `<p class="objnote">${o.proyeccion}</p>` : ""}
+    <div class="rows">
+      ${o.altasQ4Hechas != null ? row("Altas del trimestre", o.altasQ4Hechas, o.altasQ4, o.altasQ4Nota) : ""}
+      ${o.altasMesHechas != null ? row("Altas de " + o.mes, o.altasMesHechas, o.altasMes, o.altasMesNota) : ""}
+    </div>
+    <p class="objnote" style="font-size:12.5px">Plaza activa: matrícula contratada y no finalizada, con pausadas (base de producción, ${o.plazasDBFecha}). Alta: familia con al menos una matrícula nueva.</p>`;
+})();
+
+// Rentabilidad: LTV:CAC
+if (D.ltv) (function () {
+  const l = D.ltv, top = 6, pos = v => Math.min(100, v / top * 100) + "%";
+  const cls = l.ratio >= 5 ? ["good", "Se puede escalar"] : l.ratio >= 3 ? ["warn", "Rentable: se puede subir con control"] : ["critical", "No escalar"];
+  $("#ltvSec").hidden = false;
+  $("#ltv").innerHTML = `
+    <div class="left"><span class="k" style="font-size:12.5px;color:var(--ink2)">LTV:CAC a 12 meses · ${l.periodo}</span>
+      <span class="ratio">${l.ratio.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}:1</span>
+      <span><span class="chip ${cls[0]}">${cls[1]}</span></span>
+      <p style="font-size:13.5px;color:var(--ink2)">${l.lectura}</p></div>
+    <div class="right">
+      <div class="zwrap"><div class="zones"><i style="width:50%;background:var(--critical-soft)"></i><i style="width:33.34%;background:var(--warn-soft)"></i><i style="width:16.66%;background:var(--good-soft)"></i></div>
+        <div class="pin" style="left:${pos(l.ratio)}"><span>${l.ratio.toLocaleString("es-ES", { maximumFractionDigits: 1 })}:1</span></div>
+        <span class="tick" style="left:50%">3:1 mínimo</span><span class="tick" style="left:83.3%">5:1 escalar</span></div>
+      <div class="formula">
+        <div><span class="k">LTV de contribución, 12 meses</span><b>£${fmt(l.ltv12)}</b><span class="d">${l.ltvNota}</span></div>
+        <div><span class="k">CAC completo</span><b>£${l.cacCompleto.toLocaleString("es-ES", { maximumFractionDigits: 1 })}</b><span class="d">${l.cacNota}</span></div>
+        <div><span class="k">Margen hasta 3:1</span><b>£${l.margen.toLocaleString("es-ES", { maximumFractionDigits: 1 })}</b><span class="d">${l.margenNota}</span></div>
+      </div>
+      <div class="tbl-wrap"><table><thead><tr><th>Periodo</th><th>Gasto en medios</th><th>Familias nuevas (Stripe)</th><th>CAC de medios</th><th>LTV:CAC</th></tr></thead><tbody>
+        ${l.serie.map(r => `<tr><td>${r[0]}</td><td>£${fmt(r[1])}</td><td>${fmt(r[2])}</td><td>£${r[3].toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td><td><b>${r[4].toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}:1</b></td></tr>`).join("")}
+      </tbody></table></div>
+    </div>`;
 })();
 
 // Tiles
@@ -221,7 +298,9 @@ function columns(el, labels, data, colorVar, fmtVal, extra) {
   el.appendChild(svg);
 }
 columns($("#chMetaCost"), D.semanas, D.metaCost, "--s1", v => "£" + fmt(v));
-columns($("#chMetaPur"), D.semanas, D.metaPur, "--s1", v => fmt(v) + " compras", i => "£" + fmt(D.metaCost[i] / D.metaPur[i]) + " por compra");
+const f1 = v => v.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+if (D.pruebasPagadas) columns($("#chMetaPur"), D.semanas, D.pruebasPagadas.map((p, i) => Math.round(D.metaCost[i] / p * 10) / 10), "--s1", v => "£" + f1(v), i => fmt(D.pruebasPagadas[i]) + " pruebas pagadas · " + fmt(D.metaPur[i]) + " compras de píxel");
+else columns($("#chMetaPur"), D.semanas, D.metaPur, "--s1", v => fmt(v) + " compras", i => "£" + fmt(D.metaCost[i] / D.metaPur[i]) + " por compra");
 columns($("#chGoog"), D.semanas, D.googConv, "--s2", v => fmt(v) + " conversiones", i => "£" + fmt(D.googCost[i]) + " de gasto");
 
 // GA4 barras horizontales

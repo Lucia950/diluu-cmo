@@ -1,5 +1,24 @@
 # Decisiones (más reciente arriba)
 
+- **2026-11-16** · Registro de la semana 46, correcciones de Lucia (13:30 Bali):
+  (1) **La página de Notion «Q4 2026» ya no se usa.** Las fechas oficiales del trimestre son las del repo:
+  docs/planes/q4-seguimiento-objetivos-fechas-2026-10-14.md, este fichero y docs/equipo/marta-plan-entregas.md. La rutina de
+  los lunes deja de leer Notion (skill registro-semanal y tarea cmo-semana-diluu actualizadas).
+  (2) **Stripe semanal por Sigma** (`stripe_analytics`, `execute_query_run`; consultas en scripts/stripe-semana.sql): una
+  consulta para las pruebas pagadas por día y origen y otra para las suscripciones nuevas vivas del mes. Validado: da 108 para
+  la semana 45, igual que el listado de cargos. Semana 46: 144 pruebas pagadas, £27,7 de Meta por prueba; CAC de medios
+  1–15 nov £57,8 (150 suscripciones nuevas vivas) → mantener. El listado de cargos queda como respaldo.
+  (3) **LTV:CAC visible en el dashboard** (bloque propio con ratio, componentes, margen hasta 3:1 y serie): 1–15 nov 3,7:1
+  (£248 / (£57,8 + £10)); octubre 3,4:1. Pendiente de Lucia: quitar el tope de ≈ £15.400 de Meta y regirse solo por la regla
+  (CAC Stripe ≤ £65 y coste por prueba ≤ £42), con +15 % si la semana 47 repite.
+  (4) **WhatsApp de cesta abandonada: no ha salido nunca.** «Cestas › 2 h sin pagar» tiene 0 ejecuciones desde el 4 nov y
+  «Cestas › abierta» falla en 100 de 196 con `INVALID_CARD: «Cestas» takes no card type`. Se arregla desde diluu-crm (n8n);
+  la medición del efecto empieza de nuevo cuando salga el primer mensaje.
+  (5) **Google Ads:** el salto de gasto del 12–13 nov viene del cambio de puja a Maximizar conversiones aprobado por Lucia en el
+  proyecto GOOGLE ADS (presupuestos sin tocar); no es un cambio sin decisión. Francés idioma inglés (£207 / 0 en 14 días) se
+  decide allí.
+  (6) **Black Friday: todo montado; solo faltan los anuncios** (Lucia).
+
 - **2026-11-16** · «Diciembre gratis» como campaña propia tras Black Friday: **se decide el 2 dic con el resultado de BF**
   (Lucia). Propuesta: 2–14 dic, «apúntate ahora, diciembre gratis, pagas en enero», con los £150/día ya previstos (sin
   presupuesto extra); desde el 15 dic, «reserva tu plaza de enero». Condición de arranque: BF con ≥ 60 altas y ≤ £47 de
