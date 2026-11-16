@@ -1,57 +1,287 @@
 // Datos del dashboard "Semana CMO Diluu". Los actualiza la rutina registro-semanal cada lunes; se publica junto al HTML como fichero adjunto del artefacto (files).
 const D = {
-  periodo: "Semana 45 · 2–8 nov de 2026 · lectura del lunes 9 nov (18:05 Bali)",
-  lede: "Plazas 3.017: el suelo de 3.000 se cruza por primera vez (+37). Meta compra pruebas al mejor coste del trimestre (108 pagadas en Stripe, £32,6) con CAC Stripe £57,5 (en banda, mantener), pero gasta £504/día frente a los £450 decididos (ritmo £15.410 / £13.500): decisión de presupuesto, no de rendimiento. Altas 56 (45 familias nuevas, conversión 53 %); noviembre va a ≈ 221 (−19). Canceladas 50 (+56 %) y bajas 37 (+48 %).",
-  objetivo: { suelo: 3000, deseable: 3100, plazasDB: 3017, plazasDBFecha: "9 nov, contratadas y no finalizadas, con pausadas", plazasPanel: 2881, plazasPanelFecha: "12 oct, sin lectura nueva", diasRestantes: 53, altasQ4: 700, altasMes: 240, mes: "noviembre" },
-  tiles: [
-    { k: "Plazas nuevas 2–8 nov", v: "94", d: "13,4 al día · semana anterior 82 (recalculada) · oct 14,5 al día", cls: "good" },
-    { k: "Plazas canceladas 2–8 nov", v: "50", d: "7,1 al día (netas) · semana anterior 32 (recalculada; se escribió 28) · +56 %, releído · 59 ya programadas", cls: "critical" },
-    { k: "Plazas activas", v: "3.017", d: "+37 frente al 2 nov (flujos +44) · suelo 3.000 superado · faltan 83 para 3.100 · proyección 31 dic ≈ 3.050–3.120", cls: "good" },
-    { k: "Pruebas 2–8 nov", v: "154", d: "Semana anterior 122 (+26 %, releído) · pagadas en Stripe 108 (85) · no presentados 14,4 % (15,5 %) · domingo 8: 35, récord", cls: "good" },
-    { k: "Altas 2–8 nov (familias con matrícula nueva)", v: "56", d: "45 familias nuevas (43) y 11 añadidos/vueltas (7; oct ≈ 20) · conversión prueba→familia 53 % · nov 1–8: 59 → ≈ 221 al cierre (−19) · 37 bajas (25)", cls: "warn" },
-    { k: "CAC de medios 1–8 nov (guardrail Stripe)", v: "£57,5", d: "£4.310 / 75 suscripciones nuevas vivas → mantener (banda £50–65; lectura que decide: 15 nov) · contraste base: £86,2 por familia nueva y £59,8 por alta en el trimestre", cls: "neutral" }
+  "periodo": "Semana 46 · 9–15 nov de 2026 · lectura del lunes 16 nov (12:00 Bali)",
+  "lede": "Plazas 3.126 (+109): por primera vez por encima del objetivo de 3.100. 75 altas (63 familias nuevas, conversión 58 %), 201 pruebas (+31 %) y solo 31 canceladas; noviembre va a ≈ 264 altas (+24 sobre 240). Dos problemas: Stripe está desconectado (sin pruebas pagadas ni CAC del 1–15 nov: la regla de mitad de mes de Meta no se puede aplicar) y Google se ha salido de regla desde el 12–13 nov (francés idioma inglés a £42–44/día con £207 y 0 conversiones en 14 días).",
+  "objetivo": {
+    "suelo": 3000,
+    "deseable": 3100,
+    "plazasDB": 3126,
+    "plazasDBFecha": "16 nov, contratadas y no finalizadas, con pausadas",
+    "plazasPanel": 2881,
+    "plazasPanelFecha": "12 oct, sin lectura nueva",
+    "diasRestantes": 46,
+    "altasQ4": 700,
+    "altasMes": 240,
+    "mes": "noviembre"
+  },
+  "tiles": [
+    {
+      "k": "Plazas nuevas 9–15 nov",
+      "v": "141",
+      "d": "20,1 al día · semana anterior 94 (+50 %, releído) · trimestre 694",
+      "cls": "good"
+    },
+    {
+      "k": "Plazas canceladas 9–15 nov",
+      "v": "31",
+      "d": "4,4 al día (netas) · semana anterior 50 (−38 %, releído) · 66 ya programadas · trimestre 7,0 al día",
+      "cls": "good"
+    },
+    {
+      "k": "Plazas activas",
+      "v": "3.126",
+      "d": "+109 frente al 9 nov (flujos +110) · objetivo 3.100 superado · proyección 31 dic ≈ 3.045–3.090 con la pérdida del plan, ≈ 3.210 con la observada",
+      "cls": "good"
+    },
+    {
+      "k": "Pruebas 9–15 nov",
+      "v": "201",
+      "d": "Semana anterior 154 (+31 %, releído) · pagadas en Stripe: sin dato (conector desconectado) · no presentados 13,4 % (14,4 %) · sábado 14: 53, récord",
+      "cls": "good"
+    },
+    {
+      "k": "Altas 9–15 nov (familias con matrícula nueva)",
+      "v": "75",
+      "d": "63 familias nuevas (45) y 12 añadidos/vueltas (11; oct ≈ 20) · conversión prueba→familia 58 % · nov 1–15: 132 → ≈ 264 al cierre (+24) · 23 bajas (37)",
+      "cls": "good"
+    },
+    {
+      "k": "CAC de medios 1–15 nov (guardrail Stripe)",
+      "v": "sin dato",
+      "d": "Stripe desconectado: la regla de mitad de mes (< £50 +15 %, > £65 −15 %) no se puede aplicar; 1–8 nov iba en £57,5 · contraste base: £76,0 por familia nueva en noviembre y £69,1 en la semana (£82,2)",
+      "cls": "critical"
+    }
   ],
-  canales: [
-    { n: "Meta Ads", color: "--s1", cls: "warn", clsTxt: "Mantener (£15.400 aceptado el 9 nov)", inv: 3526, ritmo: 15410, presupuesto: 15400, res: "108 pruebas pagadas (Stripe) · 75 compras píxel (incluye matrículas)", coste: "£32,6 / prueba pagada (−17 %) · £47,0 / compra píxel", ref: "sem. ant.: £3.355 · 85 pruebas · £39,5", nota: "Ritmo = 1–8 nov (£4.109) a 30 días. El 9 nov Lucia acepta ≈ £15.400 (el 4 nov eran £13.500); £2.000 de BF aparte; la semana fue a £504/día. CAC Stripe 1–8 nov £57,5: en banda, mantener; freno semanal £46 por prueba, lejos. Ningún test > £80: FR ABO £394 / 12 (£33, era £90), FR Compra de prueba £709 / 13 (£54, era £87), USA Prospecting £1.140 / 15 (£76), USA TEST Conversión £481 / 12 (£40), FR AU+CA £353 / 5 (£71, encendida), ES Europa+AU £264 / 9 (£29), Video1 3,0 %, Retargeting landing £80 / 0 (nueva). CTR 1,20 %; frecuencia ≤ 2,0; CPM £13,8–15,8." },
-    { n: "Google Ads", color: "--s2", cls: "neutral", clsTxt: "Mantener · PMax: propuesta de corte", inv: 175, ritmo: 752, presupuesto: 1500, res: "4 conversiones (marca 2; PMax 1; keywords FR 1)", coste: "£44 / conv.", ref: "sem. ant.: £252 · 3 · £84", nota: "Lectura del 6 nov con 17 días (23 oct–8 nov): PMax £186 / 1,3 conv. (£143) → propuesta: cortar y pasar sus £10/día a Francés keywords FR (£53 / 1). Francés idioma inglés 14 d (26 oct–8 nov): £127 / 0 → no sube. Google gasta la mitad del presupuesto (ritmo £752). EEUU exacta cortada; genérica congelada (£7)." },
-    { n: "SEO", color: "--s3", cls: "serious", clsTxt: "Arreglar", inv: 0, ritmo: 0, presupuesto: 0, res: "Clics de padres: 38 en la semana (21 la anterior, releída) · 1.246 clics totales", coste: "—", ref: "1–8 nov: 40 clics de padres · octubre 104 (objetivo 110 en diciembre)", nota: "Métrica por página, menos marca (80 − 42). Orgánico en GA4: 1.456 sesiones y 81 conversiones (1.429 / 74). Search Console reconectado en Supermetrics el 9 nov. seo-lunes del 9 nov interrumpido; pasa a la nube desde el 15 nov." },
-    { n: "Email (Brevo)", color: "--s4", cls: "warn", clsTxt: "Cambiar de función", inv: 0, ritmo: 0, presupuesto: 0, res: "GA4: 22 sesiones · 3 conv.", coste: "—", ref: "sem. ant.: 55 / 15", nota: "Brevo (conector): última campaña clásica el 30 sep (RTG26); nada nuevo en la API (A/B y automatizaciones no salen). Emails de BF de Marta: fecha 5 nov, límite real 10 nov, sin confirmar. Email de pausa de Navidad el 15 nov; «hizo la prueba y no pagó» 12 nov (límite 15)." },
-    { n: "Referidos", color: "--s5", cls: "serious", clsTxt: "Arreglar", inv: 0, ritmo: 0, presupuesto: 0, res: "Semana: 66 códigos nuevos · 0 amigos invitados · 0 pruebas · 1 alta (1 plaza)", coste: "30 $ de crédito por alta", ref: "23 sep–8 nov: 3 altas de 25 · 616 códigos · 7 amigos · 11 pruebas (4 convertidas)", nota: "Las 3 invitaciones de la semana 44 no han traído más; el alta de la semana viene de una prueba anterior. Lectura 16 nov." },
-    { n: "Social orgánico e IA", color: "--s6", cls: "neutral", clsTxt: "Mantener", inv: 0, ritmo: 0, presupuesto: 0, res: "Social GA4: 52 sesiones · 28 conv. · IA 58 / 17", coste: "—", ref: "IA sem. ant.: 57 / 33 · octubre 164 / 69", nota: "IA baja de 33 a 17 conversiones con las mismas sesiones; objetivo 220 sesiones al mes en diciembre y Diluu en 14 de 36 respuestas. Página «Diluu en 10 datos» el 27 nov." }
+  "canales": [
+    {
+      "n": "Meta Ads",
+      "color": "--s1",
+      "cls": "warn",
+      "clsTxt": "Mantener (sin lectura del guardrail)",
+      "inv": 3986,
+      "ritmo": 16191,
+      "presupuesto": 15400,
+      "res": "Pruebas pagadas (Stripe): sin dato · 105 compras píxel (incluye matrículas; 75 la anterior)",
+      "coste": "Coste por prueba pagada: sin dato · £38,0 / compra píxel (no es vara)",
+      "ref": "sem. ant.: £3.526 · 108 pruebas · £32,6",
+      "nota": "Ritmo = 1–15 nov (£8.096) a 30 días: +5 % sobre los ≈ £15.400 aceptados el 9 nov; £2.000 de BF aparte; la semana fue a £569/día. CPM £15,9–18,0 (+13 %, sube desde el 12 nov). Ningún test > £80: USA Prospecting £1.262 / 23 (£55, era £76), FR Compra de prueba £699 / 15 (£47), USA TEST Conversión £575 / 11 (£52), FR ABO £440 / 15 (£29; frecuencia 2,46), FR AU+CA £345 / 10 (£35, era £71), ES Europa+AU £276 / 16 (£17), ES Canadá £249 / 13 (£19, nueva, CTR 2,13 %), Retargeting landing £140 / 2 (£70). Video1 FR ya no gasta. CTR 1,24 %."
+    },
+    {
+      "n": "Google Ads",
+      "color": "--s2",
+      "cls": "serious",
+      "clsTxt": "Mantener · francés fuera de regla",
+      "inv": 370,
+      "ritmo": 1140,
+      "presupuesto": 1500,
+      "res": "7 conversiones (marca 4; keywords FR 2; keywords EN 1)",
+      "coste": "£53 / conv.",
+      "ref": "sem. ant.: £175 · 4 · £44",
+      "nota": "El gasto diario se dobla desde el 12–13 nov (≈ £80/día; a ese nivel noviembre acaba en ≈ £1.770): francés idioma inglés £164 / 0 en la semana, a £42–44/día (tope £20) y £207 / 0 conversiones en 14 días (regla: solo sube con CPA 14 d < £90); keywords EN £107 / 1 (≈ £20/día); genérica ES, congelada, £40 / 0 (era £7). No consta quién subió los presupuestos. Keywords FR £36 / 2 (£89 / 3 desde el 23 oct): lo único que convierte fuera de marca. PMax pausada el 9 nov."
+    },
+    {
+      "n": "SEO",
+      "color": "--s3",
+      "cls": "serious",
+      "clsTxt": "Arreglar",
+      "inv": 0,
+      "ritmo": 0,
+      "presupuesto": 0,
+      "res": "Clics de padres: 37 en la semana (38 la anterior) · 1.138 clics totales",
+      "coste": "—",
+      "ref": "1–15 nov: 77 clics de padres → ritmo ≈ 154 al mes (objetivo 110 en diciembre; octubre 104)",
+      "nota": "Métrica por página, menos marca (84 − 47). Orgánico en GA4: 1.457 sesiones y 113 conversiones (1.456 / 81). seo-lunes corrió solo en la nube el domingo 15 (leyó 35 y 75 con datos menos completos)."
+    },
+    {
+      "n": "Email (Brevo)",
+      "color": "--s4",
+      "cls": "warn",
+      "clsTxt": "Cambiar de función",
+      "inv": 0,
+      "ritmo": 0,
+      "presupuesto": 0,
+      "res": "GA4: 50 sesiones · 16 conv.",
+      "coste": "—",
+      "ref": "sem. ant.: 22 / 3",
+      "nota": "Brevo (conector): los 10 últimos son borradores «BF26 · EMAIL 3» en EN y FR (12 nov), sin lista ni test; nada enviado nuevo en la API (A/B y automatizaciones no salen). Email de pausa de Navidad (15 nov) y email de pausa larga (16 nov): no aparecen en la API; lo confirma Lucia."
+    },
+    {
+      "n": "Referidos",
+      "color": "--s5",
+      "cls": "serious",
+      "clsTxt": "Arreglar",
+      "inv": 0,
+      "ritmo": 0,
+      "presupuesto": 0,
+      "res": "Semana: 70 códigos nuevos · 0 amigos invitados · 0 pruebas · 1 alta (6 plazas según el script, por comprobar)",
+      "coste": "30 $ de crédito por alta",
+      "ref": "23 sep–15 nov: 4 altas de 25 · 686 códigos · 7 amigos · 11 pruebas (7 convertidas)",
+      "nota": "Segunda semana con 0 invitaciones. Lectura prevista hoy 16 nov: el circuito funciona, la participación no (7 amigos invitados de 686 familias con código)."
+    },
+    {
+      "n": "Social orgánico e IA",
+      "color": "--s6",
+      "cls": "neutral",
+      "clsTxt": "Mantener",
+      "inv": 0,
+      "ritmo": 0,
+      "presupuesto": 0,
+      "res": "Social GA4: 151 sesiones · 35 conv. · IA 70 / 30",
+      "coste": "—",
+      "ref": "IA sem. ant.: 58 / 17 · 1–15 nov 125 sesiones (ritmo ≈ 250/mes; objetivo 220)",
+      "nota": "Social: 85 sesiones el jueves 12 (pico). IA casi dobla conversiones (30 frente a 17). Página «Diluu en 10 datos» el 27 nov."
+    }
   ],
-  semanas: ["28 sep", "5 oct", "12 oct", "19 oct", "26 oct", "2 nov"],
-  metaCost: [2812, 2701, 2909, 3600, 3355, 3526],
-  metaPur: [65, 55, 50, 58, 68, 75],
-  googCost: [246, 386, 269, 264, 252, 175],
-  googConv: [10, 6, 2, 6, 3, 4],
-  ga4: { cap: "2 a 8 de noviembre. Las conversiones de GA4 son reservas y compras según la web; no son altas. Unassigned 66 sesiones el domingo 8 (pico puntual).", rows: [["Paid Social", 647], ["Direct", 95], ["Organic Search", 81], ["Paid Search", 52], ["Organic Social", 28], ["Unassigned", 26], ["Referral", 23], ["AI Assistant", 17], ["Email", 3]] },
-  foco: [
-    "<b>Meta: Lucia acepta ≈ £15.400 en noviembre (9 nov, 18:30 Bali)</b> en vez de volver a £450/día: coste por prueba £32,6 (108 pruebas, el mejor del trimestre) y CAC Stripe 1–8 nov £57,5 (en banda). Los £2.000 de BF siguen aparte (noviembre ≈ £18.900 con Google). Frenos: > £46 por prueba dos semanas o CAC 1–15 nov > £65 → −15 %; lectura el 15 nov.",
-    "<b>Noviembre va a ≈ 221 altas (−19):</b> 59 del 1 al 8 (7,4/día) frente a 8,2/día necesarias. La captación cumple (45 familias nuevas, 53 % de las 85 pruebas de la semana anterior; 154 pruebas esta semana, que son las altas de la próxima); el hueco sigue en añadidos y vueltas (11 frente a ≈ 20/semana en octubre). Y suben las bajas: 37 familias (25) y 50 plazas (32).",
-    "<b>Black Friday a 15 días:</b> 5 emails de BF (Marta 5 nov; límite real mañana 10 nov), todo montado y probado + emails de pausa y trimestral (10 nov; límite 14), email «hizo la prueba y no pagó» (12; límite 15), T1 montado 13 nov, todo probado 14 nov (fecha fija). Estado sin confirmar: si el 10 no están los emails, Lucia los hace con Claude en el margen.",
-    "<b>Google, lectura del 6 nov:</b> PMax £186 / 1,3 conv. en 17 días (£143) → propuesta de cortar y mover a Francés keywords FR; francés idioma inglés £127 / 0 en 14 días no sube. Google gasta la mitad del presupuesto (£752).",
-    "<b>Lo que más cambió:</b> plazas 3.017 (+37), por encima del suelo; pruebas 154 y 108 pagadas (+26/27 %); canceladas 50 (+56 %) y bajas 37 (+48 %); clics de padres 38 (+81 %); referidos 1 alta (3 de 25); conversiones de IA 17 (33)."
+  "semanas": [
+    "5 oct",
+    "12 oct",
+    "19 oct",
+    "26 oct",
+    "2 nov",
+    "9 nov"
   ],
-  martaSub: "Fechas de docs/equipo/marta-plan-entregas.md y de la copia del plan Q4 (Notion devolvió 404); su tablero no se consulta. Marta ve solo su fecha; el límite real es el margen de Lucia. Estado: lo confirma Lucia.",
-  marta: [
-    ["5 emails de BF en Brevo", "Black Friday", "5 nov", "10 nov", "3 días", "Sin confirmar · límite mañana"],
-    ["Todo montado y probado", "Black Friday", "10 nov", "14 nov", "4 días", "Esta semana"],
-    ["Emails de pausa navideña y trimestral", "Emails", "10 nov", "14 nov", "4 días", "Esta semana"],
-    ["Email 1: hizo la prueba y no pagó", "Emails", "12 nov", "15 nov", "3 días", "Esta semana"],
-    ["Emails de tarjeta regalo y referidos de Navidad", "Emails", "27 nov", "30 nov", "3 días", "En 3 semanas"],
-    ["Brief de la campaña de enero", "Campaña de enero", "28 nov", "1 dic", "3 días", "En 3 semanas"]
+  "metaCost": [
+    2701,
+    2909,
+    3600,
+    3355,
+    3526,
+    3986
   ],
-  barbara: [
-    "<b>seo-lunes del 9 nov interrumpido</b> (pasa a la nube desde el 15 nov); último bloque de seo-semanal.md (semana 44): 17 pasos marcados (8 la anterior); A1 indexado; A2 publicado el 29 oct sin el «listo» (84/100, 5 cambios menores); comparativa de francés el 3 nov; IA 10 de 36 respuestas (Gemini 0).",
-    "<b>Enlaces:</b> 3 fichas de 10 y 0 enlaces de medios de 3; El Ibérico pidió propuesta (Bárbara la envía hoy 9 nov). Preguntas a Bárbara desde hoy por la herramienta («Preguntas para ti», 12 el 9 nov).",
-    "<b>Search Console 2–8 nov:</b> 38 clics de padres (21 la anterior); 40 del 1 al 8 nov (objetivo 110 en diciembre). IA en GA4: 58 sesiones / 17 conv. A3 el 20 nov; comparativa de español el 7 dic."
+  "metaPur": [
+    55,
+    50,
+    58,
+    68,
+    75,
+    105
   ],
-  avisos: [
-    "Stripe por el conector (vía oficial): 108 pruebas pagadas de 671 cargos del 2 al 8 nov (7 páginas, jq sobre los ficheros; origen: Meta 75, Google 4, sin utm 33) y 75 suscripciones nuevas vivas del 1 al 8 nov (2 páginas). El CAC semanal de la base no es vara: compara el gasto de hoy con matrículas de pruebas de 1–3 semanas antes.",
-    "Cifras con cambio > 25 % releídas: canceladas 50 y pruebas 154 (segunda ejecución del script, idénticas), Google £175 (nueva consulta), clics de padres 38 (semana 44 reconstruida: 21). La semana anterior se recalcula al releer la base (nuevas 84 → 82, canceladas 28 → 32, altas 50 → 49).",
-    "Notion: la página Q4 2026 devuelve 404 a la integración por tercera semana; fechas de la copia del 14 oct y de decisiones.md. Brevo: el conector responde (el primer intento caducó); solo lista campañas clásicas.",
-    "Cesta abandonada: n8n devuelve 0 ejecuciones de «Cestas › 2 h sin pagar» en el rango; la parte del WhatsApp queda sin dato. Base: 40 familias, 87,5 % pagan, 3 de 8 recuperadas tarde (base 64,1 %); con 8 familias no se concluye nada (lectura ≈ 1 dic).",
-    "Rutina ejecutada a las 18:05 Bali en vez de las 08:30: las dos primeras ejecuciones se pararon en el permiso del script de la base. Supermetrics devuelve cost sin moneda (GBP). El píxel cuenta matrículas como compras desde agosto."
+  "googCost": [
+    386,
+    269,
+    264,
+    252,
+    175,
+    370
+  ],
+  "googConv": [
+    6,
+    2,
+    6,
+    3,
+    4,
+    7
+  ],
+  "ga4": {
+    "cap": "9 a 15 de noviembre. Las conversiones de GA4 son reservas y compras según la web; no son altas. Unassigned: 118 sesiones y 34 conversiones entre el sábado 14 y el domingo 15 (pico por mirar).",
+    "rows": [
+      [
+        "Paid Social",
+        736
+      ],
+      [
+        "Organic Search",
+        113
+      ],
+      [
+        "Direct",
+        109
+      ],
+      [
+        "Paid Search",
+        58
+      ],
+      [
+        "Unassigned",
+        37
+      ],
+      [
+        "Organic Social",
+        35
+      ],
+      [
+        "AI Assistant",
+        30
+      ],
+      [
+        "Referral",
+        27
+      ],
+      [
+        "Email",
+        16
+      ]
+    ]
+  },
+  "foco": [
+    "<b>Reconectar Stripe hoy:</b> el conector devuelve «conexión invalidada». Sin él no hay coste por prueba pagada ni CAC del 1–15 nov, la lectura que decide la regla de mitad de mes de Meta (< £50 +15 %; > £65 −15 %; 1–8 nov iba en £57,5). Meta gasta £569/día (ritmo £16.191, +5 % sobre lo aceptado) y el CPM sube un 13 %.",
+    "<b>Google fuera de regla desde el 12–13 nov:</b> francés idioma inglés a £42–44/día (tope £20) con £207 y 0 conversiones en 14 días; genérica ES de £7 a £40. Confirmar quién subió los presupuestos; si no fue decisión de Lucia, francés a ≤ £20/día y genérica como estaba. A este nivel Google cierra en ≈ £1.770 (presupuesto £1.500).",
+    "<b>Noviembre va a ≈ 264 altas (+24):</b> 132 del 1 al 15 (8,8/día); bastan 7,2/día. 75 altas, 63 familias nuevas (58 % de las 108 pruebas de la semana anterior) y 201 pruebas (+31 %). Plazas 3.126, por encima del 3.100: el riesgo pasa a ser diciembre (cancelaciones de final de mes y Navidad), no la captación.",
+    "<b>Black Friday en 8 días (24 nov–1 dic):</b> «T1 montado» (13 nov), «todo probado» (14 nov, fecha fija) y pausa larga activa (15 nov) sin confirmar. En Brevo hay borradores «BF26 · EMAIL 3» (12 nov) sin lista ni test. Esta semana: email de pausa larga (hoy), aviso de BF (17), tarjeta regalo montada (19), WhatsApp de pausa larga (20).",
+    "<b>Lo que más cambió:</b> plazas +109 (141 nuevas, +50 %; 31 canceladas, −38 %); altas 75 (+34 %); pruebas 201 (+31 %); bajas 23 (−38 %); Google £370 (+111 %); conversiones de IA 30 (17) y de email 16 (3); referidos, segunda semana con 0 invitaciones."
+  ],
+  "martaSub": "Fechas de docs/equipo/marta-plan-entregas.md (Notion devolvió 404); su tablero no se consulta. Marta ve solo su fecha; el límite real es el margen de Lucia. Estado: lo confirma Lucia.",
+  "marta": [
+    [
+      "5 emails de BF en Brevo",
+      "Black Friday",
+      "5 nov",
+      "10 nov",
+      "3 días",
+      "Sin confirmar · borradores «BF26 · EMAIL 3» en Brevo (12 nov)"
+    ],
+    [
+      "Todo montado y probado",
+      "Black Friday",
+      "10 nov",
+      "14 nov",
+      "4 días",
+      "Sin confirmar · límite pasado"
+    ],
+    [
+      "Emails de pausa navideña y trimestral",
+      "Emails",
+      "10 nov",
+      "14 nov",
+      "4 días",
+      "Sin confirmar · límite pasado"
+    ],
+    [
+      "Email 1: hizo la prueba y no pagó",
+      "Emails",
+      "12 nov",
+      "15 nov",
+      "3 días",
+      "Sin confirmar · límite pasado"
+    ],
+    [
+      "Emails de tarjeta regalo y referidos de Navidad",
+      "Emails",
+      "27 nov",
+      "30 nov",
+      "3 días",
+      "En 2 semanas"
+    ],
+    [
+      "Brief de la campaña de enero",
+      "Campaña de enero",
+      "28 nov",
+      "1 dic",
+      "3 días",
+      "En 2 semanas"
+    ]
+  ],
+  "barbara": [
+    "<b>SEO sem. 46 (seo-lunes en la nube, domingo 15):</b> clics de padres 35 (38 la anterior; hoy, con datos más completos, 37); 1–15 nov 75–77 frente a 110 de objetivo mensual (ritmo ≈ 150, el mejor desde enero); sesiones desde IA 1–15 nov 125 (44 eventos clave), ritmo ≈ 250/mes, por encima del objetivo de 220.",
+    "<b>Bárbara:</b> 16 pasos; borradores del artículo 3 hechos (se publica 16–20 nov); 11 primeros mensajes y 10 seguimientos; fichas 6 de 10 (+ Enrichment.kids); El Ibérico acepta el reportaje sin tarifas (faltan declaraciones y fecha de Lucia); Devenir Bilingue: ficha gratis sí, 900 € no; artículo 2 dado por bueno por Claude (Lucia marca el ok).",
+    "<b>Semana 47:</b> publicar e indexar el artículo 3, 13 seguimientos 2, 5 correos nuevos, re-registro de 3 directorios. <b>Bloqueo: acceso de Bárbara a Claude desde el 13 nov.</b> Brief del artículo 4 ya en la herramienta."
+  ],
+  "avisos": [
+    "Stripe: sin dato. El script no tiene clave y el conector devolvió «connection invalidated» en dos intentos: no hay pruebas pagadas, coste por prueba ni CAC del guardrail, y Meta no se juzga con el píxel. Hay que reconectarlo en los ajustes de conectores.",
+    "Cifras con cambio > 25 % releídas: plazas nuevas 141, canceladas 31, pruebas 201, altas 75, familias nuevas 63 y bajas 23 (segunda ejecución del script, idénticas) y Google £370 (segunda consulta por campaña, idéntica). Altas de noviembre = 393 del trimestre − 261 de octubre.",
+    "Cesta abandonada: 53 familias, 92,5 % pagan, 3 de 7 recuperadas tarde (base 64,1 %); con WhatsApp (sem. 45–46) 7 de 15 (46,7 %). n8n devuelve 0 ejecuciones de «Cestas › 2 h sin pagar» por segunda semana: no sabemos si los mensajes salen. Nada que concluir antes del 1 dic.",
+    "Notion: la página Q4 2026 devuelve 404 a la integración por cuarta semana; fechas de la copia del 14 oct, decisiones.md y el plan de Marta. Brevo: solo lista campañas clásicas; las 10 últimas son borradores de BF.",
+    "Search Console: los dos últimos días pueden subir. El alta referida de la semana figura con 6 plazas para 1 familia (por comprobar). Supermetrics devuelve cost sin moneda (GBP). El píxel cuenta matrículas como compras desde agosto. Rutina de las 08:30 interrumpida en un permiso; ejecutada a las 12:00 Bali."
   ],
   // Bloque mensual: lo escribe la revisión mensual (día 1); la rutina de los lunes lo conserva tal cual.
   mes: {
@@ -80,5 +310,5 @@ const D = {
     ],
     enlace: "docs/registros/revision-mensual-2026-10.md"
   },
-  fuentes: "Fuentes: base de producción de Diluu (9 nov 2026, 18:05 Bali, scripts/semana-datos.cjs y scripts/cestas.cjs); Supermetrics: Meta Ads (act_2456974117647730 y act_911299640142242), Google Ads (4584208097), GA4 (425989233), Search Console (diluu.com), 1–8 nov 2026; Stripe por el conector (cargos 2–8 nov y suscripciones 1–8 nov, hora de Londres); Brevo (conector); docs/planes/q4-seguimiento-objetivos-fechas-2026-10-14.md (Notion en 404); docs/equipo/marta-plan-entregas.md. Lo escribe la rutina registro-semanal cada lunes."
+  fuentes: "Fuentes: base de producción de Diluu (16 nov 2026, 12:00 Bali, scripts/semana-datos.cjs y scripts/cestas.cjs); Supermetrics: Meta Ads (act_2456974117647730 y act_911299640142242), Google Ads (4584208097), GA4 (425989233), Search Console (diluu.com), 1–15 nov 2026; Stripe: sin dato (conector desconectado); Brevo (conector); docs/planes/q4-seguimiento-objetivos-fechas-2026-10-14.md (Notion en 404); docs/equipo/marta-plan-entregas.md; docs/registros/seo-semanal.md (origin/main). Lo escribe la rutina registro-semanal cada lunes."
 };
