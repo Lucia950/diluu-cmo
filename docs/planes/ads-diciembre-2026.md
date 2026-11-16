@@ -69,3 +69,12 @@ El plan tenía £4.500 (≈ £80/día del 1 al 25, más £500 de tarjeta y £2.0
 £6.700 para no apagar del todo y poder "comprar" las reservas de enero desde el 8 de diciembre. Si Lucia prefiere el plan,
 el dato de 2025 dice que apagar no castigó el arranque de enero: es una opción válida, con menos reservas en diciembre
 (≈ 40–60 pruebas pagadas menos) y la misma salida el 26 dic.
+
+## 5. «Diciembre gratis» tras Black Friday (16 nov; decisión el 2 dic)
+
+Hipótesis: regalar las clases que quedan de diciembre quita la objeción de empezar antes de Navidad y suma plazas al 31 dic
+con poca canibalización (dic 2025 sin anuncios: 25 altas). Del 2 al 14 dic con los £150/día del tramo 1–13 (sin presupuesto
+extra); desde el 15, «reserva tu plaza de enero». Arranca solo si BF cierra con ≥ 60 altas y ≤ £47 de medios por alta.
+Tope de medios por alta para 3:1 (CAC completo £83 − £10 de ventas − regalo): alta el 1 dic £47, el 8 dic £56, el 15 dic £64.
+Requisitos: tarjeta guardada, fecha de cobro comunicada, recordatorio antes del 5 ene. Éxito: pago del cobro de enero y del
+de febrero ≥ cohorte normal (93 % al mes). Revisión: 2 dic (arranque), 15 dic (coste por alta), 15 feb (retención).

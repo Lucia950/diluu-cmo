@@ -1,5 +1,40 @@
 # Decisiones (más reciente arriba)
 
+- **2026-11-16** · «Diciembre gratis» como campaña propia tras Black Friday: **se decide el 2 dic con el resultado de BF**
+  (Lucia). Propuesta: 2–14 dic, «apúntate ahora, diciembre gratis, pagas en enero», con los £150/día ya previstos (sin
+  presupuesto extra); desde el 15 dic, «reserva tu plaza de enero». Condición de arranque: BF con ≥ 60 altas y ≤ £47 de
+  medios por alta (tope 3:1 contando el regalo: £47 con 3 semanas gratis, £56 con 2, £64 con 1). Requisitos: tarjeta
+  guardada, fecha de cobro comunicada y recordatorio antes del 5 ene. Métrica: % que paga el cobro de enero y el de febrero
+  frente a una cohorte normal (93 % al mes). Nombre y cierre propios (14 dic), no «BF ampliado». Detalle en
+  docs/planes/ads-diciembre-2026.md.
+
+- **2026-11-14** · Plan de marketing 2027 para la presentación de cierre de año (Lucia, 11:30 Bali):
+  (1) **Objetivo 2027: 6.000 plazas activas en diciembre de 2027** (antes ≥ 5.800 el 30 nov). Falta fijar la fecha de medición:
+  interpolando los escenarios de la hoja de ruta (pérdida 8,5 %: +40 % de plazas vendidas → 5.800; +60 % → 6.450), 6.000 el
+  30 nov pide ≈ +46 % (≈ 7.600 plazas vendidas, ≈ 635 al mes) y 6.000 el 31 dic pide llegar al 30 nov con ≈ 6.200–6.300
+  (≈ +52–55 %, ≈ 8.000), porque diciembre vende poco y pierde. Es una interpolación, no una nueva pasada del modelo.
+  (2) **Portugués se lanza en enero de 2027** y entra en el calendario. Lo previo está en el proyecto FACEBOOK ADS
+  (`informes/portugues-2027-que-replicar.md`, 4 nov): faltan página, landing /trial-pt/, utm, competidores, mercados y variante
+  (Portugal / Brasil). La hoja de ruta del 2 oct lo dejaba para el segundo semestre con un test de £1.000: queda sustituida.
+  Pendiente: ficha del experimento (hipótesis, métrica, presupuesto máximo aparte de los £22.000 de enero, fecha de revisión).
+  (3) **Evolutivo del CAC mes a mes 2025–2026** en `data/cac-mensual-2025-2026.csv`: gasto Meta + Google (Supermetrics) ÷
+  familias con su primera suscripción de pago en el mes (Stripe). Ene–oct: £54,0 (2025) → £54,8 (2026) con el doble de
+  familias (1.091 → 2.069); dentro de 2026 sube de £39–45 (feb–abr) a £58–60 (jun–sep) y £70,9 en octubre. Octubre con el
+  denominador del guardrail (239 suscripciones nuevas vivas) sigue siendo £62,0: no son la misma cifra y no se comparan.
+  Ene–abr 2025 puede estar inflado (Stripe con 37–97 familias nuevas al mes frente a 100–170 compras de píxel).
+  (4) **Stripe Sigma ya responde por el conector** (`stripe_analytics`, `execute_query_run`; el 11 oct decía «requires a Sigma
+  subscription»). La consulta mensual cuadra exacto con 2025 (1.139 altas y 926 familias nuevas en ene–sep) y da un 2 %
+  menos que el plan en ene–sep 2026 (2.469 / 1.860 frente a 2.521 / 1.912; sin explicar). Sustituye a paginar suscripciones.
+  (5) Infoproducto (guía para padres o curso pregrabado): sin decidir. Recomendación de Claude: guía como captación (fase 1
+  ya diseñada: £500, lead ≤ £3 y ≥ 8 % a prueba en 30 días) y no producir curso pregrabado sin una preventa que lo valide.
+
+- **2026-11-10** · Threads: **no se fuerza en el Q4; test apuntado para enero** (Lucia, 16:40 Bali). Threads es una ubicación
+  de Meta, no un canal, y ya está activa por Advantage+: del 11 ago al 8 nov recibió £25,7 de £41.886 (0,06 %; 34 clics, 1 compra
+  de píxel; Supermetrics). El algoritmo no entrega ahí. Test: ubicación manual solo «Threads feed», campaña propia con UTM, £300,
+  11–24 ene 2027, éxito = coste por prueba pagada de Stripe ≤ £40 (≥ 8 pruebas); si no gasta £150 en 14 días, se cierra. Lectura
+  el 25 ene. Antes de montarlo hay que comprobar en Ads Manager que Threads se puede marcar sola (las guías se contradicen).
+  Ficha en docs/planes/ofertas-a-testear-2026-10.md («Tests de medios apuntados»).
+
 - **2026-11-09** · Google Ads: **PMax se corta** (Lucia, 22:15 Bali; £186 y 1,3 conversiones en 17 días, lectura del registro de
   la semana 45). La campaña «PMax - Español - EN (prueba)» (24381629181, £10/día) **ya estaba en pausa desde las 11:07 Bali del
   9 nov** (la pausó la revisión semanal de Google Ads); la sesión abierta a las 22:30 lo comprobó sin escribir nada y dejó
