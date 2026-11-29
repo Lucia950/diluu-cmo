@@ -2,11 +2,11 @@
 
 Lo escribe la skill seo-lunes (domingo por la noche, hora de Bali). Entrada más reciente arriba.
 
-## Semana 48 (23–29 nov 2026) · preparado el domingo 29 nov, 20:00–20:45 hora de Bali (WITA, UTC+8), rutina en la nube
+## Semana 48 (23–29 nov 2026) · preparado el domingo 29 nov, 20:03–20:22 hora de Bali (WITA, UTC+8), rutina en la nube
 
 Tercera ejecución de la rutina en la nube sin intervención. Datos: base del artefacto (dias, revisiones, preguntas, preguntasLucia, contactos,
 publicados, verificaciones, ia), Search Console y GA4 por Supermetrics, hoja de búsquedas, curl desde la nube. Sin Stripe ni base de producción.
-Artefacto publicado: **v50** (versión 1795954910-e911, 20:47 Bali).
+Artefacto publicado: **v50** (versión 1795954910-e911, 20:21 Bali).
 
 ### Qué hizo Bárbara (base del artefacto, `dias`)
 - 19 pasos marcados (sem. 47: 15): lun l1–l6; mar m1, m2 (borrador del artículo 4); mié x1–x3; jue j1, j2 y e40 («Diluu en 10 datos», marcado el
