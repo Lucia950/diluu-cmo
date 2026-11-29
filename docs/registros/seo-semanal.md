@@ -2,6 +2,179 @@
 
 Lo escribe la skill seo-lunes (domingo por la noche, hora de Bali). Entrada más reciente arriba.
 
+## Semana 48 (23–29 nov 2026) · preparado el domingo 29 nov, 20:00–20:45 hora de Bali (WITA, UTC+8), rutina en la nube
+
+Tercera ejecución de la rutina en la nube sin intervención. Datos: base del artefacto (dias, revisiones, preguntas, preguntasLucia, contactos,
+publicados, verificaciones, ia), Search Console y GA4 por Supermetrics, hoja de búsquedas, curl desde la nube. Sin Stripe ni base de producción.
+Artefacto publicado: **v50** (versión 1795954910-e911, 20:47 Bali).
+
+### Qué hizo Bárbara (base del artefacto, `dias`)
+- 19 pasos marcados (sem. 47: 15): lun l1–l6; mar m1, m2 (borrador del artículo 4); mié x1–x3; jue j1, j2 y e40 («Diluu en 10 datos», marcado el
+  viernes); vie v1, v3–v6. **Artículo 4 publicado el 26 nov en EN y ES**, una semana antes del 4 dic previsto, desde la semana de «borrador» (la
+  herramienta no tenía paso de publicar esa semana: las URL están en las notas del martes, miércoles y jueves).
+- **Artículo 3: los 4 cambios de la revisión ya están en la web desde el 24 nov** (dateModified; respuesta a la pregunta del 23 nov: «YA ESTA
+  ARREGLADO»). Pasó el informe de la versión ES el 24 nov: **84/100, «cambios»** otra vez (faltan secciones del brief, la longitud se pasa y la
+  versión EN no se revisó). Sin «listo» ni indexación.
+- Notas: viernes «Pendiente los registros»; paso de ofrecer el post: «ya contactados todos los sitios del tablero; faltan solo los de registro»;
+  Perplexity cortó la ronda de las IA por el límite gratuito (faltan las preguntas 11 y 12); y el **texto completo de «Diluu en 10 datos» con su
+  FAQ** (10 datos y 8 preguntas; 10 corchetes para Lucia: plataforma, máximo por grupo, duración y clases por semana, precios y baja, franjas
+  horarias, cómo se valora el nivel, objetivo de los grupos bilingües, formación de los profesores, equipo necesario, otros países).
+- Enlaces: **12 primeros mensajes** (23 nov: Accueil New York, Londres Accueil, Miami Accueil; 26 nov: Frenchly, TCK Hub; 27 nov: 7 tarjetas que
+  creó ella: Bilingual Monkeys, Bilingualism Matters, Expatica, FIAFE, French Bilingual Association Melbourne, Raíces NI, SourceBottle),
+  **10 seguimientos 1** (tandas del 16 y del 19–20 nov) y **11 seguimientos 2** (tanda del 2 nov). BiliKids: seguimiento con la agenda de Lucia
+  (Caluu) enviado el 27 nov. La Tundra: artículo enviado el 16 nov, sin respuesta; pidió a Peter una fecha para el seguimiento (Peter, bien: no la
+  inventó). Devenir Bilingue: contestaron por correo el 23 nov que añaden la ficha gratuita y piden datos (Peter redactó la respuesta en francés;
+  faltan teléfono y dirección, que no inventó).
+- Verificación de lo publicado: `verificaciones/2026-11-26_a4` en **ok** (200, title y H1 nuevos con la búsqueda, canonical propia, sin noindex,
+  2.549 y 2.603 palabras, 9 H2, sin FLAM). Nada vuelve a pendientes. `auditoria-web.py --rapido`: **201 URLs de los sitemaps, todas 200**.
+  Los duplicados `/blog/how-teach-kids-french-at-home-2/` y `/blog/best-spanish-learning-app-for-kids-2/` **ya redirigen (301)**: el developer lo hizo.
+
+### Resultados
+| Métrica | Sem. 48 (23–29 nov) | Sem. 47 | Fuente |
+| --- | --- | --- | --- |
+| Clics de padres (páginas de clases, prueba y precios, sin marca) | **26** (1.197 impr.) | 31 (1.540) | Search Console, A 58 clics / 2.493 impr. − marca B 32 / 1.296; el 28 y el 29 nov aún pueden subir (el 29 sale a 0) |
+| Clics de padres del mes (1–29 nov) | **140** (6.538 impr.) | 1–22 nov: 110 | Search Console; **supera el objetivo de diciembre (110)**; el mejor mes desde septiembre de 2025 (202); oct 104, sep 101 |
+| Sesiones desde asistentes de IA (1–29 nov) | **247** (ChatGPT 231, Gemini 15, Perplexity 1) · 126 eventos clave | 1–22 nov: 191 / 89 | GA4; 8,5 al día; **supera el objetivo de 220** |
+| Serie mensual | nov* 140 / 6.538 | oct 104 / 5.485 | Search Console A − B; Supermetrics ya solo lee desde el **29 jul 2025** |
+
+Búsquedas de padres que se mueven (23–29 nov, páginas de clases, sin marca; 52 filas, ninguna con clic visible: los 26 clics vienen de búsquedas
+que Google oculta): «cours de français pour enfants de 7 ans» **posición 1** (3 impr., /fr/…7-a-9-ans/); modo IA: «quelles sont les meilleures
+classes de français en ligne pour enfants ?» posición 1 con /fr/cours-de-francais-pour-enfants-en-ligne/ (3) y con /7-a-9-ans/ (2),
+«…classes d'espagnol…» 10 impr. en posición 2,5 con el post meilleurs-cours-de-francais (sigue faltando el enlace a la página de clases de
+español FR), «what are the best value-for-money online french classes for kids?» posición 10 (/french-classes-for-kids/), «¿dónde puedo
+encontrar clases de preescolar online?» posición 1 (/es/espanol-para-preescolar/), «cuanto cuestan los cursos» posición 1 (post de precios ES);
+«cours de français pour les enfants» 8 (/7-a-9-ans/), «cours espagnol enfant» 10 y «langue maternelle en espagnol» 9 (/fr/espagnol-pour-…),
+«español preescolar» 10, «maternelle en espagnol» 10, «spanish for heritage speakers online course» 11, «cours de francais pour enfant» 11,5,
+«cours d espagnol pour enfants» 13 (/fr/…10-a-12-ans/). «vivo789» (apuestas) sigue dando 2 impresiones a /es/clases-de-frances-…7-a-9-anos/
+(sem. 47: 18): ruido que baja.
+
+**Las 30 búsquedas a 90 días (1 sep–29 nov)**: «cours de français pour enfants de 7 ans» 38 impr., 2 clics, pos. 4,1; «cours de français en ligne pour
+enfants» 15 / 2 / 17,3 (con tilde 10,9); «spanish classes near me» 13 / 1 / 21,8; «toddler spanish classes near me» 2 / 1 / 2,5; «aplicaciones para
+aprender español niños» 1 / 1 / 1; «clases de español para niños de 3 a 5 años» 1 / 1 / 9; «clases de español para niños» 61 / 0 / 35,3; «idiomas
+para niños» 29 / 0 / 39,5; «español para niños» 23 / 0 / 51,3; «spanish kids shows» 12 / 0 / 69,8; «aprender español para niños» 10 / 0 / 47,6;
+«libros para aprender español para niños» 6 / 0 / 24,8; «spanish online classes for kids» 4 / 0 / 25; «spanish classes london» 4 / 0 / 3,5. Las 16
+restantes, 0 impresiones. Hoja de búsquedas: sin cambios de estado (24 filas siguen en «Pendiente»).
+
+**Las 10 búsquedas de compra, semana del 23 nov** (`D.compraSerie`): «7 ans» **posición 1** (4 → 1); «quelles… français» 1 con su página; «online
+spanish classes for kids»: la página de clases sube de 96 a 58 (1 impr.) y /blog/best-online-spanish-courses-for-kids/ 7 impr. en 35,7; «online
+french classes for kids» 39 (igual); «cours de français en ligne pour enfants» Google enseñó /fr/francais-pour-enfants-bilingues/ (pos. 7), no la
+asignada; «quelles… espagnol» la gana el post de cours de français (10 impr., 2,5); «clases de español para niños» la sigue ganando el artículo 1
+ES (7 impr., 36,7); «cours d'espagnol», «clases de francés» y «london» sin impresiones con su página.
+**Hallazgo para la comparativa de diciembre**: en 6 meses (30 may–29 nov) el duplicado `/blog/best-online-spanish-courses-for-kids-2/` recibe **127
+impresiones** para «online spanish classes for kids» frente a 39 del original (y 132 frente a 33 para «spanish learning for kids online»): el 301 es
+urgente antes de publicarla.
+
+### Publicaciones y revisiones
+- **Artículo 4 publicado el 26 nov** (EN /blog/how-teach-kids-french-at-home/, ES /es/blog/how-teach-kids-french-at-home/), sin pasar por «Revisar con
+  Claude» (no hay `revisiones/a4`). Semana del 30 nov: informe → revisión → «listo» → indexación (pregunta puesta a Bárbara). Plan por estado: la
+  semana del 30 nov lleva `publicado: "26 nov"`.
+- **Artículo 3**: cambios publicados el 24 nov; `revisiones/a3` en «cambios» (84/100, solo la versión ES). Pregunta a Bárbara: informe del EN; con
+  los dos, Claude decide el «listo» (Lucia manda).
+- Resultados de lo publicado (Search Console, 29 nov): libros ES, **28 días completos: 163 impr., 2 clics, posición 34,9 → 18,9**. Apps ES, 28 días:
+  208 impr., 2 clics, posición 14 → 22. Apps EN, 28 días: **5.659 impr.** (202/día frente a 95) y 2 clics, posición 32,5. Comparativa FR (27 días):
+  15 impr., posición 10,3, sin clics. Artículo 3 (13 días): 6 y 8 impr. en posiciones 19 y 17 (antes 72 y 70 en 28 días: Google sigue releyendo).
+  Artículo 4 (4 días): EN 6 impr. en 22,8 (antes 129 en 28 días, 26,4), ES 1 en 13 (antes 7).
+- Las 11 URL de la tabla responden 200 con title, una H1, canonical propia, sin noindex, sin LOROPEPE ni «prueba gratis» (curl, 20:15 Bali).
+- **Brief de la comparativa de español (`BRIEFS[5]`, const `A5`) hecho**: rehace /blog/best-online-spanish-courses-for-kids/ (1.203 palabras, 4 sep) y
+  su versión ES (480 palabras); mapa de búsquedas con 23 filas (EN: variantes de «online spanish classes/courses/lessons for kids» ≈ 600 impr.
+  sumando el duplicado; ES: «curso de español para niños» 31 impr. pos. 28,5, «clases de español online para niños» 21 / 35,6, dos conversacionales
+  en posición 9–10); competencia (Outschool, italki, Preply, Homeschool Spanish Academy, TruFluency, AmazingTalker: todas guías de vendedor, sin
+  precios de grupo para 4–6 ni diáspora); plantilla de la comparativa de francés. Semanas: borrador el 7 dic, publicación el 14 dic (fecha 15 dic).
+  Lucia puede comprimirlo a una semana como se hizo con la de francés.
+
+### Enlaces (tablero: 90 tarjetas antes de la rutina, 93 después)
+- Estados antes de la rutina: Contactado 19, Seguimiento 2 enviado 19, Seguimiento 1 enviado 15, Rechazado 9, Respondió 8, Por contactar 8, Enlace
+  conseguido 7, En negociación 5. **Fichas conseguidas: 6 de 10, sin cambios** (ninguna comprobación de fichas esta semana: «pendiente los registros»).
+- Respuestas de la semana: **Expat.com** (Carole, 23 nov): «not a fit for me» → **Rechazado con motivo** (rutina). **Devenir Bilingue** (correo, 23 nov):
+  añaden la ficha gratuita, piden datos (y ofrecen la de pago: no). **Expat Child** pasó a En negociación el 23 nov (Bárbara; sin texto de respuesta).
+  SBS en español: el correo a Marcia **rebotó** (550, 17 nov; Bárbara lo descubrió el 27). BiliKids y La Tundra: seguimientos enviados.
+- Decisiones de la rutina: **Kiddiehood → Rechazado** (el alta exige dirección postal y teléfono en Australia; Bárbara paró bien y Peter lo escaló; no
+  se inventan datos). **SBS**: mensaje de Facebook redactado en la tarjeta para pedir una dirección válida. Modulo y Online Curriculum Directory
+  llevan ahora el texto de la ficha. Tres tarjetas nuevas FR (red FIAFE, misma plantilla que los otros Accueil): **Washington Accueil**
+  (bureau@washingtonaccueil.org; 35 años, ≈ 320 familias), **San Francisco Bay Accueil** (nueva junta 2026) y **Boston Accueil** (> 200 familias;
+  contacto por confirmar). «Por contactar» con texto: 10 (Dublin City Mum, Hoop, Local Business Guide AU, Modulo, Mykidstime, Online Curriculum
+  Directory, Toddle About + 3 Accueil). Contactos sin verificar desde la nube (la nube no abre webs de terceros; cada tarjeta lo avisa).
+- Vencidos para el lunes 30: **seguimiento 1** de Accueil New York, Londres Accueil y Miami Accueil (primer mensaje 23 nov); **«Sin respuesta»** para
+  Express News UK, UFE y Oxford Brookes Babylab (seguimiento 2 del 16 nov); seguimiento 2 de Bilingual Kidspot, Melbourne Accueil y Spanish
+  Playground (1 dic); fichas por comprobar: Homeschool Hub Utah (1 dic), The Homeschool Mom y Happity (vencidas). Respondieron y nadie les ha
+  seguido: Cathy Duffy y Le Petit Journal (23 oct), OFTP (17 nov).
+- Peter (14 conversaciones, 2 para Lucia): Kiddiehood ×2 (tarjeta y dirección: paró, correcto), Devenir Bilingue (correo FR, sin inventar teléfono),
+  «¿lo publico con los cambios?» (24 nov: «todavía no», correcto), Miami Accueil ×3 (pidió el mensaje de Facebook: **Peter no ve los textos de
+  seguimiento ni de otra vía de la tarjeta** y acabó redactando uno nuevo), «ofrece el post» ×2 (explicó bien qué post y que los registros no
+  cuentan), La Tundra (no inventó una fecha), SBS ×4 (rebote 550: explicó bien; no inventó dirección). Reglas nuevas en `D.peter.reglas`: correo
+  que rebota → pedir dirección por la misma vía; directorios que exigen dirección o teléfono local → Rechazado salvo decisión de Lucia; los textos
+  de seguimiento están en la tarjeta.
+- «Preguntas para ti»: las 5 del 23 nov **respondidas** (artículo 3 arreglado; SBS por Facebook; La Tundra enviado; BiliKids enviado; Devenir
+  Bilingue enviado el 23). Nuevas (5, de Claude, 30 nov): revisión e indexación del artículo 4; informe EN del artículo 3; SBS por Facebook;
+  Perplexity 11 y 12; qué falta para Devenir Bilingue.
+
+### IA (ronda del 27 nov, a mano, incógnito y sin sesión; `ia/2026-11`)
+- **Diluu sale en 15 de 34 respuestas** (ChatGPT 8 de 12, Perplexity 6 de 10, Gemini 1 de 12); faltan las preguntas 11 y 12 de Perplexity (límite
+  gratuito). Línea base del 30 oct: 10 de 36 (ChatGPT 5, Perplexity 5, Gemini 0). **Objetivo de diciembre (14) alcanzado** con 2 respuestas menos;
+  Gemini sigue casi a cero. Citas guardadas en 9 preguntas: ChatGPT y Perplexity describen a Diluu como «live classes with native teachers, small
+  groups of up to 6 (4 for beginners), ages 4–12, trial class at €3», y en la pregunta del niño que entiende pero no habla lo ponen primero.
+  Contraste con la API el 1 dic (revisión mensual).
+
+### Herramienta: v50 (29 nov)
+`D.actualizado` 29 nov; series de padres (nov* 140 / 6.538) e IA (247 / 126) hasta el 29 nov; 30 búsquedas a 90 días (1 sep–29 nov); `compraSerie` con
+la semana del 23 nov y notas por fila; «Qué páginas convierten» 1 sep–29 nov (29 filas); resultados con el artículo 4; objetivos (posts 4/4, fichas
+6/10, IA 15 respuestas y 247 sesiones, padres 140); 29 tareas; semana del 30 nov con `publicado: "26 nov"`; **`BRIEFS[5]` y `A5`** (comparativa de
+español: borrador 7 dic, publicar 14 dic); avisos (noviembre hasta el 29, Supermetrics desde el 29 jul 2025, modo IA); tres reglas nuevas de Peter.
+HTML sin tocar.
+
+### Semana 49 (30 nov–4 dic): «Artículo 4, publicar» (ya publicado: revisión e indexación) + dos fichas
+- Lun: seguimientos 1 de los tres Accueil del 23 nov; pasar a «Sin respuesta» Express News UK, UFE y Oxford Brookes; SBS por Facebook; contestar las
+  5 «Preguntas para ti»; Perplexity 11 y 12.
+- Mar: informe de las dos URL del artículo 4 → «Revisar con Claude» → «listo» → indexar; informe EN del artículo 3 → «listo» → indexar las dos.
+- Mié: enlazar el artículo 4 desde otros posts (FR y ES) y desde /blog/online-french-classes-for-kids/; ofrecerlo a France-Amérique, Frenchly y
+  los Accueil que contesten.
+- Jue: seguimientos 2 (Bilingual Kidspot, Melbourne Accueil, Spanish Playground); comprobar las fichas de Homeschool Hub Utah, The Homeschool Mom y
+  Happity; Devenir Bilingue (datos de Lucia).
+- Vie: dos fichas (Online Curriculum Directory y Toddle About); leer el brief de la comparativa de español (pestaña Semana).
+
+### Pendientes para Lucia
+- **Artículo 4 ya publicado (26 nov)**, sin revisión ni indexación todavía: Bárbara las hace esta semana (pregunta puesta). Si quieres leerlo antes del
+  «listo»: EN /blog/how-teach-kids-french-at-home/ y ES /es/blog/how-teach-kids-french-at-home/.
+- **Artículo 3**: cambios publicados el 24 nov; el informe ES sigue en «cambios» (84/100: secciones del brief y longitud) y el EN no se ha revisado.
+  Propuesta: con los dos informes, Claude da el «listo» si lo que falta son solo apartados del brief (el post responde a la búsqueda y está bien
+  escrito); si prefieres cerrarlo ya como el A2, dilo y se marca.
+- **«Diluu en 10 datos»**: el texto y la FAQ están en la nota del viernes 27 de la herramienta, con **10 corchetes que solo tú puedes rellenar**
+  (plataforma, máximo por grupo, duración y frecuencia, precios y baja, franjas horarias por zona, cómo se valora el nivel, objetivo de los grupos
+  bilingües, formación de los profesores, equipo, otros países). Falta decidir dónde se publica (página propia o post) para que las IA lo lean.
+- **Datos de empresa para directorios**: Kiddiehood exigía dirección postal y teléfono en Australia (la rutina la ha pasado a Rechazado) y Devenir
+  Bilingue pide teléfono y dirección para la ficha gratuita. Decisión: ¿qué dirección y teléfono de Diluu se dan en fichas? Si ninguno, se descartan
+  los directorios que los exijan (regla ya puesta en Peter, revisable).
+- **SBS en español**: el correo a Marcia rebota (550, dirección rechazada). Bárbara le pide otra vía por Facebook. La entrevista contigo sigue en pie
+  cuando haya dirección; hace falta tu disponibilidad (Caluu) y, si la piden, bio y foto.
+- **Developer**: 301 de `/blog/best-online-spanish-courses-for-kids-2/` → `/blog/best-online-spanish-courses-for-kids/` (el duplicado recibe 127
+  impresiones frente a 39 del original en 6 meses) **antes del 14 dic**; los otros dos duplicados (apps-2 y french-at-home-2) ya redirigen. Enlace
+  interno que sigue faltando: del post /fr/blog/meilleurs-cours-de-francais-en-ligne-pour-enfants/ a /fr/cours-despagnol-pour-enfants-en-ligne/
+  (10 impresiones esta semana en posición 2,5 van al post).
+- **Comparativa de español**: brief listo; en el plan ocupa dos semanas (borrador 7 dic, publicar 14 dic, fecha 15 dic). Si la quieres el 11 dic como
+  en la decisión del 2 nov, hay que comprimirla a una semana (como la de francés, con los pasos de precios).
+- **IA**: 15 de 34 el 27 nov (línea base 10 de 36); objetivo de diciembre alcanzado salvo Gemini (1 de 12). El 1 dic la API da la segunda lectura:
+  decidir entonces si el paso manual del viernes se retira.
+- El Ibérico: sin novedades; sigue pendiente de tus declaraciones y la fecha. La Tundra: artículo enviado el 16 nov sin pasar por ti (lo escribió
+  Bárbara con Claude a partir del A3 ES); sin respuesta.
+- **Herramienta (HTML, lo decides tú)**: Peter no ve los textos de seguimiento ni de «otra vía» de la tarjeta (Miami Accueil, 3 preguntas); la semana
+  de «borrador» no tiene paso de publicar aunque Bárbara publique antes (A4), así que las URL quedan solo en las notas. Dos cambios para la próxima
+  versión.
+- Entorno `diluu-meta-ads`: sigue sin abrir dominios de terceros (WebFetch falla; WebSearch funciona). Las 3 tarjetas nuevas se hicieron con
+  resultados de Google; Bárbara confirma cada contacto antes de enviar. Decisión pendiente desde el 9 nov.
+- Supermetrics: Search Console ya solo desde el **29 jul 2025** (ventana móvil). Nada que hacer.
+- Hoja «SEO Diluu · Búsquedas»: 24 filas siguen en «Pendiente». Si ya no es la fuente de los estados, la rutina deja de leerla.
+
+### Para el registro del lunes
+- SEO sem. 48: clics de padres 26 (1.197 impr.; sem. 47: 31); **1–29 nov 140, supera el objetivo mensual de diciembre (110)**, el mejor mes desde
+  septiembre de 2025; sesiones desde IA 1–29 nov 247 (126 eventos clave), por encima del objetivo de 220; IA a mano 27 nov: Diluu en 15 de 34
+  (línea base 10 de 36; Gemini 1 de 12).
+- Bárbara: 19 pasos; **artículo 4 publicado el 26 nov** (EN y ES, una semana antes), sin revisión ni indexación aún; artículo 3 con los cambios
+  publicados el 24 nov (revisión ES 84/100 en «cambios», EN sin revisar); «Diluu en 10 datos» escrito (10 corchetes para Lucia); 12 primeros
+  mensajes, 10 seguimientos 1 y 11 seguimientos 2; Expat.com y Kiddiehood → Rechazado; SBS: el correo a Marcia rebota; fichas 6 de 10.
+- Semana 49: revisión e indexación de los artículos 4 y 3, enlaces internos al A4, 3 seguimientos 1 y 3 «Sin respuesta», dos fichas, Perplexity 11 y 12;
+  brief de la comparativa de español listo (borrador 7 dic). Bloqueos para Lucia: datos de empresa para directorios, 301 del duplicado de cursos
+  online, corchetes de «Diluu en 10 datos».
+
 ## Semana 47 (16–22 nov 2026) · preparado el domingo 22 nov, 20:00–20:40 hora de Bali (WITA, UTC+8), rutina en la nube
 
 Segunda ejecución de la rutina en la nube sin intervención. Datos: base del artefacto (dias, revisiones, preguntas, preguntasLucia, contactos,
