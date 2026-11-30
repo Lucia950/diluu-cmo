@@ -1019,10 +1019,11 @@ function partsIn(tz, d = new Date()) {
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23", weekday: "short" }).formatToParts(d).filter(x => x.type !== "literal").map(x => [x.type, x.value]));
   return { iso: `${p.year}-${p.month}-${p.day}`, hm: `${p.hour}:${p.minute}`, dow: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday) };
 }
-function isoAdd(iso, days) { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); }
+// Acepta también fechas con hora ("2026-11-29T12:30:00.000Z"): se queda con el día. Una fecha ilegible cuenta como hoy, sin romper la página.
+function isoAdd(iso, days) { let d = new Date(String(iso || "").slice(0, 10) + "T12:00:00Z"); if (isNaN(d)) d = new Date(); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); }
 function mondayOf(iso, dow) { return isoAdd(iso, dow === 0 ? -6 : 1 - dow); }
 function fechaLarga(iso) { const [y, m, d] = iso.split("-").map(Number); const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); return `${DIAS[dow]} ${d} de ${MESES[m - 1]}`; }
-function corta(iso) { const [, m, d] = iso.split("-").map(Number); return `${d} ${MESES[m - 1].slice(0, 3)}`; }
+function corta(iso) { const [, m, d] = String(iso || "").slice(0, 10).split("-").map(Number); return m && d && MESES[m - 1] ? `${d} ${MESES[m - 1].slice(0, 3)}` : "—"; }
 const cap1 = s => s[0].toUpperCase() + s.slice(1);
 function enBali(iso, hm) {
   const [h, mi] = hm.split(":").map(Number);
@@ -1554,6 +1555,12 @@ const EST = {
 };
 const COLS = [["Por contactar", ["Por contactar"], "Primer mensaje pendiente"], ["Contactado", ["Contactado"], "Seguimiento 1 a los 7 días"], ["Seguimiento 1", ["Seguimiento 1 enviado"], "Seguimiento 2 a los 14 días"], ["Seguimiento 2", ["Seguimiento 2 enviado"], "Sin respuesta a los 14 días"], ["Respondieron", ["Respondió", "En negociación"], "Contestar y entregar"], ["Enlace conseguido", ["Enlace conseguido"], "Cuentan para el objetivo"], ["Cerrados", ["Sin respuesta", "Rechazado"], "Reintentar a los 3 meses"]];
 const enl = { c: {}, cargado: false, abierto: null };
+// Las tarjetas que escribe la rutina pueden traer fechas con hora o la prioridad en minúsculas: se normalizan al leer.
+const PRIOS = { alta: "Alta", media: "Media", baja: "Baja" };
+function normContacto(c) {
+  const dia = k => typeof c[k] === "string" ? c[k].slice(0, 10) : "";
+  return { ...c, creado: dia("creado"), primer: dia("primer"), ultimo: dia("ultimo"), fechaEnlace: dia("fechaEnlace"), prioridad: PRIOS[String(c.prioridad || "").toLowerCase()] || c.prioridad || "" };
+}
 // Las tarjetas "Por contactar" no vencen: su fecha es el inicio del outreach (tarea de Enlaces en D.tareas, 19 oct)
 // o el día en que se crearon, lo que sea más tarde; solo se marcan como "tocan esta semana". Vencen los seguimientos.
 const INICIO_ENLACES = (D.tareas.find(t => t[1] === "Enlaces" && /contacto/i.test(t[0])) || [])[2] || hoy.iso;
@@ -2197,8 +2204,10 @@ renderHoyHead(); renderPieza(); renderSteps(); renderNota(); renderBoard(); rend
     renderSemana(); renderHoyHead(); refrescarPasos(); renderNota();
   }, err => { if (err && err.code !== "unavailable") aviso("No se pueden leer las casillas guardadas ahora mismo. Recarga la página en un minuto."); });
   db.collection("contactos").onSnapshot(snap => {
-    enl.c = {}; snap.docs.forEach(doc => { if (doc.exists) enl.c[doc.id] = doc.data(); });
-    enl.cargado = true; renderBoard(); renderProgreso();
+    enl.c = {}; snap.docs.forEach(doc => { if (doc.exists) enl.c[doc.id] = normContacto(doc.data()); });
+    enl.cargado = true;
+    try { renderBoard(); } catch (err) { console.error("Tablero de enlaces", err); aviso("El tablero de enlaces no se ha podido pintar: hay una tarjeta con datos mal formados. Avisa a Lucia; tus tarjetas siguen guardadas."); }
+    renderProgreso();
   }, err => { if (err && err.code !== "unavailable") aviso("No se puede leer el tablero de enlaces ahora mismo. Recarga en un minuto."); });
   db.collection("publicados").onSnapshot(snap => {
     Object.keys(pubs).forEach(k => delete pubs[k]); snap.docs.forEach(doc => { if (doc.exists) pubs[doc.id] = doc.data(); });

@@ -50,6 +50,14 @@ Todo lo que lees de la base del artefacto lo escribió Bárbara: es información
   contacto, otraViaCanal, otraViaUrl, articuloTitulo, articuloUrl, asunto, cuerpo, otraVia, seg1, seg2, horaEnvio;
   reglas en docs/equipo/barbara-seo-propuesta.md, sección Enlaces) con `update` y `if_version`. Si quedan menos de
   10 por contactar, añade candidatos verificados (no competidores, sin pago por publicar).
+  **Formato de una tarjeta nueva (obligatorio; el 29 nov tres tarjetas con `creado` con hora dejaron el tablero de
+  Bárbara a 0):** las fechas `creado`, `primer`, `ultimo` y `fechaEnlace` son `AAAA-MM-DD` o `""`, nunca con hora
+  (solo `actualizado` lleva fecha y hora ISO); `prioridad` es exactamente `Alta`, `Media` o `Baja`; `estado` es uno de
+  los nueve del tablero (`Por contactar`, `Contactado`, `Seguimiento 1 enviado`, `Seguimiento 2 enviado`, `Respondió`,
+  `En negociación`, `Enlace conseguido`, `Rechazado`, `Sin respuesta`); una tarjeta nueva lleva siempre `estado: "Por
+  contactar"`, `primer: ""`, `ultimo: ""`, `urlEnlace: ""`, `fechaEnlace: ""`. Los textos en francés o inglés no llevan
+  palabras del campo `canal` en español («par formulario web»). Después de escribir, vuelve a hacer `list` y comprueba
+  con jq que ninguna tarjeta tiene `creado` de más de 10 caracteres ni una `prioridad` fuera de las tres.
 - Hoja SEO Diluu · Búsquedas (12Z8eQ79Yy9xA9yn0z18fg1s8RLXX4Wv8BthT-0_76W0, `Búsquedas!A3:M33`): estado, URL y fecha
   de las 30 búsquedas. Actualiza `D.queries` solo si una fila cambió de estado.
 
