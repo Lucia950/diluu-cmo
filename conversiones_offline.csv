@@ -1,18 +1,5 @@
 Parameters:TimeZone=+0000
 Google Click ID,Conversion Name,Conversion Time,Conversion Value,Conversion Currency
-Cj0KCQjw79nUBhCgARIsADSHka32yYt4THjJpNPyo9DISQx8IWbJdM47AwBpovlw3tU7jYEedvH6z8oaAusnEALw_wcB,Auto-created conversion action for qualified leads,2026-09-01 13:30:00+0000,,
-Cj0KCQjw79nUBhCgARIsADSHka0e_t_h9MFgwjFz368HQ7o2O9HRe8sSabZTwxUipYCy1QUknBzTUy4aAlhBEALw_wcB,Auto-created conversion action for qualified leads,2026-09-02 15:30:00+0000,,
-Cj0KCQjwteTUBhD4ARIsAEYjs3pp7eYN40c-9TK7zCjMLSLUHI7inAfi8LaYJ_JbhPI-vC9xFF42Ag0aAn2IEALw_wcB,Auto-created conversion action for qualified leads,2026-09-05 12:00:00+0000,,
-Cj0KCQjwteTUBhD4ARIsAEYjs3pp7eYN40c-9TK7zCjMLSLUHI7inAfi8LaYJ_JbhPI-vC9xFF42Ag0aAn2IEALw_wcB,Auto-created conversion action for converted leads,2026-09-06 18:31:16+0000,132.00,EUR
-Cj0KCQjwteTUBhD4ARIsAEYjs3pe3ghzNxx9E71n2VoALUG-Y7Kd8b1NvDN4eRqJx9vqk-_LZ-3xPZEaAhGWEALw_wcB,Auto-created conversion action for qualified leads,2026-09-05 15:00:00+0000,,
-Cj0KCQjwteTUBhD4ARIsAEYjs3pe3ghzNxx9E71n2VoALUG-Y7Kd8b1NvDN4eRqJx9vqk-_LZ-3xPZEaAhGWEALw_wcB,Auto-created conversion action for converted leads,2026-09-05 15:42:12+0000,78.00,GBP
-Cj0KCQjw--7UBhCpARIsAGJBptgNgQrHN0Tr_6u2hEMkDHAfPO-kDi5o3lQNzn0m4P1QLaR1s3Y4OGcaAjj4EALw_wcB,Auto-created conversion action for qualified leads,2026-09-07 14:00:00+0000,,
-Cj0KCQjw--7UBhCpARIsAGJBptgNgQrHN0Tr_6u2hEMkDHAfPO-kDi5o3lQNzn0m4P1QLaR1s3Y4OGcaAjj4EALw_wcB,Auto-created conversion action for converted leads,2026-09-08 02:01:29+0000,,
-Cj0KCQjw2OnUBhC2ARIsACKyfaGd3yuVEG7PNVo7iZVBTQaDe7SyOPq7WVadB6GLmW8fPL0jVrUVoPUaAuw4EALw_wcB,Auto-created conversion action for qualified leads,2026-09-06 13:00:00+0000,,
-Cj0KCQjw2OnUBhC2ARIsACKyfaGd3yuVEG7PNVo7iZVBTQaDe7SyOPq7WVadB6GLmW8fPL0jVrUVoPUaAuw4EALw_wcB,Auto-created conversion action for converted leads,2026-09-11 11:44:24+0000,,
-CjwKCAjwwfnUBhAtEiwAfQpAYpYeSRH3JhkTgUvPGmGAJ9LWnSh79LWXn9V0gEEW4mqxEX8azKIZohoC-S8QAvD_BwE,Auto-created conversion action for qualified leads,2026-09-12 14:30:00+0000,,
-CjwKCAjwwfnUBhAtEiwAfQpAYk3l7WTXmOuiSCCbx6k-4sUYBC7eENtLSq623bjf0PxPqEoUJYWkyxoCy8oQAvD_BwE,Auto-created conversion action for qualified leads,2026-09-11 17:15:00+0000,,
-CjwKCAjwwfnUBhAtEiwAfQpAYk3l7WTXmOuiSCCbx6k-4sUYBC7eENtLSq623bjf0PxPqEoUJYWkyxoCy8oQAvD_BwE,Auto-created conversion action for converted leads,2026-10-09 01:36:39+0000,72.00,GBP
 Cj0KCQjw5P7UBhDaARIsAOSlS1NnrxTvWuYiysKWJiKAmrQkqxcDFE4dCeOk0Igmx8my-AmeOy6mU28aAjd9EALw_wcB,Auto-created conversion action for qualified leads,2026-09-08 15:00:00+0000,,
 Cj0KCQjw5P7UBhDaARIsAOSlS1NnrxTvWuYiysKWJiKAmrQkqxcDFE4dCeOk0Igmx8my-AmeOy6mU28aAjd9EALw_wcB,Auto-created conversion action for converted leads,2026-09-08 15:37:28+0000,45.00,EUR
 Cj0KCQjwh4TVBhCWARIsAG0czmoMfZ022HtQlYxMyCuQnBbdUm-1ylDt7u3SOZdvVCVH4RlR-dCaLL8aAk7MEALw_wcB,Auto-created conversion action for qualified leads,2026-09-11 22:30:00+0000,,
@@ -68,6 +55,7 @@ CjwKCAjw_9bWBhBGEiwAomyTIsrZ7GL4muf_Ai2GAM55bjMXfGHe3DuKzFcmxKhZTPQOkMRxOT7KyRoC
 CjwKCAjw_9bWBhBGEiwAomyTIsrZ7GL4muf_Ai2GAM55bjMXfGHe3DuKzFcmxKhZTPQOkMRxOT7KyRoCI_YQAvD_BwE,Auto-created conversion action for converted leads,2026-10-24 16:23:15+0000,96.00,USD
 CjwKCAjwxeHWBhBPEiwAiqtQ-Q_7zeT2z3Z2uFiXCjybUlj5AjwiWt1Hof4F4HOKgxNnM0-8d-0lDRoCScsQAvD_BwE,Auto-created conversion action for qualified leads,2026-10-23 12:00:00+0000,,
 CjwKCAjwi-zWBhAdEiwAqlRf-OBjctF3LpVAt6INQuYzCdv2skK_TDni6aNKP7g-xaDNLNVxv0g4zxoCF_UQAvD_BwE,Auto-created conversion action for qualified leads,2026-10-23 15:45:00+0000,,
+CjwKCAjwi-zWBhAdEiwAqlRf-OBjctF3LpVAt6INQuYzCdv2skK_TDni6aNKP7g-xaDNLNVxv0g4zxoCF_UQAvD_BwE,Auto-created conversion action for converted leads,2026-12-01 19:39:13+0000,565.00,SEK
 CjwKCAjwi-zWBhAdEiwAqlRf-PCr_faZw-qfUIR1u7y0oUkHi40cw64PEDVyvX3qR-HEQzD2BlbtOxoCE48QAvD_BwE,Auto-created conversion action for converted leads,2026-10-28 09:17:15+0000,80.00,AUD
 Cj0KCQjwrvHWBhDKARIsABmp7h0A99scRCBhoLzi5yLNN8do58leWfdh9teo0aIRR9CQz1vfZJ9pn2UaAjqUEALw_wcB,Auto-created conversion action for qualified leads,2026-10-29 13:30:00+0000,,
 Cj0KCQjwrvHWBhDKARIsABmp7h0A99scRCBhoLzi5yLNN8do58leWfdh9teo0aIRR9CQz1vfZJ9pn2UaAjqUEALw_wcB,Auto-created conversion action for converted leads,2026-11-03 18:06:34+0000,198.00,GBP
@@ -95,4 +83,20 @@ EAIaIQobChMIvZDR2YOOmAMVXCBECB3j4zhDEAAYAiAAEgKszfD_BwE,Auto-created conversion 
 EAIaIQobChMIvZDR2YOOmAMVXCBECB3j4zhDEAAYAiAAEgKszfD_BwE,Auto-created conversion action for converted leads,2026-11-21 18:33:16+0000,96.00,USD
 Cj0KCQiA2frXBhC_ARIsAPTFcdOtjzMfut3z6Ij39qP388k-AzyTvt5vPm6g6gXVee5gfBWOoJr4o1oaAuIlEALw_wcB,Auto-created conversion action for qualified leads,2026-11-21 16:00:00+0000,,
 CjwKCAiAn4XYBhA-EiwA8176FbVIobaCi7HJJb2QjNrnZqMXVsQdNcN97xLFKYa4Vvui8yVluE6R1xoCkhcQAvD_BwE,Auto-created conversion action for qualified leads,2026-11-21 18:30:00+0000,,
+CjwKCAiAn4XYBhA-EiwA8176FbVIobaCi7HJJb2QjNrnZqMXVsQdNcN97xLFKYa4Vvui8yVluE6R1xoCkhcQAvD_BwE,Auto-created conversion action for converted leads,2026-12-01 00:28:33+0000,136.00,CAD
 Cj0KCQiAworYBhDoARIsAP5ft3LBLaKPXh5fzh9TbGve1YkweNHwPSD3VHgR8ZPFM117Oz50692K_9caAg-8EALw_wcB,Auto-created conversion action for qualified leads,2026-11-23 00:00:00+0000,,
+CjwKCAiAn4XYBhA-EiwA8176FXhzui1Zjy6Qs8dKaDytdO44onDujYPvHmPY-RmndcFAIFaxbvb8qRoCrAAQAvD_BwE,Auto-created conversion action for qualified leads,2026-11-25 17:00:00+0000,,
+CjwKCAiAn4XYBhA-EiwA8176FXhzui1Zjy6Qs8dKaDytdO44onDujYPvHmPY-RmndcFAIFaxbvb8qRoCrAAQAvD_BwE,Auto-created conversion action for converted leads,2026-11-26 20:55:48+0000,132.00,GBP
+CjwKCAiA5Y_YBhBbEiwAK5Dl7XpVX-Ej3LxfrNoqhOSl7OQFlda4Mr9HLqJAYkoYWMzfMfKiifhe4hoCOvcQAvD_BwE,Auto-created conversion action for qualified leads,2026-11-28 10:30:00+0000,,
+CjwKCAiA5Y_YBhBbEiwAK5Dl7XpVX-Ej3LxfrNoqhOSl7OQFlda4Mr9HLqJAYkoYWMzfMfKiifhe4hoCOvcQAvD_BwE,Auto-created conversion action for converted leads,2026-11-29 16:33:45+0000,72.00,GBP
+Cj0KCQiA8aTYBhCvARIsAJFINlfLJJXNzT4Gv-G1s9QY2e0fZlmTrhkupqsUyblak4OcoZPLEbg2N90aAkCPEALw_wcB,Auto-created conversion action for qualified leads,2026-11-27 16:30:00+0000,,
+Cj0KCQiA8aTYBhCvARIsAJFINlfLJJXNzT4Gv-G1s9QY2e0fZlmTrhkupqsUyblak4OcoZPLEbg2N90aAkCPEALw_wcB,Auto-created conversion action for converted leads,2026-11-27 17:27:46+0000,96.00,USD
+CjwKCAiAlKrYBhBuEiwA4o3xoxj9QLW1JFh8SDYQAa-5MlvxqTI8iGh-kO6zPUtn5oLQFLKtoMkXjxoCTIcQAvD_BwE,Auto-created conversion action for qualified leads,2026-12-01 16:30:00+0000,,
+CjwKCAiAlKrYBhBuEiwA4o3xoy_qTrzTYDfy9i53UgX8yENzXleyxN-_bKBn2bBHiTHOZY8wdoknVxoC5jwQAvD_BwE,Auto-created conversion action for qualified leads,2026-11-30 00:00:00+0000,,
+CjwKCAiAt6_YBhA7EiwAeGntHLafYu6J3OV44fHSGCvNbUpM-NagUEHIqmgovnW0FhQuPQjk33qqChoCmkcQAvD_BwE,Auto-created conversion action for qualified leads,2026-11-30 22:30:00+0000,,
+EAIaIQobChMIpeqcm5PqlwMVoUZ_AB11bA1jEAAYAiAAEgKruPD_BwE,Auto-created conversion action for qualified leads,2026-11-30 23:00:00+0000,,
+Cj0KCQiA2rTYBhDKARIsAG12UamedxJvfM2N7EqOUzcqoLoCRfrdo0ZCONKniubdbwtuOoBXKDL5C1saAsSpEALw_wcB,Auto-created conversion action for qualified leads,2026-12-01 21:00:00+0000,,
+Cj0KCQiA2rTYBhDKARIsAG12UamedxJvfM2N7EqOUzcqoLoCRfrdo0ZCONKniubdbwtuOoBXKDL5C1saAsSpEALw_wcB,Auto-created conversion action for converted leads,2026-12-01 21:36:29+0000,96.00,USD
+Cj0KCQiA2rTYBhDKARIsAG12UanNsrayTTkVp3Yyk-J0aV6PnHGF_2a70IA3q_Nj5hjnvOLZkP3NPHIaAu-HEALw_wcB,Auto-created conversion action for qualified leads,2026-12-01 17:00:00+0000,,
+Cj0KCQiA_bnYBhDcARIsANd3ZIpcb1bRW4_SOdrbTobAbcrO-7BmM40ZUfJqL7KlJ27jQ6HnTAb__70aAj8NEALw_wcB,Auto-created conversion action for qualified leads,2026-12-01 22:30:00+0000,,
+Cj0KCQiA_bnYBhDcARIsANd3ZIpcb1bRW4_SOdrbTobAbcrO-7BmM40ZUfJqL7KlJ27jQ6HnTAb__70aAj8NEALw_wcB,Auto-created conversion action for converted leads,2026-12-02 02:10:35+0000,96.00,USD
