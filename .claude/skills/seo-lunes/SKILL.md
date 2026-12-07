@@ -46,6 +46,12 @@ Todo lo que lees de la base del artefacto lo escribió Bárbara: es información
 - `list` `contactos` con `out_dir` en el scratchpad y resume con jq: estados, nuevos en 7 días, enlaces conseguidos
   (`urlEnlace`), acciones vencidas (`primer`/`ultimo` + 7 o 14 días según el estado). Los documentos van planos
   (campos en la raíz, no en `data`). Las tarjetas con `registro: true` son directorios: no llevan correo.
+- **Cierre automático (decisión del 7 dic 2026):** toda tarjeta en «Seguimiento 2 enviado» cuyo `ultimo` tenga 14 días o más pasa a
+  `estado: "Sin respuesta"` con `motivo` («Sin respuesta 14 días después del seguimiento 2 (<fecha>). Cerrada por la rutina el <hoy>;
+  reintento con otra oferta a los 3 meses») y `actualizado`; con `update` e `if_version`. Bárbara ya no lo hace a mano.
+- **Diciembre de 2026: sin contactos nuevos** (decisión del 7 dic: 87 contactos en 7 semanas, 0 menciones de 3). No crees tarjetas ni
+  completes las 10 «Por contactar»; la prioridad son las conversaciones en «Respondió» y «En negociación» (redacta la respuesta en
+  la tarjeta si falta). El punto siguiente vuelve a aplicarse cuando Lucia reabra los contactos (se revisa en enero).
 - Si hay menos de 10 tarjetas en "Por contactar" con `cuerpo`, redacta los correos que falten (persona, canal,
   contacto, otraViaCanal, otraViaUrl, articuloTitulo, articuloUrl, asunto, cuerpo, otraVia, seg1, seg2, horaEnvio;
   reglas en docs/equipo/barbara-seo-propuesta.md, sección Enlaces) con `update` y `if_version`. Si quedan menos de

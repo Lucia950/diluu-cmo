@@ -1,5 +1,18 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-07** · SEO, seis OK de Lucia (noche, Bali):
+  (1) **Sin contactos nuevos de enlaces en diciembre**: 87 sitios contactados en 7 semanas (plan: 5 por semana) han dado 0 menciones de 3
+  y 9 fichas; el trabajo de enlaces se limita a seguimientos y a cerrar las conversaciones abiertas. Los pasos «Cinco contactos nuevos»
+  y «Añade sitios» quedan resueltos las semanas del 7 y del 14 dic; se revisa en enero.
+  (2) **La rutina del domingo cierra sola los «Sin respuesta»** (14 días tras el seguimiento 2; en la skill seo-lunes). Hoy, 8 tarjetas.
+  (3) **Artículos solo de compra o comparativas** desde enero (GA4, 8 sep–6 dic: páginas de clases 613 sesiones → 265 eventos en
+  /french-classes-for-kids; artículos 1–4, 2 eventos). Confirma la decisión del 9 nov; la lista de enero se hace con ese criterio.
+  (4) **Comparativa de francés: título y meta nuevos** (28 días en posición 10,3, 15 impresiones, 0 clics; Search Console oculta las
+  búsquedas). Título «Online French Classes for Kids: 4 Options & Prices (2026)»; lo cambia Bárbara desde la sesión del blog (texto en
+  «Preguntas para ti»). Lectura el 8 ene 2027.
+  (5) **El plan de distribución en 9 vías ocupa las horas de los contactos nuevos.**
+  (6) **Notion del plan de distribución**: Bárbara lo entrega en su Notion o en el de heyspanishuk, compartido con Lucia.
+
 - **2026-12-07** · SEO, decisiones de Lucia tras el registro de la semana 49 (tarde, Bali):
   (1) **Artículos 4 y 3 con «listo»**: Claude revisó las cuatro URL publicadas (title, meta, canonical, hreflang, H1–H3, FAQ con schema,
   enlaces internos todos 200, prueba a 3 € / 4 $, sin corchetes ni FLAM) y no falta nada que impida cerrarlos; `revisiones/a3` y `a4` → ok.

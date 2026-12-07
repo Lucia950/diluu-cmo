@@ -808,7 +808,7 @@ function pasosDia(dow, sem) {
       { id: "x1", t: "Mejora el segundo post", min: 90, como: sesion, pmejorar: 1, guia: "articulo" },
       { id: "x2", t: "Publícalo, guarda la URL y pide a Google que la lea", min: 30, como: "<p>Igual que ayer.</p>" + indexar, pub: "mejora2", prompt: "indexar" }
     ],
-    4: [{ id: "j1", t: "Seguimientos de enlaces y contactos nuevos", min: 120, como: "<p>Último empujón del año al tablero.</p>", datos: "enlaces", guia: "enlaces" }]
+    4: [{ id: "j1", t: "Seguimientos de enlaces y conversaciones abiertas", min: 120, como: "<p>Sin contactos nuevos en diciembre: cierra las conversaciones abiertas y los seguimientos que venzan.</p>", datos: "enlaces", guia: "enlaces" }]
   };
   else dias = {
     1: [...ENLACES_LUNES], 2: [{ id: "m1", t: "Seguimientos de enlaces", min: 120, como: "<p>Tarjetas con borde de color.</p>", datos: "enlaces", guia: "enlaces" }],
@@ -1178,7 +1178,9 @@ const RESUELTOS = {
   "2026-10-16": { f4: "Las URLs ya están guardadas; la indexación va el martes 20." },
   "2026-10-26": { l4: "Esa semana Lucia pidió no hacer contactos nuevos.", l5: "Esa semana Lucia pidió no hacer contactos nuevos." },
   "2026-10-29": { j2: "Los seguimientos pasan al lunes 2 nov (seguimiento 1 y 2 de los 12 correos)." },
-  "2026-10-30": { v1: "Los seguimientos pasan al lunes 2 nov (seguimiento 1 y 2 de los 12 correos)." }
+  "2026-10-30": { v1: "Los seguimientos pasan al lunes 2 nov (seguimiento 1 y 2 de los 12 correos)." },
+  "2026-12-07": { l4: "En diciembre no hay contactos nuevos (decisión de Lucia, 7 dic): solo seguimientos y conversaciones abiertas.", l5: "En diciembre no hay contactos nuevos (decisión de Lucia, 7 dic): solo seguimientos y conversaciones abiertas." },
+  "2026-12-14": { l4: "En diciembre no hay contactos nuevos (decisión de Lucia, 7 dic): solo seguimientos y conversaciones abiertas.", l5: "En diciembre no hay contactos nuevos (decisión de Lucia, 7 dic): solo seguimientos y conversaciones abiertas." }
 };
 const resueltoDe = (iso, id) => (RESUELTOS[iso] && RESUELTOS[iso][id]) || null;
 // --- PUBLICAR CON PRUEBA: los pasos que cambian el blog piden la URL publicada antes de darse por hechos.
