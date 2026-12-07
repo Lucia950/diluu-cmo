@@ -1,5 +1,12 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-07** · Encargo nuevo a Bárbara (Lucia, por Slack y por la herramienta): **plan de distribución de contenidos en 9 vías**
+  (LinkedIn, YouTube, Reel, Carrusel, grupos de Facebook, Stories, email, ficha de Google y TikTok) y **propuesta pieza a pieza para los
+  4 artículos publicados** (A1 aprender español en casa, A2 apps, A3 entiende pero no habla, A4 francés en casa). Fechas propuestas por
+  Claude: plan el viernes 11 dic, propuesta el viernes 18 dic; la comparativa de español (15 dic) va antes. Entrega: documento cuyo enlace
+  pega en la nota del día; medición por `utm_source=<vía>&utm_medium=social&utm_campaign=<articulo>` en GA4. Puesto en «Preguntas para ti»
+  (preguntasLucia 2026-12-07-05), en `D.tareas`, en las notas de las semanas 8 y 9 y en las reglas de Peter (artefacto v53).
+
 - **2026-11-16** · Registro de la semana 46, correcciones de Lucia (13:30 Bali):
   (1) **La página de Notion «Q4 2026» ya no se usa.** Las fechas oficiales del trimestre son las del repo:
   docs/planes/q4-seguimiento-objetivos-fechas-2026-10-14.md, este fichero y docs/equipo/marta-plan-entregas.md. La rutina de
