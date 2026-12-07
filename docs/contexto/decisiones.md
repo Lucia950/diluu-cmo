@@ -1,5 +1,22 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-07** · SEO, decisiones de Lucia tras el registro de la semana 49 (tarde, Bali):
+  (1) **Artículos 4 y 3 con «listo»**: Claude revisó las cuatro URL publicadas (title, meta, canonical, hreflang, H1–H3, FAQ con schema,
+  enlaces internos todos 200, prueba a 3 € / 4 $, sin corchetes ni FLAM) y no falta nada que impida cerrarlos; `revisiones/a3` y `a4` → ok.
+  Mejora menor apuntada: el A4 ES no enlaza las páginas de francés por edad.
+  (2) **Datos de empresa para directorios, confirmados**: Unit A, 82 James Carter Road, Mildenhall, IP28 7DE, Reino Unido · +44 7784 628261 ·
+  partnerships@diluu.com. Se dan en cualquier directorio gratuito que los pida (020.co.uk: correo para Keith en la tarjeta). Sustituye a
+  la regla del 29 nov de rechazar los directorios que exigen dirección.
+  (3) **Peter: cuando no sabe o la decisión es de Lucia, manda a Bárbara a preguntarle a Lucia por Slack** con el mensaje ya redactado
+  (regla en `D.peter.reglas`; el aviso del chat dice «Esto lo decide Lucia: escríbele por Slack»).
+  (4) **HTML v54**: el paso del jueves «Lee el brief de la siguiente pieza» enseña ya el brief y las búsquedas de la pieza; la lista de
+  páginas de clases de «Revisar con Claude» pasa de 8 a 39 (todas las del sitemap estático: por edad, herencia, preescolar y
+  lectoescritura, en EN, ES y FR).
+  (5) **Plan de distribución en 9 vías: Bárbara lo entrega en una página de Notion** (cambia el «documento» de esta mañana; si no tiene
+  acceso al Notion de Diluu, lo pide por Slack; la decisión del 13 oct de que Bárbara no usa Notion sigue para el trabajo diario).
+  (6) **Lectura de las IA por API**: no se puede lanzar desde la nube (el entorno no tiene `OPENAI_API_KEY`, `GEMINI_API_KEY` ni
+  `PERPLEXITY_API_KEY`); se ejecuta en local (`node scripts/ia-respuestas.cjs`) o se añaden las tres claves al entorno `diluu-meta-ads`.
+
 - **2026-12-07** · Encargo nuevo a Bárbara (Lucia, por Slack y por la herramienta): **plan de distribución de contenidos en 9 vías**
   (LinkedIn, YouTube, Reel, Carrusel, grupos de Facebook, Stories, email, ficha de Google y TikTok) y **propuesta pieza a pieza para los
   4 artículos publicados** (A1 aprender español en casa, A2 apps, A3 entiende pero no habla, A4 francés en casa). Fechas propuestas por
