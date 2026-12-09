@@ -366,6 +366,16 @@ Lucía F. se queda con todo lo que sale de hablar con familias. Bárbara pasa a 
 
 ## Hoja de ruta 2027
 
+**Revisión del 24 nov 2026 (Lucia):** el objetivo pasa a **6.000 plazas activas el 31 de diciembre de 2027** (antes ≥ 5.800 el 30 de noviembre) y portugués se lanza en enero. Recalculado el 24 nov con `scripts/modelo-plazas-2027.cjs` (apertura 3.100 el 1 de enero; reparto de ventas de 2026; más pérdida en junio, agosto–septiembre, noviembre y diciembre). El modelo reproduce el objetivo anterior (5.800 el 30 nov con 8,5 % → 7.432 plazas; la hoja de ruta decía ≈ 7.300). **Aprobado por Lucia el 24 nov (fila del 8,5 % y ≈ £290k de paid); sustituye a los hitos y al presupuesto de más abajo:**
+
+| Pérdida mensual de plazas | Plazas a vender en 2027 | Media al mes | 31 mar | 30 jun | 30 sep | 30 nov | 31 dic | Paid a CAC £58 / £65 / £73 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **8,5 % (objetivo)** | **≈ 8.250** | **≈ 690** | **4.200** | **4.850** | **5.950** | **6.300** | **6.000** | **£256k / £287k / £322k** |
+| 9,5 % (la de oct–nov 2026) | ≈ 8.950 | ≈ 750 | 4.250 | 4.900 | 6.000 | 6.350 | 6.000 | £278k / £312k / £350k |
+| 10,5 % | ≈ 9.700 | ≈ 810 | 4.350 | 4.950 | 6.100 | 6.400 | 6.000 | £301k / £338k / £379k |
+
+Referencia: de mayo a noviembre de 2026 se vendieron 506 plazas al mes de media (base de producción) y el mejor mes fue agosto, con 649. Ventas por trimestre con 8,5 %: ≈ 2.000 / 1.900 / 2.550 / 1.800; paid por trimestre a £65: ≈ £69k / £66k / £89k / £62k (≈ 12 % de unos £2,4M de ingresos a £40 por plaza y mes). Vendiendo al ritmo de 2026 con la pérdida actual, el 31 de diciembre de 2027 quedaría en ≈ 4.350 plazas. Cada punto de pérdida mensual equivale a ≈ 725 plazas más que vender (≈ £25k de paid). Portugués no se modela aparte: va dentro del total. Detalle en docs/contexto/decisiones.md.
+
 Tenías razón: el objetivo anterior se quedaba corto. Propongo **duplicar en 14 meses**: ≥ 5.800 plazas en el panel el 30 de noviembre de 2027 y ≥ £220k de facturación en ese mes, con un EBITDA anual ≥ 15 %. Vuestro P&L prevé £155k para noviembre de 2027; esto es un 40 % más.
 
 **La base de partida no son los £118.755 de septiembre.** Se cobra cada 4 semanas (13 cobros al año) y septiembre concentra las primeras cuotas de la vuelta al cole: en agosto fueron £85.427. El ritmo recurrente real ronda las 2.829 plazas × £38 (facturación media por plaza activa en 2026) ≈ £107k. Por eso el objetivo se fija en plazas, y la facturación se deriva de ellas.

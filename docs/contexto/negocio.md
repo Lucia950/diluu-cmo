@@ -21,6 +21,9 @@
   LTV:CAC contribución 1,5:1 (2,5:1 con LTV proyectado), payback 2,7 meses. El panel CFO (5 oct)
   da CAC £71, LTV £360 (5,1×) y margen bruto 58,9 %. Método v4.1: docs/analisis/ (pendiente de
   copiar desde el proyecto de claude.ai).
+  Lectura de oct 2026 por familia (docs/analisis/unit-economics-2026-10.md): ingreso £63/familia-mes,
+  contribución £31, LTV12 £230, proyectado £450–510, CAC completo £79, LTV:CAC 2,9:1 (12 m) y
+  5,7–6,5:1 proyectado, payback 2,5 meses. El BI da £800 de ingresos con churn mezclado.
 - Lo que ya se probó y no se repite: campañas de leads con formulario (CAC vía leads £73 frente a
   £49), Black Friday a público frío (2025: 7 ventas), apagar Meta en Navidad (2025: −75 netas en
   nov–dic), envíos masivos de email a la misma lista (RTG26: clic 3,3 % → 0,6 %, 239 bajas).

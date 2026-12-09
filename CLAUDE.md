@@ -23,7 +23,9 @@ horas en hora de Bali e indica la zona.
   Plaza activa = matrícula contratada y no finalizada (end null o end.lastLesson ≥ hoy), con
   cualquier fecha de inicio, incluidas las pausadas (decidido el 8 oct; es la definición que más se
   parece al panel). Base de producción, 8 oct: 2.907 (2.882 el 2 oct frente a 2.829 del panel).
-  Hoja de ruta 2027: ≥ 5.800 plazas el 30 nov 2027 siendo rentables. Detalle en docs/planes/.
+  Hoja de ruta 2027: 6.000 plazas activas el 31 dic 2027 siendo rentables (Lucia, 24 nov; antes ≥ 5.800 el
+  30 nov). Hitos (aprobados el 24 nov): 4.200 (31 mar), 4.850 (30 jun), 5.950 (30 sep), 6.300 (30 nov); ≈ 8.250 plazas a
+  vender con pérdida mensual del 8,5 % y ≈ £290k de paid en el año (scripts/modelo-plazas-2027.cjs). Portugués se lanza en enero de 2027. Detalle en docs/planes/.
 - Equipo de marketing: Lucia lleva Meta Ads y Google Ads con Claude. Daniela (contenido ES) y
   Morgane (contenido FR). Marta (prácticas, 20 h/semana, desde octubre 2026: creatividades,
   Black Friday, email marketing y campañas; no hace informes de anuncios ni SEO). Bárbara (ventas y SEO a fondo con Claude; no toca
@@ -46,7 +48,8 @@ horas en hora de Bali e indica la zona.
   hay familias que pagan por Seal Subscriptions y no están en Stripe). Script mongo-read.cjs de
   la skill diluu-ops:datos-produccion (solo lectura). Definiciones en docs/medicion/fuentes.md.
 - Stripe (ingresos, MRR, cupones y metadatos de campaña), cuenta acct_1Om8TdS8nQmVtctK, livemode.
-  Sigma no está disponible: lista suscripciones paginando (status=all). La búsqueda con negación
+  Sigma responde por el conector desde el 14 nov 2026 (stripe_analytics, execute_query_run): úsalo para series por mes;
+  si falla, lista suscripciones paginando (status=all). La búsqueda con negación
   de status devuelve cifras erróneas. No lo uses para contar altas o bajas.
 - Meta Ads: act_2456974117647730 y act_911299640142242 (GBP), Supermetrics ds FA.
 - Google Ads: cuenta "2 - Hey Spanish", 4584208097 (GBP), Supermetrics ds AW.

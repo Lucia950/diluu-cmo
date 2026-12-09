@@ -2,6 +2,12 @@
 
 Tres tests y un calendario. Todo tiene que estar montado y probado el 14 de noviembre: la semana de Black Friday (24 nov) es cuando empiezan las bajas, y las clases paran del 22 de diciembre al 5 de enero.
 
+**Actualización del 14 de octubre (Lucia).** Todo lo que aquí figura como Bárbara (emails, WhatsApp a la base, hojas
+de seguimiento, lecturas) lo hace Lucia con Claude; Marta escribe los textos. Fechas fijadas por Lucia en Notion:
+trimestral de Black Friday montado el 13 nov y lanzado el 24 nov; pausa larga: email a la base el 16 nov, WhatsApp
+a quien no abrió el 20 nov y recordatorio de pausa por WhatsApp el 14 dic; tarjeta regalo: creativos pedidos el
+2 nov y campaña montada el 19 nov. El resto del calendario sigue igual.
+
 ## Calendario conjunto
 
 | Semana | Qué tiene que quedar hecho | Responsables |

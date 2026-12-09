@@ -1,5 +1,16 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-09** · Herramienta SEO Diluu **v56** (Lucia, OK; publicada a las 16:55 Bali, versión 1796806505-2f2e). Bárbara
+  entendió que el viernes 11 entregaba el «artículo 1» (era el primero de los cuatro ya publicados que lista el encargo de las
+  9 vías): el encargo no existía como paso, solo en «Preguntas para ti». Cambios: paso el viernes 11 dic «Entrega el plan de
+  distribución en 9 vías» (solo el plan, una página) y el viernes 18 dic «Entrega la propuesta para los 4 artículos»; la
+  comparativa de español la publicó el martes 8 dic (EN y ES, comprobado con curl), una semana antes del plan, así que la
+  revisión con «listo» y la indexación se adelantan al jueves 10 dic y la semana 9 lleva `publicado: "8 dic"`; el tema del
+  jueves deja de llamarse «Pasarlo a Lucia y enlaces» y el paso de seguimientos ya no invita a contactos nuevos (60 min);
+  dos reglas nuevas de Peter. **Pendiente:** subir la v56 al repo (el HTML de `origin/main` sigue en la v55 y la rutina
+  seo-lunes del domingo publica el HTML del repo: sin el commit, deshace los dos textos). El repo local va 4 commits por
+  detrás de `origin/main` (v53–v55, hechos desde la nube) y tiene cambios sin subir en este mismo fichero.
+
 - **2026-12-07** · SEO, seis OK de Lucia (noche, Bali):
   (1) **Sin contactos nuevos de enlaces en diciembre**: 87 sitios contactados en 7 semanas (plan: 5 por semana) han dado 0 menciones de 3
   y 9 fichas; el trabajo de enlaces se limita a seguimientos y a cerrar las conversaciones abiertas. Los pasos «Cinco contactos nuevos»
@@ -36,6 +47,254 @@
   Claude: plan el viernes 11 dic, propuesta el viernes 18 dic; la comparativa de español (15 dic) va antes. Entrega: documento cuyo enlace
   pega en la nota del día; medición por `utm_source=<vía>&utm_medium=social&utm_campaign=<articulo>` en GA4. Puesto en «Preguntas para ti»
   (preguntasLucia 2026-12-07-05), en `D.tareas`, en las notas de las semanas 8 y 9 y en las reglas de Peter (artefacto v53).
+
+- **2026-12-07** · Ofertas para facturar en diciembre: análisis y propuesta, **pendiente de Lucia** (00:50 Bali;
+  docs/analisis/ofertas-diciembre-2026-12-07.md). Datos: 3.386 plazas activas el 6 dic y 648 altas en el trimestre (objetivos
+  3.100 y 700: diciembre ya no los decide). Black Friday con «diciembre gratis»: 121 altas del 24 nov al 1 dic (61 con
+  cortesía hasta el 3–4 ene; 75 los 8 días anteriores), £54 de Meta por alta (antes £71); pagaron enero por adelantado. La
+  caja cae en diciembre por la pausa (2025: −26 % frente a noviembre; con noviembre de 2026 en £143,4k serían ≈ £37k menos).
+  Veredicto de Claude: **tarjeta regalo, no este año** (sin producto en Stripe ni landing; quedan 16 días); **no repetir
+  «diciembre gratis» con ese nombre**, sino «tu plaza de enero» (pagas enero hoy, clases hasta el 23 dic de regalo; misma
+  cortesía) solo a quien ya hizo la prueba y a exalumnos, del 9 al 20 dic, sin medios extra (≈ £2,5–4k); y **prepago de la
+  base** (trimestral y anual 2027: 1.916 familias pagan cada 4 semanas, 88 trimestral, 7 anual), la única palanca del tamaño
+  del hueco (≈ £10–25k adelantados). Sin dato: qué pasó con el trimestral de BF para familias activas (solo 8 suscripciones
+  antiguas en trimestral desde el 21 nov), si el checkout deja empezar en enero (ninguna de las 444 plazas nuevas desde el
+  16 nov empieza más de 14 días después) y la demanda de la tarjeta regalo.
+  **Lucia (≈ 01:00 Bali):** el trimestral de BF para familias activas no funcionó bien (se retira el prepago trimestral);
+  la tarjeta regalo se puede montar en un día con Claude y lo que falta es dato de demanda (propuesta: venderla como test a
+  la base el 10 dic, éxito ≥ 15 tarjetas el 20 dic, £0 de medios); y pide el to-do de «Tu plaza de enero» para sacarla
+  adelante (sección 5 del análisis). Ojo: desde el 14 dic ya estaba decidida «Propósito 2027» (trimestral, proyecto FACEBOOK
+  ADS, 30 nov); «Tu plaza de enero» es el puente del 9 al 13 dic y falta decidir si conviven después.
+
+- **2026-12-06** · KDP, prueba de precio de *El Mundo Mágico* ($16,99 / £12,99): **sin aplicar** (≈ 11:00 Bali). La tarea
+  programada `kdp-precio-mundo-magico` no pudo abrir kdp.amazon.com: Claude in Chrome respondió «This site is not
+  allowed due to safety restrictions» antes de cargar el Bookshelf. No se leyó el estado de revisión ni se tocó ningún
+  precio; los dos libros en papel siguen como el 4 dic ($20,25 / £16,25 el español, `C4DKPBFA68A`; $22,48 / £14,24 el
+  bilingüe, `J4SWEYHE0CE`). No se reprograma: el bloqueo se repetiría. Pendiente de Lucia: cambiar el precio a mano en KDP
+  (Pricing de cada libro, Expanded Distribution desmarcada, mínimos $16,47 / £12,48) o lanzar la tarea desde una sesión
+  con ella delante. La revisión de la prueba será 60 días después de que el precio esté vivo.
+
+- **2026-12-04** · KDP: los siete borradores de los libros de Pepe, enviados a publicación (≈ 18:05–18:40 Bali;
+  docs/planes/kdp-fichas-pepe-propuesta-2026-11.md). **Lucia declara que no se usó IA** en textos, ilustraciones ni
+  traducciones (libros enviados a KDP entre mayo de 2020 y octubre de 2022); marcado «No» en los siete. En revisión
+  («Live · Updates in review», hasta 72 h) los cuatro libros en papel y los tres Kindle, con tienda principal EE. UU.,
+  categorías infantiles, siete palabras clave y descripción nueva; precios sin cambios.
+  **Expanded Distribution quitada en los dos libros en papel de *El Mundo Mágico*** (Lucia, OK): con ella el mínimo de
+  KDP (£18,72; $24,70) quedaba por encima del precio y no dejaba publicar; la regalía que KDP mostraba por ese canal era 0.
+  Sin ella los mínimos son $16,47 y £12,48. **Prueba de precio aprobada (Lucia, ≈ 19:00 Bali):
+  $16,99 en Amazon.com y £12,99 en Amazon.co.uk** en esos dos libros (antes $20,25 / £16,25 el español y $22,48 /
+  £14,24 el bilingüe). Regalía = 60 % del precio − impresión ($9,88 / £7,49): pasa de $2,27–3,61 y £1,05–2,26 por copia
+  a ≈ $0,31 y £0,30 (en el mínimo exacto sería 0). Hipótesis: el precio frena la venta. Métrica: copias al mes de los
+  dos libros en los 60 días siguientes frente a los 60 anteriores (pedidos de KDP). Coste máximo: la regalía que se deja
+  de cobrar (los cuatro libros vendieron ≈ 45 copias en 12 meses). Revisión: 60 días después de que el precio esté vivo.
+  Aun así quedan un 21–43 % por encima de los independientes ($11,89–13,99): el precio de estante solo se alcanza con
+  la edición en color estándar (E5 y E7). **Sin aplicar todavía:** KDP bloquea los libros mientras dura la revisión;
+  lo hace la tarea programada `kdp-precio-mundo-magico` el 6 dic a las 10:00 Bali (si siguen en revisión, se repite al
+  día siguiente). Alemania, España, Francia e Italia tienen precio manual (18,20–18,90 € el español, 16,20 € el
+  bilingüe) y no se tocan sin OK de Lucia. Ids de papel correctos: español `C4DKPBFA68A`, bilingüe `J4SWEYHE0CE`.
+
+- **2026-12-03** · Libros en Amazon: decisiones de Lucia y fichas de KDP corregidas en borrador (≈ 18:15 Bali;
+  docs/analisis/amazon-huecos-titulos-2026-12-03.md, sección 5; títulos de 2027 en Notion,
+  https://app.notion.com/p/42bba622eef18114b4cffbdafa9d2fff, página privada de Lucia con 16 títulos).
+  (1) **Canadá sí es mercado de Diluu** (Lucia; yo había escrito que no). Stripe: 26 familias pagan en CAD, ≈ 1,3 % de las
+  ≈ 2.000 con suscripción viva.
+  (2) **Los libros son un canal para darnos a conocer, no una fuente de ingresos**: todos terminan con la página «Para
+  familias» que lleva a la clase de prueba, y los cuatro actuales se actualizan. Falta decidir qué da el código (la prueba
+  cuesta 3 € o 4 $).
+  (3) **Aprobado:** segunda edición de *El Mundo Mágico* bilingüe como «Spanish-English Bilingual Short Stories for Kids
+  Ages 3-6» (E5) y de *Día de Muertos* en bilingüe a la venta antes del 31 ago 2027 (E6); *Learn Spanish with Pepe* no se
+  reedita: se sube un interior nuevo a la misma ficha, que conserva las 19 valoraciones (R1); tienda principal EE. UU.;
+  un solo nombre de autora y sello en lo nuevo; palabras clave elegidas por Claude con las sugerencias del buscador.
+  (4) **KDP, hecho en borrador y sin publicar** (cuatro libros en papel y tres Kindle): tienda principal EE. UU., tres
+  categorías infantiles (cambio que no se puede deshacer), siete palabras clave y descripción nueva con «Diluu (antes
+  HeySpanish)». Precios sin cambios: en Kindle el cambio de tienda los recalculó y se devolvieron a los originales.
+  **No se puede publicar hasta que Lucia conteste la pregunta de KDP sobre uso de IA** en textos, imágenes o traducciones.
+  Valores anteriores en docs/planes/kdp-fichas-pepe-propuesta-2026-11.md.
+  (5) **Correcciones de Claude a su análisis de la tarde:** papel y Kindle de *El Mundo Mágico* ya estaban unidos en
+  Amazon (solo faltaba enlazarlos en la estantería de KDP, hecho); el estante de cuentos en español no es solo de
+  editoriales (independientes a $11,89–13,99 venden 1–5 copias al día; el nuestro cuesta $20,25); coste de impresión
+  verificado en la tabla de KDP (112 páginas: color prémium $9,96, color estándar $5,50; cuaderno en blanco y negro de
+  110 páginas, $2,84).
+  (6) **Qué buscan las familias de herencia en Amazon** (86 términos y 44 fichas más): enseñar a leer y escribir en casa
+  y cuentos por edad; los libros para padres casi no se venden (el mejor ≈ 0,3 copias al día); lo que más vende en el
+  nicho es identidad cultural en cartoné (Si Sabo Kids, 1–6 al día por libro), que KDP no imprime; en portugués, EE. UU.
+  busca sobre todo la variante de Brasil.
+  (7) **Propuestas nuevas, pendientes de Lucia:** E7, segunda edición de *El Mundo Mágico* en español en color estándar a
+  $12,99–13,99 (cambia mi recomendación de dejarlo como está); E8, «Español en casa: Kínder», programa de 36 semanas que
+  junta los dos cuadernos, solo si cruzan la puerta del 31 jul; y la ficha de francés para Canadá (F1 y F2, tope £600,
+  ≥ 60 copias al mes a los 90 días), todavía sin aprobar.
+
+- **2026-12-03** · TikTok como canal de captación en 2027: análisis y plan, **pendiente de Lucia** (≈ 17:19 Bali;
+  docs/analisis/tiktok-estado-2026-12-03.md y docs/planes/tiktok-2027-plan.md). Hoy: **0 pruebas pagadas con origen TikTok
+  en Stripe desde el 15 sep** y test de anuncios del 14–29 nov cerrado con **£238 / 0** (15.271 impresiones, CTR 0,62 %,
+  £2,53 por clic, solo el 9,7 % llega a 6 s; Supermetrics TIK). Orgánico: mediana de ≈ 900 vistas por vídeo desde 2024,
+  último vídeo el 10 jul. Publicar no es requisito de TikTok para anunciarse (solo cuenta vinculada desde enero de 2026);
+  el fallo fue de retención de los vídeos de Meta y de presupuesto (£20 al día frente a 10 × CPA que recomienda TikTok).
+  Nicho (636 vídeos de 8 etiquetas, 264 cuentas): dominan las familias en primera persona, ninguna escuela online entre
+  las 50 con más presencia. **Fichas propuestas:** fase 1 del 5 ene al 28 mar, £0 de medios y ≈ 2 h semanales más de
+  Daniela, puerta el 14 abr (≥ 48 vídeos, mediana ≥ 2.500 vistas y ≥ 4 vídeos con ≥ 10.000); fase 2 solo si la cruza,
+  Spark Ads del 19 abr al 16 may con tope £2.000 dentro del paid aprobado, éxito = ≥ 20 pruebas pagadas a ≤ £45, corte el
+  3 may y revisión el 31 may 2027. Faltan dos datos: qué fue el tráfico `tiktok / paid` de oct 2025–feb 2026 (2.618
+  sesiones, gasto desconocido) y la lectura cuenta a cuenta del nicho (TikTok pidió captcha).
+
+- **2026-12-03** · Amazon, huecos, títulos y segunda edición de Pepe: análisis y propuesta, **pendiente de Lucia** (≈ 17:30
+  Bali; docs/analisis/amazon-huecos-titulos-2026-12-03.md; `scripts/amazon-sugerencias.cjs` y `scripts/amazon-fichas.py`;
+  280 términos en 7 tiendas, 71 búsquedas y 377 fichas, leído el 3 dic). No cambia el veredicto del 24 nov (no es línea de
+  ingresos: doce títulos a ≈ 1 copia al día son ≈ £11k al año). Huecos: (1) **cuadernos de inmersión en francés en Amazon.ca**
+  (kínder–3.º): nueve títulos independientes de sep–nov 2026 con 0 valoraciones, tres ya en posición 12.497, 26.340 y 40.453;
+  Canadá no es mercado de Diluu. (2) **Leer y escribir en español para niños que lo hablan en casa** (EE. UU.): confirma la
+  prueba aprobada; un título de 2026 con 4 valoraciones vende ≈ 2,3 al día. (3) Comprensión lectora en español por grado
+  (nadie pasa de 24 valoraciones; el primero ≈ 1,1 al día) y cuentos cortos bilingües (≈ 1,2 al día con 8–93 valoraciones).
+  (4) Portugués: estante vacío y pequeño (cuaderno líder ≈ 0,9 al día); solo como captación del lanzamiento. Sin hueco:
+  español como segunda lengua, Reino Unido (Collins, CGP, DK), sílabas trabadas, alfabetización en portugués. Lista de 12
+  títulos con sus siete palabras clave validadas (≤ 50 caracteres; título + subtítulo ≤ 200). **Libros de Pepe: el borrador
+  de KDP del 24 nov sigue sin publicar**; categorías de adultos; descripciones de 306 y 457 caracteres; papel y Kindle de
+  El Mundo Mágico sin unir por nombres de autora distintos; posición 3,8–9,4 millones. Propuesta: publicar el borrador con
+  las palabras clave afinadas; segunda edición de El Mundo Mágico bilingüe («Spanish-English Bilingual Short Stories for
+  Kids Ages 3-6») y de Día de Muertos en bilingüe antes del 31 ago 2027; Learn Spanish with Pepe conserva su ficha (19
+  valoraciones); el de solo español no se rehace. Pendiente de Lucia: OK para escribir las claves nuevas en el borrador de
+  KDP, tienda principal (propuesta: EE. UU.), segundas ediciones, francés para Canadá (ficha propuesta: tope £600, ≥ 60
+  copias al mes entre dos títulos a los 90 días) y un solo nombre de autora y sello. Sin dato: volúmenes de búsqueda, curva
+  de ventas de .ca y .co.uk, coste de impresión en color estándar.
+
+- **2026-12-03** · Redes sociales como canal de captación en 2027: análisis y plan, **pendiente de Lucia** (≈ 17:15 Bali;
+  docs/analisis/redes-sociales-estado-2026-12-03.md y docs/planes/redes-sociales-2027-plan.md; consulta
+  scripts/stripe-redes.sql). Hoy: **14–15 pruebas pagadas al mes desde el enlace de la bio de Instagram** (Stripe, `utm_source=ig`;
+  3–4 % de las pruebas; noviembre: Meta 297, orgánico 117, Google Ads 29, directo 25, bio 15, email 9) y ≈ 7 familias nuevas
+  al mes; 11 de 26 familias convierten (42 %; todas las pruebas, 38 %; muestra pequeña); 34 de 35 reservas son de español.
+  Se publica muy poco: @diluu.espanol (17.153 seguidores, EE. UU. 30,7 % y Reino Unido 13,7 %) 8 reels en 90 días;
+  @diluu.francais (2.914) sin reels desde el 6 ago; TikTok (6.727) sin vídeos desde el 10 jul. El 83 % de las 86 mil vistas
+  orgánicas del trimestre son dos reels de madres en primera persona; las historias tienen 147 vistas de media. El Linktree
+  perdió el utm en agosto (154 sesiones en julio, 0 desde entonces): probable fuga a «Directo». El canal «Organic Social» de
+  GA4 incluye WhatsApp y Trustpilot (123 de 497 sesiones en noviembre). **Ficha propuesta:** fase 0 en diciembre (£0:
+  utm, enlace por creadora, «¿cómo nos conociste?», perfiles); fase 1 del 5 ene al 28 mar con tope £1.500 y hasta 10 plazas
+  de canje (5 reels a la semana en español y 3 en francés con lo ya rodado para anuncios, 6 creadoras al mes con enlace
+  propio, respuesta automática por comentario); éxito = ≥ 40 pruebas pagadas de redes en marzo, conversión ≥ 38 % y ≤ £40 por
+  prueba; lectura intermedia 15 feb, revisión 14 abr 2027. Objetivo propuesto para el 4.º trimestre: ≥ 30 familias nuevas al
+  mes (≈ 10 %), sin dato que lo respalde todavía. No se contrata a nadie en el primer semestre ni se abren cuentas de
+  portugués antes del 6 abr. Sustituye a los «90 días de vídeo diario» de la hoja de ruta del 2 oct.
+
+- **2026-11-25** · Presentación de nuevas líneas rehecha para la reunión de estrategia con Laura y Daniel (Lucia, ≈ 21:30
+  Bali): 20 diapositivas con la marca de Diluu (https://claude.ai/artifact/XiUYVbSXfQBSfVkrGCG3Kw); fuera la diapositiva de
+  «decisiones para Lucia», sustituida por «qué hay que decidir»; los libros dejan de ser anexo (2 diapositivas).
+  (1) **YouTube no se puede probar hasta mayo–junio**: depende de que Laura esté instalada en su casa nueva. La fase 1 pasa a
+  jun–ago y la revisión al 30 sep 2027 (fecha puesta por Claude, por confirmar con Laura; antes 3 may). Ficha actualizada.
+  (2) **La música de Diluu ya está en Spotify** (Lucia), con el nombre de artista **HeySpanish**: 53 oyentes al mes, cinco
+  sencillos de 2020–2021 y 2.255 reproducciones la canción más escuchada («Recoger»), leído el 25 nov 2026. Referencia:
+  Spanish with Liz (91,7 mil suscriptores en YouTube) tiene 79.811 oyentes al mes. El perfil sigue con la marca antigua.
+  (3) **Siguiente idioma, estudio nuevo** (docs/analisis/idiomas-siguientes-2026-11-25.md): la recomendación de italiano del
+  24 nov se apoyaba en poco y se ha rehecho con emigrantes por origen en todo el mundo (ONU 2024) y competencia por idioma.
+  Italiano sigue primero (≈ 2,7 M de emigrantes en países ricos de otra lengua, 156 mil más en 2024, sin proveedor online a
+  escala); alemán segundo (≈ 3,1 M, sin oferta gratuita, precio de mercado igual al de Diluu); polaco descartado (escuela
+  estatal gratuita); portugués: Brasil sin oferta pública (739 mil en EE. UU.) y Portugal con el Camões gratuito.
+  **Idiomas africanos: todavía no** (clases a $20–69 al mes, 2–3 veces menos que Diluu, y sin demanda de pago probada).
+  (4) **Italiano en junio** (Lucia cree que habrá capacidad): opinión de Claude, sí como apertura suave (primeros grupos en
+  junio, campaña en septiembre), si portugués cumple el 6 abr; mayo y junio de 2026 fueron los meses más flojos (471 y 427
+  plazas nuevas). Ficha propuesta, **sin aprobar**: £500 de lista de espera + £3.000 de medios, éxito = prueba pagada ≤ £45
+  y ≥ 25 familias, revisión 15 oct 2027. Se decide en la reunión.
+
+- **2026-11-24** · B2B y fondos públicos de EE. UU. (ESA): estudio y prueba propuesta. **Lucia (≈ 00:00 Bali del 25 nov): de
+  momento solo queda en la presentación; la prueba no se aprueba ni se ejecuta** hasta que ella lo diga
+  (docs/analisis/b2b-fondos-publicos-eeuu-2026-11-24.md; 4 diapositivas nuevas en la presentación de nuevas líneas, ahora
+  32). B2B hoy = 0 (ningún cliente con más de 4 alumnos). Colegios no por ahora (otro producto, $1,33–5 por alumno y clase).
+  Familias de EE. UU. por estado (Stripe, código postal; 602 de 770): Florida 101, Texas 46, Arizona 15; 198 (33 %) en
+  estados con programa; no se sabe cuántas tienen fondos (solo alumnos fuera de la escuela pública). Florida autoriza
+  «foreign language lessons»; Arizona admite reembolso con factura y credencial del tutor; Texas exige sociedad en EE. UU.,
+  registro (≈ $750) y profes certificados: fuera por ahora. Prueba propuesta: £0 y 15–20 h (pregunta a las familias de
+  FL/TX/AZ, factura para reembolso, consulta a Step Up y ClassWallet), éxito = ≥ 15 familias con fondos o ≥ 5 reembolsos en
+  60 días, revisión 15 feb 2027. Falta saber qué sociedad factura en Diluu.
+
+- **2026-11-24** · KDP, fase 0 de los cuadernos (Lucia, OK ≈ 23:10 Bali): palabras clave nuevas y edad de lectura de los
+  cuatro libros de Pepe **guardadas como borrador en KDP, sin publicar**; categorías sin tocar (el cambio no se puede deshacer
+  y falta decidir si la tienda principal es Reino Unido o EE. UU.). Publicar lo hace Lucia desde KDP; El Mundo Mágico bilingüe
+  arrastra cambios sin publicar anteriores que hay que revisar antes. Propuesta, valores anteriores y pasos en
+  docs/planes/kdp-fichas-pepe-propuesta-2026-11.md. Son cuatro libros en papel, no seis fichas. Otras vías de ingreso
+  miradas ese día (segunda clase a la base: 926 familias con un alumno y una clase; fondos ESA de EE. UU.; clases para
+  padres), sin decidir, en docs/analisis/nuevas-lineas-2027-2026-11-24.md.
+
+- **2026-11-24** · **Tres pruebas de captación aprobadas para 2027** (Lucia, ≈ 22:40 Bali), cada una con su puerta
+  (docs/planes/pruebas-captacion-2027-fichas.md): (1) **guía para padres en PDF**, £500 de medios, éxito = registro ≤ £3 y
+  ≥ 8 % a prueba pagada en 30 días, anuncios 12 ene–8 feb (fechas propuestas por Claude), revisión 10 mar 2027; (2)
+  **YouTube**, fase 0 en dic–ene (£0–300: publicar el piloto de Pepe, renombrar episodios, medición) y fase 1 feb–abr con
+  tope £3.000, puerta el 3 may 2027 (≥ 100.000 vistas en 90 días y ≥ 15 pruebas pagadas que citen YouTube); (3) **dos
+  cuadernos de leer y escribir en Amazon**, fase 0 en dic–ene (£0: categorías, marca Diluu, código de prueba, histórico de
+  KDP) y fase 1 feb–abr con tope £1.200, puerta el 31 jul 2027 (≥ 60 copias al mes y ≥ 5 pruebas pagadas con el código).
+  Total sin puerta £4.700 (+ £3.000 de portugués). Lo que venga tras cada puerta pide OK nuevo. Formato común: niños de
+  herencia de 4–8 años; no canal para bebés ni más cuentos a color. Siguen pendientes: quién lleva cada prueba, canciones y
+  curso pregrabado (propuesta: no como líneas propias) e italiano como siguiente idioma.
+
+- **2026-11-24** · **Portugués: ficha del experimento aprobada** (Lucia, ≈ 22:00 Bali): tope de £3.000 de medios del 1 ene
+  al 31 mar 2027, aparte de los £22.000 de enero; éxito = coste por prueba pagada de Stripe ≤ £45 y ≥ 25 familias nuevas
+  (suscripciones creadas en el trimestre y vivas el 31 mar); revisión el 6 abr 2027. Cierra el pendiente del 14 nov. Siguen
+  pendientes antes del primer anuncio: mercados y variante (Portugal / Brasil), página y landing /trial-pt/, utm,
+  competidores. Ficha y reglas de decisión en docs/planes/portugues-2027-ficha-experimento.md. El resto de la propuesta de
+  nuevas líneas (guía, YouTube, cuadernos, italiano) sigue pendiente.
+
+- **2026-11-24** · Hitos y presupuesto de 2027 recalculados para las 6.000 plazas del 31 dic (Lucia lo pide, 22:15 Bali;
+  `scripts/modelo-plazas-2027.cjs`, salida en `data/modelo-plazas-2027.json`). **Aprobados por Lucia a las 22:55 Bali**: los
+  hitos de (1) y los ≈ £290k de paid de (4) son el plan de 2027. El reparto mensual se sigue rigiendo por la regla del CAC
+  (Stripe ≤ £65), y el modelo se rehace el 5 ene con la apertura real y cada trimestre con la pérdida real:
+  (1) **Hitos con pérdida del 8,5 %: 4.200 plazas el 31 mar, 4.850 el 30 jun, 5.950 el 30 sep, 6.300 el 30 nov y 6.000 el
+  31 dic** (sustituyen a 3.900 / 4.400 / 5.600 / 5.800). Casi no cambian con la pérdida: lo que cambia es cuánto hay que vender.
+  (2) **Ventas: ≈ 8.250 plazas en el año (≈ 690 al mes)** con 8,5 %; ≈ 8.950 (750) con 9,5 %; ≈ 9.700 (810) con 10,5 %.
+  Referencia: may–nov 2026, 506 al mes (base); mejor mes, agosto con 649. Por trimestre (8,5 %): ≈ 2.000 / 1.900 / 2.550 / 1.800.
+  Sustituye a la interpolación de esta mañana (≈ 8.000).
+  (3) **Pérdida real hoy ≈ 9,5 % al mes**, medida por stock: 2.882 plazas el 2 oct → 3.195 el 24 nov con 818 plazas nuevas
+  (505 perdidas en 53 días). Es más que las cancelaciones netas del registro (403; 8,2 % en octubre) porque hay finales que
+  no llevan motivo CANCEL. Cada punto de pérdida mensual son ≈ 725 plazas más que vender en 2027 (≈ £25k de paid).
+  (4) **Presupuesto de paid 2027 ≈ £290k** (£287k a CAC de medios Stripe £65; £256k a £58; £322k a £73), ≈ 12 % de unos
+  £2,4M de ingresos (£40 por plaza y mes): Q1 ≈ £69k, Q2 ≈ £66k, Q3 ≈ £89k, Q4 ≈ £62k. Enero sale en ≈ £21–23,5k, coherente
+  con los £22.000 ya decididos. Si el volumen extra cuesta lo que la familia marginal del Q3 de 2026 (£86), el CAC medio
+  acaba en ≈ £65, justo en el límite de la regla.
+  (5) Sin cambios (ritmo de 2026 y pérdida del 9,5 %), el 31 dic de 2027 quedaría en ≈ 4.350 plazas. La apertura pesa poco:
+  100 plazas más o menos el 1 de enero mueven las ventas necesarias en ≈ 60.
+  Supuestos sin dato: forma mensual de la pérdida, reparto de ventas igual al de 2026, apertura de 3.100 y portugués dentro
+  del total. Aviso: Stripe solo tenía 607 suscripciones activas el 1 ene 2026 (1.756 el 1 nov); si parte de las «familias
+  nuevas» de Stripe de 2026 son familias que venían de Seal, el CAC histórico está infravalorado. Pendiente de comprobar.
+
+- **2026-11-24** · Nuevas líneas para 2027 (YouTube, libros, canciones, cursos pregrabados, guías para padres, idiomas):
+  comparativa y propuesta, **pendiente de Lucia** (docs/analisis/nuevas-lineas-2027-2026-11-24.md; presentación
+  https://claude.ai/artifact/XiUYVbSXfQBSfVkrGCG3Kw, que ahora incluye los libros como anexo). Veredicto de Claude: solo
+  abrir idiomas mueve las cuentas. Francés hoy: 915 plazas (29 %) de 543 familias, ≈ £37k de MRR; tardó un año en arrancar
+  (65 plazas nuevas en sus tres primeros trimestres; 192 activas a fin de 2024, 393 a fin de 2025). Solo 13 familias tienen
+  los dos idiomas. Penetración en Reino Unido ≈ 1.400 familias por millón de hablantes en español y en francés. **Ficha
+  propuesta para portugués:** tope £3.000 de medios ene–mar aparte de los £22.000, éxito = prueba pagada ≤ £45 y ≥ 25
+  familias, revisión 6 abr 2027. **Siguiente idioma:** italiano (test de £1.000 en T3 si portugués cumple), alemán detrás;
+  chino y árabe no. Guía para padres: hacer el test de £500 sabiendo que aun cumpliendo sale £67–83 por familia. Canciones:
+  solo como ingrediente. Curso pregrabado: no sin preventa (30 compras a £39). Total sin puerta ≈ £9.000 y ≈ 450 h.
+  Importes y horas: estimaciones sin cotizar. Sin dato de volumen de búsqueda por idioma.
+
+- **2026-11-24** · Objetivo 2027, fecha de medición decidida (Lucia, 21:45 Bali): **6.000 plazas activas el 31 de diciembre de
+  2027**, medidas con la definición oficial (base de producción, con pausadas). Cierra el pendiente del 14 nov. Lo que exige,
+  interpolando los escenarios de la hoja de ruta del 2 oct (no es una nueva pasada del modelo): llegar al 30 nov con
+  ≈ 6.200–6.300 plazas, vender ≈ 8.000 plazas en el año (≈ +52–55 % sobre 2026, ≈ 670 al mes; ago–oct 2026: 649, 519 y 448) y
+  bajar la pérdida mensual de plazas del ≈ 10,5 % al 8,5 %. Los hitos trimestrales de la hoja de ruta (3.900 / 4.400 / 5.600)
+  son los del objetivo anterior de 5.800 y **quedan sin recalcular**: hay que rehacer el modelo con el punto de partida real
+  del 5 ene y con portugués dentro.
+
+- **2026-11-24** · Más libros en Amazon como fuente de ingresos: análisis y propuesta, **pendiente de Lucia**
+  (docs/analisis/libros-amazon-2026-11-24.md; presentación https://claude.ai/artifact/XiUYVbSXfQBSfVkrGCG3Kw). Veredicto de
+  Claude: no como ingresos; sí una prueba de dos cuadernos como captación que se autofinancia. **Dato nuevo de KDP: las 6
+  fichas de Pepe vendieron ≈ 45 copias en 12 meses (≈ 4 al mes, ≈ £150 de regalías al año), no las ≈ 30 al mes que suponía la
+  hoja de ruta del 2 oct**; el QR en los libros actuales traería como mucho una familia al año. Los libros están mal
+  clasificados en Amazon («Education Theory», «Fantasy for Children») y tienen 19 y 7 valoraciones. Regalía ≈ $2–4 por copia;
+  un título independiente bueno deja ≈ £2,8k al año y el líder de la categoría ≈ £14k (estimación por posición en ventas). El
+  hueco: cuadernos de leer y escribir en español para niños de herencia de 4–8 años (estante dominado por independientes).
+  Propuesta: fase 0 en diciembre (£0: categorías, marca Diluu, código de prueba, histórico de KDP); fase 1 feb–abr con tope
+  £1.200 y puerta el 31 jul 2027 (≥ 60 copias al mes y ≥ 5 pruebas pagadas con el código); fase 2 hasta £3.000 solo si la
+  cruza. No más cuentos a color. Costes de producción: supuestos sin cotizar.
+
+- **2026-11-24** · YouTube como fuente de ingresos en 2027 («Ms Rachel en español»): análisis y propuesta, **pendiente de
+  Lucia** (docs/analisis/youtube-canal-propio-2026-11-24.md; presentación https://claude.ai/artifact/9scLr4sbvFbV12Xxvjs8mR).
+  Veredicto de Claude: viable como marca y captación, no como línea de ingresos. Contenido «para niños»: RPM mediano $0,33
+  (AIR, terceros) y sin enlaces ni comentarios; el líder en español (Aprende Peque, 1,33 M de suscriptores, 18 M de vistas
+  al mes) ingresaría £52k–318k al año por anuncios frente a £120,5k de MRR mensual de Diluu; el canal típico, 0,25 M de
+  vistas al mes (£0,7k–4,4k al año). El 44 % de las plazas nuevas son de 4–6 años y el 0,4 % de menos de 4: un canal para
+  1–4 años siembra, no vende en 2027. Diluu Español: 1,51 mil suscriptores; 12 sesiones desde YouTube (GA4, 1 jul–22 nov).
+  **El piloto de Pepe el Loro del 4 oct no consta publicado** (63 vídeos, igual que entonces). Propuesta: formato para niños
+  de herencia de 4–8 años + canal para padres; fase 0 en diciembre (£0–300), fase 1 feb–abr con tope £3.000 y puerta el
+  3 may 2027 (≥ 100.000 vistas en 90 días y ≥ 15 pruebas pagadas que citen YouTube), fase 2 hasta £3.000 al mes solo si la
+  cruza. Costes de producción: supuestos sin cotizar.
 
 - **2026-11-16** · Registro de la semana 46, correcciones de Lucia (13:30 Bali):
   (1) **La página de Notion «Q4 2026» ya no se usa.** Las fechas oficiales del trimestre son las del repo:

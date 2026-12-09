@@ -15,6 +15,10 @@
   «Sale 4.º o más»), saca a quién recomiendan y qué dicen de Diluu, y escribe `data/ia-respuestas-AAAA-MM.{json,md}`.
   Claves propias de Lucia (`personal-keys.cjs run --`): `OPENAI_API_KEY`, `GEMINI_API_KEY`, `PERPLEXITY_API_KEY`; modelos por
   `OPENAI_MODEL`, `GEMINI_MODEL`, `PERPLEXITY_MODEL`. Lo ejecuta la revisión mensual (día 1); `--probar` no gasta nada.
+- **`stripe-redes.sql`** (3 dic 2026): pruebas pagadas cuyo origen es una red social sin pago (bio de Instagram, Linktree,
+  TikTok, YouTube, ManyChat y enlaces de creadoras), por Sigma, una fila por pago; y la consulta de la base para saber
+  cuántas acabaron en matrícula (`v3-bookings.sourceId` = `payment_intent`). Línea base: octubre 14, noviembre 15; 11 de 26
+  familias convierten. La usa el plan docs/planes/redes-sociales-2027-plan.md.
 - **`semana-datos.cjs [LUNES] [--sin-stripe]`**: todos los datos de la rutina semanal en UNA conexión a la
   base de producción (≈ 20 s): plazas activas (definición oficial), empezadas, cancelaciones programadas,
   familias activas; por semana, semana anterior y trimestre: plazas nuevas, canceladas netas y brutas, pruebas,
@@ -61,3 +65,18 @@
 - **`conversion-cohortes.cjs`** (4 nov 2026): conversión prueba → curso por semana ISO de la prueba a 7, 14 y 30 días (solo
   pruebas con esa antigüedad), no presentados y mezcla de idiomas; y por mes e idioma a 14 días. Sep 2026: 41,8 % a 14 d;
   oct: 36,9 % (ES 35,3 %, FR 38,8 %). Pendiente de integrarlo en semana-datos.cjs (decisión del 2 nov).
+- **`modelo-plazas-2027.cjs [--objetivo 6000] [--inicio 3100]`** (24 nov 2026): modelo de plazas de 2027, sin conexiones
+  (los datos de entrada y su fuente están en la cabecera). Para cada pérdida mensual (8,5 / 9,5 / 10,5 %) calcula las plazas
+  que hay que vender para cerrar el 31 dic en el objetivo, las ventas por mes y trimestre, los hitos y el presupuesto de paid
+  a tres CAC. Escribe `data/modelo-plazas-2027.json`. Rehacer el 5 ene con la apertura real y cada trimestre con la pérdida real.
+- **`amazon-sugerencias.cjs <semillas.json>`** (3 dic 2026): sugerencias del buscador de Amazon por tienda (us, uk, ca, au,
+  fr, es, br) como indicador de demanda; da orden, no volumen. Consulta cada término con y sin espacio final y une los
+  resultados. Ojo: `alias=aps` (con `stripbooks` y sin sesión devuelve una sola sugerencia) y sin `plain-mid` (deja vacías
+  las tiendas que no son EE. UU.). Semillas de diciembre en `amazon-semillas-2026-12.json`. Segunda pasada (familias de herencia,
+  padres, 7–12 años) en `amazon-semillas-herencia-2026-12.json`. Salida por stdout:
+  `node scripts/amazon-sugerencias.cjs scripts/amazon-semillas-2026-12.json > data/amazon-sugerencias-AAAA-MM-DD.json`.
+- **`amazon-fichas.py <com|co.uk|ca|fr> <dir-caché> <ASIN>...`** (3 dic 2026): lee fichas públicas `/dp/<ASIN>` por curl y
+  saca posición en ventas, categorías, editorial, fecha, páginas, edad y valoraciones (JSONL por stdout). Guarda el HTML
+  en el directorio de caché y para si Amazon pide verificación. Ejecutar con `python3 -I`; aguanta 4 procesos en paralelo.
+  Las búsquedas (`/s?k=`) no responden a curl: se leen con Chrome. Copias al día en Amazon.com ≈ 371.480 × posición^−1,114
+  (10.000 ≈ 13; 100.000 ≈ 1); no vale para .co.uk ni .ca. Resultado del 3 dic: `data/amazon-estantes-fichas-2026-12-03.csv`.

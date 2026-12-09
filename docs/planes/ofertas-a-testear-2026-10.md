@@ -25,3 +25,15 @@ El siguiente salto de Diluu no viene de más tráfico, sino de la oferta y de c�
 **Lo que no haría:** bajar precios ni hacer descuentos generalizados. Hormozi subiría el valor (bonos, garantía, resultado) antes que bajar el precio.
 
 **Orgánico como canal.** El contenido es uno de los cuatro canales de *$100M Leads*, pero solo funciona con volumen diario y paciencia (6–12 meses). Antes de contratar, probaría 90 días con el equipo actual: Morgane dedica parte de su tiempo a francés orgánico y Daniela a español, con publicación diaria de vídeo corto y un código propio en la bio para medir. Si en marzo el orgánico trae ≥ 30 pruebas o altas al mes atribuibles, se contrata a una persona dedicada; si no, se deja como apoyo a los anuncios. Una persona cuesta ≈ £1.500–2.000 al mes y necesita ≈ 25–30 familias nuevas al mes para igualar el CAC de paid.
+
+## Tests de medios apuntados (no son ofertas)
+
+| Test | Hipótesis | Cómo se prueba | Éxito | Presupuesto máximo | Fechas |
+| --- | --- | --- | --- | --- | --- |
+| **Threads como ubicación propia** (apuntado el 10 nov 2026, OK de Lucia) | El clic en Threads cuesta la mitad (£0,76 frente a £1,41 en Facebook y £1,80 en Instagram) y, si ese clic reserva prueba igual que el resto, el coste por prueba pagada queda dentro de la banda | Conjunto de anuncios con ubicación manual solo «Threads feed», en campaña propia optimizada a compra y con `utm_campaign` propio; los 2–3 mejores creativos del núcleo en ese momento, sin producir nada nuevo. Se lee en Stripe (pruebas pagadas con ese UTM), no en el píxel | Coste por prueba pagada ≤ £40 a 14 días, es decir, ≥ 8 pruebas pagadas con £300. Si no llega a gastar £150 en 14 días, se cierra por falta de inventario | £300 (≈ £21/día), dentro de los £22.000 de enero | 11–24 ene 2027; lectura el lunes 25 ene en el registro semanal |
+
+**De dónde sale.** Threads no es un canal aparte: es una ubicación de Meta que ya está activa en las dos cuentas por Advantage+. Del 11 ago al 8 nov 2026 (Supermetrics, píxel) recibió £25,7 de £41.886 (0,06 %): 2.057 impresiones, 34 clics, 1 compra. Por meses baja: £15,7 y 14.800 impresiones en mayo, £10,3 y 800 en octubre. Con libertad para repartir, el algoritmo no entrega ahí; el test solo sirve para saber si es porque no convierte o porque pierde la subasta frente a feed y reels.
+
+**Antes de montarlo (semana del 4 ene).** Comprobar en Ads Manager que «Threads feed» se puede marcar sola: las guías públicas se contradicen y alguna dice que exige marcar también el feed de Instagram. Si lo exige, el test no se puede aislar y se descarta sin gastar. Comprobar también que el `utm_campaign` llega a los metadatos del cargo de la prueba en Stripe.
+
+**Qué pasa después.** Si cumple: Threads pasa a conjunto fijo con £20–30/día y se revisa con los guardrails de Meta. Si no cumple o no gasta: se cierra y Threads se queda donde está, dentro de Advantage+. Ocho pruebas es una muestra pequeña: sirve para descartar o para seguir midiendo, no para escalar.

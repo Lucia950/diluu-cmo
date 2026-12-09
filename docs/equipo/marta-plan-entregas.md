@@ -18,7 +18,6 @@ en Done en Notion.
 | 5 | Textos de la landing de BF | Black Friday | 31 oct | 5 nov | 3 | Lucia con Claude |
 | 6 | 5 emails de BF en Brevo (familias nuevas) | Black Friday | 5 nov | 10 nov | 3 | Lucia con Claude |
 | 7 | Todo montado y probado | Black Friday | 10 nov | 14 nov | 4 | Lucia |
-| 8 | Email de recompensa doble de referidos (10–16 nov) | Emails | 5 nov | 8 nov | 2 | Lucia con Claude |
 | 8b | Emails de pausa navideña y trimestral de BF (familias activas) | Emails | 10 nov | 14 nov | 4 | Lucia con Claude |
 | 9 | Email 1: hizo la prueba y no pagó | Emails | 12 nov | 15 nov | 3 | Lucia con Claude |
 | 10 | Seguimiento diario de BF (24 nov–1 dic) | Black Friday | 1 dic | cada día | — | Lucia lee Stripe |
@@ -28,6 +27,9 @@ en Done en Notion.
 | 14 | Emails de tarjeta regalo y referidos de Navidad (1–20 dic) | Emails | 27 nov | 30 nov | 1 | Lucia con Claude |
 | 16 | Email 3: baja hace 60 días (win-back) | Emails | 12 ene | 15 ene | 3 | Lucia con Claude |
 | 17 | Primer experimento propio | Campaña de enero | 15 ene | — | — | — |
+
+La entrega 8 (email de recompensa doble de referidos) se eliminó el 14 oct: la recompensa doble no se hace
+(requiere código). Quitarla de Notion.
 
 Sin tareas recurrentes en su tablero (decidido el 12 oct: la rutina del lunes y la reunión de los viernes
 no son entregas). Marta no hace SEO ni informes de anuncios: SEO lo lleva Bárbara y los anuncios, Lucia.

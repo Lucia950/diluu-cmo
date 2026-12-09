@@ -46,6 +46,20 @@ Script: `node "$S/mongo-read.cjs"` con `S=/Users/luciamarin/.claude/plugins/cach
   2026: 6,7 % de las plazas, 8,4 % de las familias (ago 9,6 % / 9,2 %). El 14,8 % de agosto del plan era por suscripción
   de Stripe: otra definición.
 - Los campos `course.weekday`/`course.time` están en UTC.
+- **Cesta abandonada de curso directo y WhatsApp a las 2 h (desde el 4 nov 2026)** (`scripts/cestas.cjs`): la cesta es un
+  pedido de `enrolment_orders` abierto desde diluu.com/course-direct (sin campo `cart`; `status` `pending` = sin pagar,
+  `processed` = pagada); las cestas del panel de familias (students.diluu.com, con `cart`) se cuentan aparte y solo las de
+  tipo ENROLMENT (las EXTRA y TRIAL no son matrículas). **Se mide por familia, no por pedido**: una familia abre varias
+  veces (157 familias y 234 pedidos en las semanas 40–44). Cesta pagada = la familia tiene un pedido pagado (curso directo
+  o matrícula del panel) desde su primera apertura hasta el día de la lectura, o una matrícula nueva creada después (otra
+  vía). Pagada tarde = más de 2 h después de abrir: es donde actúa el WhatsApp. **Línea base sin WhatsApp (sem. 40–44,
+  leída el 4 nov): 90,4 % de las familias pagan; 39 seguían sin pagar a las 2 h y 24 de ellas (61,5 %) pagaron después
+  solas** (mediana 8–70 h según la semana). La cifra "68 %" de Stripe es por pedido/suscripción y mezcla reintentos de la
+  misma familia: no sirve para juzgar el WhatsApp. El envío se lee en n8n (ejecuciones del workflow «Cestas › 2 h sin
+  pagar», nodo «Decidir»: ENVIAR / PAGADA / DESCARTADA; plantilla `curso_directo_dudas_<idioma>`) con
+  `personal-keys.cjs run -- node scripts/cestas.cjs`; n8n borra las ejecuciones antiguas, así que cada lectura queda en
+  `data/cestas-AAAA-MM-DD.json`. Efecto = recuperadas tras 2 h con WhatsApp frente al 61,5 % de la base, y pagadas en
+  24 h entre las que recibieron el mensaje. La tarea de Kommo a las 24 h no existe en n8n (4 nov).
 - **Retención de familias** (scripts/retencion-familias.sh): familia = `client.id`; cohorte = mes de su
   primera matrícula (`min createdAt`); viva = alguna matrícula con `end` null o `end.lastLesson` ≥ hoy;
   vida = última `end.lastLesson` menos primera `startDate` (incluye pausas y Navidad). Lectura del
@@ -78,7 +92,11 @@ Script: `node "$S/mongo-read.cjs"` con `S=/Users/luciamarin/.claude/plugins/cach
 Solo para ingresos, MRR, cupones y metadatos de campaña (bf26, promo, referral_code). No se usa
 para contar altas ni bajas: hay familias que pagan por Seal Subscriptions fuera de Stripe. Si el
 conector falla ("connection invalidated"), reconectar desde ajustes de conectores de claude.ai.
-- **Sigma no está contratado** (11 oct 2026): `stripe_analytics` devuelve "requires a Sigma subscription".
+- **Sigma responde desde el 14 nov 2026**: `stripe_analytics` con `execute_query_run` (SQL Trino sobre `subscriptions`,
+  datos refrescados cada pocas horas) y `retrieve_query_run` para leer el resultado. Altas y familias nuevas por mes
+  (primera suscripción de pago del cliente, sin `incomplete` ni `incomplete_expired`, hora de Londres): cuadra exacto con
+  2025 y da un 2 % menos que el plan en ene–sep 2026. Serie en `data/cac-mensual-2025-2026.csv`.
+- Antes (11 oct 2026) Sigma no estaba contratado: `stripe_analytics` devolvía "requires a Sigma subscription".
   El conector MCP (`stripe_api_read`) funciona, pero devuelve cada suscripción entera (≈ 3.000 tokens):
   no sirve para paginar cohortes ni contar; solo para consultas puntuales.
 - **Supermetrics tiene conector de Stripe (ds ST)**, autenticado el 11 oct 2026, pero la licencia
