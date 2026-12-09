@@ -603,7 +603,7 @@ details.peter-h p{margin-top:6px;overflow-wrap:anywhere}
 const CTX = "Contexto: Diluu (diluu.com) da clases online en directo de español y francés para niños de 4 a 12 años de familias que viven fuera (EEUU, Reino Unido, Irlanda, Australia). Grupos pequeños por edad y nivel, profesores nativos, clase de prueba de 3 €. Tono: cercano, claro, de padre a padre, sin exagerar. No inventes datos ni cifras: si falta uno, déjalo marcado entre corchetes.";
 const BLOQUES = { 1: ["20:00","22:00"], 2: ["20:00","22:00"], 3: ["18:30","20:30"], 4: ["16:00","18:00"], 5: ["20:00","22:00"] };
 const TEMAS = {
-  borrador: { 1: "Enlaces y búsquedas del artículo", 2: "Escribir el borrador", 3: "Revisar y segundo idioma", 4: "Pasarlo a Lucia y enlaces", 5: "Cierre" },
+  borrador: { 1: "Enlaces y búsquedas del artículo", 2: "Escribir el borrador", 3: "Revisar y segundo idioma", 4: "Repaso final y enlaces", 5: "Cierre" },
   publicar: { 1: "Enlaces y comentarios de Lucia", 2: "Publicar", 3: "Enlazar y ofrecer el post", 4: "Enlaces y siguiente artículo", 5: "Cierre" },
   mejorar: { 1: "Enlaces y posts a mejorar", 2: "Mejorar el primer post", 3: "Mejorar el segundo post", 4: "Registrar y enlaces", 5: "Cierre" },
   ninguna: { 1: "Enlaces", 2: "Enlaces", 3: "Enlaces", 4: "Enlaces", 5: "Cierre" }
@@ -778,7 +778,7 @@ function pasosDia(dow, sem) {
     ],
     4: [
       { id: "j1", t: "Repaso final con el brief", min: 30, como: "<p>En la sesión del blog pega este texto: Claude compara cada versión con el brief y con los requisitos SEO y arregla lo que falte. La revisión con nota y «listo» se hace el martes, sobre la página ya publicada.</p>", prompt: "repasoBrief", guia: "articulo" },
-      { id: "j2", t: "Seguimientos de enlaces", min: 90, como: "<p>Tarjetas con borde de color: el texto ya está escrito dentro. Si da tiempo, más contactos nuevos.</p>", datos: "enlaces", guia: "enlaces" }
+      { id: "j2", t: "Seguimientos de enlaces", min: 60, como: "<p>Tarjetas con borde de color: el texto ya está escrito dentro. Solo los seguimientos que venzan y las conversaciones abiertas; contactos nuevos, solo cuando el plan del mes los pida (en diciembre de 2026, no).</p>", datos: "enlaces", guia: "enlaces" }
     ]
   };
   else if (fase === "publicar") dias = {

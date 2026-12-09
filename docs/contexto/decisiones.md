@@ -7,9 +7,9 @@
   comparativa de español la publicó el martes 8 dic (EN y ES, comprobado con curl), una semana antes del plan, así que la
   revisión con «listo» y la indexación se adelantan al jueves 10 dic y la semana 9 lleva `publicado: "8 dic"`; el tema del
   jueves deja de llamarse «Pasarlo a Lucia y enlaces» y el paso de seguimientos ya no invita a contactos nuevos (60 min);
-  dos reglas nuevas de Peter. **Pendiente:** subir la v56 al repo (el HTML de `origin/main` sigue en la v55 y la rutina
-  seo-lunes del domingo publica el HTML del repo: sin el commit, deshace los dos textos). El repo local va 4 commits por
-  detrás de `origin/main` (v53–v55, hechos desde la nube) y tiene cambios sin subir en este mismo fichero.
+  dos reglas nuevas de Peter. Subida al repo el mismo día, después de integrar los 4 commits que la nube había
+  subido a `origin/main` (v53–v55) y de subir los análisis, planes y decisiones que llevaban sin commit en local desde
+  noviembre. Regla: antes de tocar la herramienta desde local, `git fetch` y partir de `origin/main` y de la versión viva.
 
 - **2026-12-07** · SEO, seis OK de Lucia (noche, Bali):
   (1) **Sin contactos nuevos de enlaces en diciembre**: 87 sitios contactados en 7 semanas (plan: 5 por semana) han dado 0 menciones de 3
