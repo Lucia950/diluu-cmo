@@ -17,9 +17,15 @@ Las tres comparten contenido: niños de herencia de 4 a 8 años (leer, escribir 
 | Qué se hace | Guía en PDF unida al cuestionario ya montado en Brevo; anuncios en Meta hacia el registro |
 | Presupuesto máximo | £500 de medios |
 | Métrica de éxito | Coste por registro ≤ £3 **y** ≥ 8 % de los registrados paga la prueba en 30 días |
-| Periodo propuesto | Anuncios del 12 ene al 8 feb 2027 (después de la pausa de Navidad) |
-| Fecha de revisión | 10 mar 2027 (30 días después del último registro) |
+| Periodo | Anuncios del 1 al 28 mar 2027 (antes, 12 ene–8 feb; movida por Lucia el 11 dic 2026) |
+| Fecha de revisión | 27 abr 2027 (30 días después del último registro) |
 | Horas estimadas | ≈ 20, reutilizando los artículos de Bárbara |
+| Quién la escribe | Sin asignar. Propuesta: primer encargo de la persona de marketing (se decide el 15 ene, entra en febrero) |
+
+**Movida a marzo (Lucia, 11 dic 2026).** El plan solo recogía encender los anuncios el 12 ene: la guía no tiene título,
+portada ni responsable, y enero ya lleva cinco arranques (campaña de enero, portugués, ventana de retargeting, Threads y
+Demand Gen). Fechas nuevas, puestas por Claude: texto, portada y registro en Brevo listos el 19 feb; anuncios (cartel
+con la portada y vídeo corto) entregados el 26 feb; anuncios encendidos el 1 mar; revisión el 27 abr.
 
 Medición: registros en Brevo; pruebas pagadas en Stripe cruzadas por email. Aviso ya conocido: aun cumpliendo, cada familia
 nueva sale a £67–83 (como Meta, £58); el valor añadido es la lista. Con £500 salen ≈ 170 registros y 13–17 pruebas: muestra

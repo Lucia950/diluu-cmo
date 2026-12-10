@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plan 2027 de Diluu</title>
-<meta name="claude:search" content="Seguimiento del plan de marketing de Diluu para 2027, con el objetivo de 8.000 plazas activas el 31 de diciembre y un suelo de 6.000. Enseña cómo vamos frente al objetivo mes a mes, los pendientes con fecha que se marcan como hechos, las líneas de trabajo con su estado y el calendario de campañas, libros y eventos. Panel con cuatro pestañas, un gráfico de líneas, tablas y listas de casillas; hoja de ruta anual, tablero de control.">
+<meta name="claude:search" content="Seguimiento del plan de marketing de Diluu para 2027, con el objetivo de 8.000 plazas activas el 31 de diciembre y un suelo de 6.000. Enseña cómo vamos frente al objetivo mes a mes, los pendientes con fecha, que se marcan como hechos, admiten una nota y llevan una barra de progreso por mes, las líneas de trabajo con su estado y el calendario de campañas, libros y eventos. Panel con cuatro pestañas, un gráfico de líneas, tablas y listas de casillas; hoja de ruta anual, tablero de control.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -54,7 +54,7 @@ header{display:flex;flex-direction:column;gap:10px}
 .tabs button{font:inherit;font-weight:700;color:var(--ink2);background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;border-radius:8px 8px 0 0}
 .tabs button:hover{color:var(--ink);background:var(--prep-bg)}
 .tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
-.tabs button:focus-visible,input:focus-visible,label.sw:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.tabs button:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible,label.sw:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .tabs .n[hidden]{display:none}
 .tabs .n{display:inline-block;min-width:20px;text-align:center;font-size:12px;border-radius:10px;padding:0 6px;margin-left:6px;background:var(--idioma-bg);color:var(--idioma)}
 .view{display:flex;flex-direction:column;gap:24px}
@@ -88,8 +88,24 @@ svg text{font-family:var(--body);fill:var(--ink2);font-size:11px}
 .task input:disabled{cursor:default}
 .task .f{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:1px}
 .task .t{min-width:0}
+.task .t>label{display:block}
 .task .q{display:block;font-size:13px;color:var(--ink2)}
-.task.done .t>span:first-child{text-decoration:line-through;color:var(--ink2)}
+.task.done .t>span:first-child,.task.done .t>label>span:first-child{text-decoration:line-through;color:var(--ink2)}
+/* Nota de cada pendiente: se lee bajo la tarea; «+ Nota» es discreto para no llenar la lista de botones. */
+.lnk{font:inherit;font-size:13px;font-weight:700;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;border-radius:4px;white-space:nowrap}
+.lnk:hover{text-decoration:underline}
+.lnk:disabled{cursor:default;opacity:.5;text-decoration:none}
+.lnk.add{font-weight:500;color:var(--ink2);margin-top:2px}
+.lnk.add:hover{color:var(--accent)}
+.nota{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin-top:5px;padding:5px 9px;border-left:3px solid var(--yellow);border-radius:0 6px 6px 0;background:var(--prep-bg);font-size:13.5px}
+.nota-txt{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.nota-ed{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.nota-ed textarea{width:100%;min-height:58px;font:inherit;font-size:14px;line-height:1.4;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 9px;resize:vertical}
+.nota-acc{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:4px 12px;cursor:pointer}
+.btn:hover{background:var(--prep-bg)}
+.btn.pri{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+.btn.pri:hover{filter:brightness(1.08)}
 .task.late .f{color:var(--idioma);font-weight:700}
 .task.dec{grid-template-columns:22px minmax(0,1fr)}
 .sw{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--ink2);cursor:pointer}
@@ -111,6 +127,32 @@ svg text{font-family:var(--body);fill:var(--ink2);font-size:11px}
 .rows{display:flex;flex-direction:column;gap:7px}
 .row{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;font-size:14px;align-items:start}
 .row .tag{justify-self:start;margin-top:2px}
+/* Progreso de los pendientes: una barra del año y una casilla por mes; se cierra un mes cuando no le queda nada. */
+[hidden]{display:none!important}
+.prog{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:12px;background:var(--accent-soft)}
+.prog-top{display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
+.prog-top b{display:inline-block;font-family:var(--display);font-size:30px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.prog-top b.pop{animation:pop .5s ease-out}
+.prog .chip.c-info{background:var(--surface)}
+.prog-bar{height:12px;border-radius:6px;background:var(--surface);overflow:hidden}
+.prog-bar i{display:block;height:100%;width:0;border-radius:6px;background:var(--accent);transition:width .6s cubic-bezier(.2,.7,.3,1)}
+.prog-bar.ok i{background:var(--libro)}
+.prog-meses{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:6px}
+.pm{font:inherit;display:flex;flex-direction:column;gap:4px;text-align:left;padding:6px 7px;border:1px solid transparent;border-radius:8px;background:var(--surface);color:var(--ink2);cursor:pointer;min-width:0}
+.pm:hover,.pm.now{border-color:var(--accent)}
+.pm-l{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.pm-n{font-size:12px;font-variant-numeric:tabular-nums}
+.pm-b{display:block;height:5px;border-radius:3px;background:var(--prep-bg);overflow:hidden}
+.pm-b i{display:block;height:100%;border-radius:3px;background:var(--accent)}
+.pm.ok{color:var(--libro)} .pm.ok .pm-b i,.pm-b.ok i{background:var(--libro)}
+.pm.late .pm-l{color:var(--idioma)}
+.grp h3 .pm-b{width:72px;flex:none;align-self:center}
+.prog-mini{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--ink2)}
+.prog-mini .prog-bar{height:8px;background:var(--prep-bg)}
+.confeti{position:fixed;left:0;top:0;width:7px;height:7px;border-radius:2px;pointer-events:none;z-index:50;transform:translate(var(--x0),var(--y0));animation:confeti .85s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes confeti{from{transform:translate(var(--x0),var(--y0)) rotate(0);opacity:1}to{transform:translate(calc(var(--x0) + var(--dx)),calc(var(--y0) + var(--dy))) rotate(var(--r));opacity:0}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.prog-bar i{transition:none}.prog-top b.pop{animation:none}}
 .tablewrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px;min-width:680px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -129,7 +171,7 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
 <header>
   <span class="eyebrow">Marketing · plan anual y seguimiento</span>
   <h1>2027: de <span id="h-hoy">3.386</span> a <span class="mark">8.000 plazas</span> activas</h1>
-  <p class="lead">Objetivo de 8.000 plazas activas el 31 de diciembre de 2027 y suelo de 6.000. Portugués en enero, italiano en mayo, un libro al mes y un evento cada mes y medio. <span id="h-act"></span></p>
+  <p class="lead">Objetivo de 8.000 plazas activas el 31 de diciembre de 2027 y suelo de 6.000. Portugués de Brasil en enero, italiano a partir de mayo si en marzo hay candidata y presupuesto, un libro al mes y un evento cada mes y medio. <span id="h-act"></span></p>
 </header>
 
 <nav class="tabs" role="tablist" aria-label="Vistas del plan">
@@ -152,6 +194,7 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
     </div>
     <div class="panel">
       <div class="phead"><h2>Ahora toca</h2><span class="small" id="ahora-sub"></span></div>
+      <div class="prog-mini" id="prog-mes" hidden><span id="prog-mes-txt"></span><div class="prog-bar" role="img"><i></i></div></div>
       <ul class="tasks" id="ahora"></ul>
       <p class="small" id="save-note"></p>
     </div>
@@ -165,7 +208,7 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
         <tbody id="tabla"></tbody>
       </table>
     </div>
-    <p class="small">Plazas activas a fin de mes (base de producción). Ventas = plazas nuevas del mes. Paid = Meta y Google. CAC = paid ÷ suscripciones nuevas de Stripe que siguen vivas; el límite es £65. El mes real lo rellena la revisión del día 1.</p>
+    <p class="small">Plazas activas a fin de mes (base de producción). Ventas = plazas nuevas del mes. Paid = Meta y Google. CAC = paid ÷ suscripciones nuevas de Stripe que siguen vivas; el mínimo es un LTV:CAC de 3:1 (hoy, £73). El mes real lo rellena la revisión del día 1.</p>
   </section>
 
   <section class="panel">
@@ -181,7 +224,13 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
       <h2>Pendientes con fecha</h2>
       <label class="sw"><input type="checkbox" id="ver-hechas"> Ver también lo hecho</label>
     </div>
+    <div class="prog" id="prog" hidden>
+      <div class="prog-top"><b id="prog-pct">0 %</b><span id="prog-txt"></span><span class="chip c-info" id="prog-sig"></span><span class="chip c-bad" id="prog-venc" hidden></span></div>
+      <div class="prog-bar" id="prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Pendientes hechos del plan 2027"><i></i></div>
+      <div class="prog-meses" id="prog-meses" aria-label="Progreso por mes"></div>
+    </div>
     <p class="small" id="pend-sub"></p>
+    <p class="note" id="pend-aviso" role="status" hidden></p>
     <div id="pend" style="display:flex;flex-direction:column;gap:18px"></div>
   </section>
 </div>
@@ -214,7 +263,7 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
       <tbody>
         <tr><td>Enero y portugués</td><td>26 dic 2026</td><td>Decidida</td><td>14 dic</td><td>23 dic</td></tr>
         <tr><td>Verano y retención de fin de curso</td><td>1 abr · 20 may</td><td>15 mar</td><td>26 mar</td><td>30 mar</td></tr>
-        <tr><td>Italiano</td><td>3 may (lista de espera, 1 mar)</td><td>26 feb</td><td>16 abr</td><td>28 abr</td></tr>
+        <tr><td>Italiano</td><td>Mayo, si hay candidata y presupuesto</td><td>31 mar</td><td>Abril, con la candidata</td><td>Por fijar</td></tr>
         <tr><td>Vuelta al cole</td><td>26 jul (EE. UU.) · 23 ago (Europa)</td><td>10 jul</td><td>20 jul</td><td>23 jul</td></tr>
         <tr><td>Black Friday</td><td>22–29 nov</td><td>17 sep</td><td>22 oct</td><td>8 nov</td></tr>
         <tr><td>Navidad y enero de 2028</td><td>19 nov · 26 dic</td><td>30 sep</td><td>30 oct · 14 dic</td><td>12 nov · 21 dic</td></tr>
@@ -229,7 +278,7 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
       <h2>Un libro al mes</h2>
       <p>Los libros sirven para darnos a conocer y para dar a las familias un motivo mensual para hablar de Diluu. Cada lanzamiento se hace primero con nuestra audiencia: 2.016 familias activas, 13.306 contactos de correo y unos 27.000 seguidores en redes.</p>
       <ul class="plain">
-        <li>Cada libro termina con la página «Para familias», con un QR a material gratuito y un código propio.</li>
+        <li>Los lleva Victoria. Cada libro termina con la página «Para familias», con un QR a material gratuito y un código que da la clase de prueba gratis.</li>
         <li>Tiene que estar aprobado en Amazon tres semanas antes de su fecha.</li>
         <li>El evento más cercano es su presentación.</li>
       </ul>
@@ -241,20 +290,21 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
         <li>13 feb Carnaval · 20 mar Francofonía · 24 abr Día del Libro · 5 jun fin de curso e italiano</li>
         <li>17 jul verano · 28 ago puertas abiertas · 16 oct herencia hispana · 4 dic Navidad</li>
       </ul>
-      <p class="note">El de Carnaval es la prueba: con su resultado se fijan formato y precio de los siete siguientes.</p>
+      <p class="note">Los lleva Laura, que deja definido el plan el 10 de enero. Entrada: 5 € con la clase de prueba de regalo; cada familia alumna puede invitar gratis a una familia amiga. El de Carnaval es la prueba y presenta el portugués.</p>
     </div>
   </section>
 </div>
 
 <footer>
-  Fuentes: base de producción de Diluu, Stripe, Brevo y plataformas de anuncios. Suelo de 6.000 y objetivo de 8.000 aprobados el 10 de diciembre de 2026: el gasto en anuncios por encima de £290k solo se libera mientras el coste por familia nueva sea de £65 o menos. Las fechas escolares son aproximadas y la pausa de Navidad de 2027 está por decidir. Lo que se marca como hecho lo ve cualquiera que pueda abrir esta página.
+  Fuentes: base de producción de Diluu, Stripe, Brevo y plataformas de anuncios. Suelo de 6.000 y objetivo de 8.000 aprobados el 10 de diciembre de 2026: el gasto en anuncios no tiene techo fijo mientras el LTV:CAC sea de al menos 3:1 (hoy, hasta £73 de anuncios por familia nueva). Las fechas escolares son aproximadas y la pausa de Navidad de 2027 está por decidir. Lo que se marca como hecho y las notas de los pendientes lo ve cualquiera que pueda abrir esta página.
 </footer>
 </div>
 
 <script src="plan-2027-data.js"></script>
 <script>
-// Los datos viven en plan-2027-data.js (window.PLAN). Lo marcado como hecho se guarda en la base del artefacto,
-// colección «tareas» (un documento por id: {hecho, cuando}); sin base, en este navegador.
+// Los datos viven en plan-2027-data.js (window.PLAN). Lo marcado como hecho y la nota de cada pendiente se guardan en la
+// base del artefacto, colección «tareas» (un documento por id: {hecho, cuando, nota, notaCuando}); sin base, en este
+// navegador. set() sustituye el documento entero: cada escritura parte de lo que ya había para no pisar el otro dato.
 const P = window.PLAN || { meses: [], lineas: [], tareas: [], decisiones: [], hoy: {}, limites: {} };
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -272,7 +322,9 @@ const NAME = { camp: 'Campaña', idioma: 'Idioma', libro: 'Libro', evento: 'Even
 const EST = { marcha: ['En marcha', 'c-ok'], aprobado: ['Aprobado', 'c-info'], pendiente: ['Pendiente de OK', 'c-warn'], condicionado: ['Con puerta', 'c-warn'], no: ['Descartado', 'c-off'] };
 
 let db = null, modo = 'cargando';   // cargando | db | local
-const hechas = {};                   // id → {hecho, cuando}
+const hechas = {};                   // id → {hecho, cuando, nota, notaCuando}
+let editando = null;                 // nota abierta: {id, texto}; sobrevive a los repintados
+const notaDe = id => (hechas[id] && hechas[id].nota) || '';
 const hecha = id => !!(hechas[id] && hechas[id].hecho);
 const cerrados = P.meses.filter(m => m.real && m.real.plazas != null);
 const ultimo = cerrados[cerrados.length - 1] || null;
@@ -301,10 +353,11 @@ function renderTiles() {
   // 3. Pérdida
   out.push(tile('Pérdida mensual de plazas', coma(h.perdida, 1) + ' %', h.perdida <= L.perdida ? 'Dentro del límite' : 'Por encima del ' + coma(L.perdida, 1) + ' %', h.perdida <= L.perdida ? 'c-ok' : h.perdida <= L.perdida + 1 ? 'c-warn' : 'c-bad', 'Cada punto son ≈ 870 plazas más que vender en el año'));
   // 4. CAC
-  out.push(tile('Coste por familia nueva', '£' + h.cac, h.cac <= L.cac ? 'Dentro de la regla' : 'Por encima de £' + L.cac, h.cac <= L.cac ? 'c-ok' : 'c-bad', `${may(h.cacNombre)}. Por encima de £${L.cac}, Meta baja un 15 % y no se libera gasto extra`));
+  const tope = L.cacTope || L.cac, rt = h.ltvcac ? 'LTV:CAC ' + coma(h.ltvcac, 1) + ':1' : '';
+  out.push(tile('Coste por familia nueva', '£' + h.cac, h.cac <= L.cac ? (rt || 'Dentro de la regla') : h.cac <= tope ? (rt ? rt + ', justo sobre 3:1' : 'Cerca del límite') : (rt ? rt + ', por debajo de 3:1' : 'Por encima del límite'), h.cac <= L.cac ? 'c-ok' : h.cac <= tope ? 'c-warn' : 'c-bad', `${may(h.cacNombre)}. Hasta £${L.cac} se sube, hasta £${tope} se mantiene y por encima se baja un 15 %`));
   // 5. Paid
   const pct = Math.min(100, 100 * h.paidAnio / L.paidTecho), marca = 100 * L.paidSuelo / L.paidTecho;
-  out.push(tile('Anuncios en 2027', libras(h.paidAnio), 'de ' + libras(L.paidSuelo) + ' aprobados', 'c-info', `Techo de ${libras(L.paidTecho)} si el coste aguanta`, `<div class="bar" role="img" aria-label="Gasto del año frente al aprobado y al techo"><i style="width:${pct.toFixed(1)}%"></i><u style="left:${marca.toFixed(1)}%"></u></div>`));
+  out.push(tile('Anuncios en 2027', libras(h.paidAnio), 'de ' + libras(L.paidSuelo) + ' del suelo', 'c-info', `La senda de 8.000 pide ≈ ${libras(L.paidTecho)}. Sin techo fijo mientras el LTV:CAC sea ≥ 3:1`, `<div class="bar" role="img" aria-label="Gasto del año frente al del suelo y al de la senda de 8.000"><i style="width:${pct.toFixed(1)}%"></i><u style="left:${marca.toFixed(1)}%"></u></div>`));
   $('#tiles').innerHTML = out.join('');
 }
 
@@ -364,7 +417,16 @@ function renderTabla() {
 function filaTarea(t) {
   const h = hecha(t.id), tarde = !h && t.f < HOY;
   return `<li class="task${h ? ' done' : ''}${tarde ? ' late' : ''}"><input type="checkbox" id="c-${esc(t.id)}" data-id="${esc(t.id)}" ${h ? 'checked' : ''} ${modo === 'cargando' ? 'disabled' : ''}>`
-    + `<span class="f">${corta(t.f)}</span><label class="t" for="c-${esc(t.id)}"><span>${esc(t.t)}</span><span class="q">${esc(t.q)}${tarde ? ' · vencida' : ''}</span></label></li>`;
+    + `<span class="f">${corta(t.f)}</span><div class="t"><label for="c-${esc(t.id)}"><span>${esc(t.t)}</span><span class="q">${esc(t.q)}${tarde ? ' · vencida' : ''}</span></label>${notaHtml(t)}</div></li>`;
+}
+function notaHtml(t) {
+  const id = esc(t.id), n = notaDe(t.id), bloq = modo === 'cargando' ? 'disabled' : '';
+  if (editando && editando.id === t.id) {
+    return `<div class="nota-ed"><textarea data-nota="${id}" rows="2" maxlength="600" aria-label="Nota de: ${esc(t.t)}" placeholder="Qué falta, a quién se lo has pedido, qué esperas…">${esc(editando.texto)}</textarea>`
+      + `<div class="nota-acc"><button type="button" class="btn pri" data-nota-ok="${id}">Guardar</button><button type="button" class="btn" data-nota-no>Cancelar</button><span class="small">Ctrl o ⌘ + Intro guarda · Esc cancela</span></div></div>`;
+  }
+  if (n) return `<div class="nota"><span class="nota-txt">${esc(n)}</span><button type="button" class="lnk" data-nota-ed="${id}" aria-label="Editar la nota de: ${esc(t.t)}" ${bloq}>Editar</button></div>`;
+  return `<button type="button" class="lnk add" data-nota-ed="${id}" aria-label="Añadir una nota a: ${esc(t.t)}" ${bloq}>+ Nota</button>`;
 }
 function filaDecision(d, pref) {
   const h = hecha(d.id), idc = pref + '-' + d.id;
@@ -385,16 +447,81 @@ function renderAhora() {
 function renderPend() {
   const ver = $('#ver-hechas').checked, grupos = {};
   P.tareas.slice().sort((a, b) => a.f < b.f ? -1 : 1).forEach(t => { (grupos[t.f.slice(0, 7)] = grupos[t.f.slice(0, 7)] || []).push(t); });
-  const hechasN = P.tareas.filter(t => hecha(t.id)).length, venc = P.tareas.filter(t => !hecha(t.id) && t.f < HOY).length;
-  $('#pend-sub').textContent = `${hechasN} de ${P.tareas.length} hechas` + (venc ? ` · ${venc} ${venc === 1 ? 'vencida' : 'vencidas'}` : '') + '. Las fechas son la última en que tiene que estar hecho.';
+  $('#pend-sub').textContent = 'Las fechas son la última en que tiene que estar hecho. Toca un mes de arriba para ir a él.';
   $('#pend').innerHTML = Object.keys(grupos).sort().map(k => {
     const todas = grupos[k], l = ver ? todas : todas.filter(t => !hecha(t.id));
     if (!l.length) return '';
     const hn = todas.filter(t => hecha(t.id)).length;
-    return `<div class="grp"><h3>${MESL[Number(k.slice(5)) - 1]} ${k.slice(0, 4)} <small>${hn} de ${todas.length} hechas</small></h3><ul class="tasks">${l.map(filaTarea).join('')}</ul></div>`;
+    return `<div class="grp" id="g-${k}"><h3>${MESL[Number(k.slice(5)) - 1]} ${k.slice(0, 4)} <small>${hn === todas.length ? 'cerrado ✓' : hn + ' de ' + todas.length + ' hechas'}</small><span class="pm-b${hn === todas.length ? ' ok' : ''}" aria-hidden="true"><i style="width:${(100 * hn / todas.length).toFixed(1)}%"></i></span></h3><ul class="tasks">${l.map(filaTarea).join('')}</ul></div>`;
   }).join('') || '<p class="small">Todo hecho.</p>';
 }
-function pintarEstado() { renderAhora(); renderPend(); }
+/* ---------- Progreso de los pendientes ---------- */
+const porMes = () => { const g = {}; P.tareas.forEach(t => { const k = t.f.slice(0, 7); (g[k] = g[k] || []).push(t); }); return g; };
+const calma = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+let pctAntes = null;
+function renderProgreso() {
+  const T = P.tareas, n = T.length;
+  $('#prog').hidden = !n; if (!n) { $('#prog-mes').hidden = true; return; }
+  const h = T.filter(t => hecha(t.id)).length, pct = Math.round(100 * h / n), venc = T.filter(t => !hecha(t.id) && t.f < HOY).length;
+  const lun = new Date(); lun.setHours(0, 0, 0, 0); lun.setDate(lun.getDate() - ((lun.getDay() + 6) % 7));
+  const sem = T.filter(t => hecha(t.id) && hechas[t.id].cuando && new Date(hechas[t.id].cuando) >= lun).length;
+  const g = porMes(), claves = Object.keys(g).sort(), variosAnios = new Set(claves.map(k => k.slice(0, 4))).size > 1;
+  const nombre = k => MESL[Number(k.slice(5)) - 1].toLowerCase();
+  const b = $('#prog-pct'); b.textContent = pct + ' %';
+  if (pctAntes != null && pct > pctAntes && !calma) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+  pctAntes = pct;
+  $('#prog-txt').textContent = `${h} de ${n} pendientes hechos` + (sem ? ` · ${sem} esta semana` : '');
+  const abierto = claves.find(k => g[k].some(t => !hecha(t.id))), sig = $('#prog-sig');
+  if (abierto) { const q = g[abierto].filter(t => !hecha(t.id)).length; sig.textContent = (q === 1 ? 'Falta 1' : 'Faltan ' + q) + ' para cerrar ' + nombre(abierto); sig.className = 'chip c-info'; }
+  else { sig.textContent = 'Todo hecho'; sig.className = 'chip c-ok'; }
+  const v = $('#prog-venc'); v.hidden = !venc; v.textContent = venc + (venc === 1 ? ' vencida' : ' vencidas');
+  const bar = $('#prog-bar'); bar.classList.toggle('ok', h === n); bar.firstElementChild.style.width = (100 * h / n).toFixed(1) + '%';
+  bar.setAttribute('aria-valuenow', pct); bar.setAttribute('aria-valuetext', `${h} de ${n} hechos`);
+  const mesHoy = HOY.slice(0, 7);
+  $('#prog-meses').innerHTML = claves.map(k => {
+    const t = g[k], hn = t.filter(x => hecha(x.id)).length, ok = hn === t.length, tarde = t.some(x => !hecha(x.id) && x.f < HOY);
+    const corto = MES[Number(k.slice(5)) - 1] + (variosAnios && k.slice(0, 4) !== '2027' ? ' ' + k.slice(2, 4) : '');
+    return `<button type="button" class="pm${ok ? ' ok' : ''}${k === mesHoy ? ' now' : ''}${tarde ? ' late' : ''}" data-mes="${k}" aria-label="${MESL[Number(k.slice(5)) - 1]} de ${k.slice(0, 4)}: ${hn} de ${t.length} hechos${tarde ? ', con vencidos' : ''}">`
+      + `<span class="pm-l">${corto}</span><span class="pm-b"><i style="width:${(100 * hn / t.length).toFixed(1)}%"></i></span><span class="pm-n">${ok ? '✓ cerrado' : hn + ' / ' + t.length}</span></button>`;
+  }).join('');
+  // En «Cómo vamos»: solo el mes en curso.
+  const tm = g[mesHoy], mini = $('#prog-mes'); mini.hidden = !tm;
+  if (tm) {
+    const hn = tm.filter(x => hecha(x.id)).length, mb = mini.querySelector('.prog-bar');
+    $('#prog-mes-txt').textContent = `${may(nombre(mesHoy))}: ${hn} de ${tm.length} pendientes hechos` + (hn === tm.length ? ' · mes cerrado ✓' : '');
+    mb.classList.toggle('ok', hn === tm.length); mb.firstElementChild.style.width = (100 * hn / tm.length).toFixed(1) + '%';
+    mb.setAttribute('aria-label', `${hn} de ${tm.length} pendientes del mes hechos`);
+  }
+}
+function irMes(k) {
+  let el = document.getElementById('g-' + k);
+  if (!el) { $('#ver-hechas').checked = true; renderPend(); el = document.getElementById('g-' + k); }   // mes ya cerrado: se enseña lo hecho
+  if (el) el.scrollIntoView({ behavior: calma ? 'auto' : 'smooth', block: 'start' });
+}
+function celebrar(r, cuantos) {
+  if (calma || !r) return;
+  const col = ['var(--accent)', 'var(--yellow)', 'var(--libro)', 'var(--idioma)'];
+  for (let i = 0; i < cuantos; i++) {
+    const s = document.createElement('span'), a = Math.random() * Math.PI * 2, d = 36 + Math.random() * (cuantos > 20 ? 120 : 70);
+    s.className = 'confeti'; s.style.background = col[i % col.length];
+    s.style.setProperty('--x0', (r.left + r.width / 2) + 'px'); s.style.setProperty('--y0', (r.top + r.height / 2) + 'px');
+    s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(0) + 'px'); s.style.setProperty('--dy', (Math.sin(a) * d - 24).toFixed(0) + 'px');
+    s.style.setProperty('--r', (Math.random() * 540 - 270).toFixed(0) + 'deg');
+    s.addEventListener('animationend', () => s.remove()); setTimeout(() => s.remove(), 1500);   // por si la pestaña está en segundo plano y la animación no corre
+    document.body.appendChild(s);
+  }
+}
+const cajaNota = (donde, id) => document.querySelector(donde + ' textarea[data-nota="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+function pintarEstado() {
+  // Si se está escribiendo una nota, repintar no debe quitar el cursor de su sitio.
+  const a = document.activeElement, foco = a && a.matches && a.matches('textarea[data-nota]') ? { donde: a.closest('#ahora') ? '#ahora' : '#pend', ini: a.selectionStart, fin: a.selectionEnd } : null;
+  renderAhora(); renderPend(); renderProgreso();
+  if (foco && editando) { const ta = cajaNota(foco.donde, editando.id); if (ta) { ta.focus(); try { ta.setSelectionRange(foco.ini, foco.fin); } catch {} } }
+}
+function aviso(msg) {
+  const p = $('#pend-aviso'); p.hidden = !msg; p.textContent = msg || '';
+  if (msg) $('#save-note').textContent = msg;
+}
 
 /* ---------- Líneas ---------- */
 function renderLineas() {
@@ -434,12 +561,49 @@ const CLAVE = 'plan2027:hechas';
 function guardarLocal() { try { localStorage.setItem(CLAVE, JSON.stringify(hechas)); } catch {} }
 document.addEventListener('change', async e => {
   const c = e.target.closest('input[data-id]'); if (!c) { if (e.target.id === 'ver-hechas') renderPend(); return; }
-  const id = c.dataset.id, antes = hechas[id], doc = { hecho: c.checked, cuando: new Date().toISOString() };
-  hechas[id] = doc; pintarEstado();
+  const id = c.dataset.id, antes = hechas[id], doc = Object.assign({}, antes, { hecho: c.checked, cuando: new Date().toISOString() });
+  const r = c.checked ? c.getBoundingClientRect() : null, tarea = P.tareas.find(t => t.id === id);
+  hechas[id] = doc; aviso(''); pintarEstado();
+  if (r) celebrar(r, tarea && P.tareas.every(t => t.f.slice(0, 7) !== tarea.f.slice(0, 7) || hecha(t.id)) ? 34 : 12);   // más si cierra el mes
   if (modo === 'db') {
     try { await db.doc('tareas/' + id).set(doc); }
-    catch { if (antes) hechas[id] = antes; else delete hechas[id]; pintarEstado(); $('#save-note').textContent = 'No se ha podido guardar. Solo pueden marcar quienes tienen permiso para editar esta página.'; }
+    catch { if (antes) hechas[id] = antes; else delete hechas[id]; pintarEstado(); aviso('No se ha podido guardar. Solo pueden marcar quienes tienen permiso para editar esta página.'); }
   } else guardarLocal();
+});
+
+/* ---------- Nota de cada pendiente ---------- */
+function abrirNota(id, donde) {
+  editando = { id, texto: notaDe(id) }; aviso(''); pintarEstado();
+  const ta = cajaNota(donde, id); if (ta) { ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch {} }
+}
+async function guardarNota(id) {
+  if (!editando || editando.id !== id) return;
+  const texto = editando.texto.trim(), antes = hechas[id];
+  editando = null;
+  if (texto === notaDe(id)) { pintarEstado(); return; }          // sin cambios: no se escribe
+  const doc = Object.assign({ hecho: false }, antes, { nota: texto, notaCuando: new Date().toISOString() });
+  hechas[id] = doc; aviso(''); pintarEstado();
+  if (modo === 'db') {
+    try { await db.doc('tareas/' + id).set(doc); }
+    catch { if (antes) hechas[id] = antes; else delete hechas[id]; editando = { id, texto }; pintarEstado(); aviso('No se ha podido guardar la nota. Solo pueden escribir quienes tienen permiso para editar esta página.'); }
+  } else guardarLocal();
+}
+document.addEventListener('click', e => {
+  const pm = e.target.closest('[data-mes]');
+  if (pm) { irMes(pm.dataset.mes); return; }
+  const ed = e.target.closest('[data-nota-ed]');
+  if (ed) { abrirNota(ed.dataset.notaEd, ed.closest('#ahora') ? '#ahora' : '#pend'); return; }
+  const ok = e.target.closest('[data-nota-ok]');
+  if (ok) { guardarNota(ok.dataset.notaOk); return; }
+  if (e.target.closest('[data-nota-no]')) { editando = null; pintarEstado(); }
+});
+document.addEventListener('input', e => {
+  if (editando && e.target.matches && e.target.matches('textarea[data-nota]')) editando.texto = e.target.value;
+});
+document.addEventListener('keydown', e => {
+  if (!editando || !e.target.matches || !e.target.matches('textarea[data-nota]')) return;
+  if (e.key === 'Escape') { editando = null; pintarEstado(); }
+  else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); guardarNota(editando.id); }
 });
 
 renderCabecera(); renderTiles(); renderChart(); renderTabla(); renderLineas(); renderCal(); pintarEstado(); ver(location.hash.slice(1));

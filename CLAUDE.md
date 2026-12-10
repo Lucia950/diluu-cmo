@@ -24,17 +24,19 @@ horas en hora de Bali e indica la zona.
   cualquier fecha de inicio, incluidas las pausadas (decidido el 8 oct; es la definición que más se
   parece al panel). Base de producción, 8 oct: 2.907 (2.882 el 2 oct frente a 2.829 del panel).
   Objetivo 2027: 8.000 plazas activas el 31 dic 2027 y suelo de 6.000 (Lucia, 10 dic). Los ≈ £290k de paid aprobados el
-  24 nov pagan el suelo; por encima solo se gasta mientras el CAC de medios de Stripe sea ≤ £65, con techo trimestral de
-  £95k / £90k / £122k / £97k. Exige ≈ 11.300 plazas vendidas con pérdida mensual del 8,5 % (≈ 940 al mes) y
+  24 nov pagan el suelo; por encima no hay techo fijo mientras el LTV:CAC sea ≥ 3:1 (Lucia, 10 dic noche; hoy equivale a
+  CAC de medios de Stripe ≤ £73; se aplica con la regla de tres tramos de Guardrails). Exige ≈ 11.300 plazas vendidas con pérdida mensual del 8,5 % (≈ 940 al mes) y
   ≈ £404k de paid a CAC £65; hitos 4.950 (31 mar), 5.950 (30 jun), 7.550 (30 sep), 8.200 (30 nov); hitos del suelo 4.300 / 4.900 / 5.900 / 6.300
-  (scripts/modelo-plazas-2027.cjs). Primera revisión del objetivo: 6 abr 2027. Portugués se lanza en enero e italiano en mayo de 2027;
+  (scripts/modelo-plazas-2027.cjs). Primera revisión del objetivo: 6 abr 2027. Portugués de Brasil se lanza en enero (EE. UU. y Europa); italiano, campañas en mayo si a finales de marzo hay
+  presupuesto y candidata;
   un libro al mes y un evento cada mes y medio (gratis para alumnos). Plan y calendario mes a mes en
   docs/planes/plan-2027-objetivo-8000.md.
 - Equipo de marketing: Lucia lleva Meta Ads y Google Ads con Claude. Daniela (contenido ES) y
   Morgane (contenido FR). Marta (prácticas, 20 h/semana, desde octubre 2026: creatividades,
   Black Friday, email marketing y campañas; no hace informes de anuncios ni SEO). Bárbara (ventas y SEO a fondo con Claude; no toca
   Brevo). Lucía F. y Virginia (ventas; las reseñas de Google las pide todo el equipo de ops).
-  Genesis (operaciones).
+  Genesis (operaciones). En 2027: Daniela lleva el orgánico de español y Evelyn el de portugués; Victoria, los libros;
+  Laura, los eventos (plan definido el 10 ene 2027).
 
 ## Dónde está cada cosa
 - docs/contexto/: negocio, decisiones (se carga siempre), enlaces y mapa de proyectos.
@@ -101,8 +103,9 @@ semana, y desde agosto cuenta matrículas como compras.
 
 ## Guardrails
 - No escalar un canal si empeora el CAC blended o el LTV:CAC baja de 3:1.
-- Meta: CAC de medios por familia nueva (base Stripe) > £65 → bajar un 15 %; < £50 → subir un 15 % (a mitad
-  de mes). CTR < 1,1 % → rotar creativos, medido solo sobre las campañas optimizadas a compra (el CTR de cuenta
+- Meta, regla de gasto en tres tramos (Lucia, 10 dic 2026; sin techo fijo, mínimo LTV:CAC 3:1): CAC de medios por
+  familia nueva (base Stripe) ≤ £65 → se puede subir, como mucho un 20 % por semana; entre £65 y £73 → mantener;
+  > £73 → bajar un 15 %. £73 es el 3:1 con LTV12 £248 y £10 de ventas: se recalcula cuando cambie el LTV. CTR < 1,1 % → rotar creativos, medido solo sobre las campañas optimizadas a compra (el CTR de cuenta
   baja cada vez que corre un cribado por reproducciones). Frecuencia 7 d > 3,5 → avisar.
 - Google: la genérica no sube mientras su CPA > £90; el francés puede subir a £20/día.
 - Nunca decidir sobre anuncios con menos de 14 días de datos.

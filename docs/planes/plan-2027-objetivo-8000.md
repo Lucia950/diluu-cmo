@@ -80,15 +80,23 @@ mes donde más sentido tiene pedir más.
 ## 3. Idiomas: portugués en enero e italiano en mayo
 
 **Portugués (enero).** Ficha aprobada el 24 nov: £3.000 de medios hasta el 31 mar, éxito = prueba pagada ≤ £45 y ≥ 25
-familias nuevas, revisión el 6 abr. Siguen pendientes antes del primer anuncio: variante (Portugal o Brasil) y mercados,
-página y landing `/trial-pt/`, utm y repaso de competidores. Quedan tres semanas, con la pausa de Navidad en medio.
+familias nuevas, revisión el 6 abr. **Variante y mercados decididos (Lucia, 10 dic): portugués de Brasil, con EE. UU. y Europa como mercados
+principales.** Siguen pendientes antes del primer anuncio: qué países de Europa (el estudio del 25 nov solo da España, 180 mil
+brasileños; falta el reparto por país), página y landing `/trial-pt/`, utm y repaso de competidores. Quedan tres semanas, con la pausa de Navidad en medio.
 
 **Italiano (mayo; decide Lucia el 10 dic).** Cambia la propuesta del 25 nov (primeros grupos en junio, campaña en
 septiembre, solo si portugués cumplía el 6 abr). Con mayo, el italiano se prepara antes de conocer el resultado de
 portugués. Dos avisos con datos: mayo y junio fueron los meses más flojos de 2026 (471 y 427 plazas nuevas) y junio es el
 de más bajas; la primera cohorte entra justo antes del verano.
 
-Ficha propuesta (pendiente de OK; solo la fecha está decidida):
+**Ficha no aprobada (Lucia, 10 dic, noche).** No hay lista de espera en marzo. A finales de marzo se revisa el presupuesto
+y se busca una candidata que adapte el contenido de las clases y cree contenido para anuncios; con eso, las campañas
+empiezan en mayo. Aviso de Claude: sin lista de espera no habrá ninguna señal de demanda antes de gastar, y entre
+encontrar a la candidata (31 mar) y tener página, temario y creatividades quedan cinco semanas hasta el 3 may; lo
+realista es que las primeras campañas salgan en la segunda mitad de mayo. La ficha de abajo queda como referencia para
+la revisión de marzo.
+
+Ficha propuesta el 10 dic (no aprobada):
 
 | Campo | Valor |
 | --- | --- |
@@ -103,6 +111,9 @@ espera abierta, 1 mar; creatividades, 16 abr; primeros grupos, lunes 3 may. Si l
 igual con menos grupos y sin los £3.000 hasta septiembre.
 
 ## 4. Un libro al mes: la estrategia que hay que hacer
+
+**Decidido por Lucia (10 dic, noche): los libros los lleva Victoria** (horas sin definir). **El código de la página «Para
+familias» da la clase de prueba gratis, con un código por título** (se cuenta en Stripe; coste, 3 € por familia).
 
 **Punto de partida (datos):** los cuatro libros actuales vendieron ≈ 45 copias en 12 meses (KDP). Doce títulos a ≈ 1 copia
 al día serían ≈ 4.400 copias, ≈ £11k de regalías y, con los supuestos del 24 nov, ≈ 40 familias nuevas al año: el 0,6 % de
@@ -132,8 +143,8 @@ lo que pide el objetivo. Cada cuaderno son ≈ 60 horas de una profe más la maq
 
 | Mes | Libro | Fecha que lo ancla | Estado |
 | --- | --- | --- | --- |
-| Ene | *Learn Spanish with Pepe*, interior nuevo con la página «Para familias» (misma ficha, 19 valoraciones) | Vuelta de Navidad | Aprobado; solo subir el PDF |
-| Feb | E1 · Aprendo a leer en español (4–6 años) | Día de la Lengua Materna, 21 feb | Aprobado (prueba de cuadernos) |
+| Ene | E1 · Aprendo a leer en español (4–6 años) **y** Aprendo a leer en francés (4–6 años) | Vuelta de Navidad | Decidido por Lucia el 11 dic (antes, E1 en febrero). El de francés es un título nuevo, fuera de la prueba de cuadernos. Los dos están escritos (Lucia, 11 dic): falta publicarlos en KDP |
+| Feb | *Learn Spanish with Pepe*, interior nuevo con la página «Para familias» (misma ficha, 19 valoraciones) | Día de la Lengua Materna, 21 feb | Aprobado; solo subir el PDF (antes, en enero) |
 | Mar | E2 · Escribo en español (5–7 años) | World Book Day, 4 mar (R. Unido e Irlanda) | Aprobado |
 | Abr | E5 · Cuentos bilingües, 2.ª edición de *El Mundo Mágico* | Día del Libro y del Idioma Español, 23 abr | Aprobado |
 | May | P1 o P2 · Cuaderno de portugués | Día de la Lengua Portuguesa, 5 may | Depende de la variante |
@@ -149,6 +160,29 @@ Regla práctica: cada libro tiene que estar aprobado por KDP **tres semanas ante
 72 h y hay que pedir la copia de prueba). Publicar o cambiar algo en KDP, solo con el OK de Lucia a cada acción.
 
 ## 5. Un evento cada mes y medio: la estrategia que hay que hacer
+
+**Decidido por Lucia (10 dic, noche):** los eventos los lleva **Laura**, que deja **definido el plan de eventos el 10 de
+enero de 2027**. **Entrada: 5 € por evento para quien no es alumno, con la clase de prueba de regalo.** Cada familia alumna
+puede **invitar gratis a una familia amiga** a cada evento, con su código de referidos.
+
+**Eventos que hay que sugerirle a Laura por temática** (cada uno empuja un idioma, un libro o una campaña que ya está en
+el calendario; las fechas son las de la tabla de abajo y las puede mover):
+
+- **Carnaval (13 feb): es el evento de presentación del portugués de Brasil.** Carnaval do Brasil como hilo, con Mardi
+  gras para francés y carnaval hispano. Es además el experimento que fija formato y precio del resto.
+- **Francofonía (20 mar):** coincide con el arranque del orgánico de francés (1 mar) y la semana de empuje de francés.
+- **Día del Libro (24 abr):** feria de los libros de Diluu con Victoria; presenta los cuatro títulos publicados hasta abril.
+- **Fin de curso (5 jun):** retención antes del verano (junio fue el mes de más bajas en 2026). La presentación de
+  italiano solo entra si en marzo hay candidata y presupuesto; alternativa de temática: Festa Junina, para portugués.
+- **Puertas abiertas de vuelta al cole (28 ago):** el evento de captación del año; cae dentro de la ventana de
+  retargeting (23 ago–12 sep) y es donde más sentido tiene la familia amiga invitada.
+- **Herencia hispana y Día de Muertos (16 oct):** presenta *Pepe celebra el Día de Muertos* (libro de agosto).
+- **Navidad (4 dic):** tarjeta regalo y «reserva tu plaza de enero», antes de la pausa.
+- Sin fecha en la tabla, por si Laura quiere cambiar alguno: Día de la Lengua Portuguesa (5 may), Día del Niño en México
+  (30 abr), Día Europeo de las Lenguas (26 sep) y la Chandeleur (2 feb, francés).
+
+Lo que tiene que traer el plan de Laura el 10 ene: formato y duración, quién conduce cada uno, dos pases por huso horario,
+cómo se cobra la entrada en la web (encargo al developer), cómo se invita a la base y qué se graba para redes.
 
 **Punto de partida:** no hay ningún dato de demanda de eventos en Diluu (ni asistencia ni disposición a pagar). El único
 antecedente es la idea del cuentacuentos con Pepe del plan de ofertas de octubre, que no se lanzó. Por eso el primero es un
@@ -181,9 +215,9 @@ Ficha del primer evento (propuesta, umbrales sin dato que los respalde):
 
 | N.º | Fecha | Tema | Libro o línea que empuja |
 | --- | --- | --- | --- |
-| 1 | 13 feb | Carnaval (Carnaval, Carnaval do Brasil, Mardi gras, Carnevale) | Portugués; E1 |
+| 1 | 13 feb | Carnaval (Carnaval, Carnaval do Brasil, Mardi gras, Carnevale) | Portugués; los dos libros de enero y *Pepe* |
 | 2 | 20 mar | Fiesta de la Francofonía (20 mar) | Francés; E2 |
-| 3 | 24 abr | Día del Libro: feria de libros de Diluu | E5 y los tres anteriores |
+| 3 | 24 abr | Día del Libro: feria de libros de Diluu | E5 y los anteriores |
 | 4 | 5 jun | Fiesta de fin de curso y presentación de italiano | Italiano; plan de verano |
 | 5 | 17 jul | Cuentacuentos de verano | Cuaderno de francés; vuelta al cole |
 | 6 | 28 ago | Puertas abiertas de vuelta al cole | El evento de captación del año |
@@ -199,11 +233,11 @@ aprobado. Las fechas escolares son aproximadas (cambian por estado, país y dist
 
 | Mes | Fechas clave | Campañas, libro y evento | Preparar este mes | Plazas a vender · cierre · paid (senda 8.000) |
 | --- | --- | --- | --- | --- |
-| **Enero** | Vuelta de la pausa (5 ene) · Reyes (6 ene) · vuelta al cole en Australia (fin de mes) | Campaña de enero (encendida desde el 26 dic) · **lanzamiento de portugués** · guía para padres en PDF (12 ene–8 feb) · test de Threads (11–24 ene) · arranque de redes (5 ene) · libro: *Pepe* relanzado · ventana de retargeting (5–17 ene) · Demand Gen (desde el 11) · YouTube renombrado (15 y 31 ene) | Carnaval (evento 1): formato, checkout y creatividades antes del 22 ene · E1 en KDP antes del 31 ene · modelo rehecho con la apertura real (5 ene) | 900 · 3.900 · £32k |
-| **Febrero** | Carnaval (9 feb) · San Valentín (14) · vacaciones de mitad de trimestre en R. Unido (15–19) · Día de la Lengua Materna (21) | **Evento 1: Carnaval (13 feb)** · campaña de contenidos por el Día de la Lengua Materna · libro: E1 · test de anuncios en ChatGPT (15 feb–14 mar) · recordatorios de la prueba por SMS en EE. UU. | Página y `/trial-it/` (26 feb) · E2 en KDP antes del 12 feb · evento 2 · lectura de la guía en PDF | 900 · 4.450 · £32k |
-| **Marzo** | World Book Day (4 mar) · Día de la Madre en R. Unido (7) · Francofonía (20) · Semana Santa (28 mar; vacaciones escolares alrededor) | **Lista de espera de italiano (desde el 1 mar)** · empuje de francés (semana del 20) · **evento 2 (20 mar)** · libro: E2 | Producto y oferta de verano decididos (15 mar) · E5 en KDP antes del 2 abr · profes y temario de italiano (2 abr) · cierre del trimestre: **hito 4.950** | 860 · 4.950 · £31k |
-| **Abril** | Día del Libro y del Idioma Español (23) · Día del Niño en México (30) · en EE. UU. se reservan los campamentos de verano | **Revisión de portugués y del objetivo (6 abr)** · puertas de redes y TikTok (14 abr) · venta del plan de verano · **evento 3: feria del libro (24 abr)** · libro: E5 · test de Microsoft Ads · puerta de referidos (14 abr) | Puerta de italiano (15 abr) y creatividades (16 abr) · libro de portugués en KDP antes del 14 abr · tarjeta regalo del Día de la Madre | 910 · 5.450 · £33k |
-| **Mayo** | Día de la Lengua Portuguesa (5) · Día de la Madre: España (2), EE. UU., Brasil e Italia (9), México (10), Francia (30) · fin de curso en EE. UU. desde el 21 | **Lanzamiento de italiano (3 may)** · campaña de portugués por su día · tarjeta regalo del Día de la Madre · libro: portugués | Campaña de retención de junio (pausa de verano con plaza reservada) lista el 20 may · primer libro de italiano en KDP antes del 12 may · evento 4 | 900 · 5.900 · £32k |
+| **Enero** | Vuelta de la pausa (5 ene) · Reyes (6 ene) · vuelta al cole en Australia (fin de mes) | Campaña de enero (encendida desde el 26 dic) · **lanzamiento de portugués de Brasil (EE. UU. y Europa)** · test de Threads (11–24 ene) · orgánico de español y de portugués (5 ene) · libros: *Aprendo a leer en español* y *Aprendo a leer en francés* (4–6 años) · ventana de retargeting (5–17 ene) · Demand Gen (desde el 11) · YouTube renombrado (15 y 31 ene) | Carnaval (evento 1): formato, checkout y creatividades antes del 22 ene · libros de enero en KDP antes del 8 ene · *Pepe* (interior nuevo) en KDP antes del 31 ene · modelo rehecho con la apertura real (5 ene) | 900 · 3.900 · £32k |
+| **Febrero** | Carnaval (9 feb) · San Valentín (14) · vacaciones de mitad de trimestre en R. Unido (15–19) · Día de la Lengua Materna (21) | **Evento 1: Carnaval (13 feb)** · campaña de contenidos por el Día de la Lengua Materna · libro: *Pepe* relanzado · test de anuncios en ChatGPT (15 feb–14 mar) · recordatorios de la prueba por SMS en EE. UU. | plan de orgánico de francés (15 feb) · E2 en KDP antes del 12 feb · evento 2 · guía para padres en PDF: texto, portada y registro (19 feb) y anuncios entregados (26 feb) | 900 · 4.450 · £32k |
+| **Marzo** | World Book Day (4 mar) · Día de la Madre en R. Unido (7) · Francofonía (20) · Semana Santa (28 mar; vacaciones escolares alrededor) | orgánico de francés (desde el 1 mar) · guía para padres en PDF (anuncios del 1 al 28 mar) · **italiano: presupuesto y candidata (finales de marzo)** · empuje de francés (semana del 20) · **evento 2 (20 mar)** · libro: E2 | Producto y oferta de verano decididos (15 mar) · E5 en KDP antes del 2 abr · cierre del trimestre: **hito 4.950** | 860 · 4.950 · £31k |
+| **Abril** | Día del Libro y del Idioma Español (23) · Día del Niño en México (30) · en EE. UU. se reservan los campamentos de verano | **Revisión de portugués y del objetivo (6 abr)** · puertas de redes y TikTok (14 abr) · venta del plan de verano · **evento 3: feria del libro (24 abr)** · libro: E5 · test de Microsoft Ads · puerta de referidos (14 abr) · lectura de la guía en PDF (27 abr) | Creatividades de italiano con la candidata (abril) · libro de portugués en KDP antes del 14 abr · tarjeta regalo del Día de la Madre | 910 · 5.450 · £33k |
+| **Mayo** | Día de la Lengua Portuguesa (5) · Día de la Madre: España (2), EE. UU., Brasil e Italia (9), México (10), Francia (30) · fin de curso en EE. UU. desde el 21 | **italiano: primeras campañas (si en marzo hay candidata y presupuesto)** · campaña de portugués por su día · tarjeta regalo del Día de la Madre · libro: portugués | Campaña de retención de junio (pausa de verano con plaza reservada) lista el 20 may · primer libro de italiano en KDP antes del 12 may · evento 4 | 900 · 5.900 · £32k |
 | **Junio** | Fiesta de la República italiana (2) · Día de Portugal (10) · Día del Padre en EE. UU. y R. Unido (20) · fin de curso en EE. UU. e Irlanda | **Retención de fin de curso** (junio fue el mes de más bajas en 2026) · plan de verano · **evento 4: fin de curso e italiano (5 jun)** · YouTube, fase 1 (jun–ago) · libro: italiano · test de Reddit (1–14 jun) · revisión de email y referidos (30 jun) | Brief de creatividades de vuelta al cole (15 jun) · cuaderno de francés en KDP antes del 10 jun · cierre del trimestre: **hito 5.950** | 710 · 5.950 · £25k |
 | **Julio** | Fiesta nacional francesa (14) · fin de curso en R. Unido (≈ 22) · Prime Day de Amazon (sin fecha) | **Producción de la vuelta al cole (1–20 jul)** · arranque de la campaña en el sur de EE. UU. (desde el 26) · **evento 5 (17 jul)** · puerta de los cuadernos (31 jul) · libro: francés | *Día de Muertos* bilingüe en KDP antes del 7 ago · puertas abiertas (evento 6) · oferta de vuelta al cole cerrada el 10 jul | 970 · 6.450 · £35k |
 | **Agosto** | Vuelta al cole en EE. UU. (del ≈ 10 ago al 7 sep) · fin de mes en Irlanda | **Vuelta al cole: la campaña del año** (2026: agosto, el mejor mes, 649 plazas; la senda pide 1.200) · revisión de italiano (10 ago) · **evento 6: puertas abiertas (28 ago)** · libro: *Día de Muertos* · ventana de retargeting (23 ago–12 sep), con SMS a quien dio permiso en EE. UU. | Campaña de italiano de septiembre · cuaderno de francés de septiembre en KDP antes del 10 ago · primeras ideas de Black Friday | 1.200 · 7.000 · £43k |
@@ -226,8 +260,19 @@ cerró el 13 oct y todo quedó probado el 10–14 nov):
 
 ## 7. Canales y líneas que faltaban (Lucia, 10 dic, segunda parte)
 
-Trece líneas que pidió Lucia, cada una con el dato de partida, lo que propongo y su ficha. Todo es **propuesta pendiente
-de OK** salvo lo que ya estaba aprobado, que se indica. Cuánto pueden sumar entre todas (metas y supuestos, no previsión):
+Trece líneas que pidió Lucia, cada una con el dato de partida, lo que propongo y su ficha.
+
+**Respuestas de Lucia (10 dic, ≈ 22:40 Bali).** Aprobado: las tres ventanas de retargeting con grupo de control (7.1);
+los tres tests de ChatGPT, Microsoft Ads y Reddit (7.4–7.6); recordatorios por SMS en EE. UU. y casilla de consentimiento
+(7.8); el código de los libros como clase de prueba gratis (7.9) y la familia amiga gratis en cada evento (7.12).
+**Orgánico (7.3):** español y portugués arrancan en enero y francés en marzo; Daniela lleva el de español y Evelyn el de
+portugués. El plan se ve con Daniela el martes 15 dic y con Evelyn el miércoles 16 dic; el de francés, el lunes 15 feb
+(fechas puestas por Claude). Queda por confirmar en esas sesiones el tope de £1.500, las creadoras y si TikTok entra.
+**Persona de marketing (7.10):** se decide en enero entre ofrecérselo a Marta, que llevó Black Friday y funcionó, o
+publicar la vacante. **WeChat y otras plataformas chinas: no** (4 familias activas en China de 2.016 y 4 pruebas en doce
+meses; exige entidad o agencia en China, página en chino y campañas mínimas de ≈ 50.000 CNY según agencias).
+Siguen como propuesta sin respuesta: email de ciclo de vida (7.2), plan de Google Ads (7.7), hoja de YouTube (7.11) y el
+resto de mejoras de referidos (7.12). Cuánto pueden sumar entre todas (metas y supuestos, no previsión):
 ≈ 600–700 familias al año, ≈ 1.100–1.250 plazas, es decir, alrededor de un tercio de las ≈ 3.050 plazas que separan la
 senda del suelo (8.250 vendidas) de la del objetivo (11.300). El resto sigue dependiendo del paid, de la pérdida y de los
 idiomas nuevos.
@@ -293,7 +338,8 @@ baja) son entregas de Marta del 12 nov, 11 dic y 12 ene; no consta que estén ac
    aviso antes de las pausas (verano y Navidad) y tras la baja (días 0, 21 y 60).
 2. **Un boletín al mes, y solo uno,** a toda la lista: el libro y el evento del mes. Sustituye a los envíos de promoción.
 3. **Listas de espera con secuencia** para portugués (enero) e italiano (marzo).
-4. **La guía para padres en PDF** (aprobada, 12 ene–8 feb) como entrada de contactos nuevos.
+4. **La guía para padres en PDF** (aprobada; movida a marzo el 11 dic: anuncios del 1 al 28 mar) como entrada de
+   contactos nuevos.
 5. **Limpieza de la lista:** quien no abre en 180 días deja de recibir el boletín.
 
 Meta: ≥ 25 pruebas pagadas al mes con origen email en junio (hoy 9–10) y bajas de la lista ≤ 0,5 % por envío. Sin
@@ -475,22 +521,37 @@ frente al objetivo y al suelo mes a mes, las líneas con su estado y los pendien
 página. Los datos reales los actualiza la rutina de los lunes (plazas de hoy) y la revisión mensual del día 1 (cierre del
 mes), desde `dashboard/plan-2027-data.js`.
 
-## 8. Lo que tiene que decidir Lucia
+## 8. Decisiones de Lucia y lo que sigue abierto
 
-1. ~~Suelo 6.000 y objetivo 8.000, o 8.000 como único objetivo.~~ **Decidido el 10 dic: suelo y objetivo.**
-2. ~~Techo de paid por trimestre condicionado al CAC ≤ £65 (≈ £404k en el año).~~ **Aprobado el 10 dic.** Sigue
-   pendiente el techo de enero de £30.000.
-3. Ficha de italiano: £500 de lista de espera y £3.000 de medios, puerta el 15 abr, revisión el 10 ago.
-4. Quién lleva «libro y evento del mes» (propongo una sola persona responsable de las dos cosas, porque el evento es el
-   lanzamiento del libro) y con cuántas horas. Hoy el primer trimestre ya tenía ≈ 450 horas comprometidas en pruebas.
-5. Variante de portugués (Portugal o Brasil): bloquea la campaña de enero y el libro de mayo.
-6. Precio de la entrada de los eventos y si incluye la clase de prueba.
-7. OK a los planes de redes y de TikTok del 3 dic (arrancan el 5 ene).
-8. Tests de plataformas nuevas: ChatGPT (£600, 15 feb–14 mar), Microsoft Ads (£400, abril) y Reddit (£300, junio).
-9. SMS: recordatorios de la prueba en EE. UU. (encargo a Daniel) y casilla de consentimiento en el pago de la prueba.
-10. Las tres ventanas de retargeting con grupo de control del 10 % y tope de mensajes.
-11. Persona de marketing: decisión el 15 ene.
-12. Referidos: invitar gratis a una familia amiga a cada evento.
+Decidido el 10 dic (tarde y noche, Bali):
+
+1. Suelo 6.000 y objetivo 8.000.
+2. **Paid sin techo fijo mientras la adquisición sea rentable: LTV:CAC ≥ 3:1** (cambia el techo de enero de £30.000 y los
+   techos trimestrales aprobados por la tarde). Con el LTV12 de £248 y £10 de ventas por familia, 3:1 equivale hoy a un
+   CAC de medios de Stripe de ≤ £73; noviembre (£68) da 3,2:1.
+3. Portugués de Brasil; mercados principales, EE. UU. y Europa.
+4. Orgánico: español (Daniela) y portugués (Evelyn) en enero; francés en marzo.
+5. Italiano: ficha no aprobada; a finales de marzo se revisa presupuesto y se busca candidata; campañas en mayo.
+6. Tres ventanas de retargeting con grupo de control del 10 % y tope de mensajes.
+7. SMS: recordatorios de la prueba en EE. UU. y casilla de consentimiento en el pago.
+8. Tests de ChatGPT (£600), Microsoft Ads (£400) y Reddit (£300).
+9. Libros, Victoria; eventos, Laura, con el plan de eventos definido el 10 ene.
+10. Entrada de los eventos: 5 €, con la clase de prueba de regalo.
+11. Una familia amiga gratis en cada evento para las familias alumnas.
+12. Código de los libros: clase de prueba gratis, uno por título.
+
+Sigue abierto:
+
+1. ~~Cómo se aplica el 3:1 mes a mes.~~ **Aprobado por Lucia el 10 dic (≈ 23:00 Bali): tres tramos.** Subir sin techo
+   mientras el CAC de medios sea ≤ £65; mantener entre £65 y £73; bajar un 15 % por encima de £73; nunca más de un 20 %
+   de subida por semana. Motivo: el 3:1
+   se cumple de media cuando las últimas familias ya cuestan más (la familia marginal del Q3 de 2026 salió a £86, 2,6:1),
+   y el LTV12 es del 4 nov con meses de calendario: si los meses pagados fueran 6,5 en vez de 7,3, 3:1 serían £64.
+2. Persona de marketing: en enero, Marta o vacante.
+3. Orgánico: tope de £1.500, creadoras y TikTok, al ver el plan con Daniela y Evelyn.
+4. Horas de Victoria y de Laura.
+5. Países de Europa para portugués.
+6. Email de ciclo de vida, plan de Google Ads y hoja de YouTube (propuestas de la sección 7 sin respuesta).
 
 ## 9. Lo que no se sabe
 

@@ -1,5 +1,67 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-11** · **Libros de enero y febrero, cambiados** (Lucia, ≈ 00:10 Bali). **Enero: *Aprendo a leer en español*
+  (4–6 años) y *Aprendo a leer en francés* (4–6 años)**; **febrero: *Learn Spanish with Pepe*, relanzado** (antes: Pepe
+  en enero y *Aprendo a leer en español* en febrero). El de francés es un título nuevo: no estaba en la lista del 3 dic
+  ni entra en la prueba de cuadernos del 24 nov (tope £1.200, dos cuadernos de español), y la ficha de francés para
+  Canadá sigue sin aprobar. Fechas puestas por Claude con la regla de las tres semanas: los dos de enero aprobados en
+  KDP el 8 ene para estar a la venta antes del 31 ene; Pepe (solo subir el PDF) el 31 ene. **Los dos cuadernos ya están
+  escritos; falta publicarlos** (Lucia, ≈ 00:25 Bali; Claude había supuesto que estaban sin escribir). Por comprobar qué
+  queda de la publicación: interior y cubierta en el formato de KDP, página «Para familias» con el QR y el código de
+  prueba gratis, ficha (título, subtítulo, siete palabras clave, categorías, descripción, precio) y copia de prueba.
+  Plan y artefacto actualizados.
+  **Artefacto «Plan 2027 de Diluu»** (Lucia lo pide): cada pendiente admite una nota («+ Nota»; se guarda en el mismo
+  documento de la colección `tareas`, campos `nota` y `notaCuando`) y la pestaña Pendientes lleva una barra de progreso
+  del año, una casilla por mes que se cierra al completarlo y confeti al marcar. La skill registro-semanal lee las notas.
+
+- **2026-12-11** · **Guía para padres en PDF: pasa de enero a marzo** (Lucia, ≈ 00:05 Bali). Los anuncios van del 1 al
+  28 mar 2027 (antes 12 ene–8 feb) y la revisión el 27 abr (antes 10 mar); tope de £500 y métrica de éxito sin cambios.
+  Motivo: el plan 2027 solo recogía encender los anuncios; la guía no tiene título, portada ni responsable (≈ 20 h) y
+  enero ya lleva cinco arranques (campaña de enero, portugués, ventana de retargeting, Threads y Demand Gen). Es además la
+  prueba de menos retorno esperado (≈ 170 registros y 6–8 familias; aun cumpliendo, £67–83 por familia frente a £68 de
+  Meta en noviembre). Fechas puestas por Claude: texto, portada y registro en Brevo el 19 feb; cartel de portada y vídeo
+  corto el 26 feb. **Sin asignar quién la escribe**; propuesta: primer encargo de la persona de marketing (decisión del
+  15 ene). Ficha, plan y artefacto «Plan 2027 de Diluu» actualizados. Sale del repaso de creatividades de enero del
+  10 dic: español cubierto; en francés falta el vídeo sin fecha que releva al 167 (pedido a Morgane para el 21 dic); en
+  portugués hay 2 vídeos y 4 carteles y `/trial-pt/` da 404.
+
+- **2026-12-10** · **Regla de gasto de paid en tres tramos, aprobada** (Lucia, ≈ 23:00 Bali; sustituye a la regla de
+  £50 / £65 del 2 oct y del 2 nov y a los techos del 10 dic por la tarde). Sin techo fijo de gasto; el mínimo es un
+  LTV:CAC de 3:1. Con el CAC de medios por suscripción nueva viva de Stripe: **≤ £65 → se puede subir, como mucho un
+  20 % por semana; entre £65 y £73 → mantener; > £73 → bajar un 15 %.** £73 es el 3:1 con LTV12 £248 y £10 de ventas
+  por familia: el umbral se recalcula cada vez que la revisión mensual cambie el LTV. Noviembre (£68; 3,2:1) queda en
+  «mantener». Motivo de los tramos: la familia marginal cuesta más que la media (Q3 2026: £86, 2,6:1) y el LTV12 lleva
+  sin recalcular desde el 4 nov. CLAUDE.md y la skill registro-semanal, actualizados.
+
+- **2026-12-10** · Plan 2027: **doce respuestas de Lucia** a las decisiones pendientes (≈ 22:40 Bali; detalle en las
+  secciones 3, 4, 5, 7 y 8 de docs/planes/plan-2027-objetivo-8000.md).
+  (1) **Paid sin techo fijo mientras la adquisición sea rentable: LTV:CAC ≥ 3:1** («mientras la adquisición sea rentable
+  no hace falta que pongamos un techo»). Deja sin efecto el techo de enero de £30.000 y los techos trimestrales
+  (£95k / £90k / £122k / £97k) aprobados esa tarde. Con LTV12 £248 y £10 de ventas, 3:1 = CAC de medios de Stripe ≤ £73;
+  noviembre (£68) da 3,2:1. **Aprobado después (entrada de arriba), propuesta de Claude:** subir sin techo con CAC ≤ £65, mantener entre £65
+  y £73, bajar un 15 % por encima de £73 y no subir más de un 20 % por semana (la familia marginal del Q3 costó £86,
+  2,6:1; el LTV12 es del 4 nov y con 6,5 meses pagados en vez de 7,3 el 3:1 serían £64). Aviso: la revisión
+  mensual de noviembre no está en docs/registros, así que el LTV no se ha recalculado desde el 4 nov.
+  (2) **Portugués de Brasil; mercados principales, EE. UU. y Europa.** Falta elegir los países de Europa con datos.
+  (3) **Orgánico:** español y portugués arrancan en enero y francés en marzo. **Daniela lleva el de español y Evelyn el de
+  portugués.** Ver el plan con Daniela el mar 15 dic y con Evelyn el mié 16 dic; el de francés, el lun 15 feb (fechas
+  puestas por Claude). Cambia el plan del 3 dic (francés desde el 5 ene y sin cuentas de portugués antes del 6 abr). Por
+  confirmar: tope de £1.500, creadoras, TikTok y quién lleva el francés.
+  (4) **Italiano: ficha no aprobada.** A finales de marzo se revisa el presupuesto y se busca una candidata que adapte el
+  contenido de las clases y cree contenido para anuncios; campañas en mayo. Sin lista de espera en marzo.
+  (5) **Aprobado:** tres ventanas de retargeting (5–17 ene, 23 ago–12 sep, 22–29 nov) con 3 emails y 1 WhatsApp como
+  máximo y grupo de control del 10 %; recordatorios de la prueba por SMS en EE. UU. (tope £100, encargo a Daniel) y
+  casilla de consentimiento de SMS en el pago de la prueba; tests de ChatGPT (£600, 15 feb–14 mar), Microsoft Ads (£400,
+  abril) y Reddit (£300, 1–14 jun); una familia amiga gratis en cada evento para las familias alumnas.
+  (6) **Libros, Victoria; eventos, Laura,** que deja definido el plan de eventos el **10 ene 2027** (sugerencias de
+  temática en la sección 5 del plan). **Entrada: 5 € por evento, con la clase de prueba de regalo.** **Código de los
+  libros: clase de prueba gratis, uno por título.**
+  (7) **Persona de marketing:** en enero se decide si se le ofrece a Marta (llevó Black Friday y funcionó) o se publica
+  la vacante.
+  (8) **WeChat y otras plataformas chinas: no** (respuesta de Claude a la pregunta de Lucia): 4 familias activas en China
+  de 2.016 y 4 pruebas en doce meses (Japón 15 y 40; Singapur 7 y 15); llega a público de habla china, exige entidad o
+  agencia en China y página en chino, y las agencias hablan de campañas mínimas de ≈ 50.000 CNY (sin cifra oficial).
+
 - **2026-12-10** · Plan 2027, segunda parte: las trece líneas que faltaban y el seguimiento (Lucia las pide ≈ 22:00 Bali;
   sección 7 de docs/planes/plan-2027-objetivo-8000.md). **Todo es propuesta pendiente de OK** salvo lo ya aprobado.
   (1) **Seguimiento: artefacto, no Notion.** «Plan 2027 de Diluu» (https://claude.ai/artifact/WnkhGiP9J3zB6TcRMLnKVV;

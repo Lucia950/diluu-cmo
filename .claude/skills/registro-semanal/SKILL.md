@@ -68,9 +68,8 @@ impresiones de las campañas sin "CRIBADO" ni "Reproducciones"; CPA píxel = cos
 gasto Meta de la semana ÷ pruebas pagadas de Stripe; CAC de medios por familia nueva = (Meta + Google) ÷ familias
 nuevas de la base, semana y mes (contraste). **El guardrail se mide con Stripe (decidido el 2 nov): suscripciones creadas
 en el mes y vivas (`GetSubscriptions` por el conector, `created` del mes, estados trialing/active/past_due; ficheros con jq);
-umbrales £50 / £65.** Guardrails de CLAUDE.md: tests con CPA píxel > £80, Video1 FR ≤ 30 % del gasto,
-CTR del núcleo ≥ 1,1 %, frecuencia ≤ 3,5, CAC < £50 / > £65 (base Stripe; ≈ £60/£79 con la base de producción,
-propuesto el 12 oct), Google: genérica congelada, francés sube solo con CPA 14 d < £90, nada con < 14 días.
+umbrales desde el 10 dic 2026: ≤ £65 se puede subir (máx. +20 % por semana), £65–73 mantener, > £73 bajar un 15 %.** Guardrails de CLAUDE.md: tests con CPA píxel > £80, Video1 FR ≤ 30 % del gasto,
+CTR del núcleo ≥ 1,1 %, frecuencia ≤ 3,5, CAC en tres tramos, £65 / £73 (base Stripe; £73 = LTV:CAC 3:1 con LTV12 £248), Google: genérica congelada, francés sube solo con CPA 14 d < £90, nada con < 14 días.
 
 ## 4. Marta, plan Q4 y Bárbara (una página de Notion; sin tablero de Marta, sin Chrome; decidido el 19 oct)
 - **Plan Q4, fuente oficial de fechas: el repo** (la página de Notion «Q4 2026» ya no se usa; Lucia, 16 nov 2026; no
@@ -115,7 +114,9 @@ a la semana anterior. Cada punto con la cifra que lo justifica.
    marcado). Valida con `node -e "new Function('window',require('fs').readFileSync('dashboard/plan-2027-data.js','utf8'))({})"`.
    Lee la versión viva (`get_artifact`) y publica con `publish_files`: `index.html` = dashboard/plan-2027.html y
    `plan-2027-data.js`. Lo marcado como hecho se lee con `db_list` (colección `tareas`): di en el registro qué pendientes
-   del plan vencen esta semana y cuáles están vencidos.
+   del plan vencen esta semana y cuáles están vencidos. Cada documento puede llevar además `nota` y `notaCuando` (lo que
+   Lucia se apunta que falta, desde el 11 dic): cita la nota junto al pendiente y, si escribes en `tareas` con `db_write`,
+   envía el documento entero con su `nota` (la escritura sustituye el documento y la borraría).
 3. Sin Slack (quitado el 19 oct): lo que Lucia tiene que decidir va en el bloque "Pendientes para Lucia" del registro
    y en el foco del dashboard; ella lo lee cuando abre la sesión.
 4. Decisiones nuevas de Lucia a docs/contexto/decisiones.md. Commit en git con mensaje "registro semanal AAAA-SS"
