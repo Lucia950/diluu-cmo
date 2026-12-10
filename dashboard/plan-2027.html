@@ -88,9 +88,9 @@ svg text{font-family:var(--body);fill:var(--ink2);font-size:11px}
 .task input:disabled{cursor:default}
 .task .f{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:1px}
 .task .t{min-width:0}
-.task .t>label{display:block}
+.task .tx{display:block}
 .task .q{display:block;font-size:13px;color:var(--ink2)}
-.task.done .t>span:first-child,.task.done .t>label>span:first-child{text-decoration:line-through;color:var(--ink2)}
+.task.done .t>span:first-child,.task.done .tx>span:first-child{text-decoration:line-through;color:var(--ink2)}
 /* Nota de cada pendiente: se lee bajo la tarea; «+ Nota» es discreto para no llenar la lista de botones. */
 .lnk{font:inherit;font-size:13px;font-weight:700;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;border-radius:4px;white-space:nowrap}
 .lnk:hover{text-decoration:underline}
@@ -416,8 +416,9 @@ function renderTabla() {
 /* ---------- Pendientes y decisiones ---------- */
 function filaTarea(t) {
   const h = hecha(t.id), tarde = !h && t.f < HOY;
-  return `<li class="task${h ? ' done' : ''}${tarde ? ' late' : ''}"><input type="checkbox" id="c-${esc(t.id)}" data-id="${esc(t.id)}" ${h ? 'checked' : ''} ${modo === 'cargando' ? 'disabled' : ''}>`
-    + `<span class="f">${corta(t.f)}</span><div class="t"><label for="c-${esc(t.id)}"><span>${esc(t.t)}</span><span class="q">${esc(t.q)}${tarde ? ' · vencida' : ''}</span></label>${notaHtml(t)}</div></li>`;
+  // Solo la casilla marca: el texto no es su etiqueta, porque al tocarlo se marcaba sin querer.
+  return `<li class="task${h ? ' done' : ''}${tarde ? ' late' : ''}"><input type="checkbox" id="c-${esc(t.id)}" data-id="${esc(t.id)}" aria-label="Hecho: ${esc(t.t)}" ${h ? 'checked' : ''} ${modo === 'cargando' ? 'disabled' : ''}>`
+    + `<span class="f">${corta(t.f)}</span><div class="t"><div class="tx"><span>${esc(t.t)}</span><span class="q">${esc(t.q)}${tarde ? ' · vencida' : ''}</span></div>${notaHtml(t)}</div></li>`;
 }
 function notaHtml(t) {
   const id = esc(t.id), n = notaDe(t.id), bloq = modo === 'cargando' ? 'disabled' : '';
@@ -430,7 +431,7 @@ function notaHtml(t) {
 }
 function filaDecision(d, pref) {
   const h = hecha(d.id), idc = pref + '-' + d.id;
-  return `<li class="task dec${h ? ' done' : ''}"><input type="checkbox" id="${esc(idc)}" data-id="${esc(d.id)}" ${h ? 'checked' : ''} ${modo === 'cargando' ? 'disabled' : ''}><label class="t" for="${esc(idc)}"><span>${esc(d.t)}</span></label></li>`;
+  return `<li class="task dec${h ? ' done' : ''}"><input type="checkbox" id="${esc(idc)}" data-id="${esc(d.id)}" aria-label="Decidida: ${esc(d.t)}" ${h ? 'checked' : ''} ${modo === 'cargando' ? 'disabled' : ''}><div class="t"><span>${esc(d.t)}</span></div></li>`;
 }
 function renderAhora() {
   const limite = mas(HOY, 21);
