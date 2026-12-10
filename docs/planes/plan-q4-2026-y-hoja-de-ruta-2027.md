@@ -366,6 +366,8 @@ Lucía F. se queda con todo lo que sale de hablar con familias. Bárbara pasa a 
 
 ## Hoja de ruta 2027
 
+**Revisión del 10 dic 2026 (Lucia):** el objetivo sube a **8.000 plazas activas el 31 de diciembre de 2027**, con portugués en enero, italiano en mayo, un libro al mes y un evento cada mes y medio. Lo que exige (≈ 11.300 plazas vendidas, ≈ £404k de paid a £65), los hitos nuevos (4.950 / 5.950 / 7.550 / 8.200) y el calendario mes a mes están en [plan-2027-objetivo-8000.md](plan-2027-objetivo-8000.md). La revisión del 24 nov de aquí abajo queda como senda de suelo (≈ 6.150 con la apertura de 3.300).
+
 **Revisión del 24 nov 2026 (Lucia):** el objetivo pasa a **6.000 plazas activas el 31 de diciembre de 2027** (antes ≥ 5.800 el 30 de noviembre) y portugués se lanza en enero. Recalculado el 24 nov con `scripts/modelo-plazas-2027.cjs` (apertura 3.100 el 1 de enero; reparto de ventas de 2026; más pérdida en junio, agosto–septiembre, noviembre y diciembre). El modelo reproduce el objetivo anterior (5.800 el 30 nov con 8,5 % → 7.432 plazas; la hoja de ruta decía ≈ 7.300). **Aprobado por Lucia el 24 nov (fila del 8,5 % y ≈ £290k de paid); sustituye a los hitos y al presupuesto de más abajo:**
 
 | Pérdida mensual de plazas | Plazas a vender en 2027 | Media al mes | 31 mar | 30 jun | 30 sep | 30 nov | 31 dic | Paid a CAC £58 / £65 / £73 |

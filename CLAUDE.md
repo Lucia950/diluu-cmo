@@ -23,9 +23,13 @@ horas en hora de Bali e indica la zona.
   Plaza activa = matrícula contratada y no finalizada (end null o end.lastLesson ≥ hoy), con
   cualquier fecha de inicio, incluidas las pausadas (decidido el 8 oct; es la definición que más se
   parece al panel). Base de producción, 8 oct: 2.907 (2.882 el 2 oct frente a 2.829 del panel).
-  Hoja de ruta 2027: 6.000 plazas activas el 31 dic 2027 siendo rentables (Lucia, 24 nov; antes ≥ 5.800 el
-  30 nov). Hitos (aprobados el 24 nov): 4.200 (31 mar), 4.850 (30 jun), 5.950 (30 sep), 6.300 (30 nov); ≈ 8.250 plazas a
-  vender con pérdida mensual del 8,5 % y ≈ £290k de paid en el año (scripts/modelo-plazas-2027.cjs). Portugués se lanza en enero de 2027. Detalle en docs/planes/.
+  Objetivo 2027: 8.000 plazas activas el 31 dic 2027 y suelo de 6.000 (Lucia, 10 dic). Los ≈ £290k de paid aprobados el
+  24 nov pagan el suelo; por encima solo se gasta mientras el CAC de medios de Stripe sea ≤ £65, con techo trimestral de
+  £95k / £90k / £122k / £97k. Exige ≈ 11.300 plazas vendidas con pérdida mensual del 8,5 % (≈ 940 al mes) y
+  ≈ £404k de paid a CAC £65; hitos 4.950 (31 mar), 5.950 (30 jun), 7.550 (30 sep), 8.200 (30 nov); hitos del suelo 4.300 / 4.900 / 5.900 / 6.300
+  (scripts/modelo-plazas-2027.cjs). Primera revisión del objetivo: 6 abr 2027. Portugués se lanza en enero e italiano en mayo de 2027;
+  un libro al mes y un evento cada mes y medio (gratis para alumnos). Plan y calendario mes a mes en
+  docs/planes/plan-2027-objetivo-8000.md.
 - Equipo de marketing: Lucia lleva Meta Ads y Google Ads con Claude. Daniela (contenido ES) y
   Morgane (contenido FR). Marta (prácticas, 20 h/semana, desde octubre 2026: creatividades,
   Black Friday, email marketing y campañas; no hace informes de anuncios ni SEO). Bárbara (ventas y SEO a fondo con Claude; no toca
@@ -39,6 +43,8 @@ horas en hora de Bali e indica la zona.
   (con fechas límite reales) y propuesta SEO de Bárbara. docs/medicion/: fuentes y definiciones.
 - docs/registros/: registro semanal de canales y revisiones mensuales (los escriben las skills).
 - dashboard/semana-cmo.html: fuente del artefacto "Semana CMO Diluu" (se republica cada lunes).
+- dashboard/plan-2027.html y plan-2027-data.js: artefacto "Plan 2027 de Diluu" (seguimiento del objetivo de 8.000:
+  cómo vamos, pendientes con casillas, líneas y calendario). Cada lunes se actualiza `hoy` y cada día 1 el `real` del mes.
 - .claude/skills/: registro-semanal, revision-mensual, unit-economics, clasificar-canal.
 - scripts/: consultas repetibles (base de producción, Stripe). data/: extractos, fuera de git.
 - Tablero de Marta en Notion: "Marketing · Proyectos y entregas de Marta" (ver enlaces.md).

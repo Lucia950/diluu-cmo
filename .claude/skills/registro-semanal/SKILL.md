@@ -109,6 +109,13 @@ a la semana anterior. Cada punto con la cifra que lo justifica.
    Antes de publicar, lee la versión viva (`Artifact` action `read`, url https://claude.ai/artifact/LsYQbEjQcBu4xcmiTWL5Lw);
    si no, la publicación se rechaza. Publica con `Artifact`: `file_path dashboard/semana-cmo.html`, esa `url` y
    `files {"semana-cmo-data.js": "dashboard/semana-cmo-data.js"}`. No toques el HTML salvo que Lucia lo pida.
+2 bis. Plan 2027 (artefacto «Plan 2027 de Diluu», slug f13c6b1a-9f6b-44fe-a9ed-b90540cfa634): edita SOLO el bloque `hoy`
+   de `dashboard/plan-2027-data.js` (fecha, plazas activas de hoy, pérdida mensual medida por stock si la recalculas) y
+   `actualizado`. No toques `meses[].real` (lo escribe la revisión mensual) ni los `id` de tareas y decisiones (guardan lo
+   marcado). Valida con `node -e "new Function('window',require('fs').readFileSync('dashboard/plan-2027-data.js','utf8'))({})"`.
+   Lee la versión viva (`get_artifact`) y publica con `publish_files`: `index.html` = dashboard/plan-2027.html y
+   `plan-2027-data.js`. Lo marcado como hecho se lee con `db_list` (colección `tareas`): di en el registro qué pendientes
+   del plan vencen esta semana y cuáles están vencidos.
 3. Sin Slack (quitado el 19 oct): lo que Lucia tiene que decidir va en el bloque "Pendientes para Lucia" del registro
    y en el foco del dashboard; ella lo lee cuando abre la sesión.
 4. Decisiones nuevas de Lucia a docs/contexto/decisiones.md. Commit en git con mensaje "registro semanal AAAA-SS"

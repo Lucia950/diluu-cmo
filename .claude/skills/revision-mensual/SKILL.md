@@ -75,3 +75,9 @@ empieza, con la regla de ajuste a mitad de mes (decisiones.md) y los guardrails 
 docs/registros/revision-mensual-AAAA-MM.md (secciones 1–4, cifras con fuente), decisiones nuevas a
 decisiones.md, actualización del bloque mensual de dashboard/semana-cmo.html, DM a Lucia en Slack
 (U030M5K0C0Y) con 12 líneas y el enlace, y commit "revisión mensual AAAA-MM".
+
+Plan 2027 (desde el cierre de enero de 2027): en `dashboard/plan-2027-data.js` rellena `real` del mes cerrado
+(`{ plazas, ventas, perdida, paid, cac }`: plazas activas a fin de mes y plazas nuevas de la base; pérdida mensual por
+stock; paid = Meta + Google; cac = paid ÷ suscripciones nuevas vivas de Stripe) y actualiza `hoy` (incluido `paidAnio`,
+la suma del año, y `ventasMes`/`cac` con su mes). Si una línea cambia de estado o de dato, actualiza `lineas`. Publica
+como indica la skill registro-semanal (punto 2 bis). En la revisión, compara el cierre con `obj` y `sue` del mes.

@@ -29,6 +29,10 @@
   se resuelve sola). Lo usa la skill registro-semanal; sustituye a plazas.sh y referidos.sh en la rutina.
 - `plazas.sh INI FIN`: plazas activas, nuevas, perdidas y pruebas desde la base de producción (usa
   mongo-read.cjs del plugin diluu-ops; credenciales en ~/.diluu). Solo lectura. Para consultas sueltas.
+- `audiencias-retargeting.cjs` (10 dic 2026): familias a las que se puede volver a escribir, por segmento (probaron y
+  no se matricularon, reservaron prueba sin asistencia registrada, exalumnos), antigüedad del último contacto e idioma.
+  Solo recuentos, sin datos personales. Escribe `data/audiencias-retargeting-AAAA-MM-DD.json`. Ojo: las pruebas constan
+  desde marzo de 2025 y la asistencia solo en parte, así que «no llegaron a probar» incluye pruebas antiguas sin resultado.
 - `referidos.sh INI FIN`: embudo de referidos desde la base de producción: familias con código,
   amigos invitados (v3-referrals, por estado y recompensas acreditadas), pruebas referidas (bookings
   con sourceId `referral:`) y altas referidas. Excluye las cuentas internas del equipo. Lo usan
@@ -65,8 +69,9 @@
 - **`conversion-cohortes.cjs`** (4 nov 2026): conversión prueba → curso por semana ISO de la prueba a 7, 14 y 30 días (solo
   pruebas con esa antigüedad), no presentados y mezcla de idiomas; y por mes e idioma a 14 días. Sep 2026: 41,8 % a 14 d;
   oct: 36,9 % (ES 35,3 %, FR 38,8 %). Pendiente de integrarlo en semana-datos.cjs (decisión del 2 nov).
-- **`modelo-plazas-2027.cjs [--objetivo 6000] [--inicio 3100]`** (24 nov 2026): modelo de plazas de 2027, sin conexiones
-  (los datos de entrada y su fuente están en la cabecera). Para cada pérdida mensual (8,5 / 9,5 / 10,5 %) calcula las plazas
+- **`modelo-plazas-2027.cjs [--objetivo 8000] [--inicio 3300] [--perdidas 7.5,8.5,9.5] [--cacs 65,75,86]`** (24 nov 2026;
+  entradas actualizadas el 10 dic: noviembre real, apertura 3.300, 1,82 plazas por suscripción viva): modelo de plazas de 2027, sin conexiones
+  (los datos de entrada y su fuente están en la cabecera). Para cada pérdida mensual (por defecto 8,5 / 9,5 / 10,5 %) calcula las plazas
   que hay que vender para cerrar el 31 dic en el objetivo, las ventas por mes y trimestre, los hitos y el presupuesto de paid
   a tres CAC. Escribe `data/modelo-plazas-2027.json`. Rehacer el 5 ene con la apertura real y cada trimestre con la pérdida real.
 - **`amazon-sugerencias.cjs <semillas.json>`** (3 dic 2026): sugerencias del buscador de Amazon por tienda (us, uk, ca, au,

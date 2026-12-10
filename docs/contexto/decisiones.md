@@ -1,5 +1,67 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-10** · Plan 2027, segunda parte: las trece líneas que faltaban y el seguimiento (Lucia las pide ≈ 22:00 Bali;
+  sección 7 de docs/planes/plan-2027-objetivo-8000.md). **Todo es propuesta pendiente de OK** salvo lo ya aprobado.
+  (1) **Seguimiento: artefacto, no Notion.** «Plan 2027 de Diluu» (https://claude.ai/artifact/WnkhGiP9J3zB6TcRMLnKVV;
+  fuente dashboard/plan-2027.html + plan-2027-data.js) pasa a tener cuatro vistas: cómo vamos (cinco cifras con semáforo,
+  senda objetivo/suelo/real, tabla mes a mes), pendientes con fecha y casillas (59; se guardan en la base del artefacto,
+  colección `tareas`), 26 líneas con su estado y el calendario. Lo actualizan registro-semanal (`hoy`) y revision-mensual
+  (`real` del mes); las dos skills llevan el paso.
+  (2) **Dato nuevo: en EE. UU. no se presenta el 19,0 % de las pruebas** (157 de 828 con resultado, sep–nov) frente al
+  10,6 % en Reino Unido y el 10,3 % en el resto; EE. UU. es el 48 % de las pruebas. **Meta no entrega plantillas de
+  marketing de WhatsApp a números de EE. UU.** (41 % de las familias activas, 33 % de los exalumnos). Propuesta: recordatorios
+  de la prueba por SMS en EE. UU. (encargo a Daniel; éxito ≤ 12 %, tope £100, 4 semanas) y casilla de consentimiento de
+  SMS en el pago de la prueba desde enero.
+  (3) **Retargeting en tres ventanas** (5–17 ene, 23 ago–12 sep, 22–29 nov) a 2.191 familias con prueba sin matrícula,
+  1.737 exalumnos y ≈ 6.400 leads: máximo 3 emails y 1 WhatsApp por familia y ventana, grupo de control del 10 %, éxito
+  ≥ 40 altas por ventana y ≤ 0,8 % de bajas de la lista. Referencia: BF 2026 recuperó 43 familias; RTG26 quemó la lista
+  (clic del 3,3 % al 0,6 %, 239 bajas, 11 altas).
+  (4) **Plataformas nuevas, por orden:** ChatGPT (£600, 15 feb–14 mar, ≥ 12 pruebas pagadas a ≤ £45; el tráfico orgánico de
+  ChatGPT da 49 eventos clave por 100 sesiones), Microsoft Ads (£400, abril, prueba sin marca ≤ £60) y Reddit (£300,
+  1–14 jun, ≥ 6 pruebas a ≤ £50). **Campaña de alcance en TikTok: no** (el test falló por retención). Pinterest, Nextdoor,
+  Snapchat, Spotify y Quora, no en 2027.
+  (5) **Google Ads:** ≈ £15–18k en el año, sin subir mientras la prueba sin marca cueste más de £90 (noviembre: £146);
+  marca, francés y búsqueda de portugués e italiano dentro de sus fichas.
+  (6) **Referidos:** 5 altas de 25 en el trimestre con 905 familias con código y solo 8 que refieren. Propuesta: invitar
+  gratis a una familia amiga a cada evento, compartir en un toque, pedirlo tras la cuarta clase y probar el libro del mes
+  como incentivo; éxito ≥ 15 altas al mes en junio.
+  (7) **Persona de marketing:** 2027 añade ≈ 150–170 h al mes (estimación sin medir): decidir el 15 ene, incorporación en
+  febrero, £1.500–2.000 al mes (23–31 familias a £65). **YouTube:** hoja de títulos, descripciones y etiquetas de los 63
+  vídeos, en dos tandas (15 y 31 ene), con OK de Lucia a la hoja. **Email:** cinco automatizaciones el 31 ene y un solo
+  boletín al mes (libro y evento). **Libros como canal:** QR a material gratuito a cambio del email y código por título.
+  (8) Si todas las líneas cumplen su meta suman ≈ 600–700 familias al año (≈ 1.100–1.250 plazas), un tercio de las ≈ 3.050
+  plazas que separan el suelo del objetivo: son metas, no previsión. Sin dato: altas por segmento de los emails de BF,
+  consumo real de SMS, si ChatGPT sirve ya anuncios en Reino Unido, y horas reales del trabajo nuevo.
+
+- **2026-12-10** · **Objetivo 2027: 8.000 plazas activas el 31 dic 2027** (Lucia, por la noche, Bali; antes 6.000), con **portugués en
+  enero e italiano en mayo**, **un libro al mes** promocionado a la audiencia propia y **un evento cada mes y medio** (gratis
+  para alumnos, de pago para quien no lo es). Plan y calendario mes a mes en docs/planes/plan-2027-objetivo-8000.md; página
+  para el equipo en https://claude.ai/artifact/WnkhGiP9J3zB6TcRMLnKVV (fuente dashboard/plan-2027.html).
+  (1) **Qué exige** (`scripts/modelo-plazas-2027.cjs --objetivo 8000 --inicio 3300`, apertura supuesta 3.300): ≈ 11.300 plazas
+  vendidas con pérdida del 8,5 % (≈ 940 al mes, +83 % sobre las 513 de may–nov 2026; mejor mes, 649), ≈ 10.450 con 7,5 % y
+  ≈ 12.200 con 9,5 %. Hitos: 4.950 (31 mar), 5.950 (30 jun), 7.550 (30 sep), 8.200 (30 nov). Paid ≈ £404k a CAC £65
+  (£466k a £75, £534k a £86) frente a los ≈ £290k aprobados el 24 nov, que con la apertura nueva llevan a ≈ 6.150.
+  (2) **Veredicto de Claude:** no se sostiene como compromiso con los datos de 2026; sí como objetivo con 6.000 de suelo.
+  El CAC de medios de noviembre fue ≈ £68 con £20,3k de paid (Stripe: 321 suscripciones nuevas, 299 vivas el 10 dic;
+  Meta £19.169 y Google £1.126), ya por encima de la regla; la pérdida medida del 2 oct al 10 dic es ≈ 9,1 % al mes
+  (1.147 plazas nuevas, stock de 2.882 a 3.386); portugués e italiano juntos aportarían 350–700 plazas el 31 dic (supuesto
+  con el precedente del francés: 192, 393 y 962 plazas al acabar sus tres años).
+  (3) **Italiano en mayo** cambia la propuesta del 25 nov (grupos en junio, campaña en septiembre, condicionado a
+  portugués). Ficha propuesta, **pendiente**: lista de espera 1 mar–30 abr (£500; puerta el 15 abr, ≥ 100 familias),
+  grupos el 3 may, £3.000 de medios hasta el 31 jul, éxito = prueba pagada ≤ £45 y ≥ 25 familias, revisión el 10 ago.
+  (4) **Libros y eventos: hay que hacer la estrategia** (entrega propuesta: 18 dic). Dato de partida: doce títulos a ≈ 1
+  copia al día son ≈ 40 familias al año; no hay ningún dato de demanda de eventos. Propuesta: una sola responsable de
+  «libro y evento del mes»; orden de los doce libros y ocho fechas de evento (13 feb, 20 mar, 24 abr, 5 jun, 17 jul,
+  28 ago, 16 oct, 4 dic); el primero, Carnaval, como experimento (£300; ≥ 150 familias alumnas, ≥ 40 entradas de pago,
+  ≥ 25 % con prueba en 14 días; revisión 1 mar). El libro mensual sustituye a la puerta del 31 jul como límite de títulos.
+  (5) **Aprobado por Lucia (10 dic, 21:54 Bali): suelo 6.000 y objetivo 8.000.** Los ≈ £290k de paid pagan el suelo; el gasto
+  por encima solo se libera mientras el CAC de medios de Stripe sea ≤ £65, con el techo trimestral de la senda de 8.000
+  (£95k / £90k / £122k / £97k, ≈ £404k en el año). Si el CAC pasa de £65, manda la regla (−15 %), no el objetivo.
+  **Sigue pendiente de Lucia:** enero a £30.000 si la prueba pagada cuesta ≤ £35 las dos primeras semanas; ficha de
+  italiano; responsable y horas de libros y eventos; variante de portugués; precio de la entrada. Primera revisión del
+  objetivo: 6 abr 2027 (con < 4.600 plazas el 31 mar, el año apunta a ≈ 7.000 o menos). Datos nuevos: 2.016 familias
+  activas (979 con una plaza), 3.753 con alguna matrícula, 13.306 contactos en Brevo; noviembre, 531 plazas nuevas.
+
 - **2026-12-09** · Herramienta SEO Diluu **v56** (Lucia, OK; publicada a las 16:55 Bali, versión 1796806505-2f2e). Bárbara
   entendió que el viernes 11 entregaba el «artículo 1» (era el primero de los cuatro ya publicados que lista el encargo de las
   9 vías): el encargo no existía como paso, solo en «Preguntas para ti». Cambios: paso el viernes 11 dic «Entrega el plan de
