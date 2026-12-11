@@ -79,10 +79,12 @@ mes donde más sentido tiene pedir más.
 
 ## 3. Idiomas: portugués en enero e italiano en mayo
 
-**Portugués (enero).** Ficha aprobada el 24 nov: £3.000 de medios hasta el 31 mar, éxito = prueba pagada ≤ £45 y ≥ 25
+**Portugués (enero).** Ficha aprobada el 24 nov (tope de £3.000 de medios hasta el 31 mar, **quitado por Lucia el 11 dic**), éxito = prueba pagada ≤ £45 y ≥ 25
 familias nuevas, revisión el 6 abr. **Variante y mercados decididos (Lucia, 10 dic): portugués de Brasil, con EE. UU. y Europa como mercados
-principales.** Siguen pendientes antes del primer anuncio: qué países de Europa (el estudio del 25 nov solo da España, 180 mil
-brasileños; falta el reparto por país), página y landing `/trial-pt/`, utm y repaso de competidores. Quedan tres semanas, con la pausa de Navidad en medio.
+principales.** **Dos campañas, EE. UU. y Europa, a £20 al día cada una, para comparar el coste de adquisición (Lucia, 11 dic);** **sin tope
+(Lucia, 11 dic):** el gasto total de todas las campañas se reparte según dónde salga más barata la prueba pagada, dentro de
+la regla de tres tramos. **Email a las familias activas el 7 ene** con la novedad y la prueba gratis con su código de referido. Siguen pendientes antes del primer anuncio: la lista de países de la campaña de
+Europa (propuesta: Reino Unido, Alemania y España; detalle en la ficha), página y landing `/trial-pt/`, utm y repaso de competidores. Quedan tres semanas, con la pausa de Navidad en medio.
 
 **Italiano (mayo; decide Lucia el 10 dic).** Cambia la propuesta del 25 nov (primeros grupos en junio, campaña en
 septiembre, solo si portugués cumplía el 6 abr). Con mayo, el italiano se prepara antes de conocer el resultado de
@@ -159,6 +161,9 @@ lo que pide el objetivo. Cada cuaderno son ≈ 60 horas de una profe más la maq
 Regla práctica: cada libro tiene que estar aprobado por KDP **tres semanas antes** de su fecha (la revisión tarda hasta
 72 h y hay que pedir la copia de prueba). Publicar o cambiar algo en KDP, solo con el OK de Lucia a cada acción.
 
+**Lanzamiento del primer título** (*Aprendo a leer en español*, propuesta del 11 dic, pendiente de OK):
+docs/planes/libro-aprendo-a-leer-espanol-lanzamiento-2027-01.md. Sirve de plantilla para los siguientes.
+
 ## 5. Un evento cada mes y medio: la estrategia que hay que hacer
 
 **Decidido por Lucia (10 dic, noche):** los eventos los lleva **Laura**, que deja **definido el plan de eventos el 10 de
@@ -233,7 +238,7 @@ aprobado. Las fechas escolares son aproximadas (cambian por estado, país y dist
 
 | Mes | Fechas clave | Campañas, libro y evento | Preparar este mes | Plazas a vender · cierre · paid (senda 8.000) |
 | --- | --- | --- | --- | --- |
-| **Enero** | Vuelta de la pausa (5 ene) · Reyes (6 ene) · vuelta al cole en Australia (fin de mes) | Campaña de enero (encendida desde el 26 dic) · **lanzamiento de portugués de Brasil (EE. UU. y Europa)** · test de Threads (11–24 ene) · orgánico de español y de portugués (5 ene) · libros: *Aprendo a leer en español* y *Aprendo a leer en francés* (4–6 años) · ventana de retargeting (5–17 ene) · Demand Gen (desde el 11) · YouTube renombrado (15 y 31 ene) | Carnaval (evento 1): formato, checkout y creatividades antes del 22 ene · libros de enero en KDP antes del 8 ene · *Pepe* (interior nuevo) en KDP antes del 31 ene · modelo rehecho con la apertura real (5 ene) | 900 · 3.900 · £32k |
+| **Enero** | Vuelta de la pausa (5 ene) · Reyes (6 ene) · vuelta al cole en Australia (fin de mes) | Campaña de enero (encendida desde el 26 dic) · **lanzamiento de portugués de Brasil (EE. UU. y Europa, £20 al día cada campaña)** · email a las familias activas con la novedad de portugués (7 ene) · test de Threads (11–24 ene) · orgánico de español y de portugués (5 ene) · libros: *Aprendo a leer en español* y *Aprendo a leer en francés* (4–6 años) · ventana de retargeting (5–17 ene) · Demand Gen (desde el 11) · YouTube renombrado (15 y 31 ene) | Carnaval (evento 1): formato, checkout y creatividades antes del 22 ene · libros de enero en KDP antes del 8 ene · *Pepe* (interior nuevo) en KDP antes del 31 ene · modelo rehecho con la apertura real (5 ene) | 900 · 3.900 · £32k |
 | **Febrero** | Carnaval (9 feb) · San Valentín (14) · vacaciones de mitad de trimestre en R. Unido (15–19) · Día de la Lengua Materna (21) | **Evento 1: Carnaval (13 feb)** · campaña de contenidos por el Día de la Lengua Materna · libro: *Pepe* relanzado · test de anuncios en ChatGPT (15 feb–14 mar) · recordatorios de la prueba por SMS en EE. UU. | plan de orgánico de francés (15 feb) · E2 en KDP antes del 12 feb · evento 2 · guía para padres en PDF: texto, portada y registro (19 feb) y anuncios entregados (26 feb) | 900 · 4.450 · £32k |
 | **Marzo** | World Book Day (4 mar) · Día de la Madre en R. Unido (7) · Francofonía (20) · Semana Santa (28 mar; vacaciones escolares alrededor) | orgánico de francés (desde el 1 mar) · guía para padres en PDF (anuncios del 1 al 28 mar) · **italiano: presupuesto y candidata (finales de marzo)** · empuje de francés (semana del 20) · **evento 2 (20 mar)** · libro: E2 | Producto y oferta de verano decididos (15 mar) · E5 en KDP antes del 2 abr · cierre del trimestre: **hito 4.950** | 860 · 4.950 · £31k |
 | **Abril** | Día del Libro y del Idioma Español (23) · Día del Niño en México (30) · en EE. UU. se reservan los campamentos de verano | **Revisión de portugués y del objetivo (6 abr)** · puertas de redes y TikTok (14 abr) · venta del plan de verano · **evento 3: feria del libro (24 abr)** · libro: E5 · test de Microsoft Ads · puerta de referidos (14 abr) · lectura de la guía en PDF (27 abr) | Creatividades de italiano con la candidata (abril) · libro de portugués en KDP antes del 14 abr · tarjeta regalo del Día de la Madre | 910 · 5.450 · £33k |
@@ -550,7 +555,7 @@ Sigue abierto:
 2. Persona de marketing: en enero, Marta o vacante.
 3. Orgánico: tope de £1.500, creadoras y TikTok, al ver el plan con Daniela y Evelyn.
 4. Horas de Victoria y de Laura.
-5. Países de Europa para portugués.
+5. Lista de países de la campaña de Europa de portugués (propuesta: Reino Unido, Alemania y España).
 6. Email de ciclo de vida, plan de Google Ads y hoja de YouTube (propuestas de la sección 7 sin respuesta).
 
 ## 9. Lo que no se sabe

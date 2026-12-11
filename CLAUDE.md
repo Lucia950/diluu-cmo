@@ -46,7 +46,8 @@ horas en hora de Bali e indica la zona.
 - docs/registros/: registro semanal de canales y revisiones mensuales (los escriben las skills).
 - dashboard/semana-cmo.html: fuente del artefacto "Semana CMO Diluu" (se republica cada lunes).
 - dashboard/plan-2027.html y plan-2027-data.js: artefacto "Plan 2027 de Diluu" (seguimiento del objetivo de 8.000:
-  cómo vamos, pendientes con casillas, líneas y calendario). Cada lunes se actualiza `hoy` y cada día 1 el `real` del mes.
+  cómo vamos, pendientes con casillas, lanzamientos, líneas y calendario). Cada lunes se actualiza `hoy` y cada día 1 el
+  `real` del mes. El plan de cada lanzamiento (libro, idioma, evento) va en su pestaña «Lanzamientos», no en un documento aparte.
 - .claude/skills/: registro-semanal, revision-mensual, unit-economics, clasificar-canal.
 - scripts/: consultas repetibles (base de producción, Stripe). data/: extractos, fuera de git.
 - Tablero de Marta en Notion: "Marketing · Proyectos y entregas de Marta" (ver enlaces.md).

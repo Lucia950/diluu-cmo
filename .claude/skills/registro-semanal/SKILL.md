@@ -116,7 +116,10 @@ a la semana anterior. Cada punto con la cifra que lo justifica.
    `plan-2027-data.js`. Lo marcado como hecho se lee con `db_list` (colección `tareas`): di en el registro qué pendientes
    del plan vencen esta semana y cuáles están vencidos. Cada documento puede llevar además `nota` y `notaCuando` (lo que
    Lucia se apunta que falta, desde el 11 dic): cita la nota junto al pendiente y, si escribes en `tareas` con `db_write`,
-   envía el documento entero con su `nota` (la escritura sustituye el documento y la borraría).
+   envía el documento entero con su `nota` (la escritura sustituye el documento y la borraría). Desde el 11 dic Lucia puede
+   cambiar la fecha de un pendiente desde la página: el documento lleva entonces `f` (AAAA-MM-DD) y `fCuando`, y esa fecha
+   manda sobre la `f` del fichero de datos (úsala para decir qué vence; no la copies al fichero ni la borres al escribir).
+   Los pasos de cada lanzamiento son las tareas con `l: '<id>'`: di su avance (hechos de total) si hay alguno en curso.
 3. Sin Slack (quitado el 19 oct): lo que Lucia tiene que decidir va en el bloque "Pendientes para Lucia" del registro
    y en el foco del dashboard; ella lo lee cuando abre la sesión.
 4. Decisiones nuevas de Lucia a docs/contexto/decisiones.md. Commit en git con mensaje "registro semanal AAAA-SS"

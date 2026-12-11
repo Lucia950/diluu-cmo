@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plan 2027 de Diluu</title>
-<meta name="claude:search" content="Seguimiento del plan de marketing de Diluu para 2027, con el objetivo de 8.000 plazas activas el 31 de diciembre y un suelo de 6.000. Enseña cómo vamos frente al objetivo mes a mes, los pendientes con fecha, que se marcan como hechos, admiten una nota y llevan una barra de progreso por mes, las líneas de trabajo con su estado y el calendario de campañas, libros y eventos. Panel con cuatro pestañas, un gráfico de líneas, tablas y listas de casillas; hoja de ruta anual, tablero de control.">
+<meta name="claude:search" content="Seguimiento del plan de marketing de Diluu para 2027, con el objetivo de 8.000 plazas activas el 31 de diciembre y un suelo de 6.000. Enseña cómo vamos frente al objetivo mes a mes, los pendientes con fecha, que se marcan como hechos, admiten una nota, se pueden cambiar de fecha y llevan una barra de progreso por mes, el plan de cada lanzamiento con su avance, sus canales y el brief de su web, las líneas de trabajo con su estado y el calendario de campañas, libros y eventos. Panel con cinco pestañas, un gráfico de líneas, tablas y listas de casillas; hoja de ruta anual, tablero de control.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Idea: cuatro vistas. «Cómo vamos» contesta en diez segundos (cinco cifras con su semáforo, la senda y lo que toca ahora);
-   las otras tres son para trabajar: pendientes con casillas, líneas con estado y calendario. */
+/* Idea: cinco vistas. «Cómo vamos» contesta en diez segundos (cinco cifras con su semáforo, la senda y lo que toca ahora);
+   las otras cuatro son para trabajar: pendientes con casillas, lanzamientos (el plan entero de cada uno), líneas con estado y calendario. */
 :root{
   --bg:#FAF9F7; --surface:#FFFFFF; --ink:#2B2B2B; --ink2:#5F5F5F; --line:#E5E2DA;
   --accent:#1E64C9; --accent-soft:#E7EDF6; --yellow:#F5D057;
@@ -107,6 +107,17 @@ svg text{font-family:var(--body);fill:var(--ink2);font-size:11px}
 .btn.pri{color:var(--bg);background:var(--accent);border-color:var(--accent)}
 .btn.pri:hover{filter:brightness(1.08)}
 .task.late .f{color:var(--idioma);font-weight:700}
+/* La fecha es un botón: se cambia desde la propia lista. Subrayado de puntos para que se note que se puede tocar. */
+button.f{font:inherit;font-size:13px;text-align:left;background:none;border:0;padding:1px 0 0;margin:0;cursor:pointer;border-radius:4px;text-decoration:underline dotted;text-underline-offset:3px}
+button.f:hover{color:var(--accent);text-decoration-style:solid}
+button.f:disabled{cursor:default;text-decoration:none}
+.fecha-ed{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.fecha-ed input{min-width:9.5em;min-height:32px;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.task.ro{grid-template-columns:58px minmax(0,1fr)}
+.filtro{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fl{font:inherit;font-size:13px;font-weight:700;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
+.fl:hover{border-color:var(--accent);color:var(--ink)}
+.fl[aria-pressed="true"]{color:var(--bg);background:var(--accent);border-color:var(--accent)}
 .task.dec{grid-template-columns:22px minmax(0,1fr)}
 .sw{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--ink2);cursor:pointer}
 .grp{display:flex;flex-direction:column;gap:4px}
@@ -161,8 +172,34 @@ td.n,th.n{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 tr.now td{background:var(--accent-soft)}
 tr.hito td:first-child{font-weight:700}
 td.muted{color:var(--ink2)}
+/* Lanzamientos: la fecha manda. Arriba, los hitos en fila con el día de lanzamiento resaltado; debajo, pasos, canales y medida. */
+.lz{display:flex;flex-direction:column;gap:24px}
+.lz-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lz-hitos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.lz-h{border:1px solid var(--line);border-top:3px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0;background:var(--bg)}
+.lz-h b{font-family:var(--display);font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
+.lz-h .ht{font-weight:700}
+.lz-h .hs{font-size:13px;color:var(--ink2)}
+.lz-h.big{border-color:var(--accent);background:var(--accent-soft)}
+.lz-h.big b{color:var(--accent)}
+.lz-web{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline}
+.lz-web b{font-family:var(--display);font-size:22px;font-weight:900;overflow-wrap:anywhere}
+.lz-kv{display:grid;grid-template-columns:minmax(120px,30%) minmax(0,1fr);gap:8px 14px;margin:0;font-size:14px}
+.lz-kv dt{font-weight:700}
+.lz-kv dd{margin:0}
+.lz-pct{display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
+.lz-pct b{font-family:var(--display);font-size:40px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.lz-sig{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);margin-top:6px}
+.lz .prog-bar{height:12px;background:var(--prep-bg)}
+details.brief{border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg)}
+details.brief>summary{cursor:pointer;font-weight:700;padding:11px 0;color:var(--accent)}
+details.brief[open]>summary{border-bottom:1px solid var(--line)}
+.brief-in{display:flex;flex-direction:column;gap:10px;padding:12px 0 14px}
+.brief-in h3{font-size:15px;font-weight:800;margin-top:4px}
+.brief-in ul.plain{max-width:86ch}
+.brief-acc{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 footer{font-size:13px;color:var(--ink2);max-width:90ch}
-@media (max-width:820px){.two{grid-template-columns:1fr} h1{font-size:28px} .months{grid-template-columns:1fr} .tabs button{padding:9px 10px}}
+@media (max-width:820px){.lz-kv{grid-template-columns:1fr;gap:2px 0}.lz-kv dd{margin-bottom:8px}.two{grid-template-columns:1fr} h1{font-size:28px} .months{grid-template-columns:1fr} .tabs button{padding:9px 10px}}
 </style>
 </head>
 <body>
@@ -177,6 +214,7 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
 <nav class="tabs" role="tablist" aria-label="Vistas del plan">
   <button role="tab" data-v="vamos" aria-selected="true">Cómo vamos</button>
   <button role="tab" data-v="pendientes" aria-selected="false">Pendientes<span class="n" id="n-pend" hidden></span></button>
+  <button role="tab" data-v="lanzamientos" aria-selected="false">Lanzamientos</button>
   <button role="tab" data-v="lineas" aria-selected="false">Líneas</button>
   <button role="tab" data-v="calendario" aria-selected="false">Calendario</button>
 </nav>
@@ -229,10 +267,16 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
       <div class="prog-bar" id="prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Pendientes hechos del plan 2027"><i></i></div>
       <div class="prog-meses" id="prog-meses" aria-label="Progreso por mes"></div>
     </div>
+    <div class="filtro" id="pend-filtro" role="group" aria-label="Qué pendientes se ven" hidden></div>
     <p class="small" id="pend-sub"></p>
     <p class="note" id="pend-aviso" role="status" hidden></p>
     <div id="pend" style="display:flex;flex-direction:column;gap:18px"></div>
   </section>
+</div>
+
+<!-- ============ LANZAMIENTOS ============ -->
+<div class="view" id="v-lanzamientos" hidden>
+  <div id="lanz" style="display:flex;flex-direction:column;gap:40px"></div>
 </div>
 
 <!-- ============ LÍNEAS ============ -->
@@ -281,6 +325,7 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
         <li>Los lleva Victoria. Cada libro termina con la página «Para familias», con un QR a material gratuito y un código que da la clase de prueba gratis.</li>
         <li>Tiene que estar aprobado en Amazon tres semanas antes de su fecha.</li>
         <li>El evento más cercano es su presentación.</li>
+        <li>El plan de cada lanzamiento, con sus fechas, canales y pasos, está en la pestaña Lanzamientos.</li>
       </ul>
     </div>
     <div class="panel">
@@ -296,14 +341,14 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
 </div>
 
 <footer>
-  Fuentes: base de producción de Diluu, Stripe, Brevo y plataformas de anuncios. Suelo de 6.000 y objetivo de 8.000 aprobados el 10 de diciembre de 2026: el gasto en anuncios no tiene techo fijo mientras el LTV:CAC sea de al menos 3:1 (hoy, hasta £73 de anuncios por familia nueva). Las fechas escolares son aproximadas y la pausa de Navidad de 2027 está por decidir. Lo que se marca como hecho y las notas de los pendientes lo ve cualquiera que pueda abrir esta página.
+  Fuentes: base de producción de Diluu, Stripe, Brevo y plataformas de anuncios. Suelo de 6.000 y objetivo de 8.000 aprobados el 10 de diciembre de 2026: el gasto en anuncios no tiene techo fijo mientras el LTV:CAC sea de al menos 3:1 (hoy, hasta £73 de anuncios por familia nueva). Las fechas escolares son aproximadas y la pausa de Navidad de 2027 está por decidir. Lo que se marca como hecho, las notas y los cambios de fecha de los pendientes los ve cualquiera que pueda abrir esta página.
 </footer>
 </div>
 
 <script src="plan-2027-data.js"></script>
 <script>
-// Los datos viven en plan-2027-data.js (window.PLAN). Lo marcado como hecho y la nota de cada pendiente se guardan en la
-// base del artefacto, colección «tareas» (un documento por id: {hecho, cuando, nota, notaCuando}); sin base, en este
+// Los datos viven en plan-2027-data.js (window.PLAN). Lo marcado como hecho, la nota y el cambio de fecha de cada pendiente
+// se guardan en la base del artefacto, colección «tareas» (un documento por id: {hecho, cuando, nota, notaCuando, f, fCuando}); sin base, en este
 // navegador. set() sustituye el documento entero: cada escritura parte de lo que ya había para no pisar el otro dato.
 const P = window.PLAN || { meses: [], lineas: [], tareas: [], decisiones: [], hoy: {}, limites: {} };
 const $ = s => document.querySelector(s);
@@ -324,7 +369,12 @@ const EST = { marcha: ['En marcha', 'c-ok'], aprobado: ['Aprobado', 'c-info'], p
 let db = null, modo = 'cargando';   // cargando | db | local
 const hechas = {};                   // id → {hecho, cuando, nota, notaCuando}
 let editando = null;                 // nota abierta: {id, texto}; sobrevive a los repintados
+let editFecha = null;                // fecha abierta: {id, valor}
+let filtroL = null;                  // en Pendientes: id del lanzamiento del que se ven los pasos, o null (todo)
 const notaDe = id => (hechas[id] && hechas[id].nota) || '';
+// Fecha que vale para una tarea: la que se haya puesto desde la página (base del artefacto) o, si no, la del plan.
+const F = t => (hechas[t.id] && /^\d{4}-\d{2}-\d{2}$/.test(hechas[t.id].f || '') && hechas[t.id].f) || t.f;
+const porFecha = (a, b) => F(a) < F(b) ? -1 : F(a) > F(b) ? 1 : 0;
 const hecha = id => !!(hechas[id] && hechas[id].hecho);
 const cerrados = P.meses.filter(m => m.real && m.real.plazas != null);
 const ultimo = cerrados[cerrados.length - 1] || null;
@@ -415,10 +465,23 @@ function renderTabla() {
 
 /* ---------- Pendientes y decisiones ---------- */
 function filaTarea(t) {
-  const h = hecha(t.id), tarde = !h && t.f < HOY;
+  const h = hecha(t.id), f = F(t), tarde = !h && f < HOY, id = esc(t.id), bloq = modo === 'cargando' ? 'disabled' : '';
   // Solo la casilla marca: el texto no es su etiqueta, porque al tocarlo se marcaba sin querer.
-  return `<li class="task${h ? ' done' : ''}${tarde ? ' late' : ''}"><input type="checkbox" id="c-${esc(t.id)}" data-id="${esc(t.id)}" aria-label="Hecho: ${esc(t.t)}" ${h ? 'checked' : ''} ${modo === 'cargando' ? 'disabled' : ''}>`
-    + `<span class="f">${corta(t.f)}</span><div class="t"><div class="tx"><span>${esc(t.t)}</span><span class="q">${esc(t.q)}${tarde ? ' · vencida' : ''}</span></div>${notaHtml(t)}</div></li>`;
+  return `<li class="task${h ? ' done' : ''}${tarde ? ' late' : ''}"><input type="checkbox" id="c-${id}" data-id="${id}" aria-label="Hecho: ${esc(t.t)}" ${h ? 'checked' : ''} ${bloq}>`
+    + `<button type="button" class="f" data-fecha-ed="${id}" title="Cambiar la fecha" aria-label="Cambiar la fecha de: ${esc(t.t)}. Ahora, ${corta(f)}" ${bloq}>${corta(f)}</button>`
+    + `<div class="t"><div class="tx"><span>${esc(t.t)}</span><span class="q">${esc(t.q)}${f !== t.f ? ' · en el plan, ' + corta(t.f) : ''}${tarde ? ' · vencida' : ''}${t.brief ? ` · <button type="button" class="lnk" data-brief="${esc(t.brief)}">Ver el brief</button>` : ''}</span></div>${fechaHtml(t)}${notaHtml(t)}</div></li>`;
+}
+function fechaHtml(t) {
+  if (!editFecha || editFecha.id !== t.id) return '';
+  const id = esc(t.id);
+  return `<div class="fecha-ed"><input type="date" data-fecha="${id}" value="${esc(editFecha.valor)}" min="2026-01-01" max="2028-12-31" aria-label="Fecha nueva de: ${esc(t.t)}">`
+    + `<button type="button" class="btn pri" data-fecha-ok="${id}">Guardar</button><button type="button" class="btn" data-fecha-no>Cancelar</button>`
+    + (F(t) !== t.f ? `<button type="button" class="lnk" data-fecha-plan="${id}">Volver a la del plan (${corta(t.f)})</button>` : '') + '</div>';
+}
+// Fila sin casilla, para las vistas que solo enseñan: la lista que se marca es la de Pendientes.
+function filaCorta(t) {
+  const tarde = F(t) < HOY;
+  return `<li class="task ro${tarde ? ' late' : ''}"><span class="f">${corta(F(t))}</span><div class="t"><span>${esc(t.t)}</span><span class="q">${esc(t.q)}${tarde ? ' · vencida' : ''}</span></div></li>`;
 }
 function notaHtml(t) {
   const id = esc(t.id), n = notaDe(t.id), bloq = modo === 'cargando' ? 'disabled' : '';
@@ -435,8 +498,8 @@ function filaDecision(d, pref) {
 }
 function renderAhora() {
   const limite = mas(HOY, 21);
-  const l = P.tareas.filter(t => !hecha(t.id) && t.f <= limite).sort((a, b) => a.f < b.f ? -1 : 1);
-  const venc = l.filter(t => t.f < HOY).length;
+  const l = P.tareas.filter(t => !hecha(t.id) && F(t) <= limite).sort(porFecha);
+  const venc = l.filter(t => F(t) < HOY).length;
   $('#ahora').innerHTML = l.length ? l.map(filaTarea).join('') : '<li class="small" style="padding:8px 0">Nada pendiente en las próximas tres semanas.</li>';
   $('#ahora-sub').textContent = 'Hasta el ' + corta(limite) + (venc ? ' · ' + venc + (venc === 1 ? ' vencida' : ' vencidas') : '');
   const n = $('#n-pend'); n.hidden = !venc; n.textContent = venc;
@@ -446,9 +509,16 @@ function renderAhora() {
   $('#save-note').textContent = modo === 'cargando' ? 'Cargando lo que ya está marcado…' : modo === 'local' ? 'Lo que marques se guarda solo en este navegador.' : 'Lo que marques lo ve todo el equipo.';
 }
 function renderPend() {
-  const ver = $('#ver-hechas').checked, grupos = {};
-  P.tareas.slice().sort((a, b) => a.f < b.f ? -1 : 1).forEach(t => { (grupos[t.f.slice(0, 7)] = grupos[t.f.slice(0, 7)] || []).push(t); });
-  $('#pend-sub').textContent = 'Las fechas son la última en que tiene que estar hecho. Toca un mes de arriba para ir a él.';
+  if (filtroL && !LZ.some(z => z.id === filtroL)) filtroL = null;
+  const ver = $('#ver-hechas').checked, grupos = {}, base = filtroL ? P.tareas.filter(t => t.l === filtroL) : P.tareas;
+  base.slice().sort(porFecha).forEach(t => { const k = F(t).slice(0, 7); (grupos[k] = grupos[k] || []).push(t); });
+  // Filtro por lanzamiento: la lista es una; cada lanzamiento es una forma de mirarla, con su avance.
+  const fl = $('#pend-filtro'); fl.hidden = !LZ.length;
+  fl.innerHTML = `<button type="button" class="fl" data-filtro="" aria-pressed="${!filtroL}">Todo · ${P.tareas.length}</button>` + LZ.map(z => {
+    const a = avance(z.id);
+    return `<button type="button" class="fl" data-filtro="${esc(z.id)}" aria-pressed="${filtroL === z.id}">${esc(z.corto || z.n)} · ${a.pct} % (${a.h} de ${a.n})</button>`;
+  }).join('');
+  $('#pend-sub').textContent = 'Las fechas son la última en que tiene que estar hecho; toca una fecha para cambiarla. Toca un mes de arriba para ir a él.';
   $('#pend').innerHTML = Object.keys(grupos).sort().map(k => {
     const todas = grupos[k], l = ver ? todas : todas.filter(t => !hecha(t.id));
     if (!l.length) return '';
@@ -457,13 +527,13 @@ function renderPend() {
   }).join('') || '<p class="small">Todo hecho.</p>';
 }
 /* ---------- Progreso de los pendientes ---------- */
-const porMes = () => { const g = {}; P.tareas.forEach(t => { const k = t.f.slice(0, 7); (g[k] = g[k] || []).push(t); }); return g; };
+const porMes = () => { const g = {}; P.tareas.forEach(t => { const k = F(t).slice(0, 7); (g[k] = g[k] || []).push(t); }); return g; };
 const calma = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 let pctAntes = null;
 function renderProgreso() {
   const T = P.tareas, n = T.length;
   $('#prog').hidden = !n; if (!n) { $('#prog-mes').hidden = true; return; }
-  const h = T.filter(t => hecha(t.id)).length, pct = Math.round(100 * h / n), venc = T.filter(t => !hecha(t.id) && t.f < HOY).length;
+  const h = T.filter(t => hecha(t.id)).length, pct = Math.round(100 * h / n), venc = T.filter(t => !hecha(t.id) && F(t) < HOY).length;
   const lun = new Date(); lun.setHours(0, 0, 0, 0); lun.setDate(lun.getDate() - ((lun.getDay() + 6) % 7));
   const sem = T.filter(t => hecha(t.id) && hechas[t.id].cuando && new Date(hechas[t.id].cuando) >= lun).length;
   const g = porMes(), claves = Object.keys(g).sort(), variosAnios = new Set(claves.map(k => k.slice(0, 4))).size > 1;
@@ -480,7 +550,7 @@ function renderProgreso() {
   bar.setAttribute('aria-valuenow', pct); bar.setAttribute('aria-valuetext', `${h} de ${n} hechos`);
   const mesHoy = HOY.slice(0, 7);
   $('#prog-meses').innerHTML = claves.map(k => {
-    const t = g[k], hn = t.filter(x => hecha(x.id)).length, ok = hn === t.length, tarde = t.some(x => !hecha(x.id) && x.f < HOY);
+    const t = g[k], hn = t.filter(x => hecha(x.id)).length, ok = hn === t.length, tarde = t.some(x => !hecha(x.id) && F(x) < HOY);
     const corto = MES[Number(k.slice(5)) - 1] + (variosAnios && k.slice(0, 4) !== '2027' ? ' ' + k.slice(2, 4) : '');
     return `<button type="button" class="pm${ok ? ' ok' : ''}${k === mesHoy ? ' now' : ''}${tarde ? ' late' : ''}" data-mes="${k}" aria-label="${MESL[Number(k.slice(5)) - 1]} de ${k.slice(0, 4)}: ${hn} de ${t.length} hechos${tarde ? ', con vencidos' : ''}">`
       + `<span class="pm-l">${corto}</span><span class="pm-b"><i style="width:${(100 * hn / t.length).toFixed(1)}%"></i></span><span class="pm-n">${ok ? '✓ cerrado' : hn + ' / ' + t.length}</span></button>`;
@@ -496,7 +566,7 @@ function renderProgreso() {
 }
 function irMes(k) {
   let el = document.getElementById('g-' + k);
-  if (!el) { $('#ver-hechas').checked = true; renderPend(); el = document.getElementById('g-' + k); }   // mes ya cerrado: se enseña lo hecho
+  if (!el) { filtroL = null; $('#ver-hechas').checked = true; renderPend(); el = document.getElementById('g-' + k); }   // mes cerrado o fuera del filtro: se enseña todo
   if (el) el.scrollIntoView({ behavior: calma ? 'auto' : 'smooth', block: 'start' });
 }
 function celebrar(r, cuantos) {
@@ -512,16 +582,103 @@ function celebrar(r, cuantos) {
     document.body.appendChild(s);
   }
 }
+const dondeDe = el => el.closest('#ahora') ? '#ahora' : '#pend';
+const cajaFecha = (donde, id) => document.querySelector(donde + ' input[data-fecha="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
 const cajaNota = (donde, id) => document.querySelector(donde + ' textarea[data-nota="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
 function pintarEstado() {
   // Si se está escribiendo una nota, repintar no debe quitar el cursor de su sitio.
-  const a = document.activeElement, foco = a && a.matches && a.matches('textarea[data-nota]') ? { donde: a.closest('#ahora') ? '#ahora' : '#pend', ini: a.selectionStart, fin: a.selectionEnd } : null;
-  renderAhora(); renderPend(); renderProgreso();
+  const a = document.activeElement, foco = a && a.matches && a.matches('textarea[data-nota]') ? { donde: dondeDe(a), ini: a.selectionStart, fin: a.selectionEnd } : null;
+  const focoF = a && a.matches && a.matches('input[data-fecha]') ? dondeDe(a) : null;
+  renderAhora(); renderPend(); renderProgreso(); renderLanzEstado();
   if (foco && editando) { const ta = cajaNota(foco.donde, editando.id); if (ta) { ta.focus(); try { ta.setSelectionRange(foco.ini, foco.fin); } catch {} } }
+  if (focoF && editFecha) { const c = cajaFecha(focoF, editFecha.id); if (c) c.focus(); }
 }
 function aviso(msg) {
   const p = $('#pend-aviso'); p.hidden = !msg; p.textContent = msg || '';
   if (msg) $('#save-note').textContent = msg;
+}
+
+/* ---------- Lanzamientos ---------- */
+// La parte fija (cifras, canales, web, estudios, medida) se pinta una vez. El avance, los hitos y las decisiones, con cada
+// cambio de estado: salen de las tareas y decisiones que llevan l = id del lanzamiento. Aquí no se marca nada: la lista
+// es una sola, la de Pendientes, y esta vista dice cuánto falta y qué viene.
+const LZ = P.lanzamientos || [];
+const dias = f => Math.round((new Date(f + 'T12:00:00') - new Date(HOY + 'T12:00:00')) / 864e5);
+const lista = a => `<ul class="plain">${(a || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+const tabla = (cab, filas) => `<div class="tablewrap"><table><thead><tr>${cab.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${filas.map(f => `<tr>${f.map((c, i) => `<td>${i ? esc(c) : '<b>' + esc(c) + '</b>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+function avance(id) {
+  const t = P.tareas.filter(x => x.l === id).sort(porFecha), h = t.filter(x => hecha(x.id)).length;
+  return { t, n: t.length, h, pct: t.length ? Math.round(100 * h / t.length) : 0, falta: t.filter(x => !hecha(x.id)) };
+}
+const briefTexto = z => 'Brief para desarrollo · ' + z.web.url + ' (' + z.n + ')\n\n' + z.web.brief.map(([h, l]) => h.toUpperCase() + '\n' + l.map(x => '- ' + x).join('\n')).join('\n\n') + '\n';
+function renderLanz() {
+  $('#lanz').innerHTML = LZ.map(z => {
+    const w = z.web, id = esc(z.id);
+    return `<article class="lz" id="lz-${id}" aria-labelledby="lzt-${id}">
+    <section class="panel">
+      <div class="lz-top"><span class="tag t-libro">${esc(z.tipo)}</span><span class="chip c-info">${esc(z.estado)}</span><span class="chip c-off" data-lz-cd="${id}"></span><span class="chip c-warn" data-lz-n="${id}" hidden></span></div>
+      <h2 id="lzt-${id}">${esc(z.n)}</h2>
+      <p class="lead">${esc(z.resumen)}</p>
+      <ol class="lz-hitos" data-lz-h="${id}"></ol>
+      <p class="small">${esc(z.porque)}</p>
+    </section>
+    <section class="two">
+      <div class="panel">
+        <div class="phead"><h2>Cómo va</h2><span class="small" data-lz-sub="${id}"></span></div>
+        <div class="lz-pct"><b data-lz-pct="${id}">0 %</b><span data-lz-txt="${id}"></span><span class="chip c-bad" data-lz-venc="${id}" hidden></span></div>
+        <div class="prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Pasos hechos del lanzamiento" data-lz-bar="${id}"><i></i></div>
+        <p class="lz-sig" data-lz-sig="${id}">Lo siguiente</p>
+        <ul class="tasks" data-lz-t="${id}"></ul>
+        <div><button type="button" class="btn pri" data-lz-ir="${id}"></button></div>
+        <p class="small">La lista es una sola, la de Pendientes: allí se marcan, se anotan y se cambian de fecha. Aquí se ve cuánto falta.</p>
+      </div>
+      <div class="panel"><h2>Decisiones</h2><ul class="tasks" data-lz-d="${id}"></ul></div>
+    </section>
+    ${w ? `<section class="panel"><h2>Web por crear</h2><div class="lz-web"><b>${esc(w.url)}</b><span class="chip c-warn">${esc(w.estado)}</span><span class="small">Lista el ${esc(w.fecha)} · ${esc(w.quien)}</span></div>${lista(w.que)}<p class="note">${esc(w.porque)}</p>`
+          + (w.brief ? `<details class="brief" id="brief-${id}"><summary>Brief para desarrollo</summary><div class="brief-in"><div class="brief-acc"><button type="button" class="btn" data-copiar="${id}">Copiar el brief</button><span class="small" role="status" data-copiado="${id}"></span></div>${w.brief.map(([h, l]) => `<h3>${esc(h)}</h3>${lista(l)}`).join('')}</div></details>` : '') + '</section>' : ''}
+    <section class="tiles" aria-label="Cifras del lanzamiento">${z.cifras.map(c => `<div class="tile"><span class="k">${esc(c.k)}</span><b>${esc(c.v)}</b><span class="s">${esc(c.s)}</span></div>`).join('')}</section>
+    ${(z.estudios || []).map(e => `<section class="panel"><div class="phead"><h2>${esc(e.h)}</h2>${e.chip ? `<span class="chip ${e.ok ? 'c-ok' : 'c-warn'}">${esc(e.chip)}</span>` : ''}</div><p class="small">${esc(e.intro)}</p>${e.filas ? tabla(e.cab, e.filas) : ''}${lista(e.puntos)}</section>`).join('')}
+    <section class="panel">
+      <h2>Canales</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th style="width:17%">Canal</th><th style="width:35%">Qué se hace</th><th style="width:15%">Cuándo</th><th>Alcance y avisos</th></tr></thead>
+        <tbody>${z.canales.map(c => `<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td>${esc(c[3])}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </section>
+    <section class="two">
+      <div class="panel"><h2>Cómo sabremos si ha funcionado</h2><dl class="lz-kv">${z.medida.map(m => `<dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd>`).join('')}</dl></div>
+      <div class="panel"><h2>Valoraciones: qué se puede pedir</h2>${lista(z.reglas)}</div>
+    </section>
+    <section class="two">
+      <div class="panel"><h2>Riesgos</h2>${lista(z.riesgos)}</div>
+      <div class="panel"><h2>Lo que falta por saber</h2>${lista(z.falta)}</div>
+    </section>
+    </article>`;
+  }).join('') || '<p class="small">Todavía no hay ningún lanzamiento en el plan.</p>';
+}
+function renderLanzEstado() {
+  const q = (a, id) => document.querySelector(`[${a}="${id}"]`), tarea = id => P.tareas.find(t => t.id === id);
+  LZ.forEach(z => {
+    if (!q('data-lz-t', z.id)) return;
+    const a = avance(z.id), venc = a.falta.filter(x => F(x) < HOY).length, sig = a.falta.slice(0, 6);
+    q('data-lz-pct', z.id).textContent = a.pct + ' %';
+    q('data-lz-txt', z.id).textContent = `${a.h} de ${a.n} pasos hechos`;
+    q('data-lz-sub', z.id).textContent = a.falta.length ? (a.falta.length === 1 ? 'Falta 1 paso' : 'Faltan ' + a.falta.length + ' pasos') : 'Todo hecho';
+    const v = q('data-lz-venc', z.id); v.hidden = !venc; v.textContent = venc + (venc === 1 ? ' vencido' : ' vencidos');
+    const bar = q('data-lz-bar', z.id); bar.classList.toggle('ok', a.n > 0 && a.h === a.n);
+    bar.firstElementChild.style.width = (a.n ? 100 * a.h / a.n : 0).toFixed(1) + '%'; bar.setAttribute('aria-valuenow', a.pct); bar.setAttribute('aria-valuetext', `${a.h} de ${a.n} pasos hechos`);
+    q('data-lz-sig', z.id).hidden = !sig.length;
+    q('data-lz-t', z.id).innerHTML = sig.map(filaCorta).join('') || '<li class="small" style="padding:8px 0">No queda ningún paso pendiente.</li>';
+    q('data-lz-ir', z.id).textContent = a.falta.length > sig.length ? `Ver los ${a.falta.length} pasos que faltan en Pendientes` : 'Abrir sus pasos en Pendientes';
+    // Hitos y cuenta atrás: siguen a su tarea si se le ha cambiado la fecha.
+    q('data-lz-h', z.id).innerHTML = z.hitos.map(h => { const t = tarea(h.tid), mov = t && F(t) !== t.f; return `<li class="lz-h${h.big ? ' big' : ''}"><b>${esc(mov ? corta(F(t)) : h.d)}</b><span class="ht">${esc(h.t)}</span><span class="hs">${esc(h.s)}</span></li>`; }).join('');
+    const td = tarea(z.tdia), d = dias(td ? F(td) : z.dia), cd = q('data-lz-cd', z.id);
+    cd.textContent = d > 1 ? 'Faltan ' + d + ' días' : d === 1 ? 'Es mañana' : d === 0 ? 'Es hoy' : 'Lanzado hace ' + (-d) + (d === -1 ? ' día' : ' días');
+    cd.className = 'chip ' + (d >= 0 && d <= 14 ? 'c-warn' : 'c-off');
+    const ds = P.decisiones.filter(x => x.l === z.id), dp = ds.filter(x => !hecha(x.id)).length;
+    q('data-lz-d', z.id).innerHTML = ds.map(x => filaDecision(x, 'lz')).join('') || '<li class="small" style="padding:8px 0">Ninguna.</li>';
+    const n = q('data-lz-n', z.id); n.hidden = !dp; n.textContent = dp + (dp === 1 ? ' decisión abierta' : ' decisiones abiertas');
+  });
 }
 
 /* ---------- Líneas ---------- */
@@ -544,16 +701,16 @@ function renderCal() {
   </article>`).join('');
 }
 
-/* ---------- Pestañas (#vamos, #pendientes, #lineas, #calendario) ---------- */
-const VISTAS = ['vamos', 'pendientes', 'lineas', 'calendario'];
+/* ---------- Pestañas (#vamos, #pendientes, #lanzamientos, #lineas, #calendario) ---------- */
+const VISTAS = ['vamos', 'pendientes', 'lanzamientos', 'lineas', 'calendario'];
 function ver(v) {
   if (!VISTAS.includes(v)) v = 'vamos';
   VISTAS.forEach(k => { $('#v-' + k).hidden = k !== v; });
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
 }
+function ir(v) { ver(v); try { history.replaceState(null, '', '#' + v); } catch { location.hash = v; } }
 document.querySelector('.tabs').addEventListener('click', e => {
-  const b = e.target.closest('button[data-v]'); if (!b) return;
-  ver(b.dataset.v); try { history.replaceState(null, '', '#' + b.dataset.v); } catch { location.hash = b.dataset.v; }
+  const b = e.target.closest('button[data-v]'); if (b) ir(b.dataset.v);
 });
 window.addEventListener('hashchange', () => ver(location.hash.slice(1)));
 
@@ -561,11 +718,11 @@ window.addEventListener('hashchange', () => ver(location.hash.slice(1)));
 const CLAVE = 'plan2027:hechas';
 function guardarLocal() { try { localStorage.setItem(CLAVE, JSON.stringify(hechas)); } catch {} }
 document.addEventListener('change', async e => {
-  const c = e.target.closest('input[data-id]'); if (!c) { if (e.target.id === 'ver-hechas') renderPend(); return; }
+  const c = e.target.closest('input[data-id]'); if (!c) { if (e.target.id === 'ver-hechas') renderPend(); else if (editFecha && e.target.matches('input[data-fecha]')) editFecha.valor = e.target.value; return; }
   const id = c.dataset.id, antes = hechas[id], doc = Object.assign({}, antes, { hecho: c.checked, cuando: new Date().toISOString() });
   const r = c.checked ? c.getBoundingClientRect() : null, tarea = P.tareas.find(t => t.id === id);
   hechas[id] = doc; aviso(''); pintarEstado();
-  if (r) celebrar(r, tarea && P.tareas.every(t => t.f.slice(0, 7) !== tarea.f.slice(0, 7) || hecha(t.id)) ? 34 : 12);   // más si cierra el mes
+  if (r) celebrar(r, tarea && P.tareas.every(t => F(t).slice(0, 7) !== F(tarea).slice(0, 7) || hecha(t.id)) ? 34 : 12);   // más si cierra el mes
   if (modo === 'db') {
     try { await db.doc('tareas/' + id).set(doc); }
     catch { if (antes) hechas[id] = antes; else delete hechas[id]; pintarEstado(); aviso('No se ha podido guardar. Solo pueden marcar quienes tienen permiso para editar esta página.'); }
@@ -589,25 +746,76 @@ async function guardarNota(id) {
     catch { if (antes) hechas[id] = antes; else delete hechas[id]; editando = { id, texto }; pintarEstado(); aviso('No se ha podido guardar la nota. Solo pueden escribir quienes tienen permiso para editar esta página.'); }
   } else guardarLocal();
 }
+/* ---------- Fecha de cada pendiente ---------- */
+function abrirFecha(id, donde) {
+  const t = P.tareas.find(x => x.id === id); if (!t) return;
+  editFecha = { id, valor: F(t) }; aviso(''); pintarEstado();
+  const c = cajaFecha(donde, id); if (c) c.focus();
+}
+async function guardarFecha(id, valor) {
+  const t = P.tareas.find(x => x.id === id); if (!t || !editFecha || editFecha.id !== id) return;
+  const v = valor || editFecha.valor, antes = hechas[id];
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v < '2026-01-01' || v > '2028-12-31' || isNaN(new Date(v + 'T12:00:00'))) { aviso('Esa fecha no vale: elige un día entre 2026 y 2028.'); return; }
+  editFecha = null;
+  if (v === F(t)) { aviso(''); pintarEstado(); return; }            // sin cambios: no se escribe
+  const doc = Object.assign({ hecho: false }, antes, { fCuando: new Date().toISOString() });
+  if (v === t.f) delete doc.f; else doc.f = v;                     // volver a la del plan = quitar el cambio
+  hechas[id] = doc; aviso(''); pintarEstado();
+  if (modo === 'db') {
+    try { await db.doc('tareas/' + id).set(doc); }
+    catch { if (antes) hechas[id] = antes; else delete hechas[id]; pintarEstado(); aviso('No se ha podido guardar la fecha. Solo pueden cambiarla quienes tienen permiso para editar esta página.'); }
+  } else guardarLocal();
+}
+function verBrief(id) {
+  ir('lanzamientos');
+  const d = document.getElementById('brief-' + id); if (!d) return;
+  d.open = true; d.scrollIntoView({ behavior: calma ? 'auto' : 'smooth', block: 'start' });
+}
 document.addEventListener('click', e => {
   const pm = e.target.closest('[data-mes]');
   if (pm) { irMes(pm.dataset.mes); return; }
+  const fe = e.target.closest('[data-fecha-ed]');
+  if (fe) { if (editFecha && editFecha.id === fe.dataset.fechaEd) { editFecha = null; pintarEstado(); } else abrirFecha(fe.dataset.fechaEd, dondeDe(fe)); return; }
+  const fo = e.target.closest('[data-fecha-ok]');
+  if (fo) { guardarFecha(fo.dataset.fechaOk); return; }
+  const fp = e.target.closest('[data-fecha-plan]');
+  if (fp) { const t = P.tareas.find(x => x.id === fp.dataset.fechaPlan); if (t) guardarFecha(t.id, t.f); return; }
+  if (e.target.closest('[data-fecha-no]')) { editFecha = null; aviso(''); pintarEstado(); return; }
+  const fl = e.target.closest('[data-filtro]');
+  if (fl) { filtroL = fl.dataset.filtro || null; renderPend(); return; }
+  const lz = e.target.closest('[data-lz-ir]');
+  if (lz) { filtroL = lz.dataset.lzIr; ir('pendientes'); renderPend(); $('#v-pendientes').scrollIntoView({ block: 'start' }); return; }
+  const br = e.target.closest('[data-brief]');
+  if (br) { verBrief(br.dataset.brief); return; }
+  const cp = e.target.closest('[data-copiar]');
+  if (cp) {
+    const z = LZ.find(x => x.id === cp.dataset.copiar), out = document.querySelector(`[data-copiado="${cp.dataset.copiar}"]`);
+    const no = () => { out.textContent = 'No se ha podido copiar desde aquí: selecciona el texto del brief y cópialo.'; };
+    try { navigator.clipboard.writeText(briefTexto(z)).then(() => { out.textContent = 'Copiado.'; }, no); } catch { no(); }
+    return;
+  }
   const ed = e.target.closest('[data-nota-ed]');
-  if (ed) { abrirNota(ed.dataset.notaEd, ed.closest('#ahora') ? '#ahora' : '#pend'); return; }
+  if (ed) { abrirNota(ed.dataset.notaEd, dondeDe(ed)); return; }
   const ok = e.target.closest('[data-nota-ok]');
   if (ok) { guardarNota(ok.dataset.notaOk); return; }
   if (e.target.closest('[data-nota-no]')) { editando = null; pintarEstado(); }
 });
 document.addEventListener('input', e => {
   if (editando && e.target.matches && e.target.matches('textarea[data-nota]')) editando.texto = e.target.value;
+  if (editFecha && e.target.matches && e.target.matches('input[data-fecha]')) editFecha.valor = e.target.value;
 });
 document.addEventListener('keydown', e => {
+  if (editFecha && e.target.matches && e.target.matches('input[data-fecha]')) {
+    if (e.key === 'Escape') { editFecha = null; aviso(''); pintarEstado(); }
+    else if (e.key === 'Enter') { e.preventDefault(); guardarFecha(editFecha.id); }
+    return;
+  }
   if (!editando || !e.target.matches || !e.target.matches('textarea[data-nota]')) return;
   if (e.key === 'Escape') { editando = null; pintarEstado(); }
   else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); guardarNota(editando.id); }
 });
 
-renderCabecera(); renderTiles(); renderChart(); renderTabla(); renderLineas(); renderCal(); pintarEstado(); ver(location.hash.slice(1));
+renderCabecera(); renderTiles(); renderChart(); renderTabla(); renderLineas(); renderCal(); renderLanz(); pintarEstado(); ver(location.hash.slice(1));
 
 (async () => {
   const use = n => window.claude && typeof window.claude.use === 'function' ? window.claude.use(n).catch(() => null) : Promise.resolve(null);

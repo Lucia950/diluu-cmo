@@ -1,5 +1,111 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-11** · ***Aprendo a leer en español*: respuestas de Lucia y cambios en la herramienta** (≈ 17:30 Bali;
+  artefacto «Plan 2027 de Diluu», versión 1796981164-9b8e y siguiente). **Decidido:** los alumnos reciben una muestra (y
+  los audios); objetivos (≥ 100 copias y ≥ 15 valoraciones a 30 días) y tope de £150, OK; el código de prueba gratis es
+  **el que Laura ha puesto en el libro** y va en pendientes. En el panel de «Enlaces y QR» existe desde el 10 dic
+  `l.diluu.com/libro-lecto-es` con el código `LIBRO-LECTO-ES` (y `libro-lecto-fr` / `LIBRO-LECTO-FR`), creados por Daniel,
+  que hoy llevan a `/trial-sp/` y `/trial-fr/`: **falta confirmar que son los impresos**. Consecuencias: no hace falta
+  cupón en Stripe (es un código de prueba gratis de la plataforma); el QR se puede redirigir a `diluu.com/leer` sin
+  reimprimir, así que la web ya no frena el envío a Amazon; desde el 11 dic las páginas de prueba aceptan `?code=`.
+  **El libro es a color y tiene unas 40 páginas** (Lucia; Claude había supuesto 110 en blanco y negro). Tabla de KDP
+  leída el 11 dic: color prémium de 24–40 páginas, tarifa fija de $4,20 en tamaño grande ($3,60 en pequeño), £3,24,
+  3,61 €, C$5,26, A$6,42; regalía del 60 % desde $9,99 / £7,99 / 9,99 € / C$13,99 / A$13,99 y del 50 % por debajo.
+  **Propuesta de precio (sin aprobar): $9,99 fijo, sin precio de lanzamiento** (£7,99 · 9,99 € · C$13,99 · A$13,99):
+  deja $1,79 por copia; a $8,99 quedarían $0,30 y el mínimo es $8,40. A $11,99 serían 30 céntimos por página, el más
+  caro del estante (los que más venden tienen 108–145 páginas a $9,99–11,99). El email del 28 ene deja de ser «últimos
+  días a precio de lanzamiento». **Título (propuesta, sin aprobar):** se queda «Aprendo a leer en español» y las
+  búsquedas van en el subtítulo («Mi primer libro para aprender a leer con sílabas, para niños de 4 a 6 años | Learn to
+  Read in Spanish for Kids»); el de francés, en francés («J'apprends à lire en français», que sale en las sugerencias de
+  Amazon.ca). Lo más buscado es «aprender a leer en español» y «libro para aprender a leer en español». **Se vende en
+  todas las tiendas de Amazon** (EE. UU., Canadá, Reino Unido, zona euro, Suecia, Polonia, Australia y Japón): las 311
+  y 178 eran el reparto de las familias, no un límite. **Herramienta:** una sola lista de pendientes (la pestaña
+  Lanzamientos enseña el % y lo siguiente, sin casillas; Pendientes se filtra por lanzamiento); **Lucia puede cambiar la
+  fecha de cualquier pendiente** (campo `f` del documento de `tareas`, manda sobre el fichero de datos; hitos y cuenta
+  atrás del lanzamiento la siguen); **las webs por desarrollar llevan su brief** (`web.brief`, desplegable con botón de
+  copiar; el de `diluu.com/leer` está escrito); estudios de precio y de título dentro del lanzamiento. Tres pendientes
+  nuevos (confirmar código y QR, 14 dic; redirigir el QR, 8 ene; muestra y audios, 15 ene). Sin ver todavía: el libro
+  (tamaño de página, audio, método) y la ficha del título casi igual.
+  **Precio aprobado (Lucia, 11 dic, ≈ 17:35 Bali): $9,99 fijo, sin precio de lanzamiento.** En el resto de tiendas, el
+  umbral del 60 %: £7,99 · 9,99 € · C$13,99 · A$13,99 · 110 kr. Si del día 31 al 90 se vende ≥ 1 copia al día, se
+  propone probar $10,99. Queda abierta una decisión del lanzamiento: el título.
+
+- **2026-12-11** · Herramienta SEO Diluu **v57** y «listo» de la comparativa de español (Lucia, OK ≈ 16:35 Bali; publicada a
+  las 16:39 Bali, versión 1796978362-f1f5). Bárbara paró tras cuatro rondas de «Revisar con Claude» (84/100 con el listón
+  en 85): el revisor pedía en español una sección que la ronda 2 mandó acortar en inglés, quitar «Diluu es nuestra
+  escuela», un enlace externo y `?lang=es` en el botón. Tenía razón en los tres puntos que no aplicó; el fallo era del
+  revisor. **Causas:** cada ronda empezaba de cero; aplicaba «una sola mención a Diluu» a una comparativa; convertía lo
+  opcional en cambio pedido; y su lista de posts estaba desfasada (faltaban 12 en inglés: marcaba como 404 un enlace que
+  responde 200). **Cambios:** el brief manda sobre los criterios generales (no se piden secciones fuera de su esquema ni
+  búsquedas del otro idioma); el revisor recibe lo que pidió en la ronda anterior y no puede pedir lo contrario; campo
+  nuevo «qué no has aplicado y por qué» (campos `ronda` y `noAplicado` en `revisiones`); criterio propio para
+  comparativas (la frase de parte interesada es obligatoria y no se cuentan menciones); regla del botón de prueba tal
+  como está en el CLAUDE.md del blog; a la tercera ronda con cambios, Bárbara para y escribe a Lucia por Slack; lista de
+  posts tomada del repo del blog (45 EN, 44 ES, 44 FR; hay que refrescarla cuando se publiquen posts nuevos). Probado
+  sobre lo publicado con un modelo aparte: 90/100 y «listo». **Decisiones de contenido:** en una comparativa, «Diluu es
+  nuestra escuela» va en la entradilla (como en la de francés) y las preguntas frecuentes que piden nombres de escuelas
+  nombran a Diluu y a las demás; no se enlaza a competidores. `revisiones/a5` → ok (revisora Lucia) con lo que Bárbara
+  tiene que dejar antes de publicar: puntos 2, 4 y 5 como los tiene, frase de parte interesada de vuelta a la
+  entradilla, pregunta de Latinoamérica como estaba y la frase «Son nuestras clases… en Diluu, Preply…» corregida.
+  Pendiente: que el informe de la página (`scripts/informe-revision.py`, repo del blog) dé el código HTTP de cada enlace,
+  para no depender de una lista.
+
+- **2026-12-11** · **Portugués sin tope de gasto** (Lucia, ≈ 00:35 Bali; deja sin efecto el tope de £3.000 de la ficha
+  del 24 nov y el «no cambia» de la entrada de abajo): «distribuiremos el gasto total de todas las campañas según veamos
+  dónde conseguimos pruebas más baratas». Arranca a £20 + £20 al día y rige la regla de tres tramos. Avisos de Claude:
+  (1) comparar con la misma vara, gasto de la campaña ÷ pruebas de Stripe con su utm: así Meta salió en noviembre a
+  ≈ £65 por prueba (£19.169 ÷ 297), no a los £27–42 del registro, que cuentan también las pruebas orgánicas; (2) prueba
+  barata no es familia barata: portugués no tiene conversión medida y a £45 por prueba con el 45 % de español la familia
+  sale a £100 de medios (2,3:1). **Propuesta sin aprobar:** portugués no pasa de £40 al día hasta tener ≥ 30 pruebas con
+  14 días y su conversión propia, y los £3.000 pasan de tope a punto de lectura (£3.000 gastados o 6 abr, lo que llegue
+  antes). Ojo: el guardrail de CLAUDE.md pide presupuesto máximo en todo experimento; métrica y revisión no cambian.
+  **Email de portugués** (Lucia): solo a las familias activas; la prueba gratis se da con el código de referido de su
+  panel. Por comprobar antes del 23 dic: que el código propio valga para la familia que lo tiene y qué pasa con los 30 $.
+
+- **2026-12-11** · **Portugués: dos campañas, EE. UU. y Europa, a £20 al día cada una** (Lucia, ≈ 00:30 Bali), para
+  comparar el coste de adquisición en vez de elegir los países solo con datos de emigración; marcó el pendiente en el
+  artefacto con esa nota. El tope de £3.000 no cambia: a £40 al día dura 75 días (≈ 20 mar si se enciende el 5 ene; llegar
+  al 31 mar pediría ≈ £3.440). Con £1.500 por campaña salen ≈ 33 pruebas pagadas y ≈ 15 familias por lado: se compara el
+  coste por prueba pagada de Stripe y solo vale una diferencia grande; nada antes de 14 días. **Sin Asia ni Australia**
+  (propuesta de Claude; Lucia planteó Europa con Asia y Australia): en francés las colas de 13 países costaron ≈ £150
+  por prueba frente a £78–100 en Reino Unido y EE. UU. (22 sep–21 oct), Australia no se sirve mezclada (error 3858810)
+  y Japón pide franja horaria propia. **Sin confirmar: la lista de países de Europa**; propuesta, Reino Unido, Alemania
+  y España (Itamaraty, informe consular de 2025: 190.000, 187.090 y 196.990 brasileños; Italia 159.200, Francia 95.000;
+  Portugal, 628.000, fuera). Sin dato: CPM de España y si Ads Manager sigue ofreciendo «vivió en Brasil».
+  **Email a todas las familias a principios de enero** (Lucia): sacamos portugués, invitación a una prueba gratis y
+  recordatorio de que con su código de referido las familias amigas tienen la prueba gratis. Fechas puestas por Claude:
+  preparado el 23 dic y envío el 7 ene. Por resolver: cómo se da la prueba gratis a una familia que ya es alumna (la
+  prueba cuesta 3 € o 4 $; solo la referida es gratis) y si «todas las familias» son las 2.016 activas o también
+  exalumnos y leads (a estos les cuenta como uno de los 3 emails de la ventana del 5–17 ene). Ficha, plan y artefacto
+  «Plan 2027 de Diluu» actualizados.
+
+- **2026-12-11** · ***Aprendo a leer en español*: estrategia de lanzamiento, pendiente de Lucia** (≈ 00:45 Bali;
+  docs/planes/libro-aprendo-a-leer-espanol-lanzamiento-2027-01.md). Datos nuevos (base de producción, 11 dic): **718
+  familias activas** con un niño en español 4–6 o en lectoescritura (EE. UU. 311, Reino Unido 178; contacto en español
+  589); por fecha de nacimiento, casi la mitad de los alumnos del programa «4–6» tendrá 7–8 años en enero; 617 familias
+  probaron español 4–6 en 12 meses sin matricularse. Estante (3 dic): un independiente del 2 oct con 4 valoraciones ya
+  vende ≈ 2,3 al día porque su título repite la búsqueda. **Propuesta:** libro vivo en Amazon el 8 ene sin anunciar,
+  primeras lectoras del 11 al 17 y **lanzamiento el martes 19 ene** (después de «Propósito 2027» y de la ventana de
+  retargeting): profes en clase, tres emails a las 718, WhatsApp fuera de EE. UU., boletín del 21 ene y tres reels;
+  $9,99 hasta el 31 ene y $11,99 después (si es en blanco y negro); muestra y audios gratis para los alumnos, el libro
+  en Amazon; QR a una dirección propia (`diluu.com/leer`) con audios a cambio del email y prueba gratis con código;
+  tope £150 (Amazon Ads £100 desde el 1 feb, con ≥ 10 valoraciones). **Objetivos propuestos:** ≥ 100 copias y ≥ 15
+  valoraciones a 30 días (19 feb); ≥ 1 copia al día entre el día 31 y el 90, ≥ 30 valoraciones, ≥ 15 % de emails y ≥ 3
+  pruebas con el código (20 abr). Sustituirían a «≥ 30 valoraciones y ≥ 60 copias el primer mes», que exige que valore
+  una de cada dos copias. Veredicto de Claude: el lanzamiento no trae familias nuevas; la cola (1–2 copias al día)
+  serían ≈ 3–7 al año. **Avisos:** Amazon sugiere «aprendo a leer en español learning to read in spanish vol.2» (título
+  casi igual, sin verificar: Amazon bloqueado en Claude in Chrome y curl recibe fichas recortadas); Claude no ha visto
+  el libro (páginas, color, audio); las normas de Amazon no dejan dar nada a cambio de valoraciones ni que valoren
+  profes o equipo.
+  **Lucia (11 dic, ≈ 00:55 Bali): fechas y canales, al plan** (libro vivo el 8 ene, primeras lectoras del 11 al 17 y
+  lanzamiento el martes 19 ene; tres emails a las 718, un WhatsApp fuera de EE. UU., boletín del 21 ene, tres reels y
+  Amazon Ads de £100 desde el 1 feb con ≥ 10 valoraciones); **hay que crear la web `diluu.com/leer`** (encargo a Daniel
+  el 18 dic, publicada el 5 ene); y **el plan de cada lanzamiento vive en la herramienta, no en un documento aparte:**
+  pestaña nueva «Lanzamientos» del artefacto «Plan 2027 de Diluu» (`lanzamientos` en dashboard/plan-2027-data.js; sus
+  pasos y decisiones son las tareas y decisiones con `l: '<id>'`; versión 1796920878-3b0e). Añadidos 18 pendientes con
+  fecha y 5 decisiones abiertas: qué reciben los alumnos, precio, código y cupón, objetivos y tope, y título. El
+  documento de docs/planes queda como fuente de los datos y del razonamiento.
+
 - **2026-12-11** · **Libros de enero y febrero, cambiados** (Lucia, ≈ 00:10 Bali). **Enero: *Aprendo a leer en español*
   (4–6 años) y *Aprendo a leer en francés* (4–6 años)**; **febrero: *Learn Spanish with Pepe*, relanzado** (antes: Pepe
   en enero y *Aprendo a leer en español* en febrero). El de francés es un título nuevo: no estaba en la lista del 3 dic
