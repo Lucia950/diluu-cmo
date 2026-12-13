@@ -7,6 +7,7 @@ Lo escribe la skill seo-lunes (domingo por la noche, hora de Bali). Entrada más
 Quinta ejecución de la rutina en la nube sin intervención. Datos: base del artefacto (dias, revisiones, preguntas, preguntasLucia, contactos,
 publicados, verificaciones, ia), Search Console y GA4 por Supermetrics, hoja de búsquedas, curl desde la nube. Sin Stripe ni base de producción.
 La versión viva del fichero de datos coincidía con el repo (v57, 1796978362-f1f5): no había cambios sin volcar.
+Artefacto publicado: **v58** (versión 1797164366-fffe, 20:19 Bali; solo el fichero de datos). Commit d7450be en main.
 
 ### Qué hizo Bárbara (base del artefacto, `dias`)
 - 19 pasos marcados (sem. 49: 14): lun l1–l6; mar m1, m2; mié x1–x3; jue j1, j2 y e40 (marcado el 11); vie v1, v3, v4, v6 y e51.
