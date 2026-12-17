@@ -22,6 +22,20 @@
   situarla. La regla de tres tramos no cambia: la decidió Lucia sobre Stripe el 2 nov y el 10 dic. Límites: la base
   clasifica por la URL del momento del pago y da a Meta un 6–10 % más de pruebas que Stripe; una familia que vuelve no
   cuenta como nueva; las familias de un mes vienen en parte de pruebas del anterior.
+  **17 dic, ≈ 19:40 Bali: email sale con 16 familias y Black Friday trajo más** (Lucia). Tiene razón y la tabla no
+  estaba mal sumada: atribuye cada familia al canal de su **prueba**, y las familias de Black Friday habían probado por
+  un anuncio o por búsqueda y compraron después con el email. Por el enlace desde el que se pagó la matrícula
+  (`enrolment_orders`, 1 oct–16 dic): **57 familias nuevas y 4 que volvieron compraron desde un email o un WhatsApp**:
+  Black Friday por email 19 y 2 (compras del 21 nov al 5 dic), Black Friday por WhatsApp 4 y 2, Enero a mitad de precio
+  2, y el email de carrito sin pagar 32. De las 22 nuevas de Black Friday con origen leído, 9 venían de una prueba de
+  Meta, 3 de búsqueda, 1 de Google Ads, 1 de email y 8 no tenían prueba de pago registrada; entre la prueba y la compra
+  pasaron de 9 a 99 días (mediana ≈ 35). Además, 10 familias nuevas pagaron en la página de la oferta sin enlace
+  medido y 11 desde los anuncios de Black Friday. **Elegido por Claude, sin confirmar:** la tabla «Por canal» sigue
+  atribuyendo por la prueba (quién trae a la familia) y debajo va una tabla nueva, «Email y WhatsApp: lo que cierran»,
+  por campaña; no se suman, son las mismas familias. Límites: no es incremental (no hubo grupo de control en Black
+  Friday; en el carrito, la línea base del 4 nov dice que el 61,5 % pagaba sola); las suscripciones de Stripe no guardan
+  utm, así que no hay contraste; fuera quedan las compras cerradas por ventas con enlace de pago (91 familias nuevas).
+  Mismo día: **quitado «Ahora toca» de «Cómo vamos»** (Lucia); los pendientes viven solo en su pestaña.
 
 - **2026-12-16** · **«Enero a mitad de precio» entra en el plan de marketing, con las familias que cancelaron**
   (Lucia, ≈ 18:45 Bali; ficha en docs/planes/oferta-enero-mitad-precio-2026-12.md; lanzamiento `oferta-enero-50` en la

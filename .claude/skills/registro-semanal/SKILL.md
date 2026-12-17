@@ -130,6 +130,12 @@ a la semana anterior. Cada punto con la cifra que lo justifica.
    los hace la página. Un canal de pago nuevo (ChatGPT, Microsoft, Reddit) es una fila más con su `gasto`; hasta que
    `canales-datos.cjs` lo reconozca por su utm, sus familias caen en `otros`. En el registro, cita el coste por familia de
    Meta del acumulado junto al CAC de medios de Stripe: no son la misma cifra (uno atribuye, el otro reparte).
+   (e) `cierre` (tabla «Email y WhatsApp: lo que cierran»): el mismo `canales-datos.cjs` imprime «cierre por email o
+   WhatsApp» con una entrada por campaña (`utm_campaign` del enlace desde el que se pagó la matrícula), `nuevas` y
+   `ya_alumnas`, para el mes y el acumulado. Una fila por campaña con nombre legible (black_friday_26 → «Black Friday ·
+   email»), `mes` y `acum` con `nuevas` y `ya`; reescribe `lectura` con los totales. No se suma a `filas`: son las
+   mismas familias, vistas por quién cerró la compra. La fila «Email y WhatsApp» de arriba solo cuenta pruebas que
+   vinieron de un email.
 2 ter. Contenido orgánico (artefacto «Contenido orgánico de Diluu», slug 34ac9750-2098-439c-8276-287c42657f60, desde el
    16 dic 2026; lo rellena Daniela). No se publica nada: solo se escribe en su base con `db_write`, siempre con `merge`.
    (a) Ejecuta `scripts/stripe-redes.sql` para el mes en curso y escribe `meses/<AAAA-MM>`: `pruebas` (redes sin pago),

@@ -32,10 +32,21 @@ window.PLAN = {
       { id: 'google', n: 'Google Ads', mes: { gasto: 267, pruebas: 12, familias: 8 }, acum: { gasto: 2647, pruebas: 68, familias: 36 } },
       { id: 'organico', n: 'Búsqueda, directo y asistentes de IA', d: 'Sin anuncio: Google, marca, ChatGPT y quien escribe la dirección', mes: { pruebas: 75, familias: 26 }, acum: { pruebas: 349, familias: 159 } },
       { id: 'redes', n: 'Redes orgánicas', d: 'Enlace de la bio, respuestas por comentario y creadoras', mes: { pruebas: 7, familias: 2 }, acum: { pruebas: 36, familias: 17 } },
-      { id: 'email', n: 'Email y WhatsApp', mes: { pruebas: 4, familias: 7 }, acum: { pruebas: 25, familias: 16 } },
+      { id: 'email', n: 'Email y WhatsApp', d: 'Solo las familias cuya prueba vino de un email o un WhatsApp. Lo que cierran las campañas está en la tabla de abajo', mes: { pruebas: 4, familias: 7 }, acum: { pruebas: 25, familias: 16 } },
       { id: 'referidos', n: 'Referidos', gratis: true, d: 'La prueba referida es gratis y no pasa por Stripe', mes: { pruebas: 1, familias: 1 }, acum: { pruebas: 17, familias: 6 } },
       { id: 'otros', n: 'Sin origen conocido', d: 'Pruebas anteriores a julio, reservas hechas por ventas y familias de Seal', mes: { familias: 14 }, acum: { familias: 54 } }
-    ] },
+    ],
+    // Cierre: familias con un pedido de matrícula pagado cuyo enlace venía de un email o un WhatsApp (scripts/canales-datos.cjs,
+    // bloque `cierre`). `nuevas` = no tenían matrícula antes; `ya` = ya habían sido alumnas. No se suma a `filas`: son las mismas familias.
+    cierre: {
+      lectura: 'El email casi nunca trae la prueba: cierra la compra. Desde octubre, 57 familias nuevas y 4 que volvieron compraron desde un enlace de email o WhatsApp; Black Friday, 23 nuevas y 4 que volvieron. Ya están contadas arriba, en el canal por el que llegó su prueba.',
+      nota: 'Cuenta el enlace desde el que se pagó: no dice cuántas habrían comprado igual, sobre todo en el carrito. Quedan fuera las compras de Black Friday sin enlace medido (10 familias nuevas desde la página de la oferta) y las que cerró ventas con un enlace de pago.',
+      filas: [
+        { n: 'Black Friday · email', d: 'Compras del 21 nov al 5 dic', mes: { nuevas: 13, ya: 0 }, acum: { nuevas: 19, ya: 2 } },
+        { n: 'Black Friday · WhatsApp', mes: { nuevas: 3, ya: 1 }, acum: { nuevas: 4, ya: 2 } },
+        { n: 'Enero a mitad de precio · email', d: 'Enviado el 16 y el 17 dic', mes: { nuevas: 2, ya: 0 }, acum: { nuevas: 2, ya: 0 } },
+        { n: 'Carrito sin pagar · email', d: 'Recordatorio automático a quien deja la compra a medias', mes: { nuevas: 9, ya: 0 }, acum: { nuevas: 32, ya: 0 } }
+      ] } },
   meses: [
     { id: '2027-01', m: 'Enero', obj: 3900, sue: 3650, ventas: 900, paid: 32200, real: null, big: true, d: 'Vuelta de la pausa (5) · Reyes (6) · vuelta al cole en Australia (fin de mes)',
       r: [['camp', 'Campaña de enero, encendida desde el 26 dic. Ventana de retargeting (5–17 ene)'], ['idioma', 'Lanzamiento de portugués de Brasil: dos campañas, EE. UU. y Europa, a £20 al día cada una'], ['camp', 'Email a las familias activas (7 ene): portugués, prueba gratis con su código de referido y que lo compartan con familias amigas'], ['camp', 'Orgánico de español y de portugués desde el 5 ene'], ['libro', 'Aprendo a leer en español (4–6 años): en Amazon el 8, primeras lectoras del 11 al 17 y lanzamiento el martes 19 · Aprendo a leer en francés (4–6 años)'], ['camp', 'Boletín de enero (21): los dos libros y el Carnaval'], ['prep', 'Libros de enero en Amazon antes del 8 ene · plan de eventos de Laura (10 ene) · Carnaval listo el 22 ene · YouTube renombrado (15 y 31 ene) · libro de febrero en Amazon antes del 31 ene']] },

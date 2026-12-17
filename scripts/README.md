@@ -20,7 +20,9 @@
   primera matrícula de la historia en el periodo → prueba referida, o pedido de prueba de pago de la familia
   (`direct_trial_orders.tracking.sourceUrl`), o pedido de matrícula (`enrolment_orders`). 1 oct–16 dic 2026: 536 familias,
   482 con origen (90 %). Las pruebas por canal salen de Stripe (consulta 3 de `stripe-semana.sql`); la base clasifica por
-  la URL del pago y da a Meta un 6–10 % más que Stripe. Escribe `data/canales-AAAA-MM-DD.json`.
+  la URL del pago y da a Meta un 6–10 % más que Stripe. Escribe `data/canales-AAAA-MM-DD.json`. Bloque `cierre`: familias
+  con un pedido de matrícula pagado desde un enlace de email o WhatsApp, por campaña (`utm_campaign`), nuevas y ya
+  alumnas (1 oct–16 dic 2026: 57 y 4). Las suscripciones de Stripe no guardan utm: no hay contraste.
 - **`stripe-redes.sql`** (3 dic 2026): pruebas pagadas cuyo origen es una red social sin pago (bio de Instagram, Linktree,
   TikTok, YouTube, ManyChat y enlaces de creadoras), por Sigma, una fila por pago; y la consulta de la base para saber
   cuántas acabaron en matrícula (`v3-bookings.sourceId` = `payment_intent`). Línea base: octubre 14, noviembre 15; 11 de 26
