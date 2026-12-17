@@ -18,6 +18,14 @@ docs/analisis/amazon-huecos-titulos-2026-12-03.md y docs/planes/plan-2027-objeti
 > una muestra** y los audios. El código es **el que Laura ha puesto en el libro** (en el panel existe `LIBRO-LECTO-ES`
 > con su QR, `l.diluu.com/libro-lecto-es`, creado el 10 dic), no `LEER`, y no hace falta cupón de Stripe. **Objetivos y
 > tope de £150, aprobados.** Título: se queda, con las búsquedas en el subtítulo; el de francés, en francés.
+> **16 dic (Lucia): no habrá audios.** Todo lo que este documento dice de audios (secciones 4.5, 4.6, 5, 6 y 10) queda sin
+> efecto. **Tampoco habrá web propia** (`diluu.com/leer` no se hace): las redes y los emails llevan directo a Amazon, el QR
+> impreso sigue llevando a la prueba gratis con el código y el objetivo de emails (≥ 15 % de las copias) queda sin efecto. En redes, unas diez piezas en lugar de tres reels, en Instagram, Facebook,
+> TikTok y YouTube Shorts con el mismo vídeo, incluida «Comenta LEER y te mandamos el enlace»: están en el artefacto
+> «Contenido orgánico de Diluu».
+> **Cuadernillo visto el 11 dic (≈ 18:00 Bali):** 42 páginas de 7 × 10 pulgadas, por sílabas, sin audio; a $9,99
+> quedan $1,63 por copia. **Título aprobado: «Aprendo a leer y escribir en español»; en la ficha, de 5 a 7 años.**
+> La hoja de cambios del cuadernillo, con el texto exacto, está en la pestaña Lanzamientos de la herramienta.
 
 ## 1. Lo esencial
 

@@ -21,6 +21,15 @@
         "const h=require('http'),f=require('fs'),p=require('path'),r='/Users/luciamarin/Documents/Claude/Projects/CMO/dashboard',t={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css'};h.createServer((q,s)=>{const u=decodeURIComponent(q.url.split('?')[0]),x=p.join(r,p.normalize(u));if(!x.startsWith(r)){s.writeHead(403);return s.end()}f.readFile(x,(e,b)=>{if(e){s.writeHead(404);return s.end('404')}s.writeHead(200,{'Content-Type':t[p.extname(x)]||'application/octet-stream','Cache-Control':'no-store'});s.end(b)})}).listen(8767,'127.0.0.1')"
       ],
       "port": 8767
+    },
+    {
+      "name": "landings",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const h=require('http'),f=require('fs'),p=require('path'),r='/Users/luciamarin/workspaces/design-system/landings',t={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.woff2':'font/woff2'};h.createServer((q,s)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const x=p.join(r,p.normalize(u));if(!x.startsWith(r)){s.writeHead(403);return s.end()}f.readFile(x,(e,b)=>{if(e){s.writeHead(404);return s.end('404')}s.writeHead(200,{'Content-Type':t[p.extname(x)]||'application/octet-stream','Cache-Control':'no-store'});s.end(b)})}).listen(8792,'127.0.0.1')"
+      ],
+      "port": 8792
     }
   ]
 }

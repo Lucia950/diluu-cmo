@@ -119,6 +119,31 @@ a la semana anterior. Cada punto con la cifra que lo justifica.
    envía el documento entero con su `nota` (la escritura sustituye el documento y la borraría). Desde el 11 dic Lucia puede
    cambiar la fecha de un pendiente desde la página: el documento lleva entonces `f` (AAAA-MM-DD) y `fCuando`, y esa fecha
    manda sobre la `f` del fichero de datos (úsala para decir qué vence; no la copies al fichero ni la borres al escribir).
+   **Bloque `canales` (desde el 17 dic 2026; tabla «Por canal» de «Cómo vamos»):** reescríbelo entero cada lunes con datos
+   hasta el domingo. `mes` = mes en curso; `acum` = año en curso (en 2026, desde el 1 oct; desde enero, `n: '2027'`).
+   (a) `pruebas`: consulta 3 de `scripts/stripe-semana.sql` (Sigma; una fila por canal con `mes` y `acum`).
+   (b) `familias`: `node "$S/personal-keys.cjs" run -- node scripts/canales-datos.cjs <domingo>` (base de producción;
+   también da las pruebas referidas, que van en la fila `referidos`). (c) `gasto`: Meta y Google del mes y del acumulado,
+   en £ (las consultas 1 y 3 de Supermetrics ya dan el mes; para el acumulado, una más por canal con `year_month,cost` en
+   `FA` y `Date,Cost` en `AW` desde el inicio del acumulado). (d) `fecha`, los `rango` y `lectura`: una frase con el % de
+   familias de Meta, su coste por familia en el acumulado y el coste repartido entre todas. No calcules costes ni totales:
+   los hace la página. Un canal de pago nuevo (ChatGPT, Microsoft, Reddit) es una fila más con su `gasto`; hasta que
+   `canales-datos.cjs` lo reconozca por su utm, sus familias caen en `otros`. En el registro, cita el coste por familia de
+   Meta del acumulado junto al CAC de medios de Stripe: no son la misma cifra (uno atribuye, el otro reparte).
+2 ter. Contenido orgánico (artefacto «Contenido orgánico de Diluu», slug 34ac9750-2098-439c-8276-287c42657f60, desde el
+   16 dic 2026; lo rellena Daniela). No se publica nada: solo se escribe en su base con `db_write`, siempre con `merge`.
+   (a) Ejecuta `scripts/stripe-redes.sql` para el mes en curso y escribe `meses/<AAAA-MM>`: `pruebas` (redes sin pago),
+   `total` (todas las pruebas pagadas del mes), `eeuu`, `hasta` (último día leído; quítalo al cerrar el mes), `fuentes`
+   (`bio`, `comentario`, `creadora`, `tiktok`, `youtube`) y, cuando la cohorte tenga ≥ 14 días, `familias` (consulta 2 del
+   mismo script, base de producción). (b) Lee `piezas` con `db_list` y, para cada pieza publicada con enlace medido,
+   escribe `pruebas` (pagos de Stripe con `utm_content` = id de la pieza), `ses` (GA4, sesiones con ese `utm_content`),
+   `familias` y `rFecha`. No toques el resto de campos de una pieza: son de Daniela. (c) En el registro, dentro de
+   «Social orgánico»: pruebas del mes frente a la meta (`metas` de `dashboard/contenido-2027-data.js`, o el documento
+   `metas/<mes>` si Lucia la cambió), piezas publicadas en la semana, las que llevan más de 7 días sin métricas y la
+   pieza con más pruebas. (d) Reescribe `contenido.foto` en `dashboard/plan-2027-data.js` (se publica con el paso 2 bis):
+   `fecha`, `resumen` (pruebas del mes frente a la meta, familias del último mes cerrado, piezas totales y publicadas) y
+   `camps.<id de lanzamiento>` (piezas, publicadas, vistas y pruebas o clics de cada lanzamiento con piezas). Es lo que
+   Plan 2027 enseña en Líneas y en cada lanzamiento cuando la vista en directo del gestor no carga.
    Los pasos de cada lanzamiento son las tareas con `l: '<id>'`: di su avance (hechos de total) si hay alguno en curso.
 3. Sin Slack (quitado el 19 oct): lo que Lucia tiene que decidir va en el bloque "Pendientes para Lucia" del registro
    y en el foco del dashboard; ella lo lee cuando abre la sesión.

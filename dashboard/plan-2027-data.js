@@ -3,15 +3,42 @@
 // del mes cerrado (revision-mensual). Plan y fuentes: docs/planes/plan-2027-objetivo-8000.md.
 // real de cada mes: plazas activas a fin de mes (base de producción), ventas = plazas nuevas del mes, perdida = % mensual
 // medido por stock, paid = Meta + Google en £, cac = paid ÷ suscripciones nuevas vivas de Stripe. null = sin cerrar.
+// canales: bloque «Por canal» de «Cómo vamos» (desde el 17 dic 2026). Lo reescribe registro-semanal cada lunes: `mes` es el
+// mes en curso y `acum` el año en curso (en 2026, desde el 1 oct, que es desde cuando las pruebas llevan origen), los dos
+// hasta `fecha`. pruebas = pruebas pagadas de Stripe por origen (scripts/stripe-semana.sql, consulta 3); familias =
+// familias nuevas de la base por el canal de su prueba (scripts/canales-datos.cjs); gasto = Supermetrics, en £. Los costes
+// y el total los calcula la página. `gratis`: sus pruebas no son de pago y no suman en el total.
 window.PLAN = {
-  actualizado: '2026-12-11',
+  actualizado: '2026-12-17',
+  // Gestor de contenido de redes (artefacto aparte, compartido con Daniela): piezas, metas mensuales y qué convierte.
+  // `foto` es el resumen que se ve aquí aunque la vista en directo no cargue: lo reescribe registro-semanal cada lunes
+  // (paso 2 ter) con lo que haya en la base del gestor. `camps` va por id de lanzamiento.
+  contenido: { n: 'Contenido orgánico de Diluu', url: 'https://claude.ai/artifact/7WFutaxwR4GPgnjjNKf1jm',
+    foto: { fecha: '2026-12-16',
+      resumen: 'Del 1 al 15 de diciembre, 5 pruebas pagadas desde redes (línea base: 14–15 al mes, casi sin publicar). Meta de enero: 20 pruebas. Objetivo de 2027: 645 pruebas y 258 familias nuevas, sin aprobar. En la herramienta hay 21 piezas, 8 publicadas.',
+      camps: { 'libro-leer-es': '13 piezas del 7 ene al 4 feb, todas como idea; ninguna publicada. Cuatro responden a las preguntas de las familias (edad, esperar al otro idioma, clases, ayudar en casa). Las del libro llevan a Amazon y se medirán en clics; la de las clases lleva a la prueba y se medirá en pruebas.' } } },
   objetivo: 8000, suelo: 6000, apertura: 3300,
   hoy: { fecha: '10 dic 2026', plazas: 3386, ventasMes: 531, ventasMesNombre: 'noviembre', perdida: 9.1, cac: 68, cacNombre: 'noviembre', ltvcac: 3.2, paidAnio: 0 },
   // cac = hasta dónde se sube sin freno; cacTope = CAC de medios que equivale a LTV:CAC 3:1 (LTV12 £248, £10 de ventas).
   limites: { ventasMes: 940, perdida: 8.5, cac: 65, cacTope: 73, paidSuelo: 290000, paidTecho: 404000 },
+  canales: {
+    fecha: '2026-12-16',
+    mes: { n: 'Diciembre', rango: '1–16 dic' },
+    acum: { n: 'Desde octubre', rango: '1 oct–16 dic 2026' },
+    lectura: 'Desde octubre, Meta trae el 46 % de las familias nuevas (248 de 536) y cada una le cuesta £164 de anuncios; otro 30 % llega por búsqueda o directo, sin anuncio. Repartido entre todas las familias nuevas, el gasto sale a £81 por familia.',
+    nota: 'Las familias de un mes vienen en parte de pruebas del mes anterior, así que el coste por familia del mes en curso se mueve mucho. Google Ads incluye la campaña de marca. En 2026 el acumulado empieza el 1 de octubre: antes, una de cada tres pruebas no llevaba origen. Desde enero será el año 2027.',
+    filas: [
+      { id: 'meta', n: 'Meta Ads', mes: { gasto: 7867, pruebas: 133, familias: 56 }, acum: { gasto: 40603, pruebas: 596, familias: 248 } },
+      { id: 'google', n: 'Google Ads', mes: { gasto: 267, pruebas: 12, familias: 8 }, acum: { gasto: 2647, pruebas: 68, familias: 36 } },
+      { id: 'organico', n: 'Búsqueda, directo y asistentes de IA', d: 'Sin anuncio: Google, marca, ChatGPT y quien escribe la dirección', mes: { pruebas: 75, familias: 26 }, acum: { pruebas: 349, familias: 159 } },
+      { id: 'redes', n: 'Redes orgánicas', d: 'Enlace de la bio, respuestas por comentario y creadoras', mes: { pruebas: 7, familias: 2 }, acum: { pruebas: 36, familias: 17 } },
+      { id: 'email', n: 'Email y WhatsApp', mes: { pruebas: 4, familias: 7 }, acum: { pruebas: 25, familias: 16 } },
+      { id: 'referidos', n: 'Referidos', gratis: true, d: 'La prueba referida es gratis y no pasa por Stripe', mes: { pruebas: 1, familias: 1 }, acum: { pruebas: 17, familias: 6 } },
+      { id: 'otros', n: 'Sin origen conocido', d: 'Pruebas anteriores a julio, reservas hechas por ventas y familias de Seal', mes: { familias: 14 }, acum: { familias: 54 } }
+    ] },
   meses: [
     { id: '2027-01', m: 'Enero', obj: 3900, sue: 3650, ventas: 900, paid: 32200, real: null, big: true, d: 'Vuelta de la pausa (5) · Reyes (6) · vuelta al cole en Australia (fin de mes)',
-      r: [['camp', 'Campaña de enero, encendida desde el 26 dic. Ventana de retargeting (5–17 ene)'], ['idioma', 'Lanzamiento de portugués de Brasil: dos campañas, EE. UU. y Europa, a £20 al día cada una'], ['camp', 'Email a las familias activas (7 ene): portugués, prueba gratis con su código de referido y que lo compartan con familias amigas'], ['camp', 'Orgánico de español y de portugués desde el 5 ene'], ['libro', 'Aprendo a leer en español (4–6 años): en Amazon el 8, primeras lectoras del 11 al 17 y lanzamiento el martes 19 · Aprendo a leer en francés (4–6 años)'], ['camp', 'Boletín de enero (21): los dos libros y el Carnaval'], ['prep', 'Web diluu.com/leer publicada el 5 ene · libros de enero en Amazon antes del 8 ene · plan de eventos de Laura (10 ene) · Carnaval listo el 22 ene · YouTube renombrado (15 y 31 ene) · libro de febrero en Amazon antes del 31 ene']] },
+      r: [['camp', 'Campaña de enero, encendida desde el 26 dic. Ventana de retargeting (5–17 ene)'], ['idioma', 'Lanzamiento de portugués de Brasil: dos campañas, EE. UU. y Europa, a £20 al día cada una'], ['camp', 'Email a las familias activas (7 ene): portugués, prueba gratis con su código de referido y que lo compartan con familias amigas'], ['camp', 'Orgánico de español y de portugués desde el 5 ene'], ['libro', 'Aprendo a leer en español (4–6 años): en Amazon el 8, primeras lectoras del 11 al 17 y lanzamiento el martes 19 · Aprendo a leer en francés (4–6 años)'], ['camp', 'Boletín de enero (21): los dos libros y el Carnaval'], ['prep', 'Libros de enero en Amazon antes del 8 ene · plan de eventos de Laura (10 ene) · Carnaval listo el 22 ene · YouTube renombrado (15 y 31 ene) · libro de febrero en Amazon antes del 31 ene']] },
     { id: '2027-02', m: 'Febrero', obj: 4450, sue: 4000, ventas: 900, paid: 32100, real: null, d: 'Carnaval (9) · San Valentín (14) · Día de la Lengua Materna (21)',
       r: [['evento', '13 feb · Carnaval en cuatro idiomas'], ['camp', 'Test de anuncios en ChatGPT (15 feb–14 mar) · recordatorios por SMS en EE. UU. · Día de la Lengua Materna'], ['libro', 'Learn Spanish with Pepe, relanzado · Aprendo a leer: anuncios de Amazon desde el 1 (£100, con ≥ 10 valoraciones), petición de valoración (2) y lectura a 30 días (19)'], ['prep', 'Plan de orgánico de francés (15 feb) · libro de marzo antes del 12 feb · guía para padres: texto y portada (19 feb), anuncios (26 feb)']] },
     { id: '2027-03', m: 'Marzo', obj: 4950, sue: 4300, ventas: 860, paid: 30700, real: null, d: 'World Book Day (4) · Día de la Madre en R. Unido (7) · Francofonía (20) · Semana Santa (28)',
@@ -45,13 +72,13 @@ window.PLAN = {
     { g: 'Anuncios', n: 'Microsoft Ads (Bing)', e: 'aprobado', hoy: 'Bing orgánico: 988 sesiones y 53 eventos clave', meta: 'Prueba pagada sin marca ≤ £60 · tope £400 · abril', rev: '10 may' },
     { g: 'Anuncios', n: 'Reddit', e: 'aprobado', hoy: 'Menos de 27 sesiones en 100 días', meta: '≥ 6 pruebas pagadas a ≤ £50 · tope £300 · 1–14 jun', rev: '21 jun' },
     { g: 'Anuncios', n: 'TikTok: campaña de alcance', e: 'no', hoy: 'Test de noviembre: £238 y 0 pruebas', meta: 'No. Spark Ads solo si el orgánico cruza la puerta del 14 abr', rev: '14 abr' },
-    { g: 'Canales propios', n: 'Retargeting por email y WhatsApp', e: 'aprobado', hoy: 'BF 2026: 43 familias recuperadas. Audiencia: 2.191 con prueba sin plaza y 1.737 exalumnos', meta: '≥ 40 altas por ventana (enero, vuelta al cole, BF) con grupo de control', rev: '7 feb · 3 oct · 20 dic' },
+    { g: 'Canales propios', n: 'Retargeting por email y WhatsApp', e: 'aprobado', hoy: 'BF 2026: 43 familias recuperadas. Audiencia: 2.191 con prueba sin plaza y 1.737 exalumnos. Antes de la ventana de enero, «Enero al 50 %» (16–21 dic) escribe a 285 familias de prueba (28 de control) y a 1.712 que cancelaron (pestaña Lanzamientos)', meta: '≥ 40 altas por ventana (enero, vuelta al cole, BF) con grupo de control', rev: '7 feb · 3 oct · 20 dic' },
     { g: 'Canales propios', n: 'Email de ciclo de vida y boletín mensual', e: 'pendiente', hoy: '9–10 pruebas pagadas al mes con origen email', meta: '≥ 25 al mes en junio; cinco automatizaciones el 31 ene', rev: '30 jun' },
     { g: 'Canales propios', n: 'SMS: recordatorios de la prueba en EE. UU.', e: 'aprobado', hoy: '19,0 % de no presentados en EE. UU.; 10,5 % en el resto', meta: 'No presentados ≤ 12 % · tope £100', rev: '4 semanas tras arrancar' },
     { g: 'Canales propios', n: 'SMS de marketing con permiso', e: 'aprobado', hoy: 'WhatsApp de marketing no llega a EE. UU.', meta: 'Casilla de consentimiento desde enero; primer uso en la vuelta al cole', rev: '3 oct' },
     { g: 'Canales propios', n: 'Referidos: una familia amiga gratis en cada evento', e: 'aprobado', hoy: '5 altas en 11 semanas; 905 familias con código y 8 que refieren', meta: '≥ 15 altas al mes en junio a ≤ £40. Sin respuesta: compartir en un toque y probar el incentivo', rev: '14 abr · 30 jun' },
     { g: 'Canales propios', n: 'Guía para padres en PDF', e: 'aprobado', hoy: 'Sin escribir y sin responsable. Movida de enero a marzo: anuncios del 1 al 28 mar', meta: 'Registro ≤ £3 y ≥ 8 % a prueba pagada · tope £500', rev: '27 abr' },
-    { g: 'Orgánico', n: 'Orgánico de español (Daniela)', e: 'aprobado', hoy: '15 pruebas pagadas al mes desde la bio. Arranca el 5 ene', meta: '≥ 40 pruebas en marzo a ≤ £40. Plan con Daniela el 15 dic; tope de £1.500 por confirmar', rev: '14 abr' },
+    { g: 'Orgánico', n: 'Orgánico de español (Daniela)', e: 'aprobado', hoy: '15 pruebas pagadas al mes desde la bio. Arranca el 5 ene', meta: '≥ 40 pruebas en marzo a ≤ £40. Piezas, metas mensuales y qué convierte, en «Contenido orgánico de Diluu»; tope de £1.500 por confirmar', rev: '14 abr' },
     { g: 'Orgánico', n: 'Orgánico de portugués (Evelyn)', e: 'aprobado', hoy: 'Sin cuentas todavía. Arranca en enero', meta: 'Plan con Evelyn el 16 dic', rev: '6 abr' },
     { g: 'Orgánico', n: 'Orgánico de francés', e: 'aprobado', hoy: 'Sin reels desde el 6 ago. Arranca el 1 mar', meta: 'Plan el 15 feb; responsable por confirmar', rev: '30 jun' },
     { g: 'Orgánico', n: 'TikTok orgánico', e: 'pendiente', hoy: 'Último vídeo el 10 jul; mediana de ≈ 900 vistas', meta: '≥ 48 vídeos y mediana ≥ 2.500 vistas · £0. Se decide al ver el plan con Daniela', rev: '14 abr' },
@@ -60,8 +87,8 @@ window.PLAN = {
     { g: 'Orgánico', n: 'SEO y asistentes de IA', e: 'marcha', hoy: 'Diluu sale en 17 de 36 respuestas de las IA', meta: 'Lista de artículos de compra de enero', rev: 'Cada domingo' },
     { g: 'Idiomas', n: 'Portugués', e: 'aprobado', hoy: 'Brasil. Dos campañas para comparar el coste de adquisición: EE. UU. y Europa, £20 al día cada una. Faltan la lista de países de Europa, página y landing', meta: 'Prueba pagada ≤ £45 y ≥ 25 familias · sin tope: el gasto se reparte entre campañas según dónde salga más barata la prueba', rev: '6 abr' },
     { g: 'Idiomas', n: 'Italiano', e: 'condicionado', hoy: 'Ficha no aprobada. A finales de marzo: presupuesto y candidata para adaptar las clases', meta: 'Campañas en mayo si hay candidata y presupuesto', rev: '31 mar' },
-    { g: 'Libros y eventos', n: 'Un libro al mes', e: 'aprobado', hoy: 'Lo lleva Victoria. ≈ 45 copias en 12 meses con cuatro títulos. Primer lanzamiento: Aprendo a leer en español, martes 19 ene (pestaña Lanzamientos)', meta: 'Primer título, aprobado el 11 dic: ≥ 100 copias y ≥ 15 valoraciones a 30 días; ≥ 1 copia al día y ≥ 30 valoraciones a 90 días', rev: '31 jul' },
-    { g: 'Libros y eventos', n: 'Los libros como canal', e: 'aprobado', hoy: 'Código decidido: clase de prueba gratis, uno por título. Falta crear la web del primer libro, diluu.com/leer (5 ene)', meta: '≥ 15 % de las copias deja su email; ≈ 40 familias al año', rev: '31 jul' },
+    { g: 'Libros y eventos', n: 'Un libro al mes', e: 'aprobado', hoy: 'Lo lleva Victoria. ≈ 45 copias en 12 meses con cuatro títulos. Primer lanzamiento: Aprendo a leer y escribir en español, martes 19 ene (pestaña Lanzamientos)', meta: 'Primer título, aprobado el 11 dic: ≥ 100 copias y ≥ 15 valoraciones a 30 días; ≥ 1 copia al día y ≥ 30 valoraciones a 90 días', rev: '31 jul' },
+    { g: 'Libros y eventos', n: 'Los libros como canal', e: 'aprobado', hoy: 'Código decidido: clase de prueba gratis, uno por título. El primer libro va sin web propia (Lucia, 16 dic): el QR lleva a la prueba gratis y las redes, a Amazon', meta: '≥ 3 pruebas con el código a 90 días por título; ≈ 40 familias al año. Sin web no se recogen emails: la meta del 15 % queda sin efecto', rev: '31 jul' },
     { g: 'Libros y eventos', n: 'Un evento cada mes y medio', e: 'aprobado', hoy: 'Lo lleva Laura; plan definido el 10 ene. Entrada: 5 € con la prueba de regalo', meta: 'Carnaval: ≥ 150 familias alumnas, ≥ 40 entradas de pago · tope £300', rev: '1 mar' },
     { g: 'Retención y equipo', n: 'Pérdida mensual de plazas', e: 'marcha', hoy: '≈ 9,1 % al mes (2 oct–10 dic)', meta: '≤ 8,5 % de media; cada punto son ≈ 870 plazas', rev: 'Cada mes, día 1' },
     { g: 'Retención y equipo', n: 'Persona de marketing', e: 'pendiente', hoy: 'Marta llevó Black Friday y funcionó', meta: 'En enero: ofrecérselo a Marta o publicar la vacante', rev: '15 ene' }
@@ -85,26 +112,38 @@ window.PLAN = {
     { id: 'd-referidos', t: 'Referidos: invitar gratis a una familia amiga a cada evento' },
     { id: 'd-persona', t: 'Persona de marketing: ofrecérselo a Marta o publicar la vacante (enero)' },
     { id: 'd-codigo-libros', t: 'Código de los libros: clase de prueba gratis, uno por título' },
-    { id: 'd-leer-alumnos', l: 'libro-leer-es', t: 'Aprendo a leer: los alumnos reciben una muestra y los audios gratis; el libro, en Amazon' },
+    { id: 'd-e50-whatsapp-ex', l: 'oferta-enero-50', t: 'Enero al 50 %: el WhatsApp a exfamilias va a todas las de fuera de EE. UU. (1.173) o solo a las que se fueron en los últimos 12 meses (713; propuesta de Claude)' },
+    { id: 'd-e50-ultimo-dia-eeuu', l: 'oferta-enero-50', t: 'Enero al 50 %: email de «último día» el lunes 21 solo a EE. UU., donde no llega el WhatsApp (propuesta de Claude)' },
+    { id: 'd-leer-alumnos', l: 'libro-leer-es', t: 'Aprendo a leer: los alumnos reciben una muestra gratis; el libro, en Amazon. Sin audios (Lucia, 16 dic)' },
+    { id: 'd-leer-web', l: 'libro-leer-es', t: 'Aprendo a leer: sin web propia (diluu.com/leer no se hace); las redes llevan directo a Amazon (Lucia, 16 dic)' },
     { id: 'd-leer-precio', l: 'libro-leer-es', t: 'Aprendo a leer: precio de $9,99 fijo (£7,99 · 9,99 €), sin precio de lanzamiento' },
     { id: 'd-leer-codigo', l: 'libro-leer-es', t: 'Aprendo a leer: código de prueba gratis, el que Laura ha puesto en el libro (en el panel está creado LIBRO-LECTO-ES)' },
     { id: 'd-leer-objetivos', l: 'libro-leer-es', t: 'Aprendo a leer: objetivos (≥ 100 copias y ≥ 15 valoraciones a 30 días) y tope de £150' },
-    { id: 'd-leer-titulo', l: 'libro-leer-es', t: 'Aprendo a leer: título. Propuesta: se queda «Aprendo a leer en español» con las búsquedas en el subtítulo; el de francés, en francés («J’apprends à lire en français»)' }
+    { id: 'd-leer-titulo', l: 'libro-leer-es', t: 'Aprendo a leer: título, «Aprendo a leer y escribir en español»; en la ficha, de 5 a 7 años. El del libro de francés se decide con el libro' }
   ],
   // Pendientes con fecha (AAAA-MM-DD). q = quién. No cambies los id: guardan el estado marcado.
   tareas: [
     { id: 't-261214-creat-enero', f: '2026-12-14', t: 'Creatividades de la campaña de enero listas', q: 'Marta' },
-    { id: 't-261214-leer-interior', f: '2026-12-14', l: 'libro-leer-es', t: 'Aprendo a leer: Claude ve el interior (tamaño de página, audio, método) y se cierran título y precio', q: 'Lucia y Claude' },
-    { id: 't-261214-leer-codigo', f: '2026-12-14', l: 'libro-leer-es', t: 'Aprendo a leer: confirmar que el código y el QR impresos en el libro son los del panel (LIBRO-LECTO-ES y l.diluu.com/libro-lecto-es) y probar una reserva gratis con él', q: 'Lucia y Laura' },
+    { id: 't-261214-leer-interior', f: '2026-12-14', l: 'libro-leer-es', t: 'Aprendo a leer: cuadernillo revisado y título cerrado («Aprendo a leer y escribir en español»)', q: 'Lucia y Claude' },
+    { id: 't-261214-leer-codigo', f: '2026-12-14', l: 'libro-leer-es', t: 'Aprendo a leer: probar una reserva gratis con el código LIBRO-LECTO-ES (el código y los dos QR del cuadernillo son los del panel: comprobado el 11 dic)', q: 'Lucia y Laura' },
     { id: 't-261215-organico-es', f: '2026-12-15', t: 'Ver el plan de orgánico de español con Daniela', q: 'Lucia y Daniela' },
     { id: 't-261216-organico-pt', f: '2026-12-16', t: 'Ver el plan de orgánico de portugués con Evelyn', q: 'Lucia y Evelyn' },
+    { id: 't-261216-e50-email-ex', f: '2026-12-16', l: 'oferta-enero-50', t: 'Enero al 50 %: email a los dos públicos, tanda de América, Europa y África (programada en Brevo para las 15:00 UTC, 23:00 Bali): 1.514 familias que cancelaron y 210 que probaron', q: 'Lucia y Claude' },
+    { id: 't-261217-e50-email-prueba', f: '2026-12-17', l: 'oferta-enero-50', t: 'Enero al 50 %: email a los dos públicos, tanda de Asia y Oceanía (programada en Brevo para las 05:00 UTC, 13:00 Bali): 198 familias que cancelaron y 10 que probaron', q: 'Lucia y Claude' },
+    { id: 't-261217-e50-waba', f: '2026-12-17', l: 'oferta-enero-50', t: 'Enero al 50 %: plantillas de WhatsApp del último día (un texto para prueba y otro para exfamilias, en español, inglés y francés) enviadas a aprobación de Meta. Hoy no existe ninguna', q: 'Claude, con el OK de Lucia' },
+    { id: 't-261221-e50-email-recientes', f: '2026-12-21', l: 'oferta-enero-50', t: 'Enero al 50 %: email a las 41 familias con la prueba reciente, que quedaron fuera del envío del 17', q: 'Lucia y Claude' },
+    { id: 't-261221-e50-whatsapp', f: '2026-12-21', l: 'oferta-enero-50', t: 'Enero al 50 %: WhatsApp del último día, fuera de EE. UU. y solo a quien no haya reservado (09:00 y 15:00 UTC)', q: 'Lucia y Claude' },
+    { id: 't-261223-e50-rev', f: '2026-12-23', l: 'oferta-enero-50', t: 'Enero al 50 %: revisión de altas por público, frente al grupo de control', q: 'Claude' },
+    { id: 't-270215-e50-rev-feb', f: '2027-02-15', l: 'oferta-enero-50', t: 'Enero al 50 %: cuántas familias de la oferta pagan febrero (referencia: 93 %)', q: 'Claude' },
+    { id: 't-261217-leer-correcciones', f: '2026-12-17', l: 'libro-leer-es', t: 'Aprendo a leer: cambios del cuadernillo hechos en el fichero de origen y páginas subidas otra vez a Canva, que solo guarda una imagen por página (hoja de cambios con el texto exacto en Lanzamientos: sin inglés, título nuevo en la portada, nombres de los personajes, zorro en vez de zumo, página 41 y diploma)', q: 'Laura' },
     { id: 't-261218-estrategia', f: '2026-12-18', t: 'Estrategia de libros escrita', q: 'Victoria y Claude' },
     { id: 't-261218-pt-europa', f: '2026-12-18', t: 'Portugués: países de Europa elegidos con datos de emigración', q: 'Claude y Lucia' },
     { id: 't-261218-sms-encargo', f: '2026-12-18', t: 'Encargo a Daniel: recordatorios por SMS en EE. UU. y casilla de consentimiento', q: 'Lucia' },
     { id: 't-261218-pt-variante', f: '2026-12-18', t: 'Portugués: variante y mercados decididos', q: 'Lucia' },
-    { id: 't-261218-leer-ficheros', f: '2026-12-18', l: 'libro-leer-es', t: 'Aprendo a leer: interior y cubierta en formato de Amazon, con la página «Para familias» y el QR a diluu.com/leer', q: 'Victoria' },
-    { id: 't-261218-leer-web-encargo', f: '2026-12-18', l: 'libro-leer-es', brief: 'libro-leer-es', t: 'Web diluu.com/leer: brief enviado a Daniel (audios y fichas a cambio del email, prueba gratis con el código, botones de compra por país)', q: 'Lucia' },
+    { id: 't-261217-leer-zapatillas', f: '2026-12-17', l: 'libro-leer-es', t: 'Aprendo a leer: cambiar las zapatillas de la página 38 (llevan el logotipo de Nike, en los ejercicios 1 y 2) por unas sin logotipo y volver a sacar el PDF del interior; es lo único que falta para subirlo a Amazon', q: 'Laura' },
+    { id: 't-261218-leer-ficheros', f: '2026-12-18', l: 'libro-leer-es', t: 'Aprendo a leer: los dos PDF para Amazon, con los cambios ya hechos. Interior en 42 páginas sueltas de 7 × 10 pulgadas (hoy son dobles páginas) y cubierta aparte con sangre, 14,35 × 10,25 pulgadas, sin el recuadro blanco del código de barras (medidas en Lanzamientos)', q: 'Laura' },
     { id: 't-261218-leer-textos', f: '2026-12-18', l: 'libro-leer-es', t: 'Aprendo a leer: descripción de la ficha, contenido A+ y los tres emails escritos', q: 'Claude' },
+    { id: 't-261221-leer-copias', f: '2026-12-21', l: 'libro-leer-es', t: 'Aprendo a leer: primeras copias de autora pedidas en cuanto Amazon lo apruebe (hasta 72 horas de revisión y un día más) y revisadas en papel: colores, márgenes, página 38 y los dos QR', q: 'Lucia' },
     { id: 't-261222-redes-fase0', f: '2026-12-22', t: 'Redes: utm, enlace por creadora y perfiles de español y portugués (fase 0)', q: 'Daniela y Evelyn' },
     { id: 't-261223-pt-web', f: '2026-12-23', t: 'Portugués: página y /trial-pt/ publicadas, utm comprobado en Stripe', q: 'Lucia' },
     { id: 't-261223-email-pt-prep', f: '2026-12-23', t: 'Email de portugués a las familias activas: texto y lista preparados, y comprobado que su código de referido del panel les da la prueba gratis', q: 'Lucia y Claude' },
@@ -112,25 +151,24 @@ window.PLAN = {
     { id: 't-261228-ventana-enero', f: '2026-12-28', t: 'Ventana de enero: segmentos, plantillas y grupo de control', q: 'Lucia' },
     { id: 't-270105-modelo', f: '2027-01-05', t: 'Modelo rehecho con la apertura real del 1 de enero', q: 'Claude' },
     { id: 't-270105-organico', f: '2027-01-05', t: 'Arranque del orgánico de español y de portugués', q: 'Daniela y Evelyn' },
-    { id: 't-270105-leer-kdp', f: '2027-01-05', l: 'libro-leer-es', t: 'Aprendo a leer: enviado a publicación en Amazon, con la copia de prueba pedida y los audios grabados', q: 'Victoria' },
-    { id: 't-270105-leer-web', f: '2027-01-05', l: 'libro-leer-es', brief: 'libro-leer-es', t: 'Web diluu.com/leer publicada y probada: registro en Brevo, código de prueba gratis y enlaces por país', q: 'Daniel' },
+    { id: 't-270105-leer-kdp', f: '2026-12-16', l: 'libro-leer-es', t: 'Aprendo a leer: subido a Amazon y enviado a revisión (Lucia, 16 dic), con las imágenes declaradas como hechas con IA y la ficha de 5 a 7 años', q: 'Lucia' },
     { id: 't-270107-leer-creat', f: '2027-01-07', l: 'libro-leer-es', t: 'Aprendo a leer: foto del libro en uso, tres carteles e imágenes del contenido A+', q: 'Marta' },
     { id: 't-270107-email-pt', f: '2027-01-07', t: 'Email a las familias activas: lanzamos portugués, prueba gratis con su código de referido y que lo compartan con familias amigas', q: 'Lucia y Claude' },
-    { id: 't-270131-e1', f: '2027-01-08', l: 'libro-leer-es', t: 'Libros de enero (Aprendo a leer en español y Aprendo a leer en francés, 4–6 años) aprobados en Amazon', q: 'Victoria' },
-    { id: 't-270108-leer-qr', f: '2027-01-08', l: 'libro-leer-es', t: 'Aprendo a leer: el QR del libro pasa de llevar a la página de la prueba a llevar a diluu.com/leer (se cambia en el panel, sin reimprimir)', q: 'Claude, con el OK de Lucia' },
+    { id: 't-270131-e1', f: '2027-01-08', l: 'libro-leer-es', t: 'Libros de enero (Aprendo a leer y escribir en español y el de francés, 5–7 años) aprobados en Amazon', q: 'Victoria' },
+    { id: 't-270108-leer-enlace', f: '2027-01-08', l: 'libro-leer-es', t: 'Aprendo a leer: enlace corto del libro (l.diluu.com) creado hacia la ficha de Amazon en cuanto exista, para las redes, la bio y la respuesta de «Comenta LEER». El QR impreso no se toca: sigue llevando a la prueba gratis con el código', q: 'Claude, con el OK de Lucia' },
     { id: 't-270110-eventos-plan', f: '2027-01-10', t: 'Plan de eventos de 2027 definido', q: 'Laura' },
     { id: 't-270111-tests', f: '2027-01-11', t: 'Tests de Threads y de Demand Gen encendidos', q: 'Lucia' },
     { id: 't-270115-youtube-20', f: '2027-01-15', t: 'YouTube: los 20 vídeos más vistos con título, descripción y etiquetas nuevos', q: 'Claude y Lucia' },
     { id: 't-270115-persona', f: '2027-01-15', t: 'Persona de marketing: ofrecérselo a Marta o publicar la vacante', q: 'Lucia' },
     { id: 't-270115-leer-ficha', f: '2027-01-15', l: 'libro-leer-es', t: 'Aprendo a leer: contenido A+ y página de autora publicados; ficha comprobada en las seis tiendas', q: 'Victoria' },
-    { id: 't-270115-leer-muestra', f: '2027-01-15', l: 'libro-leer-es', t: 'Aprendo a leer: muestra en PDF y audios listos para las familias alumnas (las profes la enseñan desde el 18)', q: 'Victoria' },
+    { id: 't-270115-leer-muestra', f: '2027-01-15', l: 'libro-leer-es', t: 'Aprendo a leer: muestra en PDF lista para las familias alumnas (las profes la enseñan desde el 18)', q: 'Victoria' },
     { id: 't-270117-leer-primeras', f: '2027-01-17', l: 'libro-leer-es', t: 'Aprendo a leer: 20–30 familias embajadoras lo compran antes del lanzamiento (objetivo: 5–10 valoraciones el 19)', q: 'Lucia' },
     { id: 't-270118-leer-profes', f: '2027-01-18', l: 'libro-leer-es', t: 'Aprendo a leer: guion de tres frases y PDF para las profes de 4–6 y lectoescritura, que lo enseñan en clase del 18 al 24', q: 'Genesis' },
     { id: 't-270119-leer-lanzamiento', f: '2027-01-19', l: 'libro-leer-es', t: 'Lanzamiento de Aprendo a leer: email a las 718 familias, WhatsApp fuera de EE. UU. y primer reel', q: 'Lucia y Daniela' },
     { id: 't-270121-leer-boletin', f: '2027-01-21', l: 'libro-leer-es', t: 'Boletín de enero a toda la lista: los dos libros y el Carnaval', q: 'Lucia' },
     { id: 't-270122-carnaval', f: '2027-01-22', t: 'Evento de Carnaval: formato, checkout de entradas y creatividades', q: 'Laura' },
-    { id: 't-270124-leer-reels', f: '2027-01-24', l: 'libro-leer-es', t: 'Aprendo a leer: tres reels y stories publicados; enlace en la bio', q: 'Daniela' },
-    { id: 't-270128-leer-recordatorio', f: '2027-01-28', l: 'libro-leer-es', t: 'Aprendo a leer: segundo email a las 718 familias (cómo usarlo en casa, con la muestra y los audios)', q: 'Lucia' },
+    { id: 't-270124-leer-reels', f: '2027-01-24', l: 'libro-leer-es', t: 'Aprendo a leer: piezas de redes del lanzamiento publicadas (la lista, con fechas, está en «Contenido orgánico de Diluu»)', q: 'Daniela' },
+    { id: 't-270128-leer-recordatorio', f: '2027-01-28', l: 'libro-leer-es', t: 'Aprendo a leer: segundo email a las 718 familias (cómo usarlo en casa, con la muestra)', q: 'Lucia' },
     { id: 't-270131-pepe', f: '2027-01-31', t: 'Libro de febrero (Learn Spanish with Pepe, interior nuevo) aprobado en Amazon', q: 'Victoria' },
     { id: 't-270131-email', f: '2027-01-31', t: 'Email: las cinco automatizaciones de ciclo de vida activas', q: 'Lucia y Marta' },
     { id: 't-270131-youtube-resto', f: '2027-01-31', t: 'YouTube: los 43 vídeos restantes renombrados', q: 'Claude y Lucia' },
@@ -156,7 +194,7 @@ window.PLAN = {
     { id: 't-270405-microsoft', f: '2027-04-05', t: 'Test de Microsoft Ads encendido', q: 'Lucia' },
     { id: 't-270406-rev-pt', f: '2027-04-06', t: 'Revisión de portugués y primera revisión del objetivo', q: 'Lucia y Claude' },
     { id: 't-270414-puertas', f: '2027-04-14', t: 'Puertas de redes, TikTok y referidos', q: 'Claude' },
-    { id: 't-270420-leer-rev90', f: '2027-04-20', l: 'libro-leer-es', t: 'Aprendo a leer: lectura a 90 días (≥ 1 copia al día, ≥ 30 valoraciones, ≥ 15 % de emails y ≥ 3 pruebas con el código)', q: 'Claude' },
+    { id: 't-270420-leer-rev90', f: '2027-04-20', l: 'libro-leer-es', t: 'Aprendo a leer: lectura a 90 días (≥ 1 copia al día, ≥ 30 valoraciones y ≥ 3 pruebas con el código)', q: 'Claude' },
     { id: 't-270424-evento3', f: '2027-04-24', t: 'Evento 3: feria del libro de Diluu', q: 'Laura' },
     { id: 't-270310-rev-guia', f: '2027-04-27', t: 'Revisión de la guía para padres', q: 'Claude' },
     { id: 't-270503-italiano', f: '2027-05-03', t: 'Italiano: primeras campañas, si hay candidata y presupuesto', q: 'Lucia' },
@@ -190,8 +228,45 @@ window.PLAN = {
   // guarda en la base del artefacto (tareas/<id>.f) y manda sobre la f de este fichero. Una web por desarrollar lleva su
   // brief en web.brief; las tareas con brief: '<id>' enlazan a él. Fuente del primero: docs/planes/libro-aprendo-a-leer-espanol-lanzamiento-2027-01.md.
   lanzamientos: [
-    { id: 'libro-leer-es', tipo: 'Libro', n: 'Aprendo a leer en español (4–6 años)', corto: 'Aprendo a leer en español', estado: 'Fechas, canales, objetivos y precio aprobados', dia: '2027-01-19', tdia: 't-270119-leer-lanzamiento',
-      resumen: 'El primer libro de 2027. Se publica en Amazon el 8 de enero sin anunciarlo, lo estrenan las familias embajadoras y se lanza a nuestra audiencia el martes 19. No trae familias nuevas por sí solo: sirve para hablar con las que ya están, conseguir el email de compradores que no nos conocen y dejar una ficha con valoraciones que siga vendiendo.',
+    // Oferta, no libro: sinRedes quita el bloque de redes y reglasT cambia el título del bloque de reglas.
+    // Fuente: docs/planes/oferta-enero-mitad-precio-2026-12.md. Públicos contados el 16 dic (base de producción y Brevo).
+    { id: 'oferta-enero-50', tipo: 'Oferta', n: 'Enero a mitad de precio (16–21 dic 2026)', corto: 'Enero al 50 %', estado: 'En vivo; emails programados', dia: '2026-12-21', tdia: 't-261221-e50-whatsapp', sinRedes: true, reglasT: 'Reglas del envío',
+      resumen: 'Enero al 50 % y las clases que quedan de diciembre gratis para quien reserve antes del lunes 21 de diciembre. Es una oferta privada, sin anuncios ni web pública, para dos públicos: las familias que hicieron la clase de prueba y no se apuntaron, y las que tuvieron curso y cancelaron. El email sale en dos tandas por zona horaria, el 16 y el 17 de diciembre, y el lunes 21, que es el último día, va un WhatsApp.',
+      hitos: [
+        { tid: 't-261216-e50-email-ex', d: 'Mié 16 dic', t: 'Email: América, Europa y África', s: '1.724 familias, a las 23:00 de Bali' },
+        { tid: 't-261217-e50-email-prueba', d: 'Jue 17 dic', t: 'Email: Asia y Oceanía', s: '208 familias, a las 13:00 de Bali' },
+        { tid: 't-261217-e50-waba', d: 'Jue 17 dic', t: 'Plantilla a Meta', s: 'Tiene que estar aprobada antes del lunes' },
+        { tid: 't-261221-e50-whatsapp', d: 'Lun 21 dic', t: 'WhatsApp, último día', s: 'Fuera de EE. UU., a quien no haya reservado', big: true },
+        { tid: 't-261223-e50-rev', d: '23 dic', t: 'Revisión', s: 'Altas por público frente al control' },
+        { tid: 't-270215-e50-rev-feb', d: '15 feb', t: 'Pago de febrero', s: 'Frente al 93 % de una cohorte normal' }
+      ],
+      porque: 'Por qué el WhatsApp va el lunes 21 y no más tarde: la oferta se cierra esa noche, la página redirige sola el 22 y el 23 empieza la pausa de Navidad. De «la semana que viene» solo queda ese día.',
+      cifras: [
+        { k: 'Probaron y no se apuntaron', v: '285', s: 'Asistieron a una prueba desde el 1 oct y no tienen curso: 503; fuera las 218 que ya recibieron la oferta de Black Friday. 28 son grupo de control, 220 reciben el email del 16–17 y 41, con la prueba de hace menos de 7 días, el 21. EE. UU.: 151 (53 %)' },
+        { k: 'Cancelaron', v: '1.712', s: 'Tuvieron curso y hoy no tienen plaza ni reserva; van todas, sin grupo de control (Lucia, 16 dic). Sobre las 1.749 de la base: se fueron hace ≤ 90 días 350, de 91 a 365 días 829 y hace más de un año 570. 1.522 recibieron la ruleta de Black Friday. EE. UU.: 576 (33 %)' },
+        { k: 'WhatsApp del lunes 21', v: '≈ 830–1.290', s: 'Fuera de EE. UU.: ≈ 121 de prueba y 1.173 que cancelaron (713 si solo van las de los últimos 12 meses). A $0,06–0,08 por mensaje, ≈ $50–105' },
+        { k: 'Coste por familia', v: '≈ £43', s: 'Medio enero (£34) y la semana de diciembre (≈ £9) de contribución. Lo que deja la familia en 12 meses baja de £248 a ≈ £205. Sin gasto en anuncios' },
+        { k: 'Objetivo', v: '≥ 20', s: 'Familias más que el grupo de control entre las de prueba (punto de equilibrio ≈ 12). Las que cancelaron van sin control ni objetivo aprobado; referencia: en noviembre volvieron 22 familias en todo el mes' }
+      ],
+      canales: [
+        ['Email a quien canceló', '«Vuelve a Diluu en enero, a mitad de precio», en español, inglés y francés. No menciona la clase de prueba y lleva a la página con los textos de exfamilias', 'Mié 16 dic, 15:00 UTC (23:00 Bali); Asia y Oceanía, jue 17, 05:00 UTC (13:00 Bali)', '1.712 familias: 1.514 y 198. Todas, sin grupo de control. Es su segundo envío de oferta en tres semanas: 1.522 recibieron la ruleta de Black Friday'],
+        ['Email a quien probó', '«Enero a mitad de precio para quien ya hizo la prueba»; doce versiones por idioma, clase y antigüedad de la prueba', 'Las mismas dos tandas: 16 y 17 dic', '220 familias: 210 y 10. Las 41 con la prueba de hace menos de 7 días lo reciben el 21, para que no les llegue pegado al mensaje de curso directo. Media hora antes de cada tanda se quita de las listas a quien ya se haya matriculado'],
+        ['WhatsApp', 'Una plantilla de «último día» con botón a la página: un texto para prueba y otro para exfamilias, en tres idiomas. Dos tandas por zona, como en Black Friday', 'Lun 21 dic, 09:00 y 15:00 UTC (17:00 y 23:00 Bali)', 'Solo fuera de EE. UU. y a quien no haya reservado: ≈ 121 de prueba y entre 713 y 1.173 exfamilias. La plantilla no existe: se manda a Meta el jueves 17'],
+        ['Ventas', 'El mismo mensaje en el seguimiento persona a persona, también en EE. UU. Esa semana no se da el 10 %', '16–21 dic', 'Pruebas de la semana y conversaciones abiertas'],
+        ['Página', 'diluu.com/enero-50/ y /enero-50-fr/: plan mensual, el código ENERO50 ya puesto y a elegir entre empezar esta semana o el 4 de enero', 'En vivo desde el 16 dic; se cierra sola el 22', 'Sin indexar ni enlazar desde la web. Recorrida hasta el pago en dólares, euros y libras, sin pagar']
+      ],
+      medida: [
+        ['Qué queremos comprobar', 'Si quien probó en otoño y espera a enero reserva ahora pagando la mitad, y si la misma oferta trae de vuelta a familias que cancelaron'],
+        ['Prueba sin curso', '≥ 20 familias más que el ritmo del grupo de control entre el 16 y el 22 dic'],
+        ['Familias que cancelaron', 'Sin grupo de control (Lucia, 16 dic) y sin objetivo aprobado. Propuesta de Claude: ≥ 20 familias que vuelven (1,2 % de 1.712) y ≤ 0,8 % de bajas de la lista. Se compara con el ritmo de noviembre: 22 familias que volvieron en el mes, ≈ 5 por semana'],
+        ['Revisión del 23 dic', 'Altas por público (utm_content del email y origen landing:enero-50 en Stripe) frente al control'],
+        ['Revisión del 15 feb', 'Cuántas pagan febrero a precio normal, frente al 93 % de una cohorte normal']
+      ],
+      reglas: ['Tope por familia: un email y, fuera de EE. UU., un WhatsApp. Nada más hasta el 5 de enero.', 'El código no se escribe en ningún texto: lo pone la página.', 'No se suma con otros descuentos; esa semana ventas no da el 10 %.', 'A una familia que canceló nunca se le habla de la clase de prueba.', 'No va en anuncios ni en la web: con el CAC de noviembre daría 2,6:1.', 'Fuera: familias activas, con prueba o reserva futura, profes y contactos bloqueados en Brevo.'],
+      riesgos: ['La lista llega usada a enero: estas familias son el público de la ventana del 5 al 17 de enero (hasta 3 emails y 1 WhatsApp más). RTG26 quemó la lista con envíos seguidos: el clic bajó del 3,3 % al 0,6 % y hubo 239 bajas.', 'El WhatsApp sale el último día: si Meta tarda en aprobar la plantilla o la rechaza, no hay segundo intento.', 'En EE. UU. no llega el WhatsApp: el 53 % de las familias de prueba y el 33 % de las que cancelaron se quedan con un solo email.', 'Las que cancelaron van sin grupo de control (decisión de Lucia): no se sabrá cuántas habrían vuelto solas en enero a precio normal; solo queda comparar con el ritmo de noviembre.', '570 familias se fueron hace más de un año: un WhatsApp de marketing a quien no nos espera sube los bloqueos y baja la calidad del número.', 'El código no tiene tope de usos ni está limitado al plan mensual (la ficha pedía 250 usos): el único freno es que solo lo pone la página.'],
+      falta: ['Un cobro real con el código: solo se ha llegado a la pantalla de pago.', 'El pago en dólares canadienses (31 familias de prueba están en Canadá).', 'Si el backend puede limitar ENERO50 al plan mensual (pregunta a Daniel).', 'Revisión nativa de los textos en inglés y en francés.'] },
+    { id: 'libro-leer-es', tipo: 'Libro', n: 'Aprendo a leer y escribir en español (5–7 años)', corto: 'Aprendo a leer y escribir', estado: 'En revisión en Amazon desde el 16 dic', dia: '2027-01-19', tdia: 't-270119-leer-lanzamiento',
+      resumen: 'El primer libro de 2027. Se publica en Amazon el 8 de enero sin anunciarlo, lo estrenan las familias embajadoras y se lanza a nuestra audiencia el martes 19. No trae familias nuevas por sí solo: sirve para hablar con las que ya están y dejar una ficha con valoraciones que siga vendiendo. No tiene web propia (Lucia, 16 dic): las redes y los emails llevan directo a Amazon, y a quien lo compra sin conocernos el QR del libro le lleva a la clase de prueba gratis.',
       hitos: [
         { tid: 't-270131-e1', d: '8 ene', t: 'En Amazon, sin anunciar', s: 'En todas las tiendas de Amazon' },
         { tid: 't-270117-leer-primeras', d: '11–17 ene', t: 'Primeras lectoras', s: '20–30 familias embajadoras; llegar al 19 con 5–10 valoraciones' },
@@ -205,7 +280,7 @@ window.PLAN = {
         { k: 'Familias a las que va', v: '718', s: 'Activas con un niño en español 4–6 o en lectoescritura. Amazon lo imprime y lo vende en todas sus tiendas: EE. UU. 311, Reino Unido 178, Alemania 43, Francia 32, Países Bajos 28, Australia 23 y otras 103 familias' },
         { k: 'Probaron y no se matricularon', v: '617', s: 'Prueba de español 4–6 en doce meses. Les llega por el boletín, con la prueba gratis' },
         { k: 'Copias esperadas en 30 días', v: '≈ 130', s: 'Entre 70 y 190. Es un supuesto: nunca hemos vendido un producto a la base' },
-        { k: 'Precio', v: '$9,99', s: '£7,99 · 9,99 €. A color y con 40 páginas deja ≈ $1,79 por copia; por debajo no queda nada' },
+        { k: 'Precio', v: '$9,99', s: '£7,99 · 9,99 €. A color, 42 páginas de 17,8 × 25,4 cm: deja ≈ $1,63 por copia; por debajo no queda nada' },
         { k: 'Presupuesto máximo', v: '£150', s: '£100 de anuncios en Amazon, ≈ £25 de WhatsApp y ≈ £25 de copias de prueba' }
       ],
       canales: [
@@ -213,71 +288,132 @@ window.PLAN = {
         ['Email a las familias', 'Tres envíos: lanzamiento, cómo usarlo en casa y petición de valoración. Cada uno con el enlace a la tienda de su país', '19 ene · 28 ene · 2 feb', '718 familias'],
         ['WhatsApp', 'Una plantilla a las familias de fuera de EE. UU.', '19 ene', '≈ 407 familias (≈ £25). El WhatsApp de marketing no llega a EE. UU.'],
         ['Boletín de enero', 'El único del mes: los dos libros y el Carnaval', '21 ene', '13.306 contactos; aquí entran las 617 que probaron sin matricularse'],
-        ['Instagram y Facebook', 'Tres reels y stories; enlace en la bio a diluu.com/leer', '19–24 ene', '17.153 + 4.385 seguidores. Dentro de los 5 reels a la semana del orgánico'],
-        ['Muestra para los alumnos', 'PDF con las primeras páginas y los audios, gratis para las familias alumnas; el libro entero, en Amazon', 'Desde el 18 ene', 'La enseñan las profes y va en el email del 19'],
+        ['Instagram, Facebook, TikTok y Shorts', 'Trece piezas en cinco semanas (propuesta del 16 dic): reels, dos carruseles, historias, dos colaboraciones con creadoras y «Comenta LEER y te mandamos el enlace». Cuatro responden a lo que más preguntan las familias: a qué edad, si esperar a que lea en el otro idioma, si hacen falta clases (esta lleva a la clase de prueba) y cómo ayudar en casa. El mismo vídeo sale en las cuatro redes y el enlace lleva directo a Amazon (Lucia, 16 dic); la lista con fechas está en «Contenido orgánico de Diluu»', '7 ene–4 feb', '17.153 + 4.385 seguidores. Como mucho 2 de los 5 reels semanales del orgánico. Daniela y las creadoras necesitan el libro en papel'],
+        ['Muestra para los alumnos', 'PDF con las primeras páginas, gratis para las familias alumnas; el libro entero, en Amazon', 'Desde el 18 ene', 'La enseñan las profes y va en el email del 19'],
         ['Ventas', 'En el seguimiento del día 3 de las pruebas de español 4–6: enlace a la muestra gratis', 'Desde el 19 ene', '≈ 90 familias al mes'],
         ['Anuncios de Amazon', 'Búsquedas exactas («aprender a leer en español», «silabario en español para niños»…) y las fichas de cinco libros parecidos', 'Desde el 1 feb', '£100, solo con ≥ 10 valoraciones. Se cortan si a los 14 días una copia cuesta más de ≈ $4'],
         ['Evento de Carnaval', 'El libro se enseña en directo', '13 feb', 'Meta del evento: ≥ 150 familias alumnas']
       ],
-      web: { url: 'diluu.com/leer', estado: 'Por crear', fecha: '5 ene', quien: 'Daniel',
-        que: ['Audios de las profes y fichas extra a cambio del email (lista nueva en Brevo)', 'Clase de prueba gratis con el código del libro ya puesto', 'Botón de compra en la tienda de Amazon de cada país', 'En español y en inglés'],
-        porque: 'El QR del libro es un enlace nuestro (l.diluu.com/libro-lecto-es, creado el 10 dic con el código LIBRO-LECTO-ES) que hoy lleva a la página de la prueba. Cuando la web esté publicada se le cambia el destino sin reimprimir nada: la web ya no frena el envío del libro a Amazon.',
-        brief: [
-          ['Para qué sirve', ['Es la página a la que llega quien escanea el QR del libro «Aprendo a leer en español», y también quien viene del email, del WhatsApp o de la bio de Instagram.', 'Tiene que conseguir tres cosas, por este orden: que la familia deje su email a cambio de los audios y las fichas; que reserve la clase de prueba gratis con el código del libro; y que compre el libro si todavía no lo tiene.']],
-          ['Dirección e idiomas', ['https://diluu.com/leer/ en español; en inglés con ?lang=en, igual que las páginas de la prueba.', 'Con noindex hasta el 19 de enero; desde ese día, index y follow.', 'Carpeta sugerida: landings/leer/ con su NOTES.md. Que la plantilla sirva después para el libro de francés (otra dirección, otro código): no entra en este encargo.']],
-          ['Secciones, pensadas para el móvil (casi todo el tráfico llega de un QR)', ['Cabecera: portada del libro, título y una frase («Los audios y las fichas de tu libro, gratis»).', 'Formulario: email y casilla de consentimiento de marketing; el país se detecta solo. Al enviarlo, la página enseña en el momento los audios y la descarga, sin esperar a un correo.', 'Audios: un reproductor por lección (MP3) y un PDF con las fichas extra.', 'Prueba gratis: «Una clase de prueba gratis con una profe nativa», con botón a https://diluu.com/trial-sp/?code=LIBRO-LECTO-ES y el código a la vista por si lo teclean. Solo vale para familias nuevas.', 'Comprar el libro: botón a la tienda de Amazon de su país (por IP, como en las páginas de la prueba) y un desplegable para cambiarla: .com, .co.uk, .de, .fr, .es, .it, .nl, .se, .ie, .com.be, .ca y .com.au. El enlace se monta con el ASIN del libro, que existe desde el 8 de enero: va en una constante.', 'Pie: quién es Diluu en dos líneas y enlace a diluu.com.']],
-          ['Datos y medición', ['Brevo: el email entra en una lista nueva, «Libro · Aprendo a leer ES», con el origen (libro-leer-es), el idioma y el país. El identify, como en las páginas de la prueba.', 'Conservar los utm de entrada (el QR llega con utm_source=libro-lecto-es, utm_medium=qr, utm_campaign=libros-lectoescritura) y pasarlos al botón de la prueba.', 'Eventos de GA4: leer_email (formulario enviado), leer_audio_play, leer_click_prueba y leer_click_amazon (con la tienda).']],
-          ['Lo que no hace', ['No vende ni cobra nada, no pide teléfono y no lleva el calendario de reserva dentro: enlaza a /trial-sp/.']],
-          ['Qué necesita y quién lo da', ['Portada y dos o tres fotos del interior: Victoria, 18 dic.', 'Textos en español y en inglés: Claude, 18 dic.', 'Audios en MP3 y PDF de fichas: Victoria, 4 ene.', 'Lista de Brevo creada: Lucia con Claude, antes del 4 ene.', 'ASIN del libro: Victoria, 8 ene.']],
-          ['Está hecho cuando', ['Con un móvil, el QR del libro abre la página en menos de 3 segundos.', 'Un email de prueba crea el contacto en la lista de Brevo con sus tres datos y deja ver los audios.', 'El botón de la prueba abre /trial-sp/ con el código ya escrito y la reserva sale a 0.', 'El botón de Amazon abre la tienda del país; ?lang=en no deja restos de español.', 'A 375 px no hay desbordes ni errores de consola.']],
-          ['Fechas', ['5 ene: publicada y probada, con noindex y el botón de Amazon oculto hasta tener el ASIN.', '8 ene: se añade el ASIN y el QR del libro pasa a apuntar a esta página.', '19 ene: lanzamiento; se quita el noindex.']]
-        ] },
       medida: [
         ['Qué queremos comprobar', 'Si nuestra audiencia concentra ≥ 100 compras en 30 días, el libro entra entre los 50 primeros de su categoría y se queda vendiendo ≥ 1 copia al día sin empuje'],
         ['A 30 días (19 feb)', '≥ 100 copias en todas las tiendas (≥ 45 en Amazon.com) y ≥ 15 valoraciones'],
-        ['A 90 días (20 abr)', '≥ 1 copia al día entre el día 31 y el 90 · ≥ 30 valoraciones · ≥ 15 % de las copias deja su email · ≥ 3 pruebas con el código'],
+        ['A 90 días (20 abr)', '≥ 1 copia al día entre el día 31 y el 90 · ≥ 30 valoraciones · ≥ 3 pruebas con el código. El objetivo de emails (≥ 15 % de las copias) queda sin efecto: sin web no hay dónde dejarlo'],
         ['Si no cumple a 30 días', 'Los libros siguientes se publican y se avisan en el boletín, sin semana de lanzamiento'],
         ['Qué vale en familias', 'El lanzamiento, ≈ 0 familias nuevas. Después, 1–2 copias al día a desconocidos serían ≈ 3–7 familias al año']
       ],
       estudios: [
         { h: 'Precio: $9,99, sin precio de lanzamiento', chip: 'Aprobado el 11 dic', ok: true,
-          intro: 'El libro es a color y tiene unas 40 páginas: Amazon cobra por imprimirlo una tarifa fija (tabla de KDP, 11 dic 2026). Cuentas para tamaño grande, el habitual en un cuaderno.',
+          intro: 'Cuentas rehechas con el cuadernillo delante (11 dic): a color, 42 páginas de 7 × 10 pulgadas (17,8 × 25,4 cm), tamaño grande. Con 42 páginas ya no es tarifa fija: Amazon cobra $1,00 por libro y $0,08 por página (tabla de KDP, 11 dic 2026).',
           cab: ['Tienda', 'Familias', 'Imprimirlo', 'Precio', 'Nos queda', 'Precio mínimo'],
           filas: [
-            ['Amazon.com', '311', '$4,20', '$9,99', '$1,79', '$8,40'],
-            ['Amazon.co.uk', '178', '£3,24', '£7,99', '£1,55', '£6,48'],
-            ['Amazon.de · .fr · .es · .it · .nl · .ie · .be', '≈ 160', '3,61 €', '9,99 €', '2,38 €', '7,22 €'],
-            ['Amazon.com.au', '23', 'A$6,42', 'A$13,99', 'A$1,97', 'A$12,84'],
-            ['Amazon.ca', '9', 'C$5,26', 'C$13,99', 'C$3,13', 'C$10,52'],
-            ['Amazon.se', '9', '36,51 kr', '110 kr', '29,49 kr', '73,02 kr']
+            ['Amazon.com', '311', '$4,36', '$9,99', '$1,63', '$8,72'],
+            ['Amazon.co.uk', '178', '£3,36', '£7,99', '£1,43', '£6,72'],
+            ['Amazon.de · .fr · .es · .it · .nl · .ie · .be', '≈ 160', '3,75 €', '9,99 €', '2,24 €', '7,51 €'],
+            ['Amazon.com.au', '23', 'A$6,62', 'A$13,99', 'A$1,77', 'A$13,24'],
+            ['Amazon.ca', '9', 'C$5,46', 'C$13,99', 'C$2,93', 'C$10,92'],
+            ['Amazon.se', '9', '42,14 kr', '110 kr', '23,86 kr', '84,28 kr']
           ],
           puntos: [
-            'Por qué no menos: por debajo de $9,99 Amazon paga el 50 % en vez del 60 % y no deja bajar de $8,40. A $8,99 quedan $0,30 por copia a cambio de un dólar de descuento: no hay sitio para un precio de lanzamiento.',
-            'Por qué no más: los que más venden en su estante tienen 108–145 páginas y cuestan $9,99–11,99, en blanco y negro. El nuestro sale a 25 céntimos por página; a $11,99 serían 30, el más caro del estante.',
+            'Por qué no menos: por debajo de $9,99 Amazon paga el 50 % en vez del 60 % y no deja bajar de $8,72. A $8,99 quedan $0,14 por copia a cambio de un dólar de descuento: no hay sitio para un precio de lanzamiento.',
+            'Por qué no más: los que más venden en su estante tienen 108–145 páginas y cuestan $9,99–11,99, en blanco y negro. El nuestro sale a 24 céntimos por página; a $11,99 serían 29, el más caro del estante.',
             'Los libros finos sí se venden a ese precio: 47 fichas de 64 páginas o menos (estante del 3 dic) tienen un precio mediano de $10,13, y los ilustrados bilingües de 35–41 páginas cuestan $9,75–13,32.',
             'Lo que cambia: precio único desde el 8 ene; el email del 28 ene deja de anunciar «últimos días» y el 1 feb solo se encienden los anuncios. Si del día 31 al 90 se vende ≥ 1 copia al día, se prueba $10,99.',
-            'Depende del tamaño y de las páginas: en tamaño pequeño (hasta 15,5 × 22,9 cm) imprimirlo cuesta $3,60 y quedan $2,39. Con 42 páginas o más deja de ser tarifa fija: 48 páginas, $4,84.',
-            'Para más adelante: con 72 páginas o más se puede imprimir en color estándar, que cuesta menos que 40 páginas en prémium (72 páginas, $3,89).',
+            'Quitar dos páginas para volver a la tarifa fija de 40 ($4,20) daría 16 céntimos más por copia: no compensa perder el diploma o la página de Diluu.',
+            'Para más adelante: con 72 páginas o más se puede imprimir en color estándar, que cuesta menos que 42 páginas en prémium (72 páginas, $3,89).',
             'Por comprobar al subirlo: en las tiendas del euro el precio se introduce sin IVA; la calculadora de KDP da la cifra exacta.'
           ] },
-        { h: 'Título: se queda, con las búsquedas en el subtítulo', chip: 'Propuesta',
-          intro: 'Sugerencias del buscador de Amazon en EE. UU., Reino Unido, Canadá, Francia, España y Australia, leídas el 11 dic 2026. Dicen qué se busca, no cuánto.',
+        { h: 'Título: «Aprendo a leer y escribir en español»', chip: 'Aprobado el 11 dic', ok: true,
+          intro: 'Aprobado por Lucia el 11 dic, junto con la edad de la ficha (de 5 a 7 años). El del libro de francés queda como propuesta. Con el cuadernillo visto y las sugerencias del buscador de Amazon leídas el 11 dic 2026 (dicen qué se busca, no cuánto).',
           cab: ['Libro', 'Título', 'Subtítulo'],
           filas: [
-            ['Español', 'Aprendo a leer en español', 'Mi primer libro para aprender a leer con sílabas, para niños de 4 a 6 años | Learn to Read in Spanish for Kids'],
-            ['Francés', 'J’apprends à lire en français', 'Mon premier cahier de lecture pour les enfants de 4 à 6 ans | Learn to Read in French for Kids']
+            ['Español', 'Aprendo a leer y escribir en español', 'Cuaderno de lectoescritura con Pepe: libro para aprender a leer y escribir con sílabas, para niños de 5 a 7 años'],
+            ['Francés', 'J’apprends à lire et à écrire en français', 'Mon premier cahier de lecture et d’écriture pour les enfants de 5 à 7 ans | Learn to Read and Write in French for Kids']
           ],
           puntos: [
-            'Por qué se queda: «aprendo a leer» se busca en Amazon EE. UU. y España, y «j’apprends à lire en français» sale en las sugerencias de Amazon.ca. Los dos libros forman pareja.',
-            'Lo que más se busca no es «aprendo» sino «aprender»: «aprender a leer en español», «libro para aprender a leer en español» y «learn to read in spanish for kids». Por eso van en el subtítulo. El independiente que vende ≈ 2,3 copias al día con 4 valoraciones se llama, literalmente, «Libro para aprender a leer en español».',
-            'El de francés tiene que llamarse en francés: quien lo busca escribe «j’apprends à lire» o «learn to read in french», no «aprendo a leer en francés».',
-            'La alternativa con más búsqueda sería empezar por «Aprender a leer en español», pero ya lo usan cinco libros, suena a genérico y rompe la pareja con el francés. No la recomiendo.',
-            'Riesgo abierto: existe «Aprendo a leer en español: Learning to read in Spanish Vol. 2», con búsqueda suficiente para salir en las sugerencias, y no he podido abrir su ficha. Para distinguirse: nombre de serie «Aprendo a leer con Diluu» y la edad en la portada.',
-            '«Con sílabas» solo si el libro enseña por sílabas: falta verlo. En Francia el de francés compite con Hachette y Nathan; va dirigido a las familias de fuera, que buscan en inglés.'
-          ] }
+            'Es lo que el libro es: la mitad de cada doble página es repasar y escribir, la contraportada dice «¡Aprende a leer y a escribir en español!» y el diploma, «¡Ya sé leer y escribir!».',
+            'Es lo que se busca: al escribir «aprendo a leer» en Amazon EE. UU., la primera sugerencia es «aprendo a leer y escribir en español»; con «libro para aprender a leer y», «libro para aprender a leer y escribir en español».',
+            'Nos separa del libro que ya existe, «Aprendo a leer en español: Learning to read in Spanish Vol. 2» (séptima sugerencia), cuya ficha sigue sin abrir.',
+            '«Cuaderno de lectoescritura», que hoy va en la portada, no da ninguna sugerencia en EE. UU. (en España sí). En la portada: el título nuevo y debajo «Con sílabas y letra de imprenta».',
+            '«Con sílabas», confirmado: el libro enseña ma, me, mi, mo, mu y solo usa en las frases letras ya vistas.',
+            'Edad: la portada dice «A partir de 5 años» y es lo honrado (recorre todo el abecedario en 40 páginas). En la ficha, de 5 a 7 años, no de 4 a 6.',
+            'Francés: «j’apprends à lire en français» sale en Amazon.ca y «j’apprends à lire et à écrire» en Amazon.fr; en Canadá, con «et à écrire», nada. Se decide cuando esté el libro.',
+            'El título de la ficha tiene que ser el de la portada: si se cambia, se cambia en los dos sitios antes de subirlo.'
+          ] },
+        { h: 'Cuadernillo: hoja de cambios, con el texto exacto', chip: '14 dic · para Laura',
+          intro: 'Sobre el PDF de Canva del 11 dic (cubierta y 42 páginas). «Aprobado» es lo que Lucia ha dicho que sí; «propuesta» es de Claude y está sin contestar. El 14 dic Lucia aprueba la frase nueva de las dobles páginas y quitar el inglés de todo el libro. En Canva cada página es una imagen plana (visto el 14 dic con el conector): los textos no se pueden cambiar allí; se cambian en el fichero de origen, con Century Gothic, y se vuelven a subir las páginas. El código (LIBRO-LECTO-ES) y los dos QR (l.diluu.com/5CQD) están bien y no se tocan.',
+          cab: ['Dónde', 'Ahora', 'Cambiar por', 'Estado'],
+          filas: [
+            ['Portada, título', 'Aprendo a leer en español', 'Aprendo a leer y escribir en español', 'Aprobado'],
+            ['Portada, debajo del título', 'Cuaderno de lectoescritura con Pepe', 'Cuaderno con sílabas, con Pepe y sus amigos', 'Propuesta'],
+            ['Contraportada, segundo punto', 'Dos páginas por letra: repasar y jugar.', 'Con cada letra: repasar, leer y jugar.', 'Aprobado'],
+            ['Contraportada, texto en inglés y «Ages 5+»', 'Un párrafo en inglés (…every letter from A to Z, two pages per letter…) y «A partir de 5 años · Ages 5+»', 'Quitar el párrafo en inglés y dejar la etiqueta en «A partir de 5 años»', 'Aprobado'],
+            ['Contraportada, recuadro blanco', 'Recuadro para el código de barras', 'Quitarlo: Amazon pone el suyo en otro sitio', 'Propuesta'],
+            ['Pág. 1, bajo los tres personajes', 'Sin nombres', 'Ana (la rana) · Pepe (el loro) · Lulu (la canguro, sin tilde)', 'Aprobado'],
+            ['Pág. 1, «Para las familias»', 'Cada letra tiene dos páginas, una frente a otra: en la izquierda se repasa la letra, se leen sus sílabas y las primeras palabras; en la derecha se juega con ella.', 'En la página de la izquierda se repasa y se lee; en la de la derecha se juega.', 'Aprobado'],
+            ['Pág. 1, texto en inglés', 'Each letter has two facing pages: trace and read on the left, play on the right.', 'Quitarlo entero (las dos líneas en gris)', 'Aprobado'],
+            ['Pág. 1, hueco nuevo', 'No hay QR', 'Nada: no habrá audios (Lucia, 16 dic)', 'Retirada'],
+            ['Pág. 4, burbujas de vocales', 'Hay una I mayúscula y una l minúscula, que se ven iguales', 'Quitar la l minúscula (poner otra consonante)', 'Propuesta'],
+            ['Pág. 4, tren de las vocales', 'Dibujo del ovni', 'Dibujo del oso', 'Propuesta'],
+            ['Pág. 35, sílabas de la C', 'ca co cu ce ci', 'Se queda como está: es para que practiquen las cinco vocales con cada letra (Lucia, 14 dic)', 'No se cambia'],
+            ['Pág. 37, sílabas de la Z', 'za zo zu', 'Se queda como está: la propuesta iba unida al cambio de la página 35', 'No se cambia'],
+            ['Pág. 38, ejercicio 1, cuarto dibujo', 'Zumo, con las sílabas zu · chu · za', 'Zorro, con las sílabas zo · cho · za', 'Aprobado'],
+            ['Pág. 38, zapatillas (ejercicios 1 y 2)', 'Zapatillas rojas con el logotipo de Nike', 'Zapatillas sin logotipo ni diseño de marca reconocible; la misma imagen en los dos ejercicios', 'Aprobado'],
+            ['Pág. 38, ejercicio 1, segundo dibujo', 'Sombrero de mago (chistera)', 'Chimenea, con las mismas sílabas (chi · che · zu)', 'Propuesta'],
+            ['Pág. 38, ejercicio 2, tercera palabra', 'Dibujo del zumo y las sílabas mo · zu', 'Dibujo del zorro y las sílabas rro · zo', 'Aprobado'],
+            ['Pág. 38, frase', 'Zoe bebe zumo de naranja.', 'Zoe ve un zorro en el zoo.', 'Aprobado'],
+            ['Pág. 41, texto del regalo', 'Tu clase de prueba es gratis con este código:', 'Para familias nuevas: tu clase de prueba es gratis con este código:', 'Aprobado'],
+            ['Pág. 41, pie de página', 'No hay créditos', '© 2027 Diluu. Todos los derechos reservados. diluu.com', 'Aprobado'],
+            ['Pág. 42, bajo las estrellas', 'Nada', 'En boca de Pepe: ¡Lo has conseguido! ¿Me ayudas a llegar a más niños? Cuenta en Amazon qué te ha parecido el cuaderno.', 'Aprobado']
+          ],
+          puntos: [
+            'La frase nueva de la Z solo usa letras ya vistas, como todas las demás del libro. El zorro ya sale en la página 37, así que el dibujo existe.',
+            'Lo que está bien y no se toca: el método por sílabas, la letra de imprenta, el repaso de las páginas 17–18 y el diploma.',
+            'Se queda como está (menor): «LL» y «CH» en mayúsculas (lo correcto es «Ll» y «Ch»), «coche» y «gafas», y la frase de B y V sin ninguna v.',
+            'El entregable son dos PDF separados, el interior y la cubierta: sus medidas están en el bloque de abajo.',
+            'Al subirlo, Amazon pregunta por el uso de IA: las imágenes se declaran como hechas con IA (se hicieron con IA a partir de los personajes de Diluu); los textos, no, si los escribió el equipo. No sale en la ficha.',
+            'Inglés (aprobado por Lucia el 14 dic): fuera del libro y dentro de la ficha de Amazon (subtítulo, descripción y contenido A+) y de la página de la prueba a la que lleva el QR, que cambia de idioma sola. Quien busca en inglés decide en la ficha, no en la contraportada. Único dato: 129 de las 718 familias (18 %) no tienen el español como idioma de contacto; no se sabe en cuántas casas hay un adulto que no lee español.',
+            'La petición de valoración va en el diploma, lejos del regalo de la página 41: Amazon no deja dar nada a cambio de una valoración. Pide contar qué les ha parecido, no «si les ha gustado»: tampoco deja pedir valoraciones solo a quien está contento.'
+          ] },
+        { h: 'Ficha de Amazon: lo que se pone en KDP', chip: '16 dic · enviado a revisión',
+          intro: 'Lucia sube el libro a KDP y lo envía a revisión el 16 dic. En la estantería de KDP (leída a las 18:40, hora de Bali) figura «In review», a $9,99 y con el título y el subtítulo de esta tabla. Amazon tarda hasta 72 horas en aprobarlo. Mientras está en revisión la ficha no se puede abrir: categorías, palabras clave y fecha de salida son la propuesta de Claude, sin comprobar qué quedó puesto.',
+          cab: ['Campo', 'Qué se pone', 'Por qué'],
+          filas: [
+            ['Título', 'Aprendo a leer y escribir en español', 'Igual que en la cubierta. En papel no se puede cambiar después de publicar.'],
+            ['Subtítulo', 'Cuaderno de lectoescritura con Pepe: libro para aprender a leer y escribir con sílabas, para niños de 5 a 7 años', 'Amazon pide que coincida con la cubierta y la portadilla, que llevan «Cuaderno de lectoescritura con Pepe». 148 caracteres con el título (máximo, menos de 200). Sustituye a la propuesta del 11 dic, que llevaba inglés.'],
+            ['Tienda principal', 'Amazon.com', '311 de las 718 familias están en EE. UU.; el precio aprobado es en dólares.'],
+            ['Edad de lectura', 'De 5 a 7 años', 'Aprobado el 11 dic.'],
+            ['Categoría 1', 'Children’s Books › Education & Reference › Reading & Writing › Handwriting', 'Donde está el título independiente de 2026 que mejor vende.'],
+            ['Categoría 2', 'Children’s Books › Education & Reference › Language Study › Spanish', 'El estante de español para niños.'],
+            ['Categoría 3', 'Education & Teaching › Schools & Teaching › Instruction Methods › Reading & Phonics', 'Material para enseñar a leer; la otra categoría de ese título.'],
+            ['Palabras clave', 'silabario en español para niños · learn to read in spanish for kids 5-7 · spanish reading and writing workbook kindergarten · libros para kinder y primer grado en español · caligrafia abecedario vocales letra de imprenta · spanish first grade workbook homeschool phonics · bilingual dual language spanish immersion heritage', 'Siete, de 50 caracteres como máximo, sin repetir las palabras del título y del subtítulo. Las cuatro primeras salen de sugerencias del buscador; las tres últimas juntan varias.'],
+            ['Fecha de publicación', 'Propuesta: programada para el 8 ene 2027. Sin comprobar qué se eligió', 'Si se programó, la fecha ya no se puede mover y las copias de autora se piden desde que figure «Release Scheduled» hasta cinco días antes (3 ene). Si no, sale a la venta al aprobarse, sobre el 19 dic.'],
+            ['Autora', 'Miss Laura Nuñez Fernandez', 'Es la quinta forma del nombre en la cuenta (Lucia Marin Fabian, Lucía Marín, Laura Nuñez Fernandez, Miss Laura Nuñez). En papel no se cambia después de publicar; el libro de francés tiene que llevar exactamente este.']
+          ],
+          puntos: ['El inglés que no cabe en el subtítulo va en las palabras clave y en el último párrafo de la descripción.', 'La descripción no lleva enlaces, ni la clase de prueba gratis, ni audios (el libro no los tiene).', '«Libros en español» no está en el árbol de KDP: Amazon lo asigna por el idioma del libro.', 'Interior: Laura dejó en Drive el 14 dic «interior libro sin nike.pdf» y Lucia da por hechas las zapatillas el 16 dic. Claude no ha comparado ese fichero con el que revisó el 14 dic.', 'Copias: las de autora (a precio de impresión, $4,52 más envío) se pueden pedir un día después de la aprobación. Con el libro ya enviado a revisión no hay copia de prueba.', 'En la estantería de KDP queda un segundo borrador con el mismo título y sin cubierta: es un duplicado y se puede borrar.'] },
+        { h: 'Entregable para Amazon: dos PDF separados', chip: '14 dic · para Laura',
+          intro: 'Amazon no acepta el fichero de Canva tal como está (dobles páginas y cubierta sin sangre). Se entregan dos PDF, con los cambios de la hoja ya hechos.',
+          cab: ['Fichero', 'Qué lleva', 'Tamaño', 'Ojo'],
+          filas: [
+            ['1. Interior', 'Las 42 páginas sueltas, en orden, de la 1 a la 42. Sin portada ni contraportada.', '7 × 10 pulgadas (17,78 × 25,4 cm) por página. Si algún fondo o dibujo llega al borde, todas a 7,125 × 10,25 (18,1 × 26,04 cm), con 0,125 de sangre arriba, abajo y en el borde exterior.', 'Nada de dobles páginas. Texto a 0,375 pulgadas (≈ 1 cm) del lomo y del borde exterior. Imágenes a 300 puntos por pulgada: unos 2.140 × 3.075 píxeles por página.'],
+            ['2. Cubierta', 'Una sola página con contraportada (izquierda), lomo y portada (derecha).', '14,35 × 10,25 pulgadas (36,45 × 26,04 cm): dos páginas de 7 × 10, lomo de 0,1 y 0,125 de sangre por los cuatro bordes.', 'El fondo llega hasta el borde. Lomo sin texto (44 páginas con la portadilla y la página en blanco). Sin el recuadro blanco: Amazon pone su código de barras (2 × 1,2 pulgadas) abajo a la derecha de la contraportada, a 0,25 del lomo y del borde inferior, y ahí no puede ir nada.']
+          ],
+          puntos: ['Los dos salen del fichero de origen, no de Canva, que solo guarda una imagen por página.', 'Sin dato: la resolución de las imágenes actuales. Si no llegan a 300 puntos por pulgada, hay que volver a sacarlas.', 'Antes de publicar, el previsualizador de Amazon avisa de lo que queda fuera de márgenes; la copia de prueba se pide el 5 ene.'] },
+        { h: 'Revisión de los dos PDF de Laura', chip: '14 dic · casi listos',
+          intro: 'Laura entregó el 14 dic los dos PDF (Drive: interior-aprendo-a-leer-y-escribir.pdf y cubierta-aprendo-a-leer-y-escribir.pdf). Claude los midió y los comparó página a página con la versión del 11 dic. Cumplen lo que pide Amazon; queda un cambio antes de subirlos.',
+          cab: ['Qué', 'Resultado', 'Estado'],
+          filas: [
+            ['Interior: tamaño y páginas', '44 páginas sueltas de 7 × 10 pulgadas: una portadilla nueva, las 42 páginas y una en blanco al final. La portadilla hace falta: sin ella, la página de repasar y la de jugar de cada letra no quedarían una frente a otra.', 'Bien'],
+            ['Interior: resolución y márgenes', '2.100 × 3.000 píxeles por página (300 puntos por pulgada). Nada llega al borde: margen mínimo de 0,43 pulgadas (Amazon pide 0,375 en el lomo y 0,25 fuera). Se sube como «sin sangrado».', 'Bien'],
+            ['Cubierta', 'Una pieza de 14,35 × 10,25 pulgadas a 300 puntos por pulgada (4.305 × 3.075 píxeles), con el fondo hasta el borde, lomo sin texto y el hueco del código de barras libre. Para 44 páginas el lomo mide 0,103 pulgadas: la medida vale.', 'Bien'],
+            ['Los 12 cambios aprobados', 'Hechos todos: título, contraportada sin inglés y con la frase nueva, nombres de los personajes, página 1, zorro en la página 38, página 41 y frase de Pepe en el diploma. Sin restos de inglés ni de «zumo» en ninguna página.', 'Bien'],
+            ['Los dos QR', 'Contraportada y página 41 se leen y llevan a l.diluu.com/5CQD.', 'Bien'],
+            ['Zapatillas de la página 38', 'Las dos zapatillas rojas (ejercicios 1 y 2) llevan el logotipo de Nike. Es una marca registrada en un libro que se vende: cambiar por unas zapatillas sin logotipo y volver a sacar el PDF del interior (Lucia, 14 dic).', 'Cambiado por Laura (fichero nuevo del 14 dic, sin revisar por Claude)'],
+            ['Página 35', '«ca co cu ce ci» se queda como está: es para que practiquen las cinco vocales con cada letra (Lucia, 14 dic).', 'No se cambia']
+          ],
+          puntos: ['Con 44 páginas imprimirlo cuesta $4,52 y a $9,99 quedan $1,47 por copia (antes $4,36 y $1,63, con 42). Libras y euros, sin recalcular.', 'Laura mejoró además la página 17 (ejercicio nuevo de estrellas) y la cabecera de la página 29.', 'Al subirlo: 7 × 10 pulgadas, sin sangrado, color prémium, 44 páginas; el título escrito igual que en la cubierta; las imágenes se declaran como hechas con IA.', 'Sin comprobar: el previsualizador de Amazon (lo pasa quien lo suba) y cómo salen los colores impresos (copia de prueba, 5 ene).'] }
       ],
       reglas: ['Se puede pedir una valoración sincera a quien lo ha comprado.', 'No se puede dar nada a cambio: ni sorteo, ni descuento, ni el PDF, ni una clase. Tampoco pedir «cinco estrellas».', 'No pueden valorar las profes ni el equipo.', 'Hay que releer las normas de Amazon antes de enviar el primer mensaje.'],
-      riesgos: ['Plazo: quedan cuatro semanas hasta el 8 de enero y dos son de pausa.', 'Enero ya lleva seis arranques: solo es viable si Victoria lleva Amazon entera y los tres emails están escritos antes.', 'Tiene 40 páginas y los que más venden, 108–145 al mismo precio: la ficha tiene que enseñar el color y los audios, que es lo que ellos no tienen.', 'Sin audio, el libro es uno más entre cinco independientes que ya tienen 21–724 valoraciones.', 'Si la base compra menos (≈ 70 copias), el libro sube unos días y vuelve a caer: por eso decide la medida del día 31 al 90.'],
-      falta: ['Ver el libro: dónde están los ficheros, tamaño de página, si lleva audio y si enseña por sílabas.', 'Confirmar que el código y el QR impresos son los del panel (LIBRO-LECTO-ES).', 'Abrir en Amazon la ficha del libro con el título casi igual.', 'Horas de Victoria en diciembre y enero.'] }
+      riesgos: ['Plazo: quedan cuatro semanas hasta el 8 de enero y dos son de pausa.', 'Enero ya lleva seis arranques: solo es viable si Victoria lleva Amazon entera y los tres emails están escritos antes.', 'Tiene 42 páginas y los que más venden, 108–145 al mismo precio: la ficha tiene que enseñar el color, que es lo que ellos no tienen.', 'Sin audios (Lucia, 16 dic) no hay nada que un independiente no pueda copiar: es uno más entre cinco que ya tienen 21–724 valoraciones, y lo que lo separa es nuestra audiencia.', 'Si la base compra menos (≈ 70 copias), el libro sube unos días y vuelve a caer: por eso decide la medida del día 31 al 90.'],
+      falta: ['Probar una reserva gratis con el código LIBRO-LECTO-ES.', 'Abrir en Amazon la ficha del libro con el título casi igual.', 'Horas de Victoria en diciembre y enero.'] }
   ]
 };

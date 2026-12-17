@@ -1,5 +1,228 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-17** · **«Por canal» en la vista «Cómo vamos» del artefacto «Plan 2027 de Diluu»** (Lucia lo pide, ≈ 15:15
+  Bali: coste por conversión, conversiones del mes y del año, por canal). Tabla nueva con dos periodos, el mes en curso y
+  el acumulado del año, y dos conversiones por canal: **pruebas pagadas** (Stripe, por el origen de la visita) y
+  **familias nuevas** (base de producción: primera matrícula de la historia, en el canal de su prueba), con el coste por
+  prueba y por familia de los canales de pago y el total. **Elegido por Claude, sin confirmar:** que «conversión» sean
+  las dos; que el acumulado de 2026 empiece el 1 oct (del 15 al 30 sep, 61 de 181 pruebas no llevaban origen) y pase a
+  ser 2027 en enero; y agrupar búsqueda, directo y asistentes de IA en una fila (la base no los distingue).
+  **Cómo se saca:** `scripts/canales-datos.cjs` (nuevo; familias por el pedido de prueba, `direct_trial_orders`, que
+  guarda la URL con sus utm), consulta 3 de `scripts/stripe-semana.sql` (pruebas) y Supermetrics (gasto). Lo reescribe
+  registro-semanal cada lunes (bloque `canales` de dashboard/plan-2027-data.js).
+  **Datos, 1 oct–16 dic 2026:** 1.074 pruebas pagadas y 536 familias nuevas con £43.250 de anuncios. Meta: £40.603, 596
+  pruebas (£68) y 248 familias (46 %), **£164 por familia atribuida**; Google Ads (con la campaña de marca): £2.647, 68
+  pruebas (£39) y 36 familias, £74; búsqueda, directo e IA: 349 pruebas y 159 familias (30 %); redes orgánicas 36 y 17;
+  email y WhatsApp 25 y 16; referidos 17 pruebas gratis y 6 familias; sin origen conocido 54 familias (10 %). Del 1 al
+  16 dic: 231 pruebas y 114 familias con £8.134; Meta 133 pruebas (£59) y 56 familias (£140).
+  **Aviso de Claude:** el CAC de medios de la regla (noviembre, £68; 3,2:1) reparte todo el gasto entre todas las
+  suscripciones nuevas de Stripe, también las que llegan sin anuncio. Atribuyendo, cada familia nueva de Meta cuesta
+  £164, y con £10 de ventas el LTV12 de £248 da 1,4:1; repartido entre todas las familias nuevas de la base, £81. La
+  verdad está entre las dos cifras (parte de las familias «sin anuncio» vieron antes un anuncio) y no hay dato para
+  situarla. La regla de tres tramos no cambia: la decidió Lucia sobre Stripe el 2 nov y el 10 dic. Límites: la base
+  clasifica por la URL del momento del pago y da a Meta un 6–10 % más de pruebas que Stripe; una familia que vuelve no
+  cuenta como nueva; las familias de un mes vienen en parte de pruebas del anterior.
+
+- **2026-12-16** · **«Enero a mitad de precio» entra en el plan de marketing, con las familias que cancelaron**
+  (Lucia, ≈ 18:45 Bali; ficha en docs/planes/oferta-enero-mitad-precio-2026-12.md; lanzamiento `oferta-enero-50` en la
+  pestaña Lanzamientos del artefacto «Plan 2027 de Diluu», con 7 pendientes y 2 decisiones abiertas).
+  **Decidido por Lucia:** 50 % de enero si se apuntan antes del 21 dic; emails el 16 y el 17 dic a quien probó y no se
+  apuntó y a quien canceló; un WhatsApp «la semana que viene». **Estado leído el 16 dic:** página en vivo
+  (`/enero-50/`, `/enero-50-fr/`; con `?aud=ex`, textos de exfamilias), cortesía y código `ENERO50` creados por Lucia
+  (caduca el 23 dic 23:59 UTC, sin tope de usos), 12 borradores del email de prueba en Brevo, nada enviado; **no existe
+  ninguna plantilla de WhatsApp de la oferta.** **Públicos (base de producción y Brevo, 16 dic):** prueba sin curso
+  285 (503 asistieron desde el 1 oct y no tienen matrícula, menos 218 que ya recibieron la oferta de Black Friday; 28
+  de control; 244 con la prueba de hace ≥ 7 días y 41 más recientes, que van el 21; EE. UU. 151); cancelaron 1.749
+  (1.757 menos 8 bloqueadas; 1.522 con la ruleta de BF; ≤ 90 días 350, 91–365 días 829, más de un año 570; EE. UU.
+  576). **Programado en Brevo** (otra sesión, 16 dic, 18:41 Bali; leído por el conector): el email 1 de los dos
+  públicos en dos tandas por zona, 16 dic 15:00 UTC (23:00 Bali; 1.514 que cancelaron y 210 de prueba) y 17 dic
+  05:00 UTC (13:00 Bali; Asia y Oceanía, 198 y 10); 25 campañas en cola, todas excluyen la lista de control.
+  **Las familias que cancelaron van todas, sin grupo de control** (Lucia, ≈ 18:50 Bali: «No, envía a todas»).
+  **Puesto por Claude, sin confirmar:** el WhatsApp, el **lunes 21** (último
+  día: la página redirige el 22 y el 23 empieza la pausa), fuera de EE. UU. y solo a quien no haya reservado, ≈ 121
+  de prueba y 713–1.173 exfamilias, ≈ $50–105; plantillas a Meta el jueves 17 (textos propuestos en la ficha).
+  Sustituye al WhatsApp del 17 y al email 2 del 21 de la ficha del 14 dic. **Sin decidir:** WhatsApp a todas las
+  exfamilias de fuera de EE. UU. o solo a las de los últimos 12 meses (propuesta de Claude); email de «último día» el
+  21 solo a EE. UU. Sin control en exfamilias no se sabrá cuántas habrían vuelto solas (referencia: 22 en noviembre).
+  Aviso: estas familias son el público de la ventana del 5–17 ene (hasta 3 emails y 1 WhatsApp más).
+
+- **2026-12-16** · **Gestor de contenido orgánico y libro sin audios** (Lucia, ≈ 16:50 Bali).
+  (1) ***Aprendo a leer y escribir en español* no tendrá audios** (Lucia). Quitados del plan del lanzamiento: muestra para
+  alumnos (solo PDF), web `diluu.com/leer` (quedaría con fichas extra a cambio del email, prueba gratis y botones de
+  compra), emails y riesgos; la propuesta del QR con audios en la página 1 queda retirada. **Sin decidir:** si la web se
+  hace igualmente (sin audios, lo único que da a cambio del email son las fichas) y a dónde lleva el enlace de las redes.
+  (2) **Redes del libro: más de un reel y no solo Instagram** (Lucia). Propuesta de Claude, sin aprobar pieza a pieza: unas
+  diez piezas del 11 ene al 7 feb (reels, dos carruseles, historias, dos colaboraciones con creadoras, publicación fijada y
+  «Comenta LEER y te mandamos el enlace», idea de Lucia), el mismo vídeo en Instagram, Facebook, TikTok y YouTube Shorts,
+  como mucho 2 de los 5 reels semanales. Datos: reel propio 800–2.800 vistas, historia 147; TikTok 300–2.200 vistas y 0
+  pruebas desde septiembre; YouTube 12 sesiones en cinco meses.
+  (3) **Artefacto nuevo «Contenido orgánico de Diluu»** (https://claude.ai/artifact/7WFutaxwR4GPgnjjNKf1jm, slug
+  34ac9750-2098-439c-8276-287c42657f60; fuente dashboard/contenido-2027.html + contenido-2027-data.js), pedido por
+  Lucia para que el orgánico sea un canal de captación y para que Daniela ponga ahí su plan hablando con su Claude. Va
+  aparte del artefacto del plan (Daniela no ve presupuestos ni CAC) y enlazado desde su pestaña Líneas. Cuatro vistas:
+  cómo vamos (metas mensuales de pruebas pagadas y familias nuevas frente a lo conseguido), calendario de piezas por
+  semana, qué convierte (por pieza, formato y pilar) y guía con el mensaje para el Claude de Daniela. Base del artefacto:
+  `piezas` (las escribe quien pueda editar), `meses` y `metas` (solo la propietaria). **Cada pieza con enlace lleva su id
+  en `utm_content`**: así Stripe dice cuántas pruebas trajo; las que solo remiten a la bio no se pueden atribuir.
+  Cargado con las 8 piezas publicadas de sep–nov y las 11 del libro como ideas. Stripe (Sigma, 16 dic): redes orgánicas
+  14 pruebas en octubre (de 348), 15 en noviembre (de 495) y 5 del 1 al 15 dic (de 223), todas de la bio.
+  (4) **Metas mensuales, propuesta de Claude sin aprobar:** 20 pruebas en enero, 30 en febrero, 40 en marzo (la única que
+  sale del plan de redes), 45–55 de abril a julio, 70 en agosto, 80 de septiembre a noviembre y 45 en diciembre (645 en el
+  año); familias al 40 % (≈ 258; 32 al mes en el cuarto trimestre). Lucia las cambia desde la página.
+  (5) Pendiente de Lucia: compartir el artefacto con Daniela como editora; metas; web del libro. registro-semanal escribe
+  cada lunes las pruebas del mes y de cada pieza (paso 2 ter). Aviso: otra sesión dejó hoy en Lanzamientos la ficha de
+  Amazon con la publicación programada para el 8 ene; si se programa así, no hay primeras lectoras en vacaciones.
+  **16 dic, ≈ 17:05 Bali (Lucia): «Directo a Amazon».** `diluu.com/leer` **no se hace**: las redes, la bio y la respuesta de
+  «Comenta LEER» llevan directo a la ficha de Amazon. Quitados del artefacto «Plan 2027 de Diluu» el bloque de la web con su
+  brief y tres pendientes (encargo a Daniel, web publicada y redirección del QR). Consecuencias: el QR impreso sigue
+  llevando a la prueba gratis con el código `LIBRO-LECTO-ES`; **el objetivo de emails (≥ 15 % de las copias) queda sin
+  efecto**, en este libro y en la línea «Los libros como canal», cuya meta pasa a ≥ 3 pruebas con el código a 90 días por
+  título; las piezas de redes del libro no se pueden medir en pruebas, solo en clics si el enlace es uno corto de Diluu.
+  Pendiente nuevo (8 ene, fecha puesta por Claude): crear ese enlace corto cuando exista la ficha. Sin comprobar: si el
+  enlace corto puede llevar a la tienda de Amazon de cada país (uno solo a Amazon.com deja a las familias de Reino Unido y
+  Europa en la tienda de EE. UU.).
+  **Objetivo del orgánico con cifra** (Lucia lo pide para la cabecera del gestor): **645 pruebas pagadas y 258 familias
+  nuevas desde redes en 2027, hasta llegar a 32 familias al mes** (hoy ≈ 7). Es la suma de las metas mensuales, que siguen
+  siendo propuesta de Claude sin aprobar; la frase se recalcula si Lucia las cambia.
+  **16 dic, ≈ 17:15 Bali: las dos herramientas, enlazadas** (Lucia lo pide). «Plan 2027 de Diluu» enseña el gestor en la
+  pestaña Líneas (resumen) y en cada lanzamiento (sus piezas de redes): un resumen fijo (`contenido.foto` de
+  plan-2027-data.js, que registro-semanal reescribe cada lunes) y, debajo, la vista en directo del gestor incrustada (el
+  gestor tiene un modo incrustado: resumen o piezas de una campaña). **La vista en directo sale bloqueada** (comprobado en
+  el Chrome de Lucia): la plataforma no incrusta un artefacto en una página que puede abrir alguien de fuera si esa
+  persona no puede abrir también el incrustado. Motivo: **Plan 2027 tiene una invitación pendiente como Editora a una
+  dirección de fuera de la organización y el gestor sigue privado**; la invitación de Daniela se hizo en el artefacto
+  equivocado (Plan 2027 lleva presupuestos y CAC). Lo corrige Lucia desde Compartir; Claude no puede cambiar accesos. Sin
+  comprobar: que el directo cargue cuando el acceso esté corregido (la norma también lo bloquea si alguien de fuera edita
+  una de las dos páginas). Publicar desde la herramienta: Supermetrics puede publicar y programar en Instagram, Facebook
+  y TikTok con aprobación de Lucia por tanda, pero Instagram y TikTok orgánico no están conectados; sin decidir.
+  Piezas por semana que piden las metas: ≈ 5 en enero y febrero y ≈ 8 desde marzo; lo que sube es lo que tiene que traer
+  cada pieza (0,3 pruebas en enero, 0,7 en marzo, 1,9 en otoño, descontando las 15 de la bio); punto de control, 15 feb.
+  **16 dic, ≈ 17:40 Bali: el contenido responde a lo que preguntan las familias** (Lucia: al hablar con ventas, muchas
+  preguntan la mejor edad para leer y escribir en español viviendo fuera, si esperar a que lean en el otro idioma, si
+  hacen falta clases y cómo apoyarlo en casa). Pilar nuevo en el gestor, **«Preguntas de las familias»**, y cuatro piezas
+  en la campaña del libro, que pasa de 11 a 13 (7 ene–4 feb): «¿A qué edad puede empezar a leer en español si vive
+  fuera?» (reel, 7 ene, nueva), «¿Espero a que lea en inglés antes de empezar con el español?» (carrusel, 14 ene; antes
+  «Por qué leer en español es más fácil»), «¿Necesita clases para aprender a leer en español?» (reel, 26 ene, nueva;
+  «Comenta CLASE» con enlace medido a la prueba: es la única de la serie que se mide en pruebas) y «¿Cómo le ayudo en
+  casa? Diez minutos al día» (reel, 28 ene; antes «Cómo usarlo diez minutos al día»). Guiones propuestos por Claude, sin
+  aprobar: **las respuestas (edad de 5 a 7 años, «no hace falta esperar») las valida quien lleve pedagogía antes de
+  grabar**. Sin dato: cuántas familias hacen cada pregunta (no hay registro en Kommo disponible) y si la pieza de las
+  clases debe llevar a la prueba de español 4–6 o a lectoescritura (que es solo individual). El acceso ya está corregido:
+  el gestor tiene invitada de fuera y Plan 2027 vuelve a ser solo de Lucia (leído en el servidor, ≈ 17:40 Bali).
+
+- **2026-12-14** · **Oferta «Enero a mitad de precio» para quien ya hizo la prueba** (Lucia; textos y fichas en
+  docs/planes/oferta-enero-mitad-precio-2026-12.md; **nada creado todavía en Stripe, Brevo ni WhatsApp**). Enero al 50 %
+  y las clases que quedan de diciembre gratis si se apuntan antes del 22 dic (hasta el lunes 21 incluido); el descuento
+  vale igual si empiezan el 4 ene. Motivo: la conversión cae en diciembre (12,0 % a 1 día frente a 16,6 %; 23,9 % a
+  7 días frente a 32–39 %) y las familias dicen que prefieren empezar en enero. Lucia descartó las propuestas de Claude
+  por poco llamativas, y además: prueba gratis para quien no se presentó (**no quiere pruebas gratis, porque no se
+  presentan**), «empieza ya, pagas enero» (es la oferta de Black Friday, que ya vieron), precio de 2026 bloqueado (**no
+  hay subida prevista en enero**) y el cuadernillo de regalo (segmento pequeño). Cuentas de Claude: ≈ £43 por familia
+  (medio enero £34 + semana de diciembre ≈ £9), LTV12 de £248 a ≈ £205, punto de equilibrio ≈ 12 familias adicionales;
+  **solo como recuperación de pruebas ya pagadas, no en anuncios** (con el CAC de noviembre daría 2,6:1) y sin hacerse
+  pública (para el primer trimestre mejora a Propósito 2027 sin compromiso). Diseño propuesto: código `ENERO50` (50 %,
+  un solo cobro, caduca el 22 dic a las 12:00 UTC, tope de 250 usos, **sin** «solo primer pedido» porque ya pagaron la
+  prueba), página propia generada desde la de Black Friday con `source=enero-50`, dos emails (16 y 21 dic) y un
+  WhatsApp fuera de EE. UU. (17 dic) a las 496 familias que asistieron a una prueba desde el 1 oct y no tienen
+  matrícula (278 de 0–30 días, 218 de 31–75, que solo reciben un email), 10 % de control; éxito ≥ 20 familias más que
+  el control; revisión el 23 dic y el 15 feb (pago de febrero frente al 93 %). Datos nuevos (base, 14 dic): 612
+  familias con prueba desde el 1 oct sin matrícula, 332 en EE. UU. (54 %); en octubre el 88 % de las familias que
+  compraron lo hicieron en los 14 días siguientes a la prueba; motivos de no compra de noviembre (739 pruebas): no
+  contestan 78, no asistieron 100, «más adelante» 40, precio o dinero 9; solo 1 de las 456 plazas creadas en diciembre
+  empieza en enero; 138 de 1.103 matrículas con prueba enlazada son en el mismo grupo de la prueba. Stripe (14 dic): el
+  código `PRIMERMES` (10 %, creado el 12 dic, caduca el 15) lleva 0 usos y tiene marcado «solo primer pedido»; los
+  cupones no están limitados a un plan. «Tu plaza de enero» (propuesta del 7 dic) no llegó a salir. Sin comprobar: que
+  el pago mensual cobre la mitad con código y cortesía juntos, que deje empezar el 4 ene y que el backend pueda limitar
+  el código al plan mensual.
+  **14 dic, más tarde (Lucia: «monta la página»):** página generada y probada en local, **sin subir**:
+  `diluu.com/enero-50/` y `/enero-50-fr/` (generador en `~/workspaces/design-system/landings/enero-mitad-precio/`).
+  Lleva el código puesto, los precios a la mitad con el normal tachado y un botón «¿Cuándo empieza?» (esta semana
+  o el 4 de enero, mismo descuento); se cierra sola el 22 dic. Orden de puesta en marcha: cortesía
+  `enero-50=2027-01-03`, cupón y código en Stripe, subir y recorrido en vivo sin pagar. Nada comprobado contra el
+  backend real.
+
+- **2026-12-11** · ***Aprendo a leer en español*: cuadernillo revisado por Claude** (≈ 18:00 Bali; PDF de Canva que
+  subió Lucia; lista completa en la pestaña Lanzamientos del artefacto «Plan 2027 de Diluu»). **Hechos:** cubierta y
+  **42 páginas** (no 40) de 7 × 10 pulgadas, a color; enseña por sílabas y cada frase solo usa letras ya vistas; letra
+  de imprenta; sin audio. El código impreso es `LIBRO-LECTO-ES` y los dos QR (contraportada y página 41) llevan a
+  `l.diluu.com/5CQD`, el enlace del panel: queda confirmado el código; falta probar una reserva. **Cuentas a 42
+  páginas** (deja de ser tarifa fija: $1,00 + $0,08 por página): imprimirlo cuesta $4,36 y a $9,99 quedan **$1,63**
+  (antes $1,79); £3,36 y £1,43; 3,75 € y 2,24 €. El precio de $9,99 se mantiene; quitar dos páginas daría 16 céntimos.
+  **Propuestas sin aprobar:** (1) título **«Aprendo a leer y escribir en español»**: es la primera sugerencia de
+  Amazon EE. UU. al escribir «aprendo a leer», es lo que el libro es (la mitad es escritura) y lo separa del «Aprendo
+  a leer en español… Vol. 2» que ya existe; «cuaderno de lectoescritura», que va en la portada, no da sugerencias en
+  EE. UU.; (2) edad en la ficha, 5–7 años (la portada dice «A partir de 5 años»), no 4–6; (3) doce correcciones, las
+  principales: ficheros en el formato de Amazon (páginas sueltas; cubierta con sangre de 14,35 × 10,25 pulgadas), error
+  de la página 35 («ca co cu ce ci» bajo «suenan igual»), «dos páginas por letra» solo vale para 11 letras, I y l
+  iguales en las burbujas de vocales, nombres de los personajes sin presentar, «zumo» para un mercado con 311 de 718
+  familias en EE. UU., y **QR con los audios en la página 1** (hoy el libro no da motivo para dejar el email). Dos
+  pendientes nuevos: correcciones (Laura, 17 dic) y ficheros para Amazon (Victoria, 18 dic). Sin dato: cómo se
+  hicieron las ilustraciones (Amazon pregunta por el uso de IA al subirlo).
+  **Respuestas de Lucia (11 dic, por la noche, Bali):** título aprobado, **«Aprendo a leer y escribir en español»**;
+  en la ficha, **de 5 a 7 años**; nombres de los personajes en la página 1 (Ana, Pepe y **Lulu, sin tilde**); **zorro
+  en vez de zumo** (página 38: dibujo, sílabas «rro · zo» y frase «Zoe ve un zorro en el zoo.»); en la página 41,
+  «para familias nuevas», una línea en inglés y créditos (© 2027 Diluu); petición de valoración en el diploma.
+  **Las ilustraciones se hicieron con IA a partir de los personajes de Diluu:** al subirlo a KDP se declaran las
+  imágenes como hechas con IA. Claude no puede editar el Canva: la hoja de cambios con el texto exacto (22 líneas, 9
+  aprobadas) está en la pestaña Lanzamientos y la aplica Laura. Siguen como propuesta sin contestar: QR con los audios
+  en la página 1, página 35 («ce ci» a la página de la Z), «dos páginas por letra», burbujas de la página 4,
+  chistera, recuadro del código de barras y la línea bajo el título de la portada. El título del libro de francés se
+  decide con el libro.
+  **14 dic (Lucia):** «En cada doble página, una para repasar y otra para jugar» suena raro; propuesta nueva de Claude,
+  sin contestar: contraportada «Con cada letra: repasar, leer y jugar.» y página 1 «En la página de la izquierda se
+  repasa y se lee; en la de la derecha se juega.». Lucia plantea **quitar el inglés del libro** porque no se vende solo
+  en países de habla inglesa. Opinión de Claude: sí, fuera del libro (contraportada, página 1 y las dos líneas nuevas de
+  las páginas 41 y 42, que quedan en espera) y dentro de la ficha de Amazon y de la web del QR; único dato, 129 de las
+  718 familias (18 %) no tienen el español como idioma de contacto. **Sin decidir.** El conector de Canva no aparece en
+  la sesión de Claude Code: el cuadernillo sigue sin tocar.
+  **14 dic, más tarde (Lucia): aprobadas la frase nueva** (contraportada «Con cada letra: repasar, leer y jugar.»;
+  página 1 «En la página de la izquierda se repasa y se lee; en la de la derecha se juega.») **y quitar el inglés de
+  todo el libro** (párrafo y «Ages 5+» de la contraportada, nota de la página 1; las líneas en inglés de las páginas 41
+  y 42 no se añaden). El inglés queda en la ficha de Amazon y en la web del QR. **Canva conectado y leído:** el diseño
+  `DAHdUnHY-8w` son 22 dobles páginas con una imagen plana por página (44 imágenes); lo único editable son los dos QR y
+  el texto «LIBRO-LECTO-ES» de la página 41. Los textos no se pueden cambiar en Canva y parchear encima no queda
+  limpio: la contraportada lleva degradado y la letra es Century Gothic, que no está en el ordenador de Lucia. Los
+  cambios se hacen en el fichero de origen (lo tiene Laura; no está en Drive, ni en los artefactos, ni en este
+  ordenador) y se vuelven a subir las páginas. Claude creó una copia de trabajo en Canva (`DAHdsnZrFjc`), sin cambios,
+  que se puede borrar.
+  **14 dic, por la tarde (Lucia):** la petición de valoración del diploma va en boca de Pepe: «¡Lo has conseguido! ¿Me
+  ayudas a llegar a más niños? Cuenta en Amazon qué te ha parecido el cuaderno.» **Los dos PDF para Amazon entran en
+  las instrucciones de Laura** (antes, pendiente de Victoria; sigue el 18 dic): interior de 42 páginas sueltas de
+  7 × 10 pulgadas (7,125 × 10,25 si algo llega al borde) y cubierta en una pieza de 14,35 × 10,25 con lomo de 0,1, sin
+  texto en el lomo y sin el recuadro blanco. Bloque nuevo «Entregable para Amazon» en la pestaña Lanzamientos.
+  **14 dic, ≈ 19:30 Bali: Laura entrega los dos PDF y Claude los revisa** (Drive, `interior-…` y `cubierta-aprendo-a-leer-y-
+  escribir.pdf`). Cumplen lo que pide Amazon: interior de **44 páginas** sueltas de 7 × 10 pulgadas (portadilla nueva, las
+  42 y una en blanco; la portadilla hace que la página de repasar y la de jugar queden enfrentadas), 300 puntos por
+  pulgada, margen mínimo de 0,43 pulgadas, sin sangrado; cubierta de 14,35 × 10,25 a 300 puntos por pulgada, lomo sin
+  texto y hueco del código de barras libre. Los 12 cambios aprobados están hechos y los dos QR llevan a `l.diluu.com/5CQD`.
+  **Un cambio antes de subirlo:** las zapatillas de la página 38 llevan el logotipo de Nike. La página 35 sigue igual
+  (propuesta sin contestar). Con 44 páginas imprimirlo cuesta $4,52 y a $9,99 quedan **$1,47** (antes $1,63); libras y
+  euros, sin recalcular. Sin comprobar: el previsualizador de Amazon y la copia impresa.
+  **14 dic, ≈ 19:45 Bali (Lucia): la página 35 se queda como está** («ca co cu ce ci»): es para que practiquen las cinco
+  vocales con cada letra. Se retira la propuesta de Claude. **Las zapatillas con el logotipo de Nike las cambia Laura**
+  (Lucia, 14 dic, ≈ 22:15 Bali; pendiente nuevo con fecha 17 dic, puesta por Claude): es lo único que falta para subir
+  los dos PDF a Amazon.
+  **16 dic (Lucia empieza a subirlo a KDP).** Ficha, propuesta de Claude (bloque «Ficha de Amazon» en Lanzamientos):
+  **subtítulo nuevo**, «Cuaderno de lectoescritura con Pepe: libro para aprender a leer y escribir con sílabas, para
+  niños de 5 a 7 años» (KDP pide que coincida con la cubierta y la portadilla; sustituye al del 11 dic, que llevaba
+  inglés; en papel, título y subtítulo no se cambian después de publicar); tienda principal Amazon.com; categorías del
+  árbol de KDP leído el 16 dic: Children's Books › Education & Reference › Reading & Writing › Handwriting, Children's
+  Books › Education & Reference › Language Study › Spanish y Education & Teaching › Schools & Teaching › Instruction
+  Methods › Reading & Phonics; siete palabras clave validadas con las sugerencias del buscador; descripción con un
+  párrafo final en inglés; publicación programada para el 8 ene 2027. **Claude in Chrome ya abre kdp.amazon.com** (el
+  6 dic estaba bloqueado). El borrador no estaba guardado: Claude no rellenó nada en KDP.
+  **16 dic, ≈ 18:40 Bali: libro subido y enviado a revisión** (Lucia; pendiente de aprobación para pedir las primeras
+  copias). Estantería de KDP, leída por Claude: «In review», $9,99, título y subtítulo como la propuesta; autora «Miss
+  Laura Nuñez Fernandez», quinta forma del nombre en la cuenta (en papel no se cambia después de publicar: el libro de
+  francés tiene que llevar exactamente este). Queda un segundo borrador con el mismo título y sin cubierta, duplicado.
+  Mientras está en revisión la ficha no se abre: **sin comprobar** categorías, palabras clave y si la salida quedó
+  programada para el 8 ene o sale al aprobarse (≈ 19 dic). Interior: Laura dejó en Drive el 14 dic «interior libro sin
+  nike.pdf» y Lucia marcó hechas las zapatillas; Claude no lo ha comparado con el del 14 dic (36,7 MB, el conector de
+  Drive no lo descarga). Ayuda de KDP (16 dic): copias de autora desde un día después de la aprobación; con salida
+  programada, desde «Release Scheduled» hasta cinco días antes, y la fecha programada no se puede mover; con el libro en
+  revisión no hay copia de prueba. Pendiente nuevo: primeras copias pedidas y revisadas en papel (Lucia, 21 dic, fecha
+  puesta por Claude); sustituye a la copia de prueba del 5 ene.
+
 - **2026-12-11** · ***Aprendo a leer en español*: respuestas de Lucia y cambios en la herramienta** (≈ 17:30 Bali;
   artefacto «Plan 2027 de Diluu», versión 1796981164-9b8e y siguiente). **Decidido:** los alumnos reciben una muestra (y
   los audios); objetivos (≥ 100 copias y ≥ 15 valoraciones a 30 días) y tope de £150, OK; el código de prueba gratis es

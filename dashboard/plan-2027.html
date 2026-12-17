@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plan 2027 de Diluu</title>
-<meta name="claude:search" content="Seguimiento del plan de marketing de Diluu para 2027, con el objetivo de 8.000 plazas activas el 31 de diciembre y un suelo de 6.000. Enseña cómo vamos frente al objetivo mes a mes, los pendientes con fecha, que se marcan como hechos, admiten una nota, se pueden cambiar de fecha y llevan una barra de progreso por mes, el plan de cada lanzamiento con su avance, sus canales y el brief de su web, las líneas de trabajo con su estado y el calendario de campañas, libros y eventos. Panel con cinco pestañas, un gráfico de líneas, tablas y listas de casillas; hoja de ruta anual, tablero de control.">
+<meta name="claude:search" content="Seguimiento del plan de marketing de Diluu para 2027, con el objetivo de 8.000 plazas activas el 31 de diciembre y un suelo de 6.000. Enseña cómo vamos frente al objetivo mes a mes, las pruebas pagadas, las familias nuevas y el coste de cada canal en el mes y en el acumulado, los pendientes con fecha, que se marcan como hechos, admiten una nota, se pueden cambiar de fecha y llevan una barra de progreso por mes, el plan de cada lanzamiento con su avance, sus canales y el brief de su web, las líneas de trabajo con su estado y el calendario de campañas, libros y eventos. Panel con cinco pestañas, un gráfico de líneas, tablas y listas de casillas; hoja de ruta anual, tablero de control.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Idea: cinco vistas. «Cómo vamos» contesta en diez segundos (cinco cifras con su semáforo, la senda y lo que toca ahora);
+/* Idea: cinco vistas. «Cómo vamos» contesta en diez segundos (cinco cifras con su semáforo, la senda, lo que toca ahora y qué trae cada canal);
    las otras cuatro son para trabajar: pendientes con casillas, lanzamientos (el plan entero de cada uno), líneas con estado y calendario. */
 :root{
   --bg:#FAF9F7; --surface:#FFFFFF; --ink:#2B2B2B; --ink2:#5F5F5F; --line:#E5E2DA;
@@ -77,6 +77,8 @@ header{display:flex;flex-direction:column;gap:10px}
 .panel ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
 .note{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px}
 .phead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.embc{min-width:0}
+.embc a,.lnk-co{color:var(--accent);font-weight:700}
 svg text{font-family:var(--body);fill:var(--ink2);font-size:11px}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink2)}
 .legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
@@ -172,6 +174,17 @@ td.n,th.n{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 tr.now td{background:var(--accent-soft)}
 tr.hito td:first-child{font-weight:700}
 td.muted{color:var(--ink2)}
+/* Por canal: el mes y el acumulado lado a lado, separados por una raya; el gasto va bajo el nombre del canal. */
+table.canales{min-width:860px}
+table.canales td:first-child{min-width:210px}
+table.canales thead th.n{white-space:normal;min-width:74px}
+@media (max-width:820px){table.canales td:first-child{min-width:150px}}
+table.canales th.cg{text-align:center;color:var(--ink);border-left:1px solid var(--line)}
+table.canales th.cg small{display:block;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink2)}
+table.canales .gl{border-left:1px solid var(--line)}
+table.canales td .small{display:block}
+table.canales td.n .small{font-size:12px}
+table.canales tr.tot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0}
 /* Lanzamientos: la fecha manda. Arriba, los hitos en fila con el día de lanzamiento resaltado; debajo, pasos, canales y medida. */
 .lz{display:flex;flex-direction:column;gap:24px}
 .lz-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -238,6 +251,21 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
     </div>
   </section>
 
+  <section class="panel" id="canales" hidden>
+    <div class="phead"><h2>Por canal: qué trae cada uno y cuánto cuesta</h2><span class="small" id="canales-sub"></span></div>
+    <p id="canales-lectura"></p>
+    <div class="tablewrap">
+      <table class="canales">
+        <thead>
+          <tr><th rowspan="2">Canal</th><th colspan="4" class="cg" id="canales-mes"></th><th colspan="4" class="cg" id="canales-acum"></th></tr>
+          <tr><th class="n gl">Pruebas pagadas</th><th class="n">Familias nuevas</th><th class="n">Coste por prueba</th><th class="n">Coste por familia</th><th class="n gl">Pruebas pagadas</th><th class="n">Familias nuevas</th><th class="n">Coste por prueba</th><th class="n">Coste por familia</th></tr>
+        </thead>
+        <tbody id="canales-tabla"></tbody>
+      </table>
+    </div>
+    <p class="small">Pruebas pagadas: Stripe, por el origen de la visita. Familias nuevas: familias con su primera matrícula en el periodo (base de producción), contadas en el canal por el que llegó su prueba. Coste = gasto del canal ÷ lo que se le atribuye a ese canal; por eso sale más alto que el «coste por familia nueva» de arriba, que reparte todo el gasto entre todas las suscripciones nuevas de Stripe. <span id="canales-nota"></span></p>
+  </section>
+
   <section class="panel">
     <h2>Mes a mes: plan frente a real</h2>
     <div class="tablewrap">
@@ -281,6 +309,12 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
 
 <!-- ============ LÍNEAS ============ -->
 <div class="view" id="v-lineas" hidden>
+  <section class="panel" id="p-contenido" hidden>
+    <div class="phead"><h2>Contenido orgánico, en directo</h2><a class="lnk-co" data-co target="_blank" rel="noopener">Abrir la herramienta</a></div>
+    <p class="small">Metas mensuales de pruebas y familias desde redes, y lo que se publica esta semana. Es la herramienta que rellena Daniela: lo que cambie allí se ve aquí.</p>
+    <p id="co-foto" hidden></p>
+    <div class="embc" data-emb='{"vista":"resumen"}' title="Contenido orgánico de Diluu: cómo vamos"><p class="small">Aquí se ve el resumen cuando la página se abre en Claude. <a data-co target="_blank" rel="noopener">Abrir Contenido orgánico de Diluu</a></p></div>
+  </section>
   <section class="panel">
     <h2>Líneas de trabajo y su estado</h2>
     <div class="key" id="lin-resumen"></div>
@@ -443,6 +477,38 @@ function renderChart() {
   $('#chart-note').textContent = pts.length
     ? `Plazas activas a fin de mes. Último cierre: ${ultimo.m.toLowerCase()}. Hitos del objetivo: 4.950 el 31 mar, 5.950 el 30 jun, 7.550 el 30 sep y 8.200 el 30 nov.`
     : `Plazas activas a fin de mes. El año todavía no ha empezado: la línea real aparece con el cierre de enero. Hitos del objetivo: 4.950 el 31 mar, 5.950 el 30 jun, 7.550 el 30 sep y 8.200 el 30 nov.`;
+}
+
+/* ---------- Por canal ---------- */
+// P.canales lo reescribe registro-semanal cada lunes: pruebas de Stripe, familias de scripts/canales-datos.cjs y gasto de
+// Supermetrics. Los costes y el total se calculan aquí. Una fila con `gratis` (referidos) no suma en el total de pruebas pagadas.
+function renderCanales() {
+  const C = P.canales, sec = $('#canales');
+  if (!C || !C.filas || !C.filas.length) { sec.hidden = true; return; }
+  const PER = ['mes', 'acum'], guion = cls => `<td class="n muted${cls}">—</td>`;
+  const tot = { mes: { gasto: 0, pruebas: 0, familias: 0 }, acum: { gasto: 0, pruebas: 0, familias: 0 } };
+  C.filas.forEach(f => PER.forEach(k => { const d = f[k] || {}; tot[k].gasto += d.gasto || 0; tot[k].familias += d.familias || 0; if (!f.gratis) tot[k].pruebas += d.pruebas || 0; }));
+  const coste = (g, n) => g && n ? `<td class="n">£${miles(g / n)}</td>` : guion('');
+  const celdas = (d, t, gratis) => {
+    const pct = t.familias && d.familias ? `<span class="small">${Math.round(100 * d.familias / t.familias)} %</span>` : '';
+    return (d.pruebas != null ? `<td class="n gl">${miles(d.pruebas)}${gratis ? '<span class="small">gratis</span>' : ''}</td>` : guion(' gl'))
+      + (d.familias != null ? `<td class="n"><b>${miles(d.familias)}</b>${pct}</td>` : guion(''))
+      + coste(d.gasto, gratis ? 0 : d.pruebas) + coste(d.gasto, d.familias);
+  };
+  const filas = C.filas.map(f => {
+    const g = PER.map(k => (f[k] || {}).gasto || 0);
+    const sub = (g[0] || g[1] ? `Gasto: ${libras(Math.round(g[0]))} en el mes · ${libras(Math.round(g[1]))} acumulado` : '') + (f.d ? (g[0] || g[1] ? '. ' : '') + f.d : '');
+    return `<tr><td><b>${esc(f.n)}</b>${sub ? `<span class="small">${esc(sub)}</span>` : ''}</td>${celdas(f.mes || {}, tot.mes, f.gratis)}${celdas(f.acum || {}, tot.acum, f.gratis)}</tr>`;
+  });
+  filas.push(`<tr class="tot"><td>Total<span class="small">Gasto: ${libras(Math.round(tot.mes.gasto))} en el mes · ${libras(Math.round(tot.acum.gasto))} acumulado</span></td>${celdas(tot.mes, {}, false)}${celdas(tot.acum, {}, false)}</tr>`);
+  $('#canales-tabla').innerHTML = filas.join('');
+  $('#canales-mes').innerHTML = `${esc(C.mes.n)}<small>${esc(C.mes.rango)}</small>`;
+  $('#canales-acum').innerHTML = `${esc(C.acum.n)}<small>${esc(C.acum.rango)}</small>`;
+  $('#canales-sub').textContent = C.fecha ? 'Datos hasta el ' + corta(C.fecha) : '';
+  $('#canales-lectura').textContent = C.lectura || '';
+  $('#canales-lectura').hidden = !C.lectura;
+  $('#canales-nota').textContent = C.nota || '';
+  sec.hidden = false;
 }
 
 /* ---------- Tabla mes a mes ---------- */
@@ -610,6 +676,8 @@ function avance(id) {
   const t = P.tareas.filter(x => x.l === id).sort(porFecha), h = t.filter(x => hecha(x.id)).length;
   return { t, n: t.length, h, pct: t.length ? Math.round(100 * h / t.length) : 0, falta: t.filter(x => !hecha(x.id)) };
 }
+// Gestor de contenido de redes (artefacto aparte): se enlaza y se incrusta en directo en Líneas y en cada lanzamiento.
+const CO = P.contenido && /^https:\/\//.test(P.contenido.url || '') ? P.contenido : null;
 const briefTexto = z => 'Brief para desarrollo · ' + z.web.url + ' (' + z.n + ')\n\n' + z.web.brief.map(([h, l]) => h.toUpperCase() + '\n' + l.map(x => '- ' + x).join('\n')).join('\n\n') + '\n';
 function renderLanz() {
   $('#lanz').innerHTML = LZ.map(z => {
@@ -645,9 +713,15 @@ function renderLanz() {
         <tbody>${z.canales.map(c => `<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td>${esc(c[3])}</td></tr>`).join('')}</tbody>
       </table></div>
     </section>
+    ${CO && !z.sinRedes ? `<section class="panel">
+      <div class="phead"><h2>Redes: las piezas de este lanzamiento</h2><a class="lnk-co" data-co target="_blank" rel="noopener">Abrir la herramienta</a></div>
+      <p class="small">En directo desde «${esc(CO.n)}»: lo que se va a publicar, en qué estado está y lo que consiguió.</p>
+      ${CO.foto && CO.foto.camps && CO.foto.camps[z.id] ? `<p><b>Al ${esc(corta(CO.foto.fecha))}:</b> ${esc(CO.foto.camps[z.id])}</p>` : ''}
+      <div class="embc" data-emb='${esc(JSON.stringify({ camp: z.id }))}' title="Piezas de redes de ${esc(z.corto || z.n)}"><p class="small">Aquí se ven las piezas cuando la página se abre en Claude. <a data-co target="_blank" rel="noopener">Abrir ${esc(CO.n)}</a></p></div>
+    </section>` : ''}
     <section class="two">
       <div class="panel"><h2>Cómo sabremos si ha funcionado</h2><dl class="lz-kv">${z.medida.map(m => `<dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd>`).join('')}</dl></div>
-      <div class="panel"><h2>Valoraciones: qué se puede pedir</h2>${lista(z.reglas)}</div>
+      <div class="panel"><h2>${esc(z.reglasT || 'Valoraciones: qué se puede pedir')}</h2>${lista(z.reglas)}</div>
     </section>
     <section class="two">
       <div class="panel"><h2>Riesgos</h2>${lista(z.riesgos)}</div>
@@ -815,7 +889,27 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); guardarNota(editando.id); }
 });
 
-renderCabecera(); renderTiles(); renderChart(); renderTabla(); renderLineas(); renderCal(); renderLanz(); pintarEstado(); ver(location.hash.slice(1));
+renderCabecera(); renderTiles(); renderChart(); renderCanales(); renderTabla(); renderLineas(); renderCal(); renderLanz(); pintarEstado(); ver(location.hash.slice(1));
+if (CO) {
+  $('#p-contenido').hidden = false; document.querySelectorAll('a[data-co]').forEach(a => { a.href = CO.url; });
+  if (CO.foto && CO.foto.resumen) { const p = $('#co-foto'), b = document.createElement('b'); b.textContent = 'Al ' + corta(CO.foto.fecha) + ': '; p.append(b, CO.foto.resumen); p.hidden = false; }
+}
+
+(async () => {   // incrusta el gestor de contenido; donde no se puede, queda la línea con el enlace
+  if (!CO || !window.claude || typeof window.claude.use !== 'function') return;
+  const embed = await window.claude.use('embed').catch(() => null);
+  if (!embed || typeof embed.render !== 'function') return;
+  document.querySelectorAll('.embc[data-emb]').forEach(async el => {
+    let input; try { input = JSON.parse(el.dataset.emb); } catch { return; }
+    const no = document.createElement('p'); no.className = 'small'; no.textContent = 'La vista en directo no se puede mostrar aquí ahora: ábrela con «Abrir la herramienta».';
+    const suelta = s => { if (s !== 'fallback' && s !== 'blocked') return; el.style.height = ''; if (!el.hidden) { el.hidden = true; el.after(no); } };
+    el.style.height = input.camp ? '560px' : '620px';   // la página incrustada ajusta después la altura a su contenido
+    try {
+      const r = await embed.render(el, { server: 'Artifacts', tool: 'render_artifact', input: { slug: CO.url, input } });
+      if (r) { suelta(r.status); if (typeof r.onStatus === 'function') r.onStatus(x => suelta(x && x.status)); }
+    } catch { el.style.height = ''; }
+  });
+})();
 
 (async () => {
   const use = n => window.claude && typeof window.claude.use === 'function' ? window.claude.use(n).catch(() => null) : Promise.resolve(null);

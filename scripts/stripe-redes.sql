@@ -3,7 +3,10 @@
 -- Devuelve las pruebas pagadas cuyo origen es una red social sin pago: enlace de la bio (Instagram añade solo
 -- utm_source=ig, utm_medium=social, utm_content=link_in_bio), Linktree, TikTok, YouTube, ManyChat y enlaces de creadoras
 -- (utm_source=creadora, utm_campaign=<nombre>, desde enero de 2027). Los metadatos de origen existen desde el 15 sep 2026.
--- Línea base: 15–30 sep 3, octubre 14 (de 348), noviembre 15 (de 495).
+-- Línea base: 15–30 sep 3, octubre 14 (de 348), noviembre 15 (de 495), 1–15 dic 5 (de 223).
+-- Desde el 16 dic 2026 cada pieza del gestor «Contenido orgánico de Diluu» lleva su id en utm_content (respuesta por
+-- comentario: utm_source=manychat; historia: utm_source=ig; creadora: utm_source=creadora y utm_campaign=<nombre>):
+-- las pruebas de una pieza son las filas con ucont = id de la pieza. La bio sigue siendo ucont = link_in_bio.
 
 -- 1. Pruebas pagadas de redes orgánicas, una fila por pago (para cruzar con la base).
 with m as (

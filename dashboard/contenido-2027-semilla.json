@@ -1,0 +1,433 @@
+{
+  "_nota": "Semilla de la base del artefacto «Contenido orgánico de Diluu» (16 dic 2026). No se publica: sirve para la vista previa en local y para escribir la base la primera vez. Históricos: Meta Business Suite, leídos el 3 dic 2026 (docs/analisis/redes-sociales-estado-2026-12-03.md). Meses: Stripe Sigma, scripts/stripe-redes.sql.",
+  "meses": {
+    "2026-10": {
+      "pruebas": 14,
+      "total": 348,
+      "eeuu": 8,
+      "familias": 5,
+      "fuentes": {
+        "bio": 14
+      },
+      "nota": "Familias leídas el 3 dic."
+    },
+    "2026-11": {
+      "pruebas": 15,
+      "total": 495,
+      "eeuu": 8,
+      "familias": 9,
+      "fuentes": {
+        "bio": 15
+      },
+      "nota": "Familias leídas el 3 dic, con la cohorte aún abierta."
+    },
+    "2026-12": {
+      "pruebas": 5,
+      "total": 223,
+      "eeuu": 4,
+      "familias": null,
+      "hasta": "2026-12-15",
+      "fuentes": {
+        "bio": 5
+      },
+      "nota": "Del 1 al 15 de diciembre. Familias: sin leer todavía."
+    }
+  },
+  "piezas": {
+    "260908-comenta-prueba": {
+      "f": "2026-09-08",
+      "t": "«Comenta PRUEBA y…»",
+      "cuenta": "es",
+      "formato": "reel",
+      "pilar": "producto",
+      "camp": "siempre",
+      "estado": "publicado",
+      "quien": "Daniela",
+      "redes": [
+        "ig",
+        "fb"
+      ],
+      "cta": "comentario",
+      "palabra": "PRUEBA",
+      "vistas": 801,
+      "vistasAds": 1877,
+      "inter": 32,
+      "seg": 3,
+      "ses": 10,
+      "pruebas": 1,
+      "mFecha": "2026-12-03",
+      "rFecha": "2026-12-03",
+      "nota": "La única prueba hecha con respuesta automática por comentario: 10 sesiones, 7 eventos clave y 1 prueba pagada con 801 vistas orgánicas."
+    },
+    "260909-hazte-una-pregunta": {
+      "f": "2026-09-09",
+      "t": "«Hazte una pregunta clave…»",
+      "cuenta": "es",
+      "formato": "reel",
+      "pilar": "",
+      "camp": "siempre",
+      "estado": "publicado",
+      "quien": "Daniela",
+      "redes": [
+        "ig",
+        "fb"
+      ],
+      "cta": "bio",
+      "vistas": 1031,
+      "vistasAds": 19233,
+      "inter": 283,
+      "seg": 3,
+      "mFecha": "2026-12-03",
+      "nota": "Sin enlace propio: no se sabe cuántas pruebas trajo."
+    },
+    "260910-septiembre-tiene": {
+      "f": "2026-09-10",
+      "t": "«Septiembre tiene una t…»",
+      "cuenta": "es",
+      "formato": "reel",
+      "pilar": "",
+      "camp": "siempre",
+      "estado": "publicado",
+      "quien": "Daniela",
+      "redes": [
+        "ig",
+        "fb"
+      ],
+      "cta": "bio",
+      "vistas": 940,
+      "vistasAds": 827,
+      "inter": 21,
+      "seg": 0,
+      "mFecha": "2026-12-03",
+      "nota": "Sin enlace propio: no se sabe cuántas pruebas trajo."
+    },
+    "260927-que-mi-hija-sea": {
+      "f": "2026-09-27",
+      "t": "«Que mi hija sea la que…»",
+      "cuenta": "es",
+      "formato": "reel",
+      "pilar": "madre",
+      "camp": "siempre",
+      "estado": "publicado",
+      "quien": "Daniela",
+      "redes": [
+        "ig",
+        "fb"
+      ],
+      "cta": "bio",
+      "vistas": 52567,
+      "vistasAds": 0,
+      "inter": 3524,
+      "seg": 42,
+      "mFecha": "2026-12-03",
+      "nota": "El reel con más alcance del trimestre. Sin enlace propio; la semana siguiente hubo 5 pruebas desde la bio frente a unas 3 de media. Por el texto parece una colaboración con una creadora: sin verificar."
+    },
+    "261003-definitivamente-las-clases": {
+      "f": "2026-10-03",
+      "t": "«Definitivamente las clases de español con @diluu…»",
+      "cuenta": "es",
+      "formato": "reel",
+      "pilar": "madre",
+      "camp": "siempre",
+      "estado": "publicado",
+      "quien": "Daniela",
+      "redes": [
+        "ig",
+        "fb"
+      ],
+      "cta": "bio",
+      "vistas": 2150,
+      "vistasAds": 0,
+      "inter": 68,
+      "seg": 1,
+      "mFecha": "2026-12-03",
+      "nota": "Sin enlace propio: no se sabe cuántas pruebas trajo."
+    },
+    "261022-hasta-reganada-sali": {
+      "f": "2026-10-22",
+      "t": "«Hasta regañada salí yo…»",
+      "cuenta": "es",
+      "formato": "reel",
+      "pilar": "madre",
+      "camp": "siempre",
+      "estado": "publicado",
+      "quien": "Daniela",
+      "redes": [
+        "ig",
+        "fb"
+      ],
+      "cta": "bio",
+      "vistas": 18915,
+      "vistasAds": 10815,
+      "inter": 1426,
+      "seg": 26,
+      "mFecha": "2026-12-03",
+      "nota": "Sin enlace propio: no se sabe cuántas pruebas trajo."
+    },
+    "261027-a-veces-esperamos": {
+      "f": "2026-10-27",
+      "t": "«A veces esperamos a que sean mayores…»",
+      "cuenta": "es",
+      "formato": "reel",
+      "pilar": "madre",
+      "camp": "siempre",
+      "estado": "publicado",
+      "quien": "Daniela",
+      "redes": [
+        "ig",
+        "fb"
+      ],
+      "cta": "bio",
+      "vistas": 2826,
+      "vistasAds": 0,
+      "inter": 62,
+      "seg": 3,
+      "mFecha": "2026-12-03",
+      "nota": "Sin enlace propio: no se sabe cuántas pruebas trajo."
+    },
+    "261114-siendo-mama-latina": {
+      "f": "2026-11-14",
+      "t": "«Siendo mamá latina en Estados Unidos…»",
+      "cuenta": "es",
+      "formato": "reel",
+      "pilar": "madre",
+      "camp": "siempre",
+      "estado": "publicado",
+      "quien": "Daniela",
+      "redes": [
+        "ig",
+        "fb"
+      ],
+      "cta": "bio",
+      "vistas": 6922,
+      "vistasAds": 6278,
+      "inter": 383,
+      "seg": 6,
+      "mFecha": "2026-12-03",
+      "nota": "Sin enlace propio: no se sabe cuántas pruebas trajo."
+    },
+    "270112-habla-espanol-lo-lee": {
+      "f": "2027-01-12",
+      "t": "Habla español, pero ¿lo lee?",
+      "cuenta": "es",
+      "formato": "reel",
+      "pilar": "problema",
+      "camp": "libro-leer-es",
+      "estado": "idea",
+      "quien": "Daniela",
+      "redes": [
+        "ig",
+        "fb",
+        "tt",
+        "yt"
+      ],
+      "cta": "bio",
+      "guion": "El problema, sin enseñar el libro todavía: en casa habla español, en el cole aprende a leer en inglés y nadie le enseña a leer en español.",
+      "nota": "Propuesta de Claude del 16 dic."
+    },
+    "270114-vocales-suenan-igual": {
+      "f": "2027-01-14",
+      "t": "¿Espero a que lea en inglés antes de empezar con el español?",
+      "cuenta": "es",
+      "formato": "carrusel",
+      "pilar": "pregunta",
+      "camp": "libro-leer-es",
+      "estado": "idea",
+      "quien": "Daniela",
+      "redes": [
+        "ig",
+        "fb"
+      ],
+      "cta": "bio",
+      "guion": "Las cinco vocales suenan siempre igual. Para guardar: cómo empezar por las sílabas (ma, me, mi, mo, mu).",
+      "nota": "Propuesta de Claude del 16 dic."
+    },
+    "270119-el-libro-por-dentro": {
+      "f": "2027-01-19",
+      "t": "El libro por dentro, con la voz de una profe",
+      "cuenta": "es",
+      "formato": "reel",
+      "pilar": "producto",
+      "camp": "libro-leer-es",
+      "estado": "idea",
+      "quien": "Daniela",
+      "redes": [
+        "ig",
+        "fb",
+        "tt",
+        "yt"
+      ],
+      "cta": "bio",
+      "guion": "Día del lanzamiento. Se pasa una doble página: a la izquierda se repasa y se lee, a la derecha se juega. Hace falta el libro en papel.",
+      "nota": "Propuesta de Claude del 16 dic."
+    },
+    "270119-historias-del-libro": {
+      "f": "2027-01-19",
+      "t": "Historias con el enlace del libro (tres o cuatro en la semana)",
+      "cuenta": "es",
+      "formato": "historia",
+      "pilar": "producto",
+      "camp": "libro-leer-es",
+      "estado": "idea",
+      "quien": "Daniela",
+      "redes": [
+        "ig",
+        "fb"
+      ],
+      "cta": "historia",
+      "nota": "Propuesta de Claude del 16 dic. Enlace directo a la ficha de Amazon (enlace corto de Diluu, cuando el libro esté publicado)."
+    },
+    "270119-fijado-y-destacado": {
+      "f": "2027-01-19",
+      "t": "Publicación fijada y destacado «Libro» en el perfil",
+      "cuenta": "es",
+      "formato": "post",
+      "pilar": "producto",
+      "camp": "libro-leer-es",
+      "estado": "idea",
+      "quien": "Daniela",
+      "redes": [
+        "ig"
+      ],
+      "cta": "bio",
+      "nota": "Propuesta de Claude del 16 dic."
+    },
+    "270120-primera-palabra": {
+      "f": "2027-01-20",
+      "t": "Una madre graba a su hijo leyendo su primera palabra",
+      "cuenta": "es",
+      "formato": "reel",
+      "pilar": "madre",
+      "camp": "libro-leer-es",
+      "estado": "idea",
+      "quien": "Daniela",
+      "redes": [
+        "ig",
+        "fb",
+        "tt",
+        "yt"
+      ],
+      "cta": "bio",
+      "guion": "Sale de las primeras lectoras (familias que lo compran en vacaciones). Con permiso de la familia para publicar al niño.",
+      "nota": "Propuesta de Claude del 16 dic."
+    },
+    "270121-comenta-leer": {
+      "f": "2027-01-21",
+      "t": "Comenta LEER y te mandamos el enlace",
+      "cuenta": "es",
+      "formato": "reel",
+      "pilar": "producto",
+      "camp": "libro-leer-es",
+      "estado": "idea",
+      "quien": "Daniela",
+      "redes": [
+        "ig",
+        "fb"
+      ],
+      "cta": "comentario",
+      "palabra": "LEER",
+      "nota": "Idea de Lucia (16 dic). El enlace lleva directo a la ficha de Amazon (Lucia, 16 dic), con un enlace corto de Diluu para contar los clics; se crea cuando el libro esté publicado. No se pueden contar pruebas."
+    },
+    "270122-colaboracion-libro-1": {
+      "f": "2027-01-22",
+      "t": "Colaboración con una creadora: el libro en su casa",
+      "cuenta": "es",
+      "formato": "colab",
+      "pilar": "madre",
+      "camp": "libro-leer-es",
+      "estado": "idea",
+      "quien": "Daniela",
+      "redes": [
+        "ig"
+      ],
+      "cta": "bio",
+      "nota": "Propuesta de Claude del 16 dic. Una de las cuatro colaboraciones de enero; necesita un ejemplar en papel. No se le pide valoración en Amazon."
+    },
+    "270124-colaboracion-libro-2": {
+      "f": "2027-01-24",
+      "t": "Colaboración con una segunda creadora",
+      "cuenta": "es",
+      "formato": "colab",
+      "pilar": "madre",
+      "camp": "libro-leer-es",
+      "estado": "idea",
+      "quien": "Daniela",
+      "redes": [
+        "ig"
+      ],
+      "cta": "bio",
+      "nota": "Propuesta de Claude del 16 dic. Necesita un ejemplar en papel."
+    },
+    "270128-diez-minutos-al-dia": {
+      "f": "2027-01-28",
+      "t": "¿Cómo le ayudo en casa a leer en español? Diez minutos al día",
+      "cuenta": "es",
+      "formato": "reel",
+      "pilar": "pregunta",
+      "camp": "libro-leer-es",
+      "estado": "idea",
+      "quien": "Daniela",
+      "redes": [
+        "ig",
+        "fb",
+        "tt",
+        "yt"
+      ],
+      "cta": "bio",
+      "guion": "Acompaña al email del 28 de enero a las familias.",
+      "nota": "Propuesta de Claude del 16 dic."
+    },
+    "270204-lo-que-cuentan-familias": {
+      "f": "2027-02-04",
+      "t": "Lo que cuentan las familias que ya lo tienen",
+      "cuenta": "es",
+      "formato": "carrusel",
+      "pilar": "madre",
+      "camp": "libro-leer-es",
+      "estado": "idea",
+      "quien": "Daniela",
+      "redes": [
+        "ig",
+        "fb"
+      ],
+      "cta": "bio",
+      "nota": "Propuesta de Claude del 16 dic. Con frases de familias que den permiso."
+    },
+    "270107-a-que-edad-leer": {
+      "f": "2027-01-07",
+      "t": "¿A qué edad puede empezar a leer en español si vive fuera?",
+      "cuenta": "es",
+      "formato": "reel",
+      "pilar": "pregunta",
+      "camp": "libro-leer-es",
+      "estado": "idea",
+      "quien": "Daniela",
+      "redes": [
+        "ig",
+        "fb",
+        "tt",
+        "yt"
+      ],
+      "cta": "bio"
+    },
+    "270126-necesita-clases-para-leer": {
+      "f": "2027-01-26",
+      "t": "¿Necesita clases para aprender a leer en español?",
+      "cuenta": "es",
+      "formato": "reel",
+      "pilar": "pregunta",
+      "camp": "libro-leer-es",
+      "estado": "idea",
+      "quien": "Daniela",
+      "redes": [
+        "ig",
+        "fb",
+        "tt",
+        "yt"
+      ],
+      "cta": "comentario",
+      "palabra": "CLASE",
+      "destino": "https://diluu.com/trial-sp/"
+    }
+  }
+}

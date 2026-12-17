@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contenido orgánico de Diluu</title>
+<meta name="claude:search" content="Gestor de contenido de redes sociales de Diluu para 2027, ligado al plan de marketing. Enseña las metas mensuales de pruebas pagadas y familias nuevas que vienen de Instagram, TikTok, Facebook y YouTube, un calendario de piezas por semana que se crean y se editan aquí, y una tabla de qué contenido convierte. Es un calendario editorial con métricas por pieza y una guía para rellenarlo hablando con Claude.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Idea: cuatro vistas. «Cómo vamos» contesta si el orgánico trae familias (metas del mes y lo que toca esta semana);
+   «Calendario» es donde se trabaja (piezas por semana); «Qué convierte» ordena lo publicado por pruebas; «Guía» explica las reglas. */
+:root{
+  --bg:#FAF9F7; --surface:#FFFFFF; --ink:#2B2B2B; --ink2:#5F5F5F; --line:#E5E2DA;
+  --accent:#1E64C9; --accent-soft:#E7EDF6; --yellow:#F5D057;
+  --ok:#1A7F5A; --ok-bg:#E1F4EB; --warn:#8A5A00; --warn-bg:#FCF0CC; --bad:#B4381F; --bad-bg:#FBE9E3; --off:#5F5F5F; --off-bg:#EFEDE7;
+  --display:'Nunito',Arial,sans-serif; --body:'DM Sans',Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#16181C; --surface:#1F2228; --ink:#ECEAE4; --ink2:#A9A69E; --line:#33363D;
+    --accent:#7FB0F5; --accent-soft:#22324A; --yellow:#F5D057;
+    --ok:#6FD3A8; --ok-bg:#1B3A2E; --warn:#F0C95A; --warn-bg:#3D3317; --bad:#F2997F; --bad-bg:#44261E; --off:#B5B2AA; --off-bg:#2A2D33;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#16181C; --surface:#1F2228; --ink:#ECEAE4; --ink2:#A9A69E; --line:#33363D;
+  --accent:#7FB0F5; --accent-soft:#22324A; --yellow:#F5D057;
+  --ok:#6FD3A8; --ok-bg:#1B3A2E; --warn:#F0C95A; --warn-bg:#3D3317; --bad:#F2997F; --bad-bg:#44261E; --off:#B5B2AA; --off-bg:#2A2D33;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 56px;display:flex;flex-direction:column;gap:24px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-size:34px;line-height:1.1;font-weight:900}
+h2{font-size:21px;font-weight:800}
+h3{font-size:16px;font-weight:800}
+p{margin:0}
+a{color:var(--accent)}
+.lead{color:var(--ink2);max-width:72ch}
+.small{font-size:13px;color:var(--ink2)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+header{display:flex;flex-direction:column;gap:10px}
+.mark{background:linear-gradient(transparent 62%,var(--yellow) 62%);padding:0 2px;color:inherit}
+:root[data-theme="dark"] .mark{background:none;color:var(--yellow)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mark{background:none;color:var(--yellow)}}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-weight:700;color:var(--ink2);background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;border-radius:8px 8px 0 0}
+.tabs button:hover{color:var(--ink);background:var(--off-bg)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.view{display:flex;flex-direction:column;gap:24px}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile .k{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
+.tile b{font-family:var(--display);font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15}
+.tile b small{font-family:var(--body);font-size:14px;font-weight:500;color:var(--ink2)}
+.tile .s{font-size:13px;color:var(--ink2)}
+.chip{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.c-ok{color:var(--ok);background:var(--ok-bg)} .c-warn{color:var(--warn);background:var(--warn-bg)}
+.c-bad{color:var(--bad);background:var(--bad-bg)} .c-info{color:var(--accent);background:var(--accent-soft)} .c-off{color:var(--off);background:var(--off-bg)}
+.bar{height:8px;border-radius:4px;background:var(--off-bg);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:start}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px}
+.err{background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:10px 12px;font-size:14px}
+svg text{font-family:var(--body);fill:var(--ink2);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink2)}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:720px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);font-weight:700}
+td.n,th.n{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+td.n i{font-style:normal;color:var(--ink2)}
+tr.now td{background:var(--accent-soft)}
+td.muted{color:var(--ink2)}
+td input[type=number]{width:64px;font:inherit;font-size:14px;text-align:right;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+
+.btn{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer}
+.btn:hover{background:var(--off-bg)}
+.btn.pri{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+.btn.pri:hover{filter:brightness(1.08)}
+.lnk{font:inherit;font-size:13px;font-weight:700;color:var(--accent);background:none;border:0;padding:0;cursor:pointer}
+.lnk:hover{text-decoration:underline}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ctrl label{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:700;color:var(--ink2)}
+select,.ed input[type=text],.ed input[type=date],.ed input[type=number],.ed textarea{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:34px}
+.sw{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--ink2);cursor:pointer}
+.sw input{width:16px;height:16px;accent-color:var(--accent)}
+.grow{flex:1}
+
+/* Lista de piezas: una fila por pieza, agrupadas por semana. La fila entera es un botón que abre la ficha. */
+.sem{display:flex;flex-direction:column;gap:6px}
+.sem h3{display:flex;gap:10px;align-items:baseline}
+.sem h3 small{font-family:var(--body);font-weight:500;font-size:13px;color:var(--ink2)}
+.pzs{display:flex;flex-direction:column;gap:6px}
+.pz{font:inherit;text-align:left;color:inherit;display:grid;grid-template-columns:82px 96px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;cursor:pointer;width:100%}
+.pz:hover{border-color:var(--accent)}
+.pz .f{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pz.late .f{color:var(--bad);font-weight:700}
+.pz .t{min-width:0;display:flex;flex-direction:column;gap:2px}
+.pz .t b{font-weight:700;overflow-wrap:anywhere}
+.pz .t span{font-size:13px;color:var(--ink2)}
+.pz .ch{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:2px 7px;white-space:nowrap;color:var(--off);background:var(--off-bg);justify-self:start}
+.tag.f-colab{color:var(--bad);background:var(--bad-bg)} .tag.f-reel{color:var(--accent);background:var(--accent-soft)}
+.tag.f-carrusel{color:var(--ok);background:var(--ok-bg)} .tag.f-historia{color:var(--warn);background:var(--warn-bg)}
+@media (max-width:640px){.pz{grid-template-columns:70px minmax(0,1fr)}.pz .tag{display:none}.pz .ch{grid-column:1 / -1;justify-content:flex-start}}
+.lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lista li{display:flex;gap:10px;align-items:baseline;font-size:14px}
+.lista .f{flex:none;width:72px;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.vacio{color:var(--ink2);font-size:14px}
+/* Incrustada en otra página (Plan 2027): solo el resumen o las piezas de una campaña */
+body.emb .wrap{padding:4px 2px 8px;gap:14px}
+body.emb .wrap>header,body.emb .wrap>nav,body.emb .wrap>section,body.emb #ed{display:none!important}
+body.emb-resumen #v-vamos{display:flex!important}
+body.emb-resumen #v-vamos>.panel{display:none}
+body.emb .pz{cursor:default}
+
+/* Ficha de una pieza: capa sobre la página. */
+.ed{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;justify-content:center;align-items:flex-start;padding:24px 12px;overflow:auto;z-index:20}
+.ed form{background:var(--bg);border:1px solid var(--line);border-radius:14px;width:100%;max-width:760px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.ed .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.ed label,.ed legend{font-size:12px;font-weight:700;color:var(--ink2)}
+.ed label{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ed textarea{min-height:76px;resize:vertical;line-height:1.4}
+.ed fieldset{border:1px solid var(--line);border-radius:10px;padding:12px;margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ed .redes{display:flex;gap:14px;flex-wrap:wrap}
+.ed .enl{font-size:13px;overflow-wrap:anywhere;background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:8px 10px}
+.ed .pie{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:minmax(120px,28%) minmax(0,1fr);gap:8px 14px;margin:0;font-size:14px}
+.kv dt{font-weight:700}
+.kv dd{margin:0}
+pre.copia{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.45;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0}
+ol.pasos{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:80ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="emb" class="view" hidden></div>
+  <header>
+    <span class="eyebrow">Diluu · Redes orgánicas 2027</span>
+    <h1>Contenido orgánico: de <span class="mark">15 pruebas al mes</span> a un canal</h1>
+    <p class="lead" id="cab-lead"></p>
+    <p class="small" id="cab-estado">Cargando los datos…</p>
+    <p class="err" id="aviso" role="alert" hidden></p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Vistas">
+    <button type="button" role="tab" data-v="vamos" aria-selected="true">Cómo vamos</button>
+    <button type="button" role="tab" data-v="calendario" aria-selected="false">Calendario</button>
+    <button type="button" role="tab" data-v="convierte" aria-selected="false">Qué convierte</button>
+    <button type="button" role="tab" data-v="guia" aria-selected="false">Guía</button>
+  </nav>
+
+  <section class="view" id="v-vamos">
+    <div class="tiles" id="tiles"></div>
+    <div class="two">
+      <div class="panel">
+        <div class="phead"><h2>Pruebas pagadas desde redes, mes a mes</h2><span class="small">Stripe, por el origen del pago</span></div>
+        <div id="chart"></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>Conseguidas</span><span><i style="background:var(--off-bg);border:1px solid var(--ink2)"></i>Meta del mes</span></div>
+      </div>
+      <div class="panel">
+        <h2>Esta semana</h2>
+        <div id="semana"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Metas y resultados por mes</h2><span class="ctrl" id="metas-acc"></span></div>
+      <p class="note" id="metas-nota"></p>
+      <div class="tablewrap"><table id="tabla"></table></div>
+      <p class="small">Pruebas: pagos de la clase de prueba cuyo origen es una red social sin anuncio (bio, respuesta por comentario, historia o enlace de creadora). Familias: las que se matriculan entre las que hicieron esas pruebas; se cuenta por el mes de la prueba y se da por cerrado a los 14 días. Piezas: publicadas en el mes, sin contar historias.</p>
+    </div>
+  </section>
+
+  <section class="view" id="v-calendario" hidden>
+    <div class="ctrl">
+      <label>Cuenta<select id="f-cuenta"></select></label>
+      <label>Campaña del plan<select id="f-camp"></select></label>
+      <label>Estado<select id="f-estado"></select></label>
+      <label class="sw" style="flex-direction:row;align-self:flex-end;padding-bottom:6px"><input type="checkbox" id="f-pasadas">Ver semanas pasadas</label>
+      <span class="grow"></span>
+      <button type="button" class="btn pri" id="nueva">+ Nueva pieza</button>
+    </div>
+    <div id="cal" class="view"></div>
+  </section>
+
+  <section class="view" id="v-convierte" hidden>
+    <p class="lead">Solo piezas publicadas. Las vistas y las interacciones las apunta quien publica, a los siete días. Las sesiones, las pruebas y las familias las rellena Claude cada lunes con el enlace medido de la pieza: sin enlace propio no se puede saber qué trajo.</p>
+    <div class="two">
+      <div class="panel"><h2>Por formato</h2><div class="tablewrap"><table id="t-formato" style="min-width:420px"></table></div></div>
+      <div class="panel"><h2>Por pilar</h2><div class="tablewrap"><table id="t-pilar" style="min-width:420px"></table></div></div>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Pieza a pieza</h2><span class="small" id="conv-pie"></span></div>
+      <div class="tablewrap"><table id="t-piezas" style="min-width:920px"></table></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-guia" hidden></section>
+</div>
+
+<div class="ed" id="ed" hidden></div>
+
+<script src="contenido-2027-data.js"></script>
+<script>
+const C = window.CONT, $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const D = f => new Date(f + 'T12:00:00');
+const HOY = iso(new Date()), MES = HOY.slice(0, 7);
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const M3 = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const nomMes = id => MESES[+id.slice(5) - 1] + (id.slice(0, 4) !== '2027' ? ' de ' + id.slice(0, 4) : '');
+const fch = f => { const d = D(f); return DIAS[d.getDay()] + ' ' + d.getDate() + ' ' + M3[d.getMonth()]; };
+const lunes = f => { const d = D(f); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return iso(d); };
+const mas = (f, n) => { const d = D(f); d.setDate(d.getDate() + n); return iso(d); };
+const num = v => { if (v == null || String(v).trim() === '') return null; const n = Number(v); return Number.isFinite(n) && n >= 0 ? n : null; };
+const fmt = v => v == null ? '—' : Number(v).toLocaleString('es-ES');
+const by = (arr, id) => arr.find(x => x.id === id);
+const nom = (arr, id) => (by(arr, id) || {}).n || '';
+const slug = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const MET = ['vistas', 'alcance', 'inter', 'guard', 'comp', 'seg'];
+const IDS_MES = (() => { const a = []; for (let y = 2026, m = 10; y < 2028; m++) { if (m > 12) { m = 1; y++; if (y > 2027) break; } a.push(y + '-' + String(m).padStart(2, '0')); } return a; })();
+
+/* ---------- Estado ---------- */
+const S = { piezas: {}, meses: {}, metas: {}, modo: 'cargando' };
+const ui = { cuenta: '', camp: '', estado: '', pasadas: false, ed: null, metasEd: false, emb: null };
+let db = null;
+const lista = () => Object.entries(S.piezas).map(([id, p]) => Object.assign({}, p, { id })).filter(p => p.t && /^\d{4}-\d{2}-\d{2}$/.test(p.f || ''));
+const meta = id => { const b = by(C.metas, id), o = S.metas[id]; return b || o ? Object.assign({}, b, o) : null; };
+const viva = p => p.estado !== 'publicado' && p.estado !== 'descartado';
+function hechoMes(id) {
+  const ps = lista().filter(p => p.estado === 'publicado' && p.f.slice(0, 7) === id);
+  return { piezas: ps.filter(p => p.formato !== 'historia').length, colabs: ps.filter(p => p.formato === 'colab').length };
+}
+function ritmo(real, m, id) {
+  if (m == null) return ['off', 'Línea base, sin meta'];
+  if (id > MES) return ['off', 'Aún no empieza'];
+  if (real == null) return ['off', 'Sin dato todavía'];
+  let parte = 1;
+  if (id === MES) { const d = D(HOY); parte = d.getDate() / new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); }
+  const esp = m * parte;
+  if (real >= esp) return ['ok', id === MES ? 'En ritmo' : 'Cumplida'];
+  if (real >= esp * 0.7) return ['warn', id === MES ? 'Algo por debajo' : 'Cerca'];
+  return ['bad', id === MES ? 'Por debajo del ritmo' : 'No cumplida'];
+}
+function aviso(t) { const a = $('#aviso'); a.textContent = t || ''; a.hidden = !t; }
+
+/* ---------- Enlace medido de una pieza ---------- */
+function enlace(p) {
+  const d = (p.destino || '').trim();
+  if (!/^https:\/\//.test(d)) return { url: '', por: 'Falta la página a la que lleva (tiene que empezar por https://).' };
+  let u; try { u = new URL(d); } catch { return { url: '', por: 'Esa dirección no es válida.' }; }
+  if (!/(^|\.)diluu\.com$/.test(u.hostname) || u.hostname === 'l.diluu.com') return { url: d, por: 'Lleva fuera de diluu.com: no se pueden contar pruebas, solo clics si es un enlace corto de Diluu.' };
+  const cta = by(C.ctas, p.cta) || {};
+  const src = p.formato === 'colab' && p.creadora ? 'creadora' : cta.src;
+  if (!src) return { url: '', por: p.cta === 'bio' ? 'El enlace de la bio es el mismo para todas las piezas: esta se mide por sus vistas y por las pruebas de la bio en los tres días siguientes.' : 'Esta pieza no lleva enlace.' };
+  u.searchParams.set('utm_source', src); u.searchParams.set('utm_medium', 'social');
+  u.searchParams.set('utm_campaign', src === 'creadora' ? slug(p.creadora) : (p.camp || p.cuenta || 'es'));
+  u.searchParams.set('utm_content', p.id || 'ID-DE-LA-PIEZA');
+  return { url: u.toString(), por: 'Las pruebas pagadas que entren por este enlace se apuntan solas a esta pieza.' };
+}
+
+/* ---------- Cabecera ---------- */
+function renderCab() {
+  // El objetivo del año sale de las metas mensuales (las del fichero más los cambios de Lucia): si cambian, cambia la frase.
+  const ms = C.metas.map(x => meta(x.id) || {}), suma = k => ms.reduce((a, x) => a + (x[k] || 0), 0);
+  const pico = Math.max(0, ...ms.map(x => x.familias || 0));
+  $('#cab-lead').textContent = C.base + ' El objetivo de 2027: ' + fmt(suma('pruebas')) + ' pruebas pagadas y ' + fmt(suma('familias')) + ' familias nuevas desde redes en el año, hasta llegar a ' + fmt(pico) + ' familias al mes. Aquí se planifica cada pieza, se apunta lo que consigue y se ve qué contenido trae familias.';
+  const e = $('#cab-estado'); e.textContent = '';
+  const txt = S.modo === 'cargando' ? 'Cargando los datos…' : S.modo === 'db' ? 'Los cambios se guardan para todo el que tenga acceso. ' : S.modo === 'local' ? 'Vista previa en este ordenador: los cambios no se guardan. ' : 'No se ha podido conectar con los datos de la página. Ábrela con tu sesión de Claude iniciada. ';
+  e.append(txt);
+  if (C.plan && /^https:\/\//.test(C.plan.url)) { const a = document.createElement('a'); a.href = C.plan.url; a.textContent = 'Forma parte del ' + C.plan.nombre + ' (solo para quien tenga acceso)'; e.append(a); }
+}
+
+/* ---------- Cómo vamos ---------- */
+function renderTiles() {
+  const m = meta(MES), r = S.meses[MES] || {}, h = hechoMes(MES), sig = IDS_MES.find(id => id > MES && meta(id));
+  const tile = (k, real, obj, s, st) => `<div class="tile"><span class="k">${esc(k)}</span><b>${fmt(real)}${obj != null ? ` <small>de ${fmt(obj)}</small>` : ''}</b>${obj ? `<div class="bar"><i style="width:${Math.min(100, Math.round((real || 0) / obj * 100))}%"></i></div>` : ''}<span class="s">${esc(s)}</span><span class="chip c-${st[0]}">${esc(st[1])}</span></div>`;
+  const hasta = r.hasta ? 'Hasta el ' + D(r.hasta).getDate() + ' de ' + MESES[D(r.hasta).getMonth()] + '. ' : '';
+  const sigTxt = !m && sig ? 'Meta de ' + nomMes(sig) + ': ' : '';
+  const ult = IDS_MES.filter(id => id <= MES && S.meses[id] && S.meses[id].familias != null).pop();
+  const ru = ult ? S.meses[ult] : {}, mu = ult ? meta(ult) : null;
+  const metaAnio = C.metas.reduce((a, x) => a + ((meta(x.id) || {}).pruebas || 0), 0);
+  const realAnio = IDS_MES.filter(id => id.startsWith('2027')).reduce((a, id) => a + ((S.meses[id] || {}).pruebas || 0), 0);
+  $('#tiles').innerHTML =
+    tile('Pruebas desde redes · ' + nomMes(MES), r.pruebas, m && m.pruebas, hasta + (m ? '' : sigTxt + (sig ? meta(sig).pruebas + ' pruebas.' : '')), ritmo(r.pruebas, m && m.pruebas, MES)) +
+    tile('Familias nuevas · ' + (ult ? nomMes(ult) : 'sin dato'), ru.familias, mu && mu.familias, ult ? 'De ' + fmt(ru.pruebas) + ' pruebas. ' + (ru.nota || '') : 'Se lee de la base de producción.', ult ? ritmo(ru.familias, mu && mu.familias, ult) : ['off', 'Sin dato todavía']) +
+    tile('Piezas publicadas · ' + nomMes(MES), h.piezas, m && m.piezas, m ? 'Sin contar historias.' : sigTxt + (sig ? meta(sig).piezas + ' piezas.' : ''), ritmo(h.piezas, m && m.piezas, MES)) +
+    tile('Colaboraciones · ' + nomMes(MES), h.colabs, m && m.colabs, m ? 'Con creadoras, publicadas.' : sigTxt + (sig ? meta(sig).colabs + ' colaboraciones.' : ''), ritmo(h.colabs, m && m.colabs, MES)) +
+    tile('Pruebas en 2027', realAnio, metaAnio, 'Suma de las metas de los doce meses.', MES < '2027-01' ? ['off', 'Empieza el 5 de enero'] : ['info', Math.round(realAnio / (metaAnio || 1) * 100) + ' % del año']);
+}
+function renderChart() {
+  const W = 720, H = 250, L = 34, R = 8, T = 16, B = 30, n = IDS_MES.length, sw = (W - L - R) / n;
+  const vals = IDS_MES.map(id => ({ id, real: (S.meses[id] || {}).pruebas, obj: (meta(id) || {}).pruebas }));
+  const max = Math.max(10, ...vals.map(v => Math.max(v.real || 0, v.obj || 0)));
+  const paso = max <= 20 ? 5 : max <= 50 ? 10 : 20, top = Math.ceil(max / paso) * paso, y = v => T + (H - T - B) * (1 - v / top);
+  let g = '';
+  for (let v = 0; v <= top; v += paso) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  vals.forEach((v, i) => {
+    const x = L + i * sw, bw = Math.min(26, sw - 12), bx = x + (sw - bw) / 2;
+    if (v.id === MES) g += `<rect x="${x + 1}" y="${T}" width="${sw - 2}" height="${H - T - B}" fill="var(--accent-soft)"/>`;
+    if (v.obj != null) g += `<rect x="${bx - 3}" y="${y(v.obj)}" width="${bw + 6}" height="${Math.max(0, y(0) - y(v.obj))}" fill="var(--off-bg)" stroke="var(--ink2)" stroke-width="1" stroke-dasharray="3 2" rx="3"/>`;
+    if (v.real != null) g += `<rect x="${bx}" y="${y(v.real)}" width="${bw}" height="${Math.max(0, y(0) - y(v.real))}" fill="var(--accent)" rx="3"/><text x="${bx + bw / 2}" y="${y(v.real) - 4}" text-anchor="middle" style="font-weight:700;fill:var(--ink)">${v.real}</text>`;
+    g += `<text x="${x + sw / 2}" y="${H - 12}" text-anchor="middle"${v.id === MES ? ' style="font-weight:700;fill:var(--accent)"' : ''}>${M3[+v.id.slice(5) - 1]}</text>`;
+    if (v.id.endsWith('-01') || i === 0) g += `<text x="${x + sw / 2}" y="${H - 1}" text-anchor="middle">${v.id.slice(0, 4)}</text>`;
+  });
+  $('#chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Pruebas pagadas desde redes por mes, conseguidas y meta">${g}</svg>`;
+}
+function renderSemana() {
+  const ps = lista(), fin = mas(HOY, 7);
+  const prox = ps.filter(p => viva(p) && p.f >= HOY && p.f <= fin).sort((a, b) => a.f.localeCompare(b.f));
+  const tarde = ps.filter(p => viva(p) && p.f < HOY).sort((a, b) => a.f.localeCompare(b.f));
+  const sinM = ps.filter(p => p.estado === 'publicado' && p.f <= mas(HOY, -7) && p.f >= '2027-01-01' && p.vistas == null).sort((a, b) => a.f.localeCompare(b.f));
+  const blq = (h, arr, vacio) => `<h3>${esc(h)}${arr.length ? ' · ' + arr.length : ''}</h3>` + (arr.length ? `<ul class="lista">${arr.slice(0, 8).map(p => `<li><span class="f">${esc(fch(p.f))}</span><button type="button" class="lnk" data-pz="${esc(p.id)}" style="text-align:left">${esc(p.t)}</button></li>`).join('')}</ul>${arr.length > 8 ? `<p class="small">Y ${arr.length - 8} más en el calendario.</p>` : ''}` : `<p class="vacio">${esc(vacio)}</p>`);
+  const sigP = ps.filter(p => viva(p) && p.f > fin).sort((a, b) => a.f.localeCompare(b.f))[0];
+  $('#semana').innerHTML = `<div class="view" style="gap:14px"><div>${blq('Se publican en los próximos siete días', prox, sigP ? 'Nada hasta el ' + fch(sigP.f) + '.' : 'No hay piezas con fecha.')}</div><div>${blq('Con la fecha pasada y sin publicar', tarde, 'Ninguna.')}</div><div>${blq('Publicadas hace más de siete días, sin métricas', sinM, 'Ninguna.')}</div></div>`;
+}
+function renderTabla() {
+  const ed = ui.metasEd;
+  $('#metas-nota').textContent = C.metasNota || ''; $('#metas-nota').hidden = !C.metasNota;
+  $('#metas-acc').innerHTML = ed ? '<button type="button" class="btn pri" id="metas-ok">Guardar metas</button><button type="button" class="btn" id="metas-no">Cancelar</button>' : '<button type="button" class="btn" id="metas-ed">Cambiar metas</button>';
+  const par = (real, obj, k, id) => ed && id >= '2027-01' ? `<td class="n">${fmt(real)} <i>de</i> <input type="number" min="0" inputmode="numeric" id="mt-${id}-${k}" data-mt="${id}" data-k="${k}" value="${obj ?? ''}" aria-label="Meta de ${k} de ${nomMes(id)}"></td>` : `<td class="n">${fmt(real)}${obj != null ? ` <i>de ${fmt(obj)}</i>` : ''}</td>`;
+  $('#tabla').innerHTML = '<thead><tr><th>Mes</th><th class="n">Pruebas desde redes</th><th class="n">Familias nuevas</th><th class="n">Piezas publicadas</th><th class="n">Colaboraciones</th><th class="n">% de todas las pruebas</th><th>Estado</th><th>Nota</th></tr></thead><tbody>' +
+    IDS_MES.map(id => {
+      const m = meta(id) || {}, r = S.meses[id] || {}, h = hechoMes(id), st = ritmo(r.pruebas, m.pruebas, id), pas = id <= MES;
+      return `<tr class="${id === MES ? 'now' : ''}"><td>${esc(nomMes(id).replace(/^./, c => c.toUpperCase()))}</td>${par(r.pruebas, m.pruebas, 'pruebas', id)}${par(r.familias, m.familias, 'familias', id)}${par(pas ? h.piezas : null, m.piezas, 'piezas', id)}${par(pas ? h.colabs : null, m.colabs, 'colabs', id)}<td class="n">${r.pruebas != null && r.total ? (r.pruebas / r.total * 100).toFixed(1).replace('.', ',') + ' %' : '—'}</td><td><span class="chip c-${st[0]}">${esc(st[1])}</span></td><td class="muted">${esc((r.hasta ? 'Hasta el ' + D(r.hasta).getDate() + ' de ' + MESES[D(r.hasta).getMonth()] + '. ' : '') + (r.nota || ''))}</td></tr>`;
+    }).join('') + '</tbody>';
+}
+
+/* ---------- Calendario ---------- */
+function opciones(sel, arr, todas) { sel.innerHTML = `<option value="">${esc(todas)}</option>` + arr.map(x => `<option value="${esc(x.id)}">${esc(x.n)}</option>`).join(''); }
+function filaPz(p) {
+  const e = by(C.estados, p.estado) || C.estados[0];
+  const sub = [nom(C.cuentas, p.cuenta), nom(C.pilares, p.pilar), p.quien, p.creadora ? 'con ' + p.creadora : ''].filter(Boolean).join(' · ');
+  const camp = p.camp && p.camp !== 'siempre' ? `<span class="chip c-info">${esc(nom(C.campanas, p.camp) || p.camp)}</span>` : '';
+  const dato = p.estado === 'publicado' ? (p.pruebas != null ? `<span class="chip c-ok">${fmt(p.pruebas)} ${p.pruebas === 1 ? 'prueba' : 'pruebas'}</span>` : p.vistas != null ? `<span class="chip c-off">${fmt(p.vistas)} vistas</span>` : '<span class="chip c-warn">Sin métricas</span>') : '';
+  return `<button type="button" class="pz${viva(p) && p.f < HOY ? ' late' : ''}" data-pz="${esc(p.id)}"><span class="f">${esc(fch(p.f))}</span><span class="tag f-${esc(p.formato)}">${esc(nom(C.formatos, p.formato) || 'Pieza')}</span><span class="t"><b>${esc(p.t)}</b><span>${esc(sub)}</span></span><span class="ch">${camp}${dato}<span class="chip c-${e.c}">${esc(e.n)}</span></span></button>`;
+}
+function renderCal() {
+  const desde = lunes(HOY);
+  let ps = lista().filter(p => (!ui.cuenta || p.cuenta === ui.cuenta) && (!ui.camp || p.camp === ui.camp) && (!ui.estado || p.estado === ui.estado));
+  const total = ps.length;
+  if (!ui.pasadas) ps = ps.filter(p => p.f >= desde || (viva(p) && p.f < HOY));
+  ps.sort((a, b) => a.f.localeCompare(b.f) || a.t.localeCompare(b.t));
+  const sems = {};
+  ps.forEach(p => { (sems[lunes(p.f)] = sems[lunes(p.f)] || []).push(p); });
+  const ks = Object.keys(sems).sort();
+  $('#cal').innerHTML = ks.length ? ks.map(k => {
+    const d = D(k), txt = k === desde ? 'Esta semana' : 'Semana del ' + d.getDate() + ' de ' + MESES[d.getMonth()] + (d.getFullYear() !== 2027 ? ' de ' + d.getFullYear() : '');
+    const pub = sems[k].filter(p => p.estado === 'publicado').length;
+    return `<div class="sem"><h3>${esc(txt)} <small>${sems[k].length} ${sems[k].length === 1 ? 'pieza' : 'piezas'}${pub ? ', ' + pub + (pub === 1 ? ' publicada' : ' publicadas') : ''}</small></h3><div class="pzs">${sems[k].map(filaPz).join('')}</div></div>`;
+  }).join('') : `<p class="vacio">${S.modo === 'cargando' ? 'Cargando las piezas…' : total ? 'No hay piezas desde esta semana con esos filtros. Marca «Ver semanas pasadas» para ver las anteriores.' : 'Todavía no hay ninguna pieza con esos filtros. Crea la primera con «+ Nueva pieza».'}</p>`;
+}
+
+/* ---------- Qué convierte ---------- */
+const mediana = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2); };
+function renderConv() {
+  const pub = lista().filter(p => p.estado === 'publicado');
+  const grupo = (campo, arr, sel) => {
+    const filas = [...arr, { id: '', n: 'Sin clasificar' }].map(x => {
+      const ps = pub.filter(p => (p[campo] || '') === x.id); if (!ps.length) return '';
+      const cp = ps.filter(p => p.pruebas != null);
+      return `<tr><td>${esc(x.n)}</td><td class="n">${ps.length}</td><td class="n">${fmt(mediana(ps.filter(p => p.vistas != null).map(p => p.vistas)))}</td><td class="n">${cp.length ? fmt(cp.reduce((a, p) => a + p.pruebas, 0)) : '—'}</td><td class="n">${cp.length}</td></tr>`;
+    }).join('');
+    $(sel).innerHTML = '<thead><tr><th></th><th class="n">Piezas</th><th class="n">Vistas (mediana)</th><th class="n">Pruebas</th><th class="n">Con enlace medido</th></tr></thead><tbody>' + (filas || '<tr><td colspan="5" class="muted">Todavía no hay piezas publicadas.</td></tr>') + '</tbody>';
+  };
+  grupo('formato', C.formatos, '#t-formato'); grupo('pilar', C.pilares, '#t-pilar');
+  const ord = [...pub].sort((a, b) => (b.pruebas ?? -1) - (a.pruebas ?? -1) || (b.vistas ?? -1) - (a.vistas ?? -1));
+  $('#t-piezas').innerHTML = '<thead><tr><th>Fecha</th><th>Pieza</th><th>Formato</th><th class="n">Vistas</th><th class="n">Interacciones</th><th class="n">Guardados</th><th class="n">Compartidos</th><th class="n">Seguidores</th><th class="n">Sesiones</th><th class="n">Pruebas</th><th class="n">Familias</th><th class="n">Pruebas por 10.000 vistas</th></tr></thead><tbody>' +
+    (ord.length ? ord.map(p => `<tr><td class="muted" style="white-space:nowrap">${esc(D(p.f).getDate() + ' ' + M3[D(p.f).getMonth()] + ' ' + p.f.slice(2, 4))}</td><td><button type="button" class="lnk" data-pz="${esc(p.id)}" style="text-align:left;font-size:14px">${esc(p.t)}</button>${p.creadora ? `<div class="small">con ${esc(p.creadora)}</div>` : ''}</td><td>${esc(nom(C.formatos, p.formato))}</td><td class="n">${fmt(p.vistas)}</td><td class="n">${fmt(p.inter)}</td><td class="n">${fmt(p.guard)}</td><td class="n">${fmt(p.comp)}</td><td class="n">${fmt(p.seg)}</td><td class="n">${fmt(p.ses)}</td><td class="n"><b>${fmt(p.pruebas)}</b></td><td class="n">${fmt(p.familias)}</td><td class="n">${p.pruebas != null && p.vistas ? (p.pruebas / p.vistas * 10000).toFixed(1).replace('.', ',') : '—'}</td></tr>`).join('') : '<tr><td colspan="12" class="muted">Todavía no hay piezas publicadas.</td></tr>') + '</tbody>';
+  const conEnl = pub.filter(p => p.pruebas != null).length;
+  $('#conv-pie').textContent = pub.length ? conEnl + ' de ' + pub.length + ' piezas publicadas tienen enlace medido' : '';
+}
+
+/* ---------- Guía ---------- */
+function promptClaude() {
+  return [
+    'Vas a ayudarme con el gestor de contenido orgánico de Diluu: ' + (C.url || '(pega aquí el enlace de esta página)'),
+    'Antes de nada, lee la página y las piezas que ya hay (colección «piezas» de su base de datos).',
+    'Cuando te cuente el plan, crea o cambia una pieza por documento, en piezas/<id>, escribiendo solo los campos que cambian (merge).',
+    'Campos de una pieza:',
+    '- t: título o gancho. f: fecha de publicación, AAAA-MM-DD.',
+    '- cuenta: ' + C.cuentas.map(x => x.id).join(' | ') + '. formato: ' + C.formatos.map(x => x.id).join(' | ') + '.',
+    '- pilar: ' + C.pilares.map(x => x.id).join(' | ') + '. camp: ' + C.campanas.map(x => x.id).join(' | ') + '.',
+    '- estado: ' + C.estados.map(x => x.id).join(' | ') + '. quien: quién la hace. redes: lista con ' + C.redes.map(x => x.id).join(', ') + '.',
+    '- cta: ' + C.ctas.map(x => x.id).join(' | ') + '. palabra: la palabra que se pide comentar. destino: página a la que lleva (https://…).',
+    '- creadora, guion, nota: texto. url: enlace de la publicación en Instagram, cuando esté publicada.',
+    '- A los siete días de publicar: vistas, alcance, inter, guard, comp, seg (números) y mFecha (AAAA-MM-DD).',
+    'Reglas: el id de una pieza nueva es AAMMDD más tres o cuatro palabras con guiones (ejemplo: 270121-comenta-leer) y no se cambia nunca, porque va en el enlace medido. No borres piezas: pásalas a «descartado». No toques las colecciones «meses» ni «metas», ni los campos ses, pruebas y familias: los rellena Lucia con los datos de Stripe.',
+    'Al terminar, dime qué piezas has creado o cambiado, con su fecha.'
+  ].join('\n');
+}
+function renderGuia() {
+  const li = a => a.map(x => `<li><b>${esc(x.n)}.</b> ${esc(x.s || '')}</li>`).join('');
+  $('#v-guia').innerHTML = `
+    <div class="panel"><h2>Para qué sirve</h2>
+      <p class="lead">Aquí está todo el contenido orgánico de Diluu: lo que se va a publicar, lo que ya salió y lo que consiguió. Sirve para contestar cada mes a una pregunta: qué contenido trae familias.</p>
+      <dl class="kv">${C.cuentas.map(c => `<dt>${esc(c.n)}</dt><dd>${esc(c.perfil)} · lo lleva ${esc(c.quien)} · desde el ${D(c.desde).getDate()} de ${MESES[D(c.desde).getMonth()]}</dd>`).join('')}</dl>
+    </div>
+    <div class="panel"><h2>Cómo se trabaja</h2>
+      <ol class="pasos">
+        <li>Cada pieza se crea en el <b>Calendario</b> con su fecha, su formato, su pilar y la campaña del plan a la que pertenece.</li>
+        <li>Va cambiando de estado: ${C.estados.filter(e => e.id !== 'descartado').map(e => esc(e.n.toLowerCase())).join(' → ')}. Lo que no se hace pasa a «descartado»; no se borra.</li>
+        <li>Si la pieza pide una acción (comentar una palabra, pulsar el enlace de una historia) o es de una creadora, la ficha da su <b>enlace medido</b>. Se usa ese enlace tal cual: es lo que permite saber cuántas pruebas trajo.</li>
+        <li>Al publicarla se marca «Publicado» y se pega el enlace de la publicación.</li>
+        <li><b>Siete días después</b> se apuntan las vistas, el alcance, las interacciones, los guardados, los compartidos y los seguidores nuevos (Instagram › Estadísticas de la publicación). Sin contar lo que venga de anuncios.</li>
+        <li>Cada lunes Claude rellena las sesiones, las pruebas pagadas y las familias de cada pieza y el total del mes.</li>
+      </ol>
+    </div>
+    <div class="panel"><h2>Qué se puede medir y qué no</h2>
+      <dl class="kv">
+        <dt>Comenta una palabra</dt><dd>La respuesta automática manda el enlace medido de la pieza. Se sabe cuántas pruebas trajo esa pieza.</dd>
+        <dt>Enlace en la historia</dt><dd>Igual: cada historia lleva su enlace medido.</dd>
+        <dt>Colaboración</dt><dd>La creadora usa su enlace (lleva su nombre). Se sabe cuántas pruebas trajo cada creadora y cada pieza.</dd>
+        <dt>Enlace de la bio</dt><dd>Es el mismo para todas las piezas: se sabe cuántas pruebas trae la bio al mes, no qué pieza las provocó. Esas piezas se juzgan por sus vistas y por las pruebas de la bio en los tres días siguientes.</dd>
+        <dt>TikTok y YouTube Shorts</dt><dd>Solo cuentan las pruebas que entren por el enlace del perfil.</dd>
+      </dl>
+    </div>
+    <div class="panel"><h2>Pilares de contenido</h2><ul class="pasos" style="list-style:disc">${li(C.pilares)}</ul><p class="small">Son una propuesta de partida, sacada de lo que más alcance tuvo entre septiembre y noviembre de 2026.</p></div>
+    <div class="panel"><div class="phead"><h2>Rellenarlo hablando con Claude</h2><button type="button" class="btn" id="copiar-prompt">Copiar</button></div>
+      <p class="lead">Con el conector de artefactos activo en tu Claude, pega este mensaje al empezar la conversación y después cuéntale el plan con tus palabras.</p>
+      <pre class="copia" id="prompt">${esc(promptClaude())}</pre><p class="small" id="copiado" role="status"></p>
+    </div>`;
+}
+
+/* ---------- Ficha de una pieza ---------- */
+function abrir(id) {
+  const base = id ? S.piezas[id] : { f: HOY < '2027-01-05' ? '2027-01-05' : HOY, cuenta: ui.cuenta || 'es', formato: 'reel', pilar: '', camp: ui.camp || 'siempre', estado: 'idea', redes: ['ig', 'fb', 'tt', 'yt'], cta: 'bio' };
+  if (!base) return;
+  const p = Object.assign({ id: id || '' }, base);
+  if (!p.quien) p.quien = (by(C.cuentas, p.cuenta) || {}).quien || '';
+  ui.ed = { id: id || null }; aviso('');
+  const sel = (n, arr, v, vacio) => `<select id="ed-${n}" name="${n}">${vacio != null ? `<option value="">${esc(vacio)}</option>` : ''}${arr.map(x => `<option value="${esc(x.id)}"${x.id === v ? ' selected' : ''}>${esc(x.n)}</option>`).join('')}</select>`;
+  const n = (k, t) => `<label>${t}<input type="number" min="0" inputmode="numeric" id="ed-${k}" name="${k}" value="${p[k] ?? ''}"></label>`;
+  $('#ed').innerHTML = `<form id="ed-form" novalidate>
+    <div class="phead"><h2>${id ? 'Pieza' : 'Nueva pieza'}</h2><button type="button" class="btn" data-cerrar>Cerrar</button></div>
+    <label>Título o gancho<input type="text" id="ed-t" name="t" value="${esc(p.t)}" maxlength="160" required></label>
+    <div class="g">
+      <label>Fecha de publicación<input type="date" id="ed-f" name="f" value="${esc(p.f)}" min="2026-01-01" max="2028-12-31" required></label>
+      <label>Cuenta${sel('cuenta', C.cuentas, p.cuenta)}</label>
+      <label>Formato${sel('formato', C.formatos, p.formato)}</label>
+      <label>Estado${sel('estado', C.estados, p.estado)}</label>
+      <label>Pilar${sel('pilar', C.pilares, p.pilar, 'Sin clasificar')}</label>
+      <label>Campaña del plan${sel('camp', C.campanas, p.camp)}</label>
+      <label>Quién la hace<input type="text" id="ed-quien" name="quien" value="${esc(p.quien)}" maxlength="60"></label>
+      <label>Creadora (si es colaboración)<input type="text" id="ed-creadora" name="creadora" value="${esc(p.creadora)}" maxlength="60"></label>
+    </div>
+    <fieldset><legend>Dónde se publica</legend><div class="redes">${C.redes.map(r => `<label class="sw" style="flex-direction:row"><input type="checkbox" id="ed-red-${r.id}" name="redes" value="${r.id}"${(p.redes || []).includes(r.id) ? ' checked' : ''}>${esc(r.n)}</label>`).join('')}</div></fieldset>
+    <label>Guion o idea<textarea id="ed-guion" name="guion" maxlength="4000">${esc(p.guion)}</textarea></label>
+    <fieldset><legend>Llamada a la acción y enlace medido</legend>
+      <div class="g">
+        <label>Qué se pide${sel('cta', C.ctas, p.cta || 'bio')}</label>
+        <label>Palabra que se comenta<input type="text" id="ed-palabra" name="palabra" value="${esc(p.palabra)}" maxlength="30"></label>
+        <label>Página a la que lleva<input type="text" id="ed-destino" name="destino" value="${esc(p.destino)}" list="ed-destinos" placeholder="https://diluu.com/trial-sp/" maxlength="300"></label>
+      </div>
+      <datalist id="ed-destinos">${C.cuentas.map(c => `<option value="${esc(c.prueba)}">Clase de prueba de ${esc(c.n.toLowerCase())}</option>`).join('')}</datalist>
+      <div class="enl"><span id="ed-enlace"></span> <button type="button" class="lnk" id="ed-copiar" hidden>Copiar enlace</button><div class="small" id="ed-enlace-por"></div></div>
+    </fieldset>
+    <fieldset><legend>Cuando esté publicada</legend>
+      <label>Enlace de la publicación<input type="text" id="ed-url" name="url" value="${esc(p.url)}" placeholder="https://www.instagram.com/reel/…" maxlength="300"></label>
+      <div class="g">${n('vistas', 'Vistas (sin anuncios)')}${n('alcance', 'Cuentas alcanzadas')}${n('inter', 'Interacciones')}${n('guard', 'Guardados')}${n('comp', 'Compartidos')}${n('seg', 'Seguidores nuevos')}</div>
+      <p class="small">Se apuntan a los siete días de publicar${p.mFecha ? '. Últimas apuntadas el ' + esc(fch(p.mFecha)) : ''}.</p>
+      <dl class="kv"><dt>Lo que trajo</dt><dd>${p.ses != null || p.pruebas != null || p.familias != null ? `${fmt(p.ses)} sesiones · ${fmt(p.pruebas)} pruebas pagadas · ${fmt(p.familias)} familias${p.rFecha ? ' (leído el ' + esc(fch(p.rFecha)) + ')' : ''}` : 'Lo rellena Claude cada lunes con los datos de Stripe.'}</dd></dl>
+    </fieldset>
+    <label>Notas<textarea id="ed-nota" name="nota" maxlength="2000">${esc(p.nota)}</textarea></label>
+    <p class="err" id="ed-err" role="alert" hidden></p>
+    <div class="pie"><button type="submit" class="btn pri">Guardar</button><button type="button" class="btn" data-cerrar>Cancelar</button><span class="grow"></span><span class="small">${id ? 'Id: ' + esc(id) : 'El id se crea al guardar y no cambia.'}</span></div>
+  </form>`;
+  $('#ed').hidden = false; pintarEnlace(); $('#ed-t').focus();
+}
+function leerFicha() {
+  const f = $('#ed-form'), v = k => f.elements[k].value.trim();
+  const d = { t: v('t'), f: v('f'), cuenta: v('cuenta'), formato: v('formato'), estado: v('estado'), pilar: v('pilar'), camp: v('camp'), quien: v('quien'), creadora: v('creadora'),
+    redes: [...f.querySelectorAll('input[name=redes]:checked')].map(x => x.value), guion: v('guion'), cta: v('cta'), palabra: v('palabra'), destino: v('destino'), url: v('url'), nota: v('nota') };
+  MET.forEach(k => { d[k] = num(f.elements[k].value); });
+  return d;
+}
+function pintarEnlace() {
+  if (!ui.ed) return;
+  const d = leerFicha(); d.id = ui.ed.id || '';
+  const e = enlace(d);
+  $('#ed-enlace').textContent = e.url || 'Sin enlace medido.'; $('#ed-enlace-por').textContent = e.por; $('#ed-copiar').hidden = !e.url;
+  $('#ed-palabra').disabled = d.cta !== 'comentario';
+}
+function cerrar() { ui.ed = null; $('#ed').hidden = true; $('#ed').innerHTML = ''; }
+async function guardar() {
+  const d = leerFicha(), err = $('#ed-err'), fallo = t => { err.textContent = t; err.hidden = false; };
+  if (!d.t) return fallo('Falta el título.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.f) || isNaN(D(d.f))) return fallo('Falta la fecha de publicación.');
+  if (d.url && !/^https:\/\//.test(d.url)) return fallo('El enlace de la publicación tiene que empezar por https://');
+  if (d.destino && !/^https:\/\//.test(d.destino)) return fallo('La página a la que lleva tiene que empezar por https://');
+  const nueva = !ui.ed.id, antes = nueva ? null : S.piezas[ui.ed.id], ahora = new Date().toISOString();
+  let id = ui.ed.id;
+  if (nueva) { const b = d.f.slice(2).replace(/-/g, '') + '-' + (slug(d.t).split('-').slice(0, 4).join('-') || 'pieza'); id = b; for (let i = 2; S.piezas[id]; i++) id = b + '-' + i; d.creado = ahora; }
+  if (MET.some(k => d[k] !== ((antes || {})[k] ?? null))) d.mFecha = HOY;
+  d.actualizado = ahora;
+  S.piezas[id] = Object.assign({}, antes, d); cerrar(); pintar();
+  if (S.modo !== 'db') return;
+  try { if (nueva) await db.doc('piezas/' + id).set(S.piezas[id]); else await db.doc('piezas/' + id).update(d); }
+  catch { if (antes) S.piezas[id] = antes; else delete S.piezas[id]; pintar(); aviso('No se ha podido guardar «' + d.t + '». Solo pueden escribir quienes tienen permiso para editar esta página.'); }
+}
+async function guardarMetas() {
+  const cambios = {};
+  document.querySelectorAll('input[data-mt]').forEach(i => { const id = i.dataset.mt, k = i.dataset.k, v = num(i.value), a = (meta(id) || {})[k] ?? null; if (v !== a) (cambios[id] = cambios[id] || {})[k] = v; });
+  ui.metasEd = false;
+  const antes = JSON.parse(JSON.stringify(S.metas));
+  Object.entries(cambios).forEach(([id, c]) => { S.metas[id] = Object.assign({}, S.metas[id], c, { cuando: new Date().toISOString() }); });
+  pintar();
+  if (S.modo !== 'db') return;
+  try { for (const id of Object.keys(cambios)) await db.doc('metas/' + id).set(S.metas[id]); }
+  catch { S.metas = antes; pintar(); aviso('No se han podido guardar las metas: solo puede cambiarlas la propietaria de la página.'); }
+}
+
+/* ---------- Incrustada en otra página ---------- */
+function renderEmb() {
+  const m = ui.emb, el = $('#emb'), b = document.body.classList;
+  b.toggle('emb', !!m); b.toggle('emb-resumen', !!m && !m.camp); el.hidden = !m || !m.camp;
+  if (!m || !m.camp) return;
+  const ps = lista().filter(p => p.camp === m.camp && p.estado !== 'descartado').sort((x, y) => x.f.localeCompare(y.f) || x.t.localeCompare(y.t));
+  const pub = ps.filter(p => p.estado === 'publicado'), suma = k => pub.reduce((a, p) => a + (p[k] || 0), 0);
+  const res = ps.length + (ps.length === 1 ? ' pieza' : ' piezas') + ' · ' + pub.length + (pub.length === 1 ? ' publicada' : ' publicadas') + (pub.length ? ' · ' + fmt(suma('vistas')) + ' vistas · ' + fmt(suma('pruebas')) + ' pruebas' : '');
+  el.innerHTML = ps.length ? `<p class="small">${esc(res)}</p><div class="pzs">${ps.map(filaPz).join('')}</div>`
+    : `<p class="vacio">${S.modo === 'cargando' ? 'Cargando las piezas…' : S.modo === 'sin' ? 'No se ha podido conectar con los datos de la página.' : 'Todavía no hay piezas de esta campaña.'}</p>`;
+}
+function incrustar(v) {   // lo que manda la página que la incrusta: {vista: 'resumen'} o {camp: '<id de campaña>'}. No es de fiar: solo se lee camp
+  if (!v || typeof v !== 'object') return;
+  ui.emb = { camp: typeof v.camp === 'string' ? v.camp.slice(0, 60) : '' }; cerrar(); pintar();
+}
+
+/* ---------- Pintar y eventos ---------- */
+function pintar() {
+  renderEmb(); renderCab(); renderTiles(); renderChart(); renderSemana(); renderCal(); renderConv();
+  if (!ui.metasEd || !document.querySelector('input[data-mt]')) renderTabla();   // no se repinta mientras se escriben metas
+}
+const VISTAS = ['vamos', 'calendario', 'convierte', 'guia'];
+function ver(v) {
+  if (!VISTAS.includes(v)) v = 'vamos';
+  VISTAS.forEach(k => { $('#v-' + k).hidden = k !== v; });
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
+}
+function ir(v) { ver(v); try { history.replaceState(null, '', '#' + v); } catch { location.hash = v; } }
+function copiar(texto, out, ok) {
+  const no = () => { out.textContent = 'No se ha podido copiar desde aquí: selecciona el texto y cópialo.'; };
+  try { navigator.clipboard.writeText(texto).then(() => { out.textContent = ok; }, no); } catch { no(); }
+}
+window.addEventListener('hashchange', () => ver(location.hash.slice(1)));
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (ui.emb) return;   // incrustada solo se mira: se edita en la página entera
+  const tab = t.closest('.tabs button[data-v]'); if (tab) return ir(tab.dataset.v);
+  const pz = t.closest('[data-pz]'); if (pz) return abrir(pz.dataset.pz);
+  if (t.closest('#nueva')) return abrir(null);
+  if (t.closest('[data-cerrar]') || t.id === 'ed') return cerrar();
+  if (t.closest('#ed-copiar')) return copiar($('#ed-enlace').textContent, $('#ed-enlace-por'), 'Enlace copiado.');
+  if (t.closest('#copiar-prompt')) return copiar($('#prompt').textContent, $('#copiado'), 'Copiado.');
+  if (t.closest('#metas-ed')) { ui.metasEd = true; return renderTabla(); }
+  if (t.closest('#metas-no')) { ui.metasEd = false; return renderTabla(); }
+  if (t.closest('#metas-ok')) return guardarMetas();
+});
+document.addEventListener('submit', e => { if (e.target.id === 'ed-form') { e.preventDefault(); guardar(); } });
+document.addEventListener('input', e => { if (ui.ed && e.target.closest('#ed-form')) pintarEnlace(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.ed) cerrar(); });
+document.addEventListener('change', e => {
+  const m = { 'f-cuenta': 'cuenta', 'f-camp': 'camp', 'f-estado': 'estado' }[e.target.id];
+  if (m) { ui[m] = e.target.value; renderCal(); }
+  else if (e.target.id === 'f-pasadas') { ui.pasadas = e.target.checked; renderCal(); }
+});
+
+opciones($('#f-cuenta'), C.cuentas, 'Todas'); opciones($('#f-camp'), C.campanas, 'Todas'); opciones($('#f-estado'), C.estados, 'Todos');
+renderGuia(); pintar(); ver(location.hash.slice(1));
+
+(async () => {
+  if (['localhost', '127.0.0.1'].includes(location.hostname)) {       // vista previa en local, con la semilla
+    try { const s = await (await fetch('contenido-2027-semilla.json')).json(); S.piezas = s.piezas || {}; S.meses = s.meses || {}; } catch {}
+    const q = new URLSearchParams(location.search).get('emb'); if (q) incrustar(q === 'resumen' ? { vista: q } : { camp: q });   // para probar el modo incrustado
+    S.modo = 'local'; pintar(); return;
+  }
+  const use = n => window.claude && typeof window.claude.use === 'function' ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
+  const sin = () => { if (S.modo === 'cargando') { S.modo = 'sin'; pintar(); } };
+  const reloj = setTimeout(sin, 10000);
+  use('embed').then(em => {   // null si nadie la incrusta
+    if (!em) return;
+    const on = v => { incrustar(v); if (ui.emb && typeof em.fit === 'function') { try { em.fit(true); } catch {} } };
+    try { on(typeof em.input === 'function' ? em.input() : null); if (typeof em.onInput === 'function') em.onInput(on); } catch {}
+  });
+  db = await use('db');
+  if (!db) { clearTimeout(reloj); sin(); return; }
+  const oir = (col, k) => db.collection(col).onSnapshot(snap => {
+    clearTimeout(reloj);
+    const o = {}; snap.docs.forEach(d => { if (d.exists) o[d.id] = d.data(); });
+    S[k] = o; S.modo = 'db'; pintar();
+  }, () => { clearTimeout(reloj); sin(); });
+  oir('piezas', 'piezas'); oir('meses', 'meses'); oir('metas', 'metas');
+})();
+</script>
+</body>
+</html>
