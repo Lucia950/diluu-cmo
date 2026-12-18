@@ -96,7 +96,7 @@ window.PLAN = {
     { g: 'Orgánico', n: 'YouTube: renombrar lo que ya hay', e: 'aprobado', hoy: '63 vídeos, ≈ 37 vistas al día, 55 sin etiquetas', meta: '≥ 75 vistas al día el 31 mar; hecho el 31 ene', rev: '31 mar' },
     { g: 'Orgánico', n: 'YouTube: vídeos nuevos', e: 'aprobado', hoy: 'Fase 1 en jun–ago', meta: '≥ 100.000 vistas y ≥ 15 pruebas · tope £3.000', rev: '30 sep' },
     { g: 'Orgánico', n: 'SEO y asistentes de IA', e: 'marcha', hoy: 'Diluu sale en 17 de 36 respuestas de las IA', meta: 'Lista de artículos de compra de enero', rev: 'Cada domingo' },
-    { g: 'Idiomas', n: 'Portugués', e: 'aprobado', hoy: 'Brasil. Dos campañas para comparar el coste de adquisición: EE. UU. y Europa, £20 al día cada una. Faltan la lista de países de Europa, página y landing', meta: 'Prueba pagada ≤ £45 y ≥ 25 familias · sin tope: el gasto se reparte entre campañas según dónde salga más barata la prueba', rev: '6 abr' },
+    { g: 'Idiomas', n: 'Portugués', e: 'aprobado', hoy: 'Brasil. Dos campañas para comparar el coste de adquisición: EE. UU. y Europa entera menos Portugal, £20 al día cada una, y búsqueda de Google a £10 al día. La landing /trial-pt/ ya está publicada; falta comprobar el utm en Stripe y montar las campañas', meta: 'Prueba pagada ≤ £45 y ≥ 25 familias · sin tope ni límite diario: se mira cada día y el gasto se reparte según dónde salga más barata la prueba', rev: '6 abr' },
     { g: 'Idiomas', n: 'Italiano', e: 'condicionado', hoy: 'Ficha no aprobada. A finales de marzo: presupuesto y candidata para adaptar las clases', meta: 'Campañas en mayo si hay candidata y presupuesto', rev: '31 mar' },
     { g: 'Libros y eventos', n: 'Un libro al mes', e: 'aprobado', hoy: 'Lo lleva Victoria. ≈ 45 copias en 12 meses con cuatro títulos. Primer lanzamiento: Aprendo a leer y escribir en español, martes 19 ene (pestaña Lanzamientos)', meta: 'Primer título, aprobado el 11 dic: ≥ 100 copias y ≥ 15 valoraciones a 30 días; ≥ 1 copia al día y ≥ 30 valoraciones a 90 días', rev: '31 jul' },
     { g: 'Libros y eventos', n: 'Los libros como canal', e: 'aprobado', hoy: 'Código decidido: clase de prueba gratis, uno por título. El primer libro va sin web propia (Lucia, 16 dic): el QR lleva a la prueba gratis y las redes, a Amazon', meta: '≥ 3 pruebas con el código a 90 días por título; ≈ 40 familias al año. Sin web no se recogen emails: la meta del 15 % queda sin efecto', rev: '31 jul' },
@@ -109,7 +109,8 @@ window.PLAN = {
     { id: 'd-regla-gasto', t: 'Regla de gasto en tres tramos: subir con CAC ≤ £65, mantener hasta £73, bajar por encima; máximo +20 % por semana' },
     { id: 'd-organico-tope', t: 'Orgánico: tope de £1.500, creadoras, TikTok y quién lleva el francés (al ver el plan con Daniela y Evelyn)' },
     { id: 'd-horas-libros-eventos', t: 'Horas de Victoria (libros) y de Laura (eventos)' },
-    { id: 'd-pt-europa', t: 'Portugués: qué países entran en la campaña de Europa (propuesta: Reino Unido, Alemania y España)' },
+    { id: 'd-pt-europa', t: 'Portugués: la campaña de Europa lleva todos los países menos Portugal' },
+    { id: 'd-pt-apac', t: 'Portugués: Japón, Australia y Canadá esperan a la primera lectura a 14 días' },
     { id: 'd-propuestas-s7', t: 'Email de ciclo de vida, plan de Google Ads y hoja de YouTube: OK o cambios' },
     { id: 'd-enero-30k', t: 'Paid de enero: sin techo fijo mientras el LTV:CAC sea ≥ 3:1' },
     { id: 'd-pt-variante', t: 'Portugués: Brasil, con EE. UU. y Europa' },
@@ -133,6 +134,8 @@ window.PLAN = {
     { id: 'd-leer-titulo', l: 'libro-leer-es', t: 'Aprendo a leer: título, «Aprendo a leer y escribir en español»; en la ficha, de 5 a 7 años. El del libro de francés se decide con el libro' }
   ],
   // Pendientes con fecha (AAAA-MM-DD). q = quién. No cambies los id: guardan el estado marcado.
+  // Los que se añaden desde la página («+ Añadir pendiente») no están aquí: viven en la base del artefacto, colección
+  // tareas, con id «u-…» y los campos propia: true, t, q, f0 (fecha) y l (lanzamiento, si lo lleva).
   tareas: [
     { id: 't-261214-creat-enero', f: '2026-12-14', t: 'Creatividades de la campaña de enero listas', q: 'Marta' },
     { id: 't-261214-leer-interior', f: '2026-12-14', l: 'libro-leer-es', t: 'Aprendo a leer: cuadernillo revisado y título cerrado («Aprendo a leer y escribir en español»)', q: 'Lucia y Claude' },
@@ -156,9 +159,13 @@ window.PLAN = {
     { id: 't-261218-leer-textos', f: '2026-12-18', l: 'libro-leer-es', t: 'Aprendo a leer: descripción de la ficha, contenido A+ y los tres emails escritos', q: 'Claude' },
     { id: 't-261221-leer-copias', f: '2026-12-21', l: 'libro-leer-es', t: 'Aprendo a leer: primeras copias de autora pedidas en cuanto Amazon lo apruebe (hasta 72 horas de revisión y un día más) y revisadas en papel: colores, márgenes, página 38 y los dos QR', q: 'Lucia' },
     { id: 't-261222-redes-fase0', f: '2026-12-22', t: 'Redes: utm, enlace por creadora y perfiles de español y portugués (fase 0)', q: 'Daniela y Evelyn' },
+    { id: 't-261230-pt-google', f: '2026-12-30', t: 'Portugués: campaña de búsqueda de Google preparada (£10 al día; palabras clave, países y anuncios), para encenderla el 5 ene con el OK de Lucia', q: 'Lucia y Claude' },
+    { id: 't-270119-pt-lectura14', f: '2027-01-19', t: 'Portugués: primera lectura a 14 días (por campaña y por país) y decisión sobre una tercera campaña para Japón, Australia y Canadá', q: 'Lucia y Claude' },
+    { id: 't-270105-pt-diario', f: '2027-01-05', t: 'Portugués: lectura diaria en marcha (gasto, pruebas pagadas de Stripe con su utm y coste por prueba, por campaña y por país)', q: 'Claude' },
     { id: 't-261223-pt-web', f: '2026-12-23', t: 'Portugués: página y /trial-pt/ publicadas, utm comprobado en Stripe', q: 'Lucia' },
     { id: 't-261223-email-pt-prep', f: '2026-12-23', t: 'Email de portugués a las familias activas: texto y lista preparados, y comprobado que su código de referido del panel les da la prueba gratis', q: 'Lucia y Claude' },
     { id: 't-261223-enero-probada', f: '2026-12-23', t: 'Campaña de enero montada y probada (se enciende el 26 dic)', q: 'Lucia' },
+    { id: 't-261223-organico-reunion', f: '2026-12-23', t: 'Preparar la reunión de contenido orgánico del 28 dic: análisis de competidores y plan estratégico', q: 'Lucia y Claude' },
     { id: 't-261228-ventana-enero', f: '2026-12-28', t: 'Ventana de enero: segmentos, plantillas y grupo de control', q: 'Lucia' },
     { id: 't-270105-modelo', f: '2027-01-05', t: 'Modelo rehecho con la apertura real del 1 de enero', q: 'Claude' },
     { id: 't-270105-organico', f: '2027-01-05', t: 'Arranque del orgánico de español y de portugués', q: 'Daniela y Evelyn' },

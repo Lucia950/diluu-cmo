@@ -1,5 +1,69 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-18** · **Portugués: Europa entera menos Portugal, sin límite de gasto diario y búsqueda de Google** (Lucia,
+  ≈ 17:45 Bali; ficha docs/planes/portugues-2027-ficha-experimento.md; pendiente «variante y mercados decididos» marcado).
+  (1) **La campaña de Europa lleva todos los países menos Portugal** y se ve dónde convierte mejor (Lucia). Sustituye a
+  la propuesta de Claude (Reino Unido, Alemania y España), que era el 44 % del público. Meta, personas de 25 a 54 años
+  con el comportamiento «Lived in Brazil» (estimación mensual, Supermetrics, 18 dic): EE. UU. 517–609 mil; Europa (30
+  países sin Portugal) 609–717 mil: España 119–140, Reino Unido 97–114, Italia 84–98, Francia 80–94, Alemania 54–64,
+  Irlanda 54–63 y los otros 24 países ≈ 121–143 mil; Japón 90–106, Canadá 70–82, Australia 57–68; Portugal 357–420.
+  (2) **Sin límites, para aprender más rápido, y se mira cada día** (Lucia): retirada la propuesta de Claude de no pasar
+  de £40 al día hasta tener ≥ 30 pruebas y de leer la ficha a los £3.000. Es una excepción al guardrail de «presupuesto
+  máximo en todo experimento». Queda la regla de tres tramos, que se calcula con el CAC de toda la cuenta y no ve si
+  portugués pierde dinero: la lectura diaria lleva su cuenta propia (gasto, pruebas pagadas de Stripe con su utm, coste
+  por prueba, por campaña y por país). **Interpretación de Claude, sin confirmar:** el «+20 % por semana como mucho» se
+  aplica al gasto total de Meta, no al reparto entre campañas. Pendiente nuevo: lectura diaria en marcha el 5 ene.
+  (3) **Búsqueda de Google en portugués: sí** (Lucia), £10 al día como en el plan. Falta montarla en el proyecto GOOGLE
+  ADS; pendiente nuevo el 30 dic (fecha puesta por Claude). El resto de la decisión «plan de Google Ads» sigue abierto.
+  (4) **Horarios: los grupos se abren según entran reservas** (Lucia). El 18 dic no hay ningún grupo de portugués en la
+  base de producción.
+  (5) **Segmentación en Meta, comprobada:** «Lived in Brazil (formerly Ex-pats – Brazil)» sigue en el catálogo
+  (comportamiento, id `6019564340583`, 6,46 M en el mundo). Sin comprobar: el idioma «portugués (Brasil)» y si con
+  público Advantage+ el comportamiento filtra o solo sugiere.
+  (6) **Japón, Australia y Canadá esperan a la primera lectura a 14 días** (Lucia, ≈ 18:10 Bali: «Esperar 14 días»): no
+  entran el 5 ene; pendiente nuevo el 19 ene (fecha puesta por Claude, si las campañas se encienden el 5 ene). Lucia preguntó por qué dejar fuera Asia y Australia («cuanto más amplio
+  el público, mejor»). Respuesta de Claude: amplio dentro de la campaña, sí; pero Australia no puede ir en un conjunto con
+  otros países (Meta exige anunciante verificado con beneficiario y pagador; los conjuntos mezclados de francés dejaron de
+  servirse allí el 5 oct, error 3858810) y Japón y Australia tienen la salida del colegio entre las 03:00 y las 06:00 de
+  Brasil (sin dato de dónde viven las profes). Propuesta: tercera campaña con conjuntos por país, no dentro de Europa.
+  Canadá no está en ninguna de las dos campañas y es mayor que Australia. Decisión `d-pt-apac` del artefacto, marcada.
+  (7) `diluu.com/trial-pt/` ya responde 200 (portugués de Brasil, con conmutador PT/EN; el 10 dic daba 404). Sin
+  comprobar: que el utm llegue al cargo de la prueba en Stripe. Artefacto «Plan 2027 de Diluu» publicado con los cambios.
+
+- **2026-12-18** · **Los correos de «Conoce a Papá Noel» salen el sábado 19 dic** (Lucia, ≈ 17:50 Bali). Apuntado como
+  pendiente en el artefacto «Plan 2027 de Diluu» (base del artefacto, `tareas/u-261218-papanoel`, fecha 19 dic; «Lucia»
+  como responsable, puesto por Claude). Es la primera mención de «Conoce a Papá Noel» en este repo: sin dato aquí de
+  público, número de correos, hora de envío ni objetivo; Claude no ha leído Brevo ni ha programado nada.
+
+- **2026-12-18** · **Reunión de contenido orgánico el 28 dic y pendientes que se añaden desde la herramienta** (Lucia,
+  ≈ 15:50 Bali; artefacto «Plan 2027 de Diluu», versión 1797580517-c501).
+  (1) **Pendiente nuevo el 23 dic:** preparar la reunión de contenido orgánico del 28 dic, con un **análisis de
+  competidores** y el **plan estratégico** (`t-261223-organico-reunion`; «Lucia y Claude», puesto por Claude). Ninguno de
+  los dos está hecho. Punto de partida: el plan de redes del 3 dic (docs/planes/redes-sociales-2027-plan.md), que no
+  menciona a ningún competidor (el único barrido del nicho es el de TikTok del 3 dic, 264 cuentas), y el gestor «Contenido orgánico
+  de Diluu» (metas mensuales todavía sin aprobar). Sin dato: quién asiste a la reunión y a qué hora.
+  (2) **«+ Añadir pendiente» en la pestaña Pendientes** (Lucia lo pide): texto, fecha, quién y, si toca, lanzamiento. Se
+  guarda en la base del artefacto (colección `tareas`, id `u-…`, campos `propia: true`, `t`, `q`, `f0`, `l`, `creada`),
+  no en el fichero de datos; se marca, se anota y se cambia de fecha como los demás, cuenta en la barra de progreso y en
+  el avance de su lanzamiento, y lleva «Quitar» (con confirmación). Solo pueden añadir quienes pueden editar la página.
+  Probado en local y en vivo desde el Chrome de Lucia (un pendiente de prueba añadido y quitado; la base vuelve a 35
+  documentos). registro-semanal los lee desde el lunes (skill actualizada).
+
+- **2026-12-18** · **Rutina de los lunes, programada de nuevo** (Lucia, OK ≈ 16:00 Bali). Al preguntar Lucia si «Cómo
+  vamos» del artefacto «Plan 2027 de Diluu» se actualiza solo cada día: no, y tampoco cada semana. La tarea local
+  `cmo-semana-diluu` no estaba entre las tareas programadas de la app (quedaba solo su carpeta) y las dos rutinas en la
+  nube «Dashboard semanal canales Diluu» están apagadas desde agosto y octubre; **el último registro semanal es el de la
+  semana 46 (16 nov)** y faltan las semanas 47–50. Los datos del artefacto eran del 10 dic (cinco cifras) y del 16 dic
+  (por canal, sacado a mano). En directo solo van los pendientes y la vista del gestor de contenido. El cierre mensual
+  sí está programado (corrió el 1 dic), pero en docs/registros no hay revisión de noviembre: sin mirar por qué.
+  **Tarea nueva: `cmo-semana-diluu-2`**, lunes 08:30 del reloj del ordenador (el identificador antiguo sigue ocupado por
+  la carpeta vieja), con el encargo puesto al día: sin Notion, regla de tres tramos, pasos 2 bis y 2 ter (Plan 2027 y
+  gestor de contenido) y sin rellenar las semanas que faltan. Primera ejecución: lunes 21 dic. **Aviso:** el reloj del
+  ordenador está en Europe/Sofia (UTC+2) y las tareas usan la hora local: el 21 dic corre a las 08:44 de ese reloj,
+  14:44 en Bali; lo mismo pasa con las de Google Ads y el cierre mensual («09:00 Bali» son las 09:00 locales). Se guardó
+  en modo sin preguntar (el de la sesión): el encargo dice solo lectura y las reglas deny del repo bloquean escribir en
+  Stripe, gestionar campañas de anuncios y crear campañas o plantillas en Brevo, pero no cubren todas las acciones. Recomendación de Claude: semanal y no diaria (las decisiones de anuncios piden 14 días de datos).
+
 - **2026-12-18** · **Gestor «Contenido orgánico de Diluu»: testimonio semanal en historias, tres pilares y dos llamadas a
   la acción** (Lucia, ≈ 15:30 Bali; artefacto actualizado, versión 1797579545-f1d6).
   (1) **Una vez por semana se comparten testimonios en historias** (Lucia). En el gestor es un «fijo de cada semana»

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plan 2027 de Diluu</title>
-<meta name="claude:search" content="Seguimiento del plan de marketing de Diluu para 2027, con el objetivo de 8.000 plazas activas el 31 de diciembre y un suelo de 6.000. Enseña cómo vamos frente al objetivo mes a mes, las pruebas pagadas, las familias nuevas y el coste de cada canal en el mes y en el acumulado, los pendientes con fecha, que se marcan como hechos, admiten una nota, se pueden cambiar de fecha y llevan una barra de progreso por mes, el plan de cada lanzamiento con su avance, sus canales y el brief de su web, las líneas de trabajo con su estado y el calendario de campañas, libros y eventos. Panel con cinco pestañas, un gráfico de líneas, tablas y listas de casillas; hoja de ruta anual, tablero de control.">
+<meta name="claude:search" content="Seguimiento del plan de marketing de Diluu para 2027, con el objetivo de 8.000 plazas activas el 31 de diciembre y un suelo de 6.000. Enseña cómo vamos frente al objetivo mes a mes, las pruebas pagadas, las familias nuevas y el coste de cada canal en el mes y en el acumulado, los pendientes con fecha, que se añaden desde la propia página, se marcan como hechos, admiten una nota, se pueden cambiar de fecha y llevan una barra de progreso por mes, el plan de cada lanzamiento con su avance, sus canales y el brief de su web, las líneas de trabajo con su estado y el calendario de campañas, libros y eventos. Panel con cinco pestañas, un gráfico de líneas, tablas y listas de casillas; hoja de ruta anual, tablero de control.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -115,6 +115,11 @@ button.f:hover{color:var(--accent);text-decoration-style:solid}
 button.f:disabled{cursor:default;text-decoration:none}
 .fecha-ed{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
 .fecha-ed input{min-width:9.5em;min-height:32px;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.nueva{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--prep-bg)}
+.nueva label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--ink2);min-width:0}
+.nueva textarea,.nueva input,.nueva select{box-sizing:border-box;width:100%;min-height:34px;font:inherit;font-size:14px;font-weight:400;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+.nueva textarea{min-height:58px;line-height:1.4;resize:vertical}
+.nueva-fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .task.ro{grid-template-columns:58px minmax(0,1fr)}
 .filtro{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .fl{font:inherit;font-size:13px;font-weight:700;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
@@ -302,6 +307,7 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
       <div class="prog-bar" id="prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Pendientes hechos del plan 2027"><i></i></div>
       <div class="prog-meses" id="prog-meses" aria-label="Progreso por mes"></div>
     </div>
+    <div id="pend-nueva"></div>
     <div class="filtro" id="pend-filtro" role="group" aria-label="Qué pendientes se ven" hidden></div>
     <p class="small" id="pend-sub"></p>
     <p class="small" id="save-note"></p>
@@ -383,7 +389,7 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
 </div>
 
 <footer>
-  Fuentes: base de producción de Diluu, Stripe, Brevo y plataformas de anuncios. Suelo de 6.000 y objetivo de 8.000 aprobados el 10 de diciembre de 2026: el gasto en anuncios no tiene techo fijo mientras el LTV:CAC sea de al menos 3:1 (hoy, hasta £73 de anuncios por familia nueva). Las fechas escolares son aproximadas y la pausa de Navidad de 2027 está por decidir. Lo que se marca como hecho, las notas y los cambios de fecha de los pendientes los ve cualquiera que pueda abrir esta página.
+  Fuentes: base de producción de Diluu, Stripe, Brevo y plataformas de anuncios. Suelo de 6.000 y objetivo de 8.000 aprobados el 10 de diciembre de 2026: el gasto en anuncios no tiene techo fijo mientras el LTV:CAC sea de al menos 3:1 (hoy, hasta £73 de anuncios por familia nueva). Las fechas escolares son aproximadas y la pausa de Navidad de 2027 está por decidir. Lo que se marca como hecho, las notas, los cambios de fecha y los pendientes que se añaden desde aquí los ve cualquiera que pueda abrir esta página.
 </footer>
 </div>
 
@@ -392,6 +398,8 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
 // Los datos viven en plan-2027-data.js (window.PLAN). Lo marcado como hecho, la nota y el cambio de fecha de cada pendiente
 // se guardan en la base del artefacto, colección «tareas» (un documento por id: {hecho, cuando, nota, notaCuando, f, fCuando}); sin base, en este
 // navegador. set() sustituye el documento entero: cada escritura parte de lo que ya había para no pisar el otro dato.
+// Los pendientes que se añaden desde la página viven solo en esa colección: id «u-…» y {propia: true, t, q, f0, l, creada}
+// además de lo anterior; f0 es su fecha (cambiarla la reescribe: no hay fecha «del plan» a la que volver).
 const P = window.PLAN || { meses: [], lineas: [], tareas: [], decisiones: [], hoy: {}, limites: {} };
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -413,6 +421,19 @@ const hechas = {};                   // id → {hecho, cuando, nota, notaCuando}
 let editando = null;                 // nota abierta: {id, texto}; sobrevive a los repintados
 let editFecha = null;                // fecha abierta: {id, valor}
 let filtroL = null;                  // en Pendientes: id del lanzamiento del que se ven los pasos, o null (todo)
+let nueva = false;                   // formulario de «+ Añadir pendiente» abierto
+let quitando = null;                 // id del pendiente añadido aquí que espera el «sí, quitar»
+const BASE = (P.tareas || []).slice();   // pendientes del plan (fichero de datos); P.tareas = estos + los añadidos aquí
+const FECHA_OK = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '') && v >= '2026-01-01' && v <= '2028-12-31' && !isNaN(new Date(v + 'T12:00:00'));
+const esPropia = (id, d) => /^u-[a-z0-9-]{4,40}$/.test(id) && !!d && d.propia === true && typeof d.t === 'string' && !!d.t.trim() && FECHA_OK(d.f0);
+function sincronizar() {
+  const lz = P.lanzamientos || [];
+  P.tareas = BASE.concat(Object.keys(hechas).filter(id => esPropia(id, hechas[id]) && !BASE.some(t => t.id === id)).sort().map(id => {
+    const d = hechas[id], t = { id, f: d.f0, t: d.t.trim().slice(0, 300), q: typeof d.q === 'string' ? d.q.trim().slice(0, 60) : '', propia: true };
+    if (lz.some(z => z.id === d.l)) t.l = d.l;
+    return t;
+  }));
+}
 const notaDe = id => (hechas[id] && hechas[id].nota) || '';
 // Fecha que vale para una tarea: la que se haya puesto desde la página (base del artefacto) o, si no, la del plan.
 const F = t => (hechas[t.id] && /^\d{4}-\d{2}-\d{2}$/.test(hechas[t.id].f || '') && hechas[t.id].f) || t.f;
@@ -561,7 +582,59 @@ function filaTarea(t) {
   // Solo la casilla marca: el texto no es su etiqueta, porque al tocarlo se marcaba sin querer.
   return `<li class="task${h ? ' done' : ''}${tarde ? ' late' : ''}"><input type="checkbox" id="c-${id}" data-id="${id}" aria-label="Hecho: ${esc(t.t)}" ${h ? 'checked' : ''} ${bloq}>`
     + `<button type="button" class="f" data-fecha-ed="${id}" title="Cambiar la fecha" aria-label="Cambiar la fecha de: ${esc(t.t)}. Ahora, ${corta(f)}" ${bloq}>${corta(f)}</button>`
-    + `<div class="t"><div class="tx"><span>${esc(t.t)}</span><span class="q">${esc(t.q)}${f !== t.f ? ' · en el plan, ' + corta(t.f) : ''}${tarde ? ' · vencida' : ''}${t.brief ? ` · <button type="button" class="lnk" data-brief="${esc(t.brief)}">Ver el brief</button>` : ''}</span></div>${fechaHtml(t)}${notaHtml(t)}</div></li>`;
+    + `<div class="t"><div class="tx"><span>${esc(t.t)}</span><span class="q">${pieTarea(t, f, tarde, bloq)}</span></div>${fechaHtml(t)}${notaHtml(t)}</div></li>`;
+}
+function pieTarea(t, f, tarde, bloq) {
+  const id = esc(t.id), p = [];
+  if (t.q) p.push(esc(t.q));
+  if (f !== t.f) p.push('en el plan, ' + corta(t.f));
+  if (tarde) p.push('vencida');
+  if (t.brief) p.push(`<button type="button" class="lnk" data-brief="${esc(t.brief)}">Ver el brief</button>`);
+  if (t.propia) {
+    p.push('añadido desde la página');
+    p.push(quitando === t.id
+      ? `¿Quitarlo? <button type="button" class="lnk" data-quitar-ok="${id}">Sí, quitar</button> · <button type="button" class="lnk" data-quitar-no>No</button>`
+      : `<button type="button" class="lnk" data-quitar="${id}" aria-label="Quitar el pendiente: ${esc(t.t)}" ${bloq}>Quitar</button>`);
+  }
+  return p.join(' · ');
+}
+// Formulario de alta. Mientras está abierto no se repinta: lo que se está escribiendo vive en sus campos.
+function renderNueva() {
+  const c = $('#pend-nueva');
+  if (!nueva) { c.innerHTML = `<button type="button" class="btn" data-nueva-abrir ${modo === 'cargando' ? 'disabled' : ''}>+ Añadir pendiente</button>`; return; }
+  if (c.querySelector('.nueva')) return;
+  c.innerHTML = `<div class="nueva" role="group" aria-label="Pendiente nuevo">`
+    + `<label>Qué hay que hacer<textarea data-nv="t" rows="2" maxlength="300" placeholder="Por ejemplo: preparar la reunión del 28 con el análisis de competidores"></textarea></label>`
+    + `<div class="nueva-fila"><label>Fecha<input type="date" data-nv="f" value="${HOY}" min="2026-01-01" max="2028-12-31"></label>`
+    + `<label>Quién<input type="text" data-nv="q" maxlength="60" value="Lucia"></label>`
+    + (LZ.length ? `<label>Lanzamiento<select data-nv="l"><option value="">Ninguno</option>${LZ.map(z => `<option value="${esc(z.id)}"${filtroL === z.id ? ' selected' : ''}>${esc(z.corto || z.n)}</option>`).join('')}</select></label>` : '')
+    + `</div><div class="nota-acc"><button type="button" class="btn pri" data-nueva-ok>Añadir</button><button type="button" class="btn" data-nueva-no>Cancelar</button><span class="small" data-nueva-err role="status">Ctrl o ⌘ + Intro añade · Esc cancela</span></div></div>`;
+}
+async function guardarNueva() {
+  const c = $('#pend-nueva'), v = k => { const el = c.querySelector(`[data-nv="${k}"]`); return el ? el.value.trim() : ''; };
+  const err = m => { const e = c.querySelector('[data-nueva-err]'); if (e) e.textContent = m; };
+  const t = v('t').replace(/\s+/g, ' ').slice(0, 300), f = v('f'), q = v('q').slice(0, 60), l = v('l');
+  if (!t) { err('Escribe qué hay que hacer.'); const el = c.querySelector('[data-nv="t"]'); if (el) el.focus(); return; }
+  if (!FECHA_OK(f)) { err('Esa fecha no vale: elige un día entre 2026 y 2028.'); return; }
+  const id = 'u-' + HOY.slice(2).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 8).padEnd(6, '0');
+  const doc = { propia: true, t, q, f0: f, hecho: false, creada: new Date().toISOString() };
+  if (LZ.some(z => z.id === l)) doc.l = l;
+  hechas[id] = doc; nueva = false; aviso(''); pintarEstado(); irMes(f.slice(0, 7));
+  if (modo === 'db') {
+    try { await db.doc('tareas/' + id).set(doc); }
+    catch { delete hechas[id]; pintarEstado(); aviso('No se ha podido añadir el pendiente. Solo pueden añadir quienes tienen permiso para editar esta página.'); }
+  } else guardarLocal();
+}
+async function quitarPropia(id) {
+  const antes = hechas[id]; quitando = null;
+  if (!esPropia(id, antes)) { pintarEstado(); return; }
+  if (editando && editando.id === id) editando = null;
+  if (editFecha && editFecha.id === id) editFecha = null;
+  delete hechas[id]; aviso(''); pintarEstado();
+  if (modo === 'db') {
+    try { await db.doc('tareas/' + id).delete(); }
+    catch { hechas[id] = antes; pintarEstado(); aviso('No se ha podido quitar. Solo pueden quitarlo quienes tienen permiso para editar esta página.'); }
+  } else guardarLocal();
 }
 function fechaHtml(t) {
   if (!editFecha || editFecha.id !== t.id) return '';
@@ -607,7 +680,7 @@ function renderPend() {
     const a = avance(z.id);
     return `<button type="button" class="fl" data-filtro="${esc(z.id)}" aria-pressed="${filtroL === z.id}">${esc(z.corto || z.n)} · ${a.pct} % (${a.h} de ${a.n})</button>`;
   }).join('');
-  $('#pend-sub').textContent = 'Las fechas son la última en que tiene que estar hecho; toca una fecha para cambiarla. Toca un mes de arriba para ir a él.';
+  $('#pend-sub').textContent = 'Las fechas son la última en que tiene que estar hecho; toca una fecha para cambiarla. Toca un mes de arriba para ir a él. Con «+ Añadir pendiente» se apunta uno nuevo desde aquí.';
   $('#pend').innerHTML = Object.keys(grupos).sort().map(k => {
     const todas = grupos[k], l = ver ? todas : todas.filter(t => !hecha(t.id));
     if (!l.length) return '';
@@ -670,7 +743,9 @@ function pintarEstado() {
   // Si se está escribiendo una nota, repintar no debe quitar el cursor de su sitio.
   const a = document.activeElement, foco = a && a.matches && a.matches('textarea[data-nota]') ? { donde: dondeDe(a), ini: a.selectionStart, fin: a.selectionEnd } : null;
   const focoF = a && a.matches && a.matches('input[data-fecha]') ? dondeDe(a) : null;
-  renderAhora(); renderPend(); renderProgreso(); renderLanzEstado();
+  sincronizar();
+  if (quitando && !P.tareas.some(t => t.id === quitando)) quitando = null;
+  renderAhora(); renderNueva(); renderPend(); renderProgreso(); renderLanzEstado();
   if (foco && editando) { const ta = cajaNota(foco.donde, editando.id); if (ta) { ta.focus(); try { ta.setSelectionRange(foco.ini, foco.fin); } catch {} } }
   if (focoF && editFecha) { const c = cajaFecha(focoF, editFecha.id); if (c) c.focus(); }
 }
@@ -848,7 +923,8 @@ async function guardarFecha(id, valor) {
   editFecha = null;
   if (v === F(t)) { aviso(''); pintarEstado(); return; }            // sin cambios: no se escribe
   const doc = Object.assign({ hecho: false }, antes, { fCuando: new Date().toISOString() });
-  if (v === t.f) delete doc.f; else doc.f = v;                     // volver a la del plan = quitar el cambio
+  if (t.propia) { doc.f0 = v; delete doc.f; }                      // añadido aquí: su fecha es f0, no hay otra del plan
+  else if (v === t.f) delete doc.f; else doc.f = v;                // volver a la del plan = quitar el cambio
   hechas[id] = doc; aviso(''); pintarEstado();
   if (modo === 'db') {
     try { await db.doc('tareas/' + id).set(doc); }
@@ -883,6 +959,14 @@ document.addEventListener('click', e => {
     try { navigator.clipboard.writeText(briefTexto(z)).then(() => { out.textContent = 'Copiado.'; }, no); } catch { no(); }
     return;
   }
+  if (e.target.closest('[data-nueva-abrir]')) { nueva = true; aviso(''); renderNueva(); const el = document.querySelector('#pend-nueva [data-nv="t"]'); if (el) el.focus(); return; }
+  if (e.target.closest('[data-nueva-ok]')) { guardarNueva(); return; }
+  if (e.target.closest('[data-nueva-no]')) { nueva = false; renderNueva(); return; }
+  const qt = e.target.closest('[data-quitar]');
+  if (qt) { quitando = qt.dataset.quitar; pintarEstado(); return; }
+  const qo = e.target.closest('[data-quitar-ok]');
+  if (qo) { quitarPropia(qo.dataset.quitarOk); return; }
+  if (e.target.closest('[data-quitar-no]')) { quitando = null; pintarEstado(); return; }
   const ed = e.target.closest('[data-nota-ed]');
   if (ed) { abrirNota(ed.dataset.notaEd, dondeDe(ed)); return; }
   const ok = e.target.closest('[data-nota-ok]');
@@ -894,6 +978,11 @@ document.addEventListener('input', e => {
   if (editFecha && e.target.matches && e.target.matches('input[data-fecha]')) editFecha.valor = e.target.value;
 });
 document.addEventListener('keydown', e => {
+  if (nueva && e.target.matches && e.target.matches('[data-nv]')) {
+    if (e.key === 'Escape') { nueva = false; renderNueva(); }
+    else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey || e.target.tagName === 'INPUT')) { e.preventDefault(); guardarNueva(); }
+    return;
+  }
   if (editFecha && e.target.matches && e.target.matches('input[data-fecha]')) {
     if (e.key === 'Escape') { editFecha = null; aviso(''); pintarEstado(); }
     else if (e.key === 'Enter') { e.preventDefault(); guardarFecha(editFecha.id); }

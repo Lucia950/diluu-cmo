@@ -119,6 +119,10 @@ a la semana anterior. Cada punto con la cifra que lo justifica.
    envía el documento entero con su `nota` (la escritura sustituye el documento y la borraría). Desde el 11 dic Lucia puede
    cambiar la fecha de un pendiente desde la página: el documento lleva entonces `f` (AAAA-MM-DD) y `fCuando`, y esa fecha
    manda sobre la `f` del fichero de datos (úsala para decir qué vence; no la copies al fichero ni la borres al escribir).
+   Desde el 18 dic Lucia puede añadir pendientes desde la página («+ Añadir pendiente»): no están en el fichero de datos,
+   son documentos de `tareas` con id `u-…` y `propia: true`, `t` (texto), `q` (quién), `f0` (fecha, AAAA-MM-DD), `l`
+   (lanzamiento, si lo lleva) y `creada`, además de `hecho`, `nota`, etc. Cuéntalos como un pendiente más al decir qué
+   vence y qué está vencido; no los copies al fichero ni los borres (los quita Lucia desde la página).
    **Bloque `canales` (desde el 17 dic 2026; tabla «Por canal» de «Cómo vamos»):** reescríbelo entero cada lunes con datos
    hasta el domingo. `mes` = mes en curso; `acum` = año en curso (en 2026, desde el 1 oct; desde enero, `n: '2027'`).
    (a) `pruebas`: consulta 3 de `scripts/stripe-semana.sql` (Sigma; una fila por canal con `mes` y `acum`).

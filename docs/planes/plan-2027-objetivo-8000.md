@@ -81,7 +81,7 @@ mes donde más sentido tiene pedir más.
 
 **Portugués (enero).** Ficha aprobada el 24 nov (tope de £3.000 de medios hasta el 31 mar, **quitado por Lucia el 11 dic**), éxito = prueba pagada ≤ £45 y ≥ 25
 familias nuevas, revisión el 6 abr. **Variante y mercados decididos (Lucia, 10 dic): portugués de Brasil, con EE. UU. y Europa como mercados
-principales.** **Dos campañas, EE. UU. y Europa, a £20 al día cada una, para comparar el coste de adquisición (Lucia, 11 dic);** **sin tope
+principales.** **Dos campañas, EE. UU. y Europa (todos los países menos Portugal; Lucia, 18 dic), a £20 al día cada una, para comparar el coste de adquisición (Lucia, 11 dic);** **búsqueda de Google en portugués, sí, y sin límite de gasto diario: se mira cada día (Lucia, 18 dic);** **sin tope
 (Lucia, 11 dic):** el gasto total de todas las campañas se reparte según dónde salga más barata la prueba pagada, dentro de
 la regla de tres tramos. **Email a las familias activas el 7 ene** con la novedad y la prueba gratis con su código de referido. Siguen pendientes antes del primer anuncio: la lista de países de la campaña de
 Europa (propuesta: Reino Unido, Alemania y España; detalle en la ficha), página y landing `/trial-pt/`, utm y repaso de competidores. Quedan tres semanas, con la pausa de Navidad en medio.
@@ -555,7 +555,7 @@ Sigue abierto:
 2. Persona de marketing: en enero, Marta o vacante.
 3. Orgánico: tope de £1.500, creadoras y TikTok, al ver el plan con Daniela y Evelyn.
 4. Horas de Victoria y de Laura.
-5. Lista de países de la campaña de Europa de portugués (propuesta: Reino Unido, Alemania y España).
+5. ~~Lista de países de la campaña de Europa de portugués~~: todos menos Portugal (Lucia, 18 dic). Japón, Australia y Canadá esperan a la primera lectura a 14 días (Lucia, 18 dic).
 6. Email de ciclo de vida, plan de Google Ads y hoja de YouTube (propuestas de la sección 7 sin respuesta).
 
 ## 9. Lo que no se sabe
