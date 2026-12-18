@@ -9,7 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* Idea: cuatro vistas. «Cómo vamos» contesta si el orgánico trae familias (metas del mes y lo que toca esta semana);
-   «Calendario» es donde se trabaja (piezas por semana); «Qué convierte» ordena lo publicado por pruebas; «Guía» explica las reglas. */
+   «Calendario» es donde se trabaja (piezas por semana, con los fijos de cada semana como hueco cuando faltan);
+   «Qué convierte» ordena lo publicado por pruebas; «Guía» explica las reglas. */
 :root{
   --bg:#FAF9F7; --surface:#FFFFFF; --ink:#2B2B2B; --ink2:#5F5F5F; --line:#E5E2DA;
   --accent:#1E64C9; --accent-soft:#E7EDF6; --yellow:#F5D057;
@@ -116,7 +117,14 @@ select,.ed input[type=text],.ed input[type=date],.ed input[type=number],.ed text
 .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:2px 7px;white-space:nowrap;color:var(--off);background:var(--off-bg);justify-self:start}
 .tag.f-colab{color:var(--bad);background:var(--bad-bg)} .tag.f-reel{color:var(--accent);background:var(--accent-soft)}
 .tag.f-carrusel{color:var(--ok);background:var(--ok-bg)} .tag.f-historia{color:var(--warn);background:var(--warn-bg)}
-@media (max-width:640px){.pz{grid-template-columns:70px minmax(0,1fr)}.pz .tag{display:none}.pz .ch{grid-column:1 / -1;justify-content:flex-start}}
+/* Fijo de la semana que todavía no tiene pieza: hueco con borde discontinuo y botón para crearla. */
+.fj{display:grid;grid-template-columns:82px 96px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border:1px dashed var(--ink2);border-radius:10px}
+.fj .f{font-size:13px;color:var(--ink2)}
+.fj .t{min-width:0;display:flex;flex-direction:column;gap:2px}
+.fj .t b{font-weight:700;overflow-wrap:anywhere}
+.fj .t span{font-size:13px;color:var(--ink2)}
+.fj .ch{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+@media (max-width:640px){.pz,.fj{grid-template-columns:70px minmax(0,1fr)}.pz .tag,.fj .tag{display:none}.pz .ch,.fj .ch{grid-column:1 / -1;justify-content:flex-start}}
 .lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .lista li{display:flex;gap:10px;align-items:baseline;font-size:14px}
 .lista .f{flex:none;width:72px;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
@@ -260,6 +268,25 @@ function ritmo(real, m, id) {
 }
 function aviso(t) { const a = $('#aviso'); a.textContent = t || ''; a.hidden = !t; }
 
+/* ---------- Fijos de cada semana ---------- */
+// Un fijo por cada cuenta que lo lleva. Está cubierto la semana en que hay una pieza (no descartada) de esa cuenta con su formato y su pilar.
+const FIJOS = (C.fijos || []).flatMap(f => (f.cuentas || []).map(id => ({ f, c: by(C.cuentas, id) })).filter(x => x.c));
+const fijosSem = k => FIJOS.filter(x => mas(k, 6) >= x.c.desde);
+const piezaFijo = (x, k) => lista().filter(p => lunes(p.f) === k && p.cuenta === x.c.id && p.formato === x.f.formato && p.pilar === x.f.pilar && p.estado !== 'descartado')
+  .sort((a, b) => (b.estado === 'publicado') - (a.estado === 'publicado') || a.f.localeCompare(b.f))[0];
+const btnFijo = (x, k, cls, txt) => `<button type="button" class="${cls}" data-fijo="${esc(x.f.id)}" data-c="${esc(x.c.id)}" data-k="${esc(k)}">${esc(txt)}</button>`;
+function filaFijo(x, k) {
+  const pas = mas(k, 6) < HOY;
+  return `<div class="fj"><span class="f">Fijo</span><span class="tag f-${esc(x.f.formato)}">${esc(nom(C.formatos, x.f.formato))}</span><span class="t"><b>${esc(x.f.n)}</b><span>${esc('Cada semana · ' + x.c.n + ' · ' + x.c.quien)}</span></span><span class="ch">${pas ? '<span class="chip c-bad">No se publicó</span>' : '<span class="chip c-warn">Falta</span>' + btnFijo(x, k, 'btn', '+ Añadir')}</span></div>`;
+}
+function abrirFijo(fid, cid, k) {
+  const f = by(C.fijos || [], fid), c = by(C.cuentas, cid);
+  if (!f || !c || !/^\d{4}-\d{2}-\d{2}$/.test(k || '')) return;
+  let d = mas(k, 2);   // miércoles de esa semana, salvo que la cuenta empiece después o ya haya pasado
+  [c.desde, HOY].forEach(m => { if (d < m && m <= mas(k, 6)) d = m; });
+  abrir(null, { t: f.t || f.n, f: d, cuenta: c.id, formato: f.formato, pilar: f.pilar, camp: 'siempre', estado: 'idea', redes: f.redes || ['ig'], cta: f.cta || 'ninguna', destino: f.cta === 'historia' ? c.prueba : '', quien: c.quien });
+}
+
 /* ---------- Enlace medido de una pieza ---------- */
 function enlace(p) {
   const d = (p.destino || '').trim();
@@ -268,7 +295,7 @@ function enlace(p) {
   if (!/(^|\.)diluu\.com$/.test(u.hostname) || u.hostname === 'l.diluu.com') return { url: d, por: 'Lleva fuera de diluu.com: no se pueden contar pruebas, solo clics si es un enlace corto de Diluu.' };
   const cta = by(C.ctas, p.cta) || {};
   const src = p.formato === 'colab' && p.creadora ? 'creadora' : cta.src;
-  if (!src) return { url: '', por: p.cta === 'bio' ? 'El enlace de la bio es el mismo para todas las piezas: esta se mide por sus vistas y por las pruebas de la bio en los tres días siguientes.' : 'Esta pieza no lleva enlace.' };
+  if (!src) return { url: '', por: p.cta === 'bio' ? 'El enlace de la bio es el mismo para todas las piezas: esta se mide por sus vistas y por las pruebas de la bio en los tres días siguientes.' : p.cta === 'comentar' ? 'No lleva enlace: se mide por las interacciones (comentarios).' : p.cta === 'compartir' ? 'No lleva enlace: se mide por los compartidos.' : 'Esta pieza no lleva enlace.' };
   u.searchParams.set('utm_source', src); u.searchParams.set('utm_medium', 'social');
   u.searchParams.set('utm_campaign', src === 'creadora' ? slug(p.creadora) : (p.camp || p.cuenta || 'es'));
   u.searchParams.set('utm_content', p.id || 'ID-DE-LA-PIEZA');
@@ -328,7 +355,12 @@ function renderSemana() {
   const sinM = ps.filter(p => p.estado === 'publicado' && p.f <= mas(HOY, -7) && p.f >= '2027-01-01' && p.vistas == null).sort((a, b) => a.f.localeCompare(b.f));
   const blq = (h, arr, vacio) => `<h3>${esc(h)}${arr.length ? ' · ' + arr.length : ''}</h3>` + (arr.length ? `<ul class="lista">${arr.slice(0, 8).map(p => `<li><span class="f">${esc(fch(p.f))}</span><button type="button" class="lnk" data-pz="${esc(p.id)}" style="text-align:left">${esc(p.t)}</button></li>`).join('')}</ul>${arr.length > 8 ? `<p class="small">Y ${arr.length - 8} más en el calendario.</p>` : ''}` : `<p class="vacio">${esc(vacio)}</p>`);
   const sigP = ps.filter(p => viva(p) && p.f > fin).sort((a, b) => a.f.localeCompare(b.f))[0];
-  $('#semana').innerHTML = `<div class="view" style="gap:14px"><div>${blq('Se publican en los próximos siete días', prox, sigP ? 'Nada hasta el ' + fch(sigP.f) + '.' : 'No hay piezas con fecha.')}</div><div>${blq('Con la fecha pasada y sin publicar', tarde, 'Ninguna.')}</div><div>${blq('Publicadas hace más de siete días, sin métricas', sinM, 'Ninguna.')}</div></div>`;
+  const k0 = lunes(HOY), fs = fijosSem(k0), ini = FIJOS.map(x => x.c.desde).sort()[0];
+  const fijos = !FIJOS.length ? '' : `<div><h3>Fijos de esta semana</h3>` + (fs.length ? `<ul class="lista">${fs.map(x => {
+    const p = piezaFijo(x, k0);
+    return `<li><span class="f">${esc(x.c.n)}</span><span>${p ? `<button type="button" class="lnk" data-pz="${esc(p.id)}" style="text-align:left">${esc(x.f.n)}</button> · ${esc(p.estado === 'publicado' ? 'publicado' : 'previsto el ' + fch(p.f))}` : `${esc(x.f.n)} · <b>falta</b> · ${btnFijo(x, k0, 'lnk', 'Añadir')}`}</span></li>`;
+  }).join('')}</ul>` : `<p class="vacio">${esc(C.fijos.map(f => f.n).join(', ') + ': desde la semana del ' + D(lunes(ini)).getDate() + ' de ' + MESES[D(lunes(ini)).getMonth()] + '.')}</p>`) + '</div>';
+  $('#semana').innerHTML = `<div class="view" style="gap:14px">${fijos}<div>${blq('Se publican en los próximos siete días', prox, sigP ? 'Nada hasta el ' + fch(sigP.f) + '.' : 'No hay piezas con fecha.')}</div><div>${blq('Con la fecha pasada y sin publicar', tarde, 'Ninguna.')}</div><div>${blq('Publicadas hace más de siete días, sin métricas', sinM, 'Ninguna.')}</div></div>`;
 }
 function renderTabla() {
   const ed = ui.metasEd;
@@ -359,11 +391,15 @@ function renderCal() {
   ps.sort((a, b) => a.f.localeCompare(b.f) || a.t.localeCompare(b.t));
   const sems = {};
   ps.forEach(p => { (sems[lunes(p.f)] = sems[lunes(p.f)] || []).push(p); });
+  // Fijos de cada semana: se enseñan como hueco en la semana en que falta la pieza. Con filtro de estado o de otra campaña no salen.
+  const verFijos = !ui.estado && (!ui.camp || ui.camp === 'siempre');
+  const huecos = k => verFijos ? fijosSem(k).filter(x => (!ui.cuenta || x.c.id === ui.cuenta) && !piezaFijo(x, k)) : [];
+  for (let i = 0; i < 4; i++) { const k = mas(desde, 7 * i); if (huecos(k).length) sems[k] = sems[k] || []; }   // las cuatro semanas que vienen salen aunque no tengan piezas
   const ks = Object.keys(sems).sort();
   $('#cal').innerHTML = ks.length ? ks.map(k => {
     const d = D(k), txt = k === desde ? 'Esta semana' : 'Semana del ' + d.getDate() + ' de ' + MESES[d.getMonth()] + (d.getFullYear() !== 2027 ? ' de ' + d.getFullYear() : '');
     const pub = sems[k].filter(p => p.estado === 'publicado').length;
-    return `<div class="sem"><h3>${esc(txt)} <small>${sems[k].length} ${sems[k].length === 1 ? 'pieza' : 'piezas'}${pub ? ', ' + pub + (pub === 1 ? ' publicada' : ' publicadas') : ''}</small></h3><div class="pzs">${sems[k].map(filaPz).join('')}</div></div>`;
+    return `<div class="sem"><h3>${esc(txt)} <small>${sems[k].length} ${sems[k].length === 1 ? 'pieza' : 'piezas'}${pub ? ', ' + pub + (pub === 1 ? ' publicada' : ' publicadas') : ''}</small></h3><div class="pzs">${huecos(k).map(x => filaFijo(x, k)).join('')}${sems[k].map(filaPz).join('')}</div></div>`;
   }).join('') : `<p class="vacio">${S.modo === 'cargando' ? 'Cargando las piezas…' : total ? 'No hay piezas desde esta semana con esos filtros. Marca «Ver semanas pasadas» para ver las anteriores.' : 'Todavía no hay ninguna pieza con esos filtros. Crea la primera con «+ Nueva pieza».'}</p>`;
 }
 
@@ -401,6 +437,7 @@ function promptClaude() {
     '- cta: ' + C.ctas.map(x => x.id).join(' | ') + '. palabra: la palabra que se pide comentar. destino: página a la que lleva (https://…).',
     '- creadora, guion, nota: texto. url: enlace de la publicación en Instagram, cuando esté publicada.',
     '- A los siete días de publicar: vistas, alcance, inter, guard, comp, seg (números) y mFecha (AAAA-MM-DD).',
+    ...(C.fijos || []).map(f => 'Fijo de cada semana: «' + f.n + '». Es una pieza por semana (de lunes a domingo) y por cuenta (' + (f.cuentas || []).join(', ') + '; cada una desde que arranca) con formato ' + f.formato + ', pilar ' + f.pilar + ' y cta ' + f.cta + '. Si al planificar una semana no existe, créala o avísame de que falta.'),
     'Reglas: el id de una pieza nueva es AAMMDD más tres o cuatro palabras con guiones (ejemplo: 270121-comenta-leer) y no se cambia nunca, porque va en el enlace medido. No borres piezas: pásalas a «descartado». No toques las colecciones «meses» ni «metas», ni los campos ses, pruebas y familias: los rellena Lucia con los datos de Stripe.',
     'Al terminar, dime qué piezas has creado o cambiado, con su fecha.'
   ].join('\n');
@@ -422,16 +459,22 @@ function renderGuia() {
         <li>Cada lunes Claude rellena las sesiones, las pruebas pagadas y las familias de cada pieza y el total del mes.</li>
       </ol>
     </div>
+    ${(C.fijos || []).length ? `<div class="panel"><h2>Fijos de cada semana</h2>
+      <p class="lead">Además de las piezas sueltas, esto se publica todas las semanas. En el calendario sale como un hueco con «+ Añadir» la semana en que falta, y desaparece al crear la pieza.</p>
+      <dl class="kv">${C.fijos.map(f => `<dt>${esc(f.n)}</dt><dd>${esc(f.s || '')} <span class="small">${esc(FIJOS.filter(x => x.f === f).map(x => x.c.n + ', desde el ' + D(x.c.desde).getDate() + ' de ' + MESES[D(x.c.desde).getMonth()]).join(' · '))}.</span></dd>`).join('')}</dl>
+      <p class="small">Un fijo se da por hecho la semana (de lunes a domingo) en que hay una pieza de esa cuenta con su formato y su pilar. Las historias no cuentan para la meta de piezas del mes.</p>
+    </div>` : ''}
     <div class="panel"><h2>Qué se puede medir y qué no</h2>
       <dl class="kv">
         <dt>Comenta una palabra</dt><dd>La respuesta automática manda el enlace medido de la pieza. Se sabe cuántas pruebas trajo esa pieza.</dd>
         <dt>Enlace en la historia</dt><dd>Igual: cada historia lleva su enlace medido.</dd>
         <dt>Colaboración</dt><dd>La creadora usa su enlace (lleva su nombre). Se sabe cuántas pruebas trajo cada creadora y cada pieza.</dd>
         <dt>Enlace de la bio</dt><dd>Es el mismo para todas las piezas: se sabe cuántas pruebas trae la bio al mes, no qué pieza las provocó. Esas piezas se juzgan por sus vistas y por las pruebas de la bio en los tres días siguientes.</dd>
+        <dt>Comentar o Compartir</dt><dd>La pieza pide una interacción y no lleva enlace: se juzga por los comentarios y los compartidos, no por pruebas.</dd>
         <dt>TikTok y YouTube Shorts</dt><dd>Solo cuentan las pruebas que entren por el enlace del perfil.</dd>
       </dl>
     </div>
-    <div class="panel"><h2>Pilares de contenido</h2><ul class="pasos" style="list-style:disc">${li(C.pilares)}</ul><p class="small">Son una propuesta de partida, sacada de lo que más alcance tuvo entre septiembre y noviembre de 2026.</p></div>
+    <div class="panel"><h2>Pilares de contenido</h2><ul class="pasos" style="list-style:disc">${li(C.pilares)}</ul><p class="small">Punto de partida: los primeros salen de lo que más alcance tuvo entre septiembre y noviembre de 2026. Testimonios, Trends, Educativo y Humor se añadieron el 18 de diciembre.</p></div>
     <div class="panel"><div class="phead"><h2>Rellenarlo hablando con Claude</h2><button type="button" class="btn" id="copiar-prompt">Copiar</button></div>
       <p class="lead">Con el conector de artefactos activo en tu Claude, pega este mensaje al empezar la conversación y después cuéntale el plan con tus palabras.</p>
       <pre class="copia" id="prompt">${esc(promptClaude())}</pre><p class="small" id="copiado" role="status"></p>
@@ -439,8 +482,8 @@ function renderGuia() {
 }
 
 /* ---------- Ficha de una pieza ---------- */
-function abrir(id) {
-  const base = id ? S.piezas[id] : { f: HOY < '2027-01-05' ? '2027-01-05' : HOY, cuenta: ui.cuenta || 'es', formato: 'reel', pilar: '', camp: ui.camp || 'siempre', estado: 'idea', redes: ['ig', 'fb', 'tt', 'yt'], cta: 'bio' };
+function abrir(id, pre) {   // pre: datos de partida de una pieza nueva (la de un fijo de la semana)
+  const base = id ? S.piezas[id] : Object.assign({ f: HOY < '2027-01-05' ? '2027-01-05' : HOY, cuenta: ui.cuenta || 'es', formato: 'reel', pilar: '', camp: ui.camp || 'siempre', estado: 'idea', redes: ['ig', 'fb', 'tt', 'yt'], cta: 'bio' }, pre);
   if (!base) return;
   const p = Object.assign({ id: id || '' }, base);
   if (!p.quien) p.quien = (by(C.cuentas, p.cuenta) || {}).quien || '';
@@ -564,6 +607,7 @@ document.addEventListener('click', e => {
   if (ui.emb) return;   // incrustada solo se mira: se edita en la página entera
   const tab = t.closest('.tabs button[data-v]'); if (tab) return ir(tab.dataset.v);
   const pz = t.closest('[data-pz]'); if (pz) return abrir(pz.dataset.pz);
+  const fj = t.closest('[data-fijo]'); if (fj) return abrirFijo(fj.dataset.fijo, fj.dataset.c, fj.dataset.k);
   if (t.closest('#nueva')) return abrir(null);
   if (t.closest('[data-cerrar]') || t.id === 'ed') return cerrar();
   if (t.closest('#ed-copiar')) return copiar($('#ed-enlace').textContent, $('#ed-enlace-por'), 'Enlace copiado.');

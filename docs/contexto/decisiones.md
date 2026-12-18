@@ -1,5 +1,24 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-18** · **Gestor «Contenido orgánico de Diluu»: testimonio semanal en historias, tres pilares y dos llamadas a
+  la acción** (Lucia, ≈ 15:30 Bali; artefacto actualizado, versión 1797579545-f1d6).
+  (1) **Una vez por semana se comparten testimonios en historias** (Lucia). En el gestor es un «fijo de cada semana»
+  (`fijos` de dashboard/contenido-2027-data.js): la semana en que falta sale en el calendario como hueco con «+ Añadir»,
+  que crea la pieza ya rellena (formato historia, pilar nuevo «Testimonios», enlace medido a la clase de prueba), y en
+  «Esta semana» de «Cómo vamos»; está en la guía y en el mensaje para el Claude de Daniela. Se da por hecho la semana
+  (lunes a domingo) en que hay una pieza no descartada de esa cuenta con ese formato y ese pilar. **Elegido por Claude, sin
+  confirmar:** vale para español desde el 5 ene y para francés desde el 1 mar (cuando arranca cada cuenta); la historia
+  lleva enlace medido a la prueba (`utm_source=ig`, `utm_content` = id de la pieza); sin día fijo (propone el miércoles);
+  material, las reseñas de Google (108) y Trustpilot (94; 2 nov) y los mensajes a ventas y profes. No cuenta para la
+  meta de piezas del mes (las historias no cuentan). Ya estaba en el plan de redes del 3 dic («historias con enlace dos
+  veces por semana: plazas libres, testimonio de la semana»), sin fecha ni seguimiento. **Aviso:** una historia tiene 147
+  vistas de media (3 dic): 52 al año son ≈ 7.600 vistas; es prueba social barata, no una fuente de pruebas. No se han
+  creado piezas en la base: las crea Daniela.
+  (2) **Pilares nuevos: Trends, Educativo y Humor** (Lucia; descripciones de Claude). Las piezas de Daniela que están «sin
+  clasificar» (13 de las 16 que ha creado, 5 ene–3 mar) no se han reclasificado.
+  (3) **Llamadas a la acción nuevas: Comentar y Compartir** (Lucia): piden una interacción y no llevan enlace; se juzgan
+  por comentarios y compartidos, no por pruebas. «Comenta una palabra y recibe el enlace» sigue siendo la que se mide.
+
 - **2026-12-17** · **«Por canal» en la vista «Cómo vamos» del artefacto «Plan 2027 de Diluu»** (Lucia lo pide, ≈ 15:15
   Bali: coste por conversión, conversiones del mes y del año, por canal). Tabla nueva con dos periodos, el mes en curso y
   el acumulado del año, y dos conversiones por canal: **pruebas pagadas** (Stripe, por el origen de la visita) y

@@ -66,6 +66,8 @@ anuncios y en orgánico salen 0,6 y 0.
 - Cada reel con llamada a comentar una palabra y respuesta automática por mensaje con el enlace (ManyChat): la prueba
   del 8 sep dio 10 sesiones, 7 eventos clave y 1 prueba pagada con 801 vistas orgánicas. Muestra mínima; se mide.
 - Historias con enlace dos veces por semana (plazas libres, testimonio de la semana).
+  **18 dic (Lucia):** el testimonio en historias es fijo, una vez por semana; se sigue en el gestor de contenido
+  (fijo de cada semana, pilar «Testimonios», con enlace medido a la prueba).
 - Expectativa honesta: por sí solo esto no multiplica las pruebas; mantiene vivo el escaparate por el que pasa quien
   viene de un anuncio (el 13–19 % de quien pulsa la bio paga la prueba) y da de comer a las colaboraciones.
 
