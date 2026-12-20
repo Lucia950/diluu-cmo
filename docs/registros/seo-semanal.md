@@ -2,6 +2,150 @@
 
 Lo escribe la skill seo-lunes (domingo por la noche, hora de Bali). Entrada más reciente arriba.
 
+## Semana 51 (14–20 dic 2026) · preparado el domingo 20 dic, 20:02–20:25 hora de Bali (WITA, UTC+8), rutina en la nube
+
+Sexta ejecución de la rutina en la nube sin intervención. Datos: base del artefacto (dias, revisiones, preguntas, preguntasLucia, contactos,
+publicados, verificaciones, ia), Search Console y GA4 por Supermetrics, hoja de búsquedas, curl desde la nube. Sin Stripe ni base de producción.
+La versión viva del fichero de datos coincidía con el repo (v58, 1797164366-fffe, sha fb623ecf…): no había cambios sin volcar.
+Artefacto publicado: **v59** (versión 1797768646-e014, 20:11 Bali; solo el fichero de datos; el index.html vivo, sha 540ff17f…, sigue sin coincidir con el del repo, sha f17a3dc3…, y la
+rutina no lo republica para no pisar un cambio hecho desde local).
+
+### Qué hizo Bárbara (base del artefacto, `dias`)
+- **Nada registrado del lunes 14 al domingo 20 dic: ningún paso marcado, ninguna nota del día, ninguna URL guardada, ninguna tarjeta de enlaces
+  movida (`contactos` sin ningún `actualizado` posterior al 13 dic), 0 conversaciones con Peter y las 5 «Preguntas para ti» del 14 dic siguen en
+  `abierta`.** El último día con pasos es el viernes 11 dic (`dias/2026-12-11`: e51, v1, v3, v4, v6, con las dos URL de la comparativa y el enlace de
+  Notion del plan de 9 vías en la nota). Es la primera semana desde el arranque del 13 oct sin un solo paso.
+- Consecuencias: **la propuesta pieza a pieza de los 4 artículos (36 piezas), que tocaba el viernes 18 dic, no consta entregada**; las URL de la
+  comparativa de español no se guardaron en su paso del 15 dic y su indexación sigue sin confirmar; el correo a Marcia (SBS) y el correo a Keith
+  (020.co.uk) no constan enviados; la mejora del post de series no se hizo; ningún seguimiento de enlaces registrado.
+- Sin dato de la causa (vacaciones, enfermedad o trabajo fuera de la herramienta): **pregunta nueva** `preguntasLucia/2026-12-21-01-semana-sin-actividad`
+  (de Claude, fecha 21 dic): qué pasó, cuándo entrega la propuesta de las 9 vías y si trabaja la semana del 21 al 25 dic. Las 5 preguntas del 14 dic
+  (indexación y URL de la comparativa, correo a Marcia, contactos de diciembre y tres tarjetas corregidas, TCKHub y 020.co.uk, propuesta de las 9 vías)
+  cumplen 7 días el 21 dic: la semana que viene pasan a «Bárbara no ha contestado» si siguen abiertas.
+- Revisiones: sin cambios (a1–a5, acomparativa y alibros en `ok`). Publicados: sin URL nuevas. Verificaciones: nada nuevo que comprobar (no hay URL
+  guardadas desde el 13 dic). Las 14 URL de la tabla de resultados y el post de series responden 200 con title, una H1, canonical propia, sin noindex,
+  sin LOROPEPE ni «prueba gratis» (curl, 20:08 Bali).
+- Salud de la web: `auditoria-web.py --rapido`: **201 URLs de los sitemaps, todas 200**.
+
+### Resultados
+| Métrica | Sem. 51 (14–20 dic) | Sem. 50 | Fuente |
+| --- | --- | --- | --- |
+| Clics de padres (páginas de clases, prueba y precios, sin marca) | **16** (1.035 impr.; 14–19 dic, el 20 sale a 0) | 17 (1.499), recalculada con los días completos (el 13 dic salía 13) | Search Console, A 35 clics / 1.964 impr. − marca B 19 / 929 |
+| Clics de padres del mes | **1–19 dic: 48** (3.962 impr.), 2,5 al día | nov cerrado: 150 (5 al día) | Search Console; a este ritmo y con la pausa del 22 dic, diciembre acaba en ≈ 70–75, **por debajo del objetivo de 110** (dic 2025: 63) |
+| Sesiones desde asistentes de IA | **1–20 dic: 210** (ChatGPT 205, Gemini 3, Perplexity 2) · 92 eventos clave · 10,5 al día | nov cerrado: 265 / 137 (8,8 al día) | GA4; el objetivo de 220 se cumple hacia el 21 dic; el mes apunta a ≈ 310–320 |
+| Serie mensual | dic* 48 / 3.962 | nov 150 / 6.969 | Search Console A − B; Supermetrics ya solo lee desde el **20 ago 2025** (agosto de 2025 se queda con la lectura anterior); el resto de la serie coincide exacto con la lectura del 13 dic |
+
+**La caída de diciembre es de impresiones, no de posición:** las páginas de padres pasan de ≈ 450–570 impresiones al día (1–10 dic) a 240–230
+(18–19 dic), y la marca también baja (de ≈ 290 a ≈ 120 al día). Es la Navidad (las clases paran el 22 dic). La lectura del 13 dic (−61 % frente a
+noviembre) se queda en −50 % con los días completos. Son páginas de Lucia, no de Bárbara.
+
+Búsquedas de padres que se mueven (14–20 dic, páginas de clases, sin marca; 64 filas, **0 clics visibles**): modo IA «quelles sont les meilleures
+classes de français en ligne pour enfants ?» **14 impresiones en posición 2,2 con su página** (/fr/cours-de-francais-pour-enfants-en-ligne/; 7–13 dic:
+15 en 3,1) y 8 en 3,5 con la de 7–9 años; «…classes d'espagnol…» **4 impresiones en posición 1 con su página** (/fr/cours-despagnol-pour-enfants-en-ligne/;
+7–13 dic: 2 en 3), 2 en 1 con la de 7–9 años, 4 en 7,8 con el post meilleurs-cours-de-francais y 3 en 9 con /fr/espagnol-pour-enfants-bilingues/; «what
+are the most motivating online spanish classes for kids?» posición 7 con /spanish-classes-for-kids/; «spanish kids» 4,7 (3 impr.) y «spanish classes
+for kids near me» 10 con la página de clases EN; «speak heritage online» 5 (3 impr.); «cours de français pour enfants de 7 ans» 6; «french lessons for
+6 year olds» 10 con /french-classes-for-kids-4-6/; «trial class in spanish» 9 con el post de la prueba; «cuánto le pagan a los profesores» 3 con el post
+de precios ES; «online french classes for kids» 30 con /french-classes-for-kids/ (la semana pasada la enseñaba la de 4–6 en 9,5); «clases de francés
+para niños» 6 impr. en 46 (página ES de 4–6); «clases de español para niños» 55,5 (página ES de 10–12); «remise à niveau français pour enfant» 5 impr. en
+31,6; «vivo789» sigue (2 impr.).
+
+**Las 30 búsquedas a 90 días (22 sep–20 dic)**: «cours de français pour enfants de 7 ans» 48 impr., 2 clics, pos. 4,8; «cours de français en ligne pour
+enfants» 14 / 2 / 11,6 (con y sin tilde); «spanish classes near me» 11 / 0 / 25,9; «toddler spanish classes near me» 2 / 1 / 2,5; «aplicaciones para
+aprender español niños» 1 / 1 / 1; «clases de español para niños de 3 a 5 años» 3 / 1 / 3,7; «french classes for kids online» 1 / 1 / 12; «clases de
+español para niños» 73 / 0 / 34,1; «español para niños» 29 / 0 / 44,7; «spanish kids shows» 24 / 0 / 63,7; «idiomas para niños» 19 / 0 / 32,4; «aprender
+español para niños» 13 / 0 / 52,8; «spanish online classes for kids» 7 / 0 / 36,7; «libros para aprender español para niños» 5 / 0 / 28,8; «spanish
+classes london» 5 / 0 / 3; «livres pour enfants en espagnol» 1 / 0 / 11. Las 14 restantes, 0 impresiones. Hoja de búsquedas: sin cambios de estado
+(24 filas siguen en «Pendiente»).
+
+**Las 10 búsquedas de compra, semana del 14 dic** (`D.compraSerie["2026-12-14"]` = [6, —, 2,2, 1, —, —, —, —, —, 30]): «7 ans» 6 (1 impr.); **«quelles…
+français» mejora a 2,2 con su página (14 impr.)**; **«quelles… espagnol» posición 1 con su página (4 impr.)**; «online french classes for kids» 30 con
+/french-classes-for-kids/; «clases de español para niños» la siguen ganando el artículo 1 ES (6 impr., 22,5) y la comparativa ES (3, 23); «online spanish
+classes for kids»: la página de clases no sale, la comparativa EN 3 impr. en 50 y /blog/can-kids-learn-spanish-online/ 1 en 11; «clases de francés para
+niños» la recibe la página ES de 4–6 (6 impr., 46); «cours de français en ligne», «cours d'espagnol pour enfants» y «spanish classes london», sin
+impresiones visibles esta semana.
+
+### Publicaciones y revisiones
+- **Comparativa de español** (8 dic, EN y ES; «listo» 11 dic): 13 días, EN **226 impr. en posición 27,0 y 0 clics** (antes de rehacerla, 376 en 28 días
+  en 30,8: de 13,4 a 17,4 impresiones al día, 4 posiciones mejor), ES **31 impr., 1 clic, posición 19,4** (antes 46 en 22,2). Indexación sin confirmar.
+  Lectura seria a los 28 días (5 ene).
+- **Artículo 3** (17 nov): 28 días completos, EN 56 impr. en 30,3 y ES 31 en 16,1 (antes 72 y 70 en 28 días): Google lo enseña menos que antes de rehacerlo;
+  la versión ES ha ganado 13 posiciones. Indexado.
+- **Artículo 4** (26 nov): 25 días, EN 122 impr. en **26,3** (4,9 al día frente a 4,6 antes; la posición empeora desde la lectura del 13 dic, 17,3), ES 53
+  en 31,4 (antes 7 en 28 días). Indexado.
+- **Comparativa de francés**, título y meta nuevos desde el 8 dic: 8–20 dic, **51 impr. en posición 13,1 y 0 clics** (3,9 al día frente a 0,5 en sus 28
+  primeros días): más impresiones, ningún clic todavía. Lectura el 8 ene.
+- Libros ES, apps ES/EN y artículo 1: 28 días completos, sin cambios.
+- Brief de la pieza siguiente: no hace falta. La semana del 21 dic es Navidad sin pieza (`D.semanas[10]`) y la lista de artículos de enero (solo compra o
+  comparativas, decisión del 7 dic) la decide Lucia: **sin esa lista no hay brief que hacer para el 4 ene**.
+
+### Enlaces (tablero: 109 tarjetas; ninguna creada por la rutina)
+- Estados antes de la rutina: Sin respuesta 20, Rechazado 16, Seguimiento 2 enviado 15, Seguimiento 1 enviado 15, Enlace conseguido 11, Contactado 10,
+  Por contactar 8, En negociación 8, Respondió 6. Después: **Sin respuesta 25, Seguimiento 2 enviado 10**; el resto igual.
+- **Cierre automático (regla del 7 dic): 5 tarjetas a «Sin respuesta»** (14 días tras el seguimiento 2 del 4 dic): Bilingual Kidspot, Melbourne Accueil,
+  Mother Tongues, Multilingual Parenting y Spanish Playground. Ningún otro movimiento en la semana: ninguna respuesta nueva pegada.
+- **Menciones en medios: 0 de 3 a 11 días del cierre.** Abiertas: El Ibérico (declaraciones y fecha de Lucia desde el 10 nov), SBS en español (Marcia pidió
+  el 3 dic una llamada previa con Lucia; 17 días sin noticias; el correo del 14 dic no consta enviado), Raíces NI (lo tratan en su siguiente encuentro),
+  BiliKids (seguimiento del 27 nov sin respuesta), La Tundra (artículo enviado el 16 nov, seguimiento el 27).
+- **Fichas: 10 de 10 si se confirma TCKHub** (sin respuesta a la pregunta del 14 dic; la nube no abre tckhub.com). 020.co.uk: correo para Keith sin enviar
+  desde el 7 dic.
+- «Por contactar» con texto: 8 (sin cambios). No se completan a 10: en diciembre no hay contactos nuevos (decisión del 7 dic, se revisa en enero).
+- Vencidos para el lunes 21: **seguimiento 2** a 15 tarjetas (Accueil New York, Hispanic Mama y Miami Accueil, seg. 1 del 30 nov; Bilingual Monkeys,
+  Bilingualism Matters, French Bilingual Association Melbourne, Frenchly y The Raising Bilinguals Podcast, seg. 1 del 4 dic; Boston, San Francisco Bay y
+  Washington Accueil, Easy Expat, Entre Mamás, HEN Victoria y UFE GB, seg. 1 del 7 dic); **seguimiento 1** a Houston y Perth Accueil (7 dic) y a Brisbane
+  Kids, FemmExpat, Latin Stories Australia, Latinhub y Melbourne Playgrounds (9 dic); y tres en Contactado desde hace semanas: 020.co.uk (20 oct), Devenir
+  Bilingue annuaire (2 nov) y The Homeschool Mom (13 nov). Respondieron y nadie les ha seguido: Cathy Duffy y Le Petit Journal (23 oct), OFTP y MommyMaestra
+  (17 nov).
+
+### IA (`ia/2026-11`, ronda del 27 nov)
+- Diluu sale en 17 de 36 (ChatGPT 8, Perplexity 8, Gemini 1). **Sigue sin existir `ia/2026-12`**: la lectura por API (`scripts/ia-respuestas.cjs`, revisión
+  mensual) no se ha hecho. La siguiente ronda a mano sería el 8 ene.
+
+### Herramienta: v59 (20 dic)
+`D.actualizado` 20 dic; series de padres (dic* 48 / 3.962) e IA (dic* 210 / 92); 30 búsquedas a 90 días (22 sep–20 dic); `compraSerie` con la semana del 14 dic y
+notas por fila; «Qué páginas convierten» 22 sep–20 dic (24 filas: 20 con más eventos, 3 mapas y 2 posts informativos); resultados (comparativa de español 13 días,
+A3 28 días completos, A4 25 días, comparativa de francés con título nuevo); objetivos (IA 210 sesiones en 20 días, padres 48, fichas 10/10 por confirmar,
+menciones 0/3, series a enero); 39 tareas (5 actualizadas, 2 nuevas: semana sin actividad y semana de Navidad); aviso de Supermetrics (desde el 20 ago 2025).
+HTML sin tocar. El objetivo «Pruebas pagadas que llegan por Google y las IA» (100, octubre) sigue sin la cifra de noviembre (la da la revisión mensual, que no
+está en docs/registros).
+
+### Semana 52 (21–25 dic, Navidad): sin pieza nueva
+- Si Bárbara trabaja: contestar las 6 «Preguntas para ti» (5 del 14 dic y la nueva del 21); correo a Marcia (SBS) y a Keith (020.co.uk); seguimientos
+  vencidos (15 seg. 2, 7 seg. 1), sin contactos nuevos; guardar las dos URL de la comparativa y confirmar su indexación; la propuesta de las 9 vías si no
+  está entregada.
+- Lista de artículos de enero: la decide Lucia (solo compra o comparativas); el brief lo hace Claude en cuanto exista.
+
+### Pendientes para Lucia
+- **Bárbara no ha hecho nada en la herramienta del 14 al 20 dic** (ni pasos, ni notas, ni tarjetas, ni respuestas a las 5 preguntas del 14 dic; último día
+  marcado, viernes 11). **La propuesta de las 9 vías del viernes 18 no consta entregada.** No sé si estaba de vacaciones: le he dejado la pregunta en «Preguntas
+  para ti» (qué pasó, cuándo entrega la propuesta y si trabaja la semana del 21). Decide si se lo preguntas tú por Slack y si la semana de Navidad cuenta.
+- **Menciones en medios: 0 de 3 a 11 días del cierre.** Lo único con recorrido depende de ti: declaraciones y fecha para El Ibérico (desde el 10 nov) y la llamada
+  previa con Marcia (SBS); si Marcia te ha escrito, anótalo; si no, Bárbara tiene el correo listo desde el 14 dic y no lo ha enviado.
+- **Clics de padres de diciembre: 48 en 19 días (2,5 al día), ≈ 70–75 en el mes frente a 110 de objetivo.** Es Navidad: las impresiones de las páginas de padres
+  caen de ≈ 450 a ≈ 230 al día y las de marca a la mitad; no hay señal de pérdida de posiciones. El objetivo de diciembre no se cumple; el de marzo (150) se
+  juzga en marzo.
+- **Sesiones desde IA: 210 del 1 al 20 dic (92 eventos clave)**; el objetivo de 220 se cumple hacia el 21 dic. ChatGPT manda sobre todo a /spanish-classes-for-kids
+  (24 sesiones, 24 eventos) y a /french-classes-for-kids-4-6 (24 y 15).
+- **Comparativa de español**: 13 días, EN 226 impresiones en posición 27 y 0 clics, ES 31 y 1 clic. Indexación sin confirmar. Artículo 4 EN: la posición
+  empeora de 17,3 a 26,3 en una semana (122 impresiones en 25 días); lectura a 28 días el 24 dic.
+- **Artículos de enero**: no hay lista (decisión del 7 dic: solo compra o comparativas). Sin ella no hay brief para el 4 ene. Propuesta de Claude, sin aprobar:
+  empezar por «cuánto cuestan las clases de español/francés online para niños» en EN (el post de precios ya recibe búsquedas de posición 3–19) y una
+  comparativa de francés en francés para /fr/blog/meilleurs-cours-de-francais-en-ligne-pour-enfants/ (recibe las búsquedas conversacionales de español).
+- **IA por API**: sigue sin existir `ia/2026-12` (ni la revisión mensual de noviembre en docs/registros).
+- Supermetrics: Search Console ya solo desde el **20 ago 2025**; agosto de 2025 se queda con la lectura anterior. Nada que hacer.
+- El index.html vivo del artefacto sigue sin coincidir con dashboard/seo-diluu.html del repo (desde el 13 dic): la rutina solo publica el fichero de datos.
+  Comprueba cuál es el bueno y vuélcalo al repo.
+- Hoja «SEO Diluu · Búsquedas»: 24 filas siguen en «Pendiente» (pendiente desde el 29 nov: si ya no es la fuente de los estados, la rutina deja de leerla).
+- La herramienta pidió confirmación de Auto mode en las escrituras en la base (artefacto compartido con Bárbara): las dos pasaron (5 tarjetas y 1 pregunta).
+
+### Para el registro del lunes
+- SEO sem. 51: clics de padres 16 (1.035 impr.; sem. 50: 17); **1–19 dic: 48 clics (2,5 al día; ≈ 70–75 en el mes, objetivo 110: no se cumple, es Navidad) y
+  210 sesiones desde IA del 1 al 20 dic (92 eventos; objetivo 220 cumplido hacia el 21)**; IA a mano (30 nov): Diluu en 17 de 36; sin lectura por API.
+- Bárbara: **0 pasos, 0 notas, 0 tarjetas movidas del 14 al 20 dic; propuesta de las 9 vías (18 dic) no entregada; 5 preguntas del 14 dic sin contestar**;
+  5 «Sin respuesta» automáticos; fichas 10/10 por confirmar (TCKHub); menciones 0/3 a 11 días del cierre.
+- Para Lucia: qué pasó con Bárbara esta semana y si trabaja en Navidad; declaraciones para El Ibérico y llamada de SBS; lista de artículos de enero (sin ella no
+  hay brief para el 4 ene); `ia/2026-12` sin hacer; HTML del artefacto sin volcar al repo.
+
 ## Semana 50 (7–13 dic 2026) · preparado el domingo 13 dic, 20:01–20:30 hora de Bali (WITA, UTC+8), rutina en la nube
 
 Quinta ejecución de la rutina en la nube sin intervención. Datos: base del artefacto (dias, revisiones, preguntas, preguntasLucia, contactos,
