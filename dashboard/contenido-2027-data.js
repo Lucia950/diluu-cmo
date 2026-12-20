@@ -4,19 +4,18 @@
 // pilares, campañas del plan 2027 y metas mensuales. Lo que cambia vive en la base del artefacto:
 //   piezas/<id>   una pieza de contenido (la escribe Daniela, en la página o hablando con su Claude)
 //   meses/<AAAA-MM>  lo conseguido cada mes (lo escribe Claude: Stripe por utm y base de producción)
-//   metas/<AAAA-MM>  cambios de Lucia sobre las metas de este fichero (mandan sobre `metas`)
+//   metas/<AAAA-MM>  cambios de Lucia sobre el objetivo mensual de este fichero (mandan sobre `metas`)
 // Fuentes: docs/analisis/redes-sociales-estado-2026-12-03.md, docs/planes/redes-sociales-2027-plan.md y
 // docs/planes/plan-2027-objetivo-8000.md (sección 7.3). Consulta de Stripe: scripts/stripe-redes.sql.
 window.CONT = {
-  actualizado: '2026-12-18',
+  actualizado: '2026-12-20',
   url: 'https://claude.ai/artifact/7WFutaxwR4GPgnjjNKf1jm',
   plan: { nombre: 'Plan 2027 de Diluu', url: 'https://claude.ai/artifact/WnkhGiP9J3zB6TcRMLnKVV' },
   // Línea base y regla de medición, para la cabecera y la guía.
   base: 'Hoy las redes traen 14–15 pruebas pagadas al mes desde el enlace de la bio de Instagram y unas 7 familias nuevas, casi sin publicar (Stripe, octubre y noviembre de 2026).',
   cuentas: [
-    { id: 'es', n: 'Español', perfil: '@diluu.espanol', quien: 'Daniela', desde: '2027-01-05', prueba: 'https://diluu.com/trial-sp/' },
-    { id: 'fr', n: 'Francés', perfil: '@diluu.francais', quien: 'Por confirmar', desde: '2027-03-01', prueba: 'https://diluu.com/trial-fr/' },
-    { id: 'pt', n: 'Portugués', perfil: 'En las cuentas de español', quien: 'Evelyn', desde: '2027-01-05', prueba: 'https://diluu.com/trial-pt/' }
+    // Solo español (Lucia, 20 dic 2026): esta herramienta es para las redes de español. Francés y portugués, fuera.
+    { id: 'es', n: 'Español', perfil: '@diluu.espanol', quien: 'Daniela', desde: '2027-01-05', prueba: 'https://diluu.com/trial-sp/' }
   ],
   formatos: [
     { id: 'reel', n: 'Reel' }, { id: 'carrusel', n: 'Carrusel' }, { id: 'historia', n: 'Historias' },
@@ -32,9 +31,9 @@ window.CONT = {
     { id: 'pregunta', n: 'Preguntas de las familias', s: 'Lo que más preguntan a ventas: a qué edad empezar a leer, si esperar al otro idioma, si hacen falta clases, cómo ayudar en casa. Respuesta corta y honesta (Lucia, 16 dic).' },
     { id: 'consejo', n: 'Consejos para casa', s: 'Ideas concretas para criar bilingüe. Se guardan y se comparten.' },
     { id: 'producto', n: 'Lanzamientos y ofertas', s: 'Libros, eventos, idiomas nuevos y campañas del plan 2027.' },
-    { id: 'cultura', n: 'Cultura y fechas', s: 'Reyes, Carnaval, Herencia Hispana, Francofonía.' },
+    { id: 'cultura', n: 'Cultura y fechas', s: 'Reyes, Carnaval, Día de Muertos, Herencia Hispana.' },
     // Trends, Educativo y Humor: añadidos por Lucia el 18 dic 2026. Las descripciones son de Claude.
-    { id: 'trends', n: 'Trends', s: 'Audios, formatos y retos que están de moda, llevados al español o al francés en casa.' },
+    { id: 'trends', n: 'Trends', s: 'Audios, formatos y retos que están de moda, llevados al español en casa.' },
     { id: 'educativo', n: 'Educativo', s: 'Vocabulario, expresiones y curiosidades del idioma: quien lo ve aprende algo.' },
     { id: 'humor', n: 'Humor', s: 'Situaciones de familias bilingües y de las clases, contadas con gracia.' }
   ],
@@ -46,6 +45,8 @@ window.CONT = {
   // Cómo se pide la acción. De aquí sale el enlace medido de la pieza.
   ctas: [
     { id: 'comentario', n: 'Comenta una palabra y recibe el enlace', src: 'manychat' },
+    // «Escríbeme» (Lucia, 20 dic 2026): la historia o el reel pide escribir una palabra por mensaje y la respuesta automática manda el enlace.
+    { id: 'dm', n: 'Escríbeme una palabra por mensaje y recibe el enlace', src: 'manychat' },
     { id: 'historia', n: 'Enlace en la historia', src: 'ig' },
     { id: 'bio', n: 'Enlace de la bio', src: '' },
     // Comentar y Compartir (Lucia, 18 dic 2026): piden una interacción, no llevan enlace. Se juzgan por comentarios y compartidos.
@@ -58,44 +59,49 @@ window.CONT = {
   // pilar. Cada cuenta empieza en su fecha `desde`. No cuenta para la meta de piezas del mes (las historias no cuentan).
   // De Lucia: una vez por semana, testimonios en historias. De Claude, sin confirmar: que valga para cada cuenta desde que
   // arranca, que la historia lleve el enlace medido a la clase de prueba y que no tenga día fijo.
+  // Tres historias a la semana y un carrusel (Lucia, 20 dic 2026; el testimonio semanal es del 18 dic). Lucia pide alternar
+  // «escríbeme» y enlace directo. Reparto propuesto por Claude y confirmado por Lucia el 20 dic («Vale el reparto»): tres días
+  // distintos con tres papeles (martes enlace, jueves «Escríbeme PRUEBA», sábado pregunta sin vender). De Claude, sin
+  // confirmar: que el carrusel vaya el domingo. `dia`: 0 lunes … 6 domingo. `manual`: lleva una pegatina
+  // (enlace, encuesta) que no se puede poner al programar: se sube desde el móvil.
   fijos: [
-    { id: 'testimonio', n: 'Testimonio de una familia en historias', corto: 'testimonio en historias', t: 'Testimonio de una familia',
-      formato: 'historia', pilar: 'testimonio', cta: 'historia', redes: ['ig', 'fb'], cuentas: ['es', 'fr'],
-      s: 'Una vez por semana, una historia con lo que cuenta una familia alumna y el enlace a la clase de prueba. Material: las reseñas de Google (108) y de Trustpilot (94), contadas el 2 de noviembre de 2026, y los mensajes que reciben ventas y las profes; con permiso de la familia si sale su nombre o el niño. Con su enlace medido se sabe cuántas pruebas trae cada una. Referencia: una historia tiene hoy 147 vistas de media.' }
+    { id: 'historia-reel', dia: 1, n: 'Historia del martes: el reel de la semana, con enlace', t: 'Historia: el reel de la semana, con enlace a la prueba',
+      formato: 'historia', cta: 'historia', redes: ['ig', 'fb'], cuentas: ['es'], manual: true,
+      nota: 'Se sube desde el móvil: se comparte el reel de la semana en historias y se le pone la pegatina de enlace con el enlace medido de esta ficha. La pegatina no se puede poner al programar.',
+      s: 'Se comparte en historias el reel de la semana con la pegatina de enlace a la clase de prueba. Es la única historia con un enlace que se pulsa, y la sube Daniela desde el móvil: al programar una historia no se puede poner la pegatina.' },
+    { id: 'testimonio', dia: 3, n: 'Historia del jueves: testimonio de una familia, «Escríbeme PRUEBA»', t: 'Testimonio de una familia',
+      formato: 'historia', pilar: 'testimonio', cta: 'dm', palabra: 'PRUEBA', redes: ['ig', 'fb'], cuentas: ['es'],
+      s: 'Lo que cuenta una familia alumna (una reseña de Google o de Trustpilot, un mensaje a ventas o a la profe; con permiso si sale su nombre o el niño) y, escrito en la propia imagen, «Escríbeme PRUEBA y te mando el enlace». La respuesta automática manda el enlace medido. Se puede programar: no lleva pegatinas.' },
+    { id: 'historia-pregunta', dia: 5, n: 'Historia del sábado: una pregunta a las familias', t: 'Historia: pregunta a las familias',
+      formato: 'historia', cta: 'ninguna', redes: ['ig'], cuentas: ['es'], manual: true,
+      nota: 'Se sube desde el móvil, con la pegatina de encuesta o de preguntas. No vende: lo que contesten las familias sale en una historia o en un reel de la semana siguiente.',
+      s: 'Una encuesta o una caja de preguntas («¿En qué idioma te contesta tu hijo?»). No vende: sirve para que las familias contesten y para saber de qué hablar la semana siguiente. La sube Daniela desde el móvil.' },
+    { id: 'carrusel', dia: 6, suelto: true, n: 'Carrusel del domingo, sacado de un anuncio', t: 'Carrusel: ',
+      formato: 'carrusel', cta: 'comentario', palabra: 'PRUEBA', redes: ['ig', 'fb'], cuentas: ['es'],
+      s: 'La idea de un anuncio ya rodado, en cinco a siete diapositivas, con «Comenta PRUEBA» al final. Las monta Claude con los fotogramas y el guion del anuncio. En la ficha se dice de qué anuncio sale, para que entre el vídeo y su carrusel pasen al menos tres semanas. No hay todavía ningún carrusel medido: se revisa el 15 de febrero.' }
   ],
+  // Días que tienen que pasar entre una pieza y otra que reutiliza su contenido en otro formato (de Claude, sin dato propio).
+  reutilizar: { dias: 21 },
   // Campañas y lanzamientos del plan 2027. El id de un lanzamiento es el mismo que en la pestaña Lanzamientos del plan.
   campanas: [
     { id: 'siempre', n: 'Contenido de siempre', f: 'Todo el año' },
     { id: 'enero', n: 'Campaña de enero', f: '26 dic–31 ene' },
-    { id: 'portugues', n: 'Lanzamiento de portugués', f: 'Enero' },
     { id: 'libro-leer-es', n: 'Libro: Aprendo a leer y escribir en español', f: 'Lanzamiento el 19 ene' },
-    { id: 'libro-leer-fr', n: 'Libro: aprender a leer en francés', f: 'Lanzamiento el 26 ene' },
     { id: 'carnaval', n: 'Evento de Carnaval', f: '13 feb' },
     { id: 'pepe', n: 'Libro: Learn Spanish with Pepe', f: 'Febrero' },
-    { id: 'francofonia', n: 'Fiesta de la Francofonía', f: '20 mar' },
     { id: 'verano', n: 'Plan de verano y fin de curso', f: 'Abril–junio' },
     { id: 'vuelta-cole', n: 'Vuelta al cole', f: 'Agosto–septiembre' },
     { id: 'herencia', n: 'Mes de la Herencia Hispana', f: '15 sep–15 oct' },
     { id: 'black-friday', n: 'Black Friday', f: 'Noviembre' }
   ],
-  // Metas mensuales. PROPUESTA de Claude del 16 dic 2026, sin aprobar: solo marzo (≥ 40 pruebas) sale de la ficha del plan de
-  // redes y el objetivo del 4.º trimestre (≥ 30 familias nuevas al mes) es la propuesta del 3 dic; el resto es una rampa
-  // entre los dos puntos. pruebas = pruebas pagadas de Stripe con origen en redes sin pago; familias = familias nuevas con
-  // matrícula entre las que hicieron esas pruebas (40 %); piezas = reels publicados (5 a la semana en español desde el 5 ene
-  // y 3 en francés desde el 1 mar; portugués no tiene ritmo fijado); colabs = colaboraciones con creadoras.
-  metas: [
-    { id: '2027-01', pruebas: 20, familias: 8, piezas: 19, colabs: 4 },
-    { id: '2027-02', pruebas: 30, familias: 12, piezas: 20, colabs: 4 },
-    { id: '2027-03', pruebas: 40, familias: 16, piezas: 34, colabs: 6 },
-    { id: '2027-04', pruebas: 45, familias: 18, piezas: 34, colabs: 6 },
-    { id: '2027-05', pruebas: 50, familias: 20, piezas: 34, colabs: 6 },
-    { id: '2027-06', pruebas: 50, familias: 20, piezas: 34, colabs: 6 },
-    { id: '2027-07', pruebas: 55, familias: 22, piezas: 34, colabs: 6 },
-    { id: '2027-08', pruebas: 70, familias: 28, piezas: 34, colabs: 6 },
-    { id: '2027-09', pruebas: 80, familias: 32, piezas: 34, colabs: 6 },
-    { id: '2027-10', pruebas: 80, familias: 32, piezas: 34, colabs: 6 },
-    { id: '2027-11', pruebas: 80, familias: 32, piezas: 34, colabs: 6 },
-    { id: '2027-12', pruebas: 45, familias: 18, piezas: 22, colabs: 3 }
-  ],
-  metasNota: 'Las metas son una propuesta de Claude del 16 dic 2026 y están sin aprobar. Solo marzo (40 pruebas) sale del plan de redes; el resto es una rampa hasta 30 familias nuevas al mes en el cuarto trimestre. Lucia puede cambiarlas aquí.'
+  // Objetivo (Lucia, 20 dic 2026): 50 pruebas pagadas al mes desde redes, sumando Instagram, Facebook y TikTok. Una sola
+  // cifra: sustituye a la rampa de pruebas, familias, piezas y colaboraciones que Claude propuso el 16 dic (20 pruebas en
+  // enero hasta 80 en otoño; 645 pruebas y 258 familias en el año), que Lucia vio enrevesada. pruebas = pruebas pagadas de
+  // Stripe con origen en esas redes sin anuncio. Familias y piezas publicadas se siguen enseñando como dato, sin objetivo.
+  objetivo: { pruebas: 50, redes: 'Instagram, Facebook y TikTok' },
+  metas: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'].map(m => ({ id: '2027-' + m, pruebas: 50 })),
+  metasNota: 'Objetivo de Lucia (20 dic 2026): 50 pruebas pagadas al mes desde redes, sumando Instagram, Facebook y TikTok. Hoy son 14–15 al mes, casi todas desde la bio de Instagram.',
+  // Personas del desplegable «Quién la hace» del calendario (Lucia, 20 dic 2026): solo quien hace contenido de español. Se suman solas quien lleva la cuenta y
+  // quien figure en el campo `quien` de alguna pieza.
+  personas: ['Daniela', 'Laura']
 };

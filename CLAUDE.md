@@ -50,9 +50,14 @@ horas en hora de Bali e indica la zona.
   (pruebas, familias nuevas y coste por canal, mes y acumulado; scripts/canales-datos.cjs) y cada día 1 el
   `real` del mes. El plan de cada lanzamiento (libro, idioma, evento) va en su pestaña «Lanzamientos», no en un documento aparte.
 - dashboard/contenido-2027.html y contenido-2027-data.js: artefacto "Contenido orgánico de Diluu" (gestor de contenido de
-  redes, compartido con Daniela: metas mensuales de pruebas y familias, calendario de piezas y qué contenido convierte).
+  las redes de español, solo de español, compartido con Daniela: metas mensuales de pruebas y familias, calendario de piezas y qué contenido convierte).
   Las piezas viven en la base del artefacto (colección `piezas`; el id de la pieza es el `utm_content` de su enlace);
-  `meses` y `metas` solo los escribe Lucia. Cada lunes registro-semanal escribe las pruebas del mes y de cada pieza.
+  cada pieza lleva `media` (enlace de Drive del vídeo final) y `texto` (texto de la publicación);
+  `meses` y `metas` solo los escribe Lucia. Cada lunes registro-semanal escribe las pruebas del mes y de cada pieza,
+  comprueba los enlaces de Drive (scripts/contenido-media.py) y lee de Instagram las métricas de lo publicado (nadie las
+  apunta a mano). Publicar y programar: Supermetrics (plan Growth desde el 20 dic 2026; Instagram `IGI` 17841414941035664,
+  Facebook `FB` 703735490069252, TikTok `TIKBA` diluu.espanol), siempre con el OK de Lucia por tanda. Los carruseles se
+  montan con scripts/contenido-carrusel.py a partir de un anuncio.
 - .claude/skills/: registro-semanal, revision-mensual, unit-economics, clasificar-canal.
 - scripts/: consultas repetibles (base de producción, Stripe). data/: extractos, fuera de git.
 - Tablero de Marta en Notion: "Marketing · Proyectos y entregas de Marta" (ver enlaces.md).

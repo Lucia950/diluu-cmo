@@ -1,0 +1,16 @@
+{
+  "id": "270110-carrusel-4-etapas",
+  "de": "270205-idioma-se-pierde-4-etapas",
+  "video": "/private/tmp/claude-501/s/572556959765/scratchpad/carrusel-prueba/ad.mp4",
+  "video_drive": "https://drive.google.com/file/d/1IVfvCkIuEgPfNYRrrqXkunWLJzx2Ftw4/view",
+  "cuenta": "@diluu.espanol",
+  "diapositivas": [
+    { "t": 14.1, "y0": 0.17, "y1": 0.57, "color": "marino", "grande": true, "texto": "Un idioma no se pierde de golpe.", "sub": "Se pierde en [4 etapas]. ¿En cuál está tu hijo?" },
+    { "t": 5.5, "y0": 0.0, "y1": 0.385, "color": "azul", "etiqueta": "Etapa 1", "num": 1, "texto": "Le hablas en español y te responde en inglés." },
+    { "t": 9.6, "y0": 0.26, "y1": 0.66, "color": "naranja", "etiqueta": "Etapa 2", "num": 2, "texto": "Lo entiende todo, pero ya no intenta hablarlo." },
+    { "t": 13.2, "y0": 0.13, "y1": 0.53, "color": "magenta", "etiqueta": "Etapa 3", "num": 3, "texto": "Se incomoda cuando le hablas en español delante de sus amigos." },
+    { "t": 16.5, "y0": 0.0, "y1": 0.385, "color": "marino", "etiqueta": "Etapa 4", "num": 4, "texto": "Ya es adulto y te pregunta por qué nunca le enseñaste." },
+    { "t": 20.5, "y0": 0.22, "y1": 0.62, "color": "verde", "etiqueta": "La buena noticia", "texto": "Este proceso se puede interrumpir en [cualquier etapa]." },
+    { "t": 24.5, "y0": 0.24, "y1": 0.64, "color": "azul", "logo": true, "pequeno": true, "texto": "Clases de español en vivo con niños de más de 50 países que viven lo mismo que tu hijo.", "cta": "Comenta PRUEBA", "sub": "y te enviamos el enlace para su primera clase." }
+  ]
+}

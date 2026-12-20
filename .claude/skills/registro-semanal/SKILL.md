@@ -154,6 +154,31 @@ a la semana anterior. Cada punto con la cifra que lo justifica.
    `fecha`, `resumen` (pruebas del mes frente a la meta, familias del último mes cerrado, piezas totales y publicadas) y
    `camps.<id de lanzamiento>` (piezas, publicadas, vistas y pruebas o clics de cada lanzamiento con piezas). Es lo que
    Plan 2027 enseña en Líneas y en cada lanzamiento cuando la vista en directo del gestor no carga.
+   (e) Material de cada pieza (desde el 20 dic 2026): guarda `piezas` con `db_list` y `as_file: true` y ejecuta
+   `python3 scripts/contenido-media.py <ese fichero>`. Comprueba el enlace de Drive (`media`) de las piezas sin publicar
+   que no estén ya comprobadas: que el fichero se abre sin sesión, tipo, peso (Instagram admite 300 MB), duración, y saca
+   la miniatura de la vista «Feed». Escribe el resultado con `db_write_files` y la lista de `data/contenido-media/_escribir.json`
+   (op merge, con su ifVersion): campos `mediaCheck` y `mini`. En el registro, las piezas con error que salen en los
+   próximos 14 días. No se publica nada en redes.
+   (f) Métricas de Instagram (desde el 20 dic 2026; nadie las apunta a mano): `data_query` de Supermetrics con ds_id
+   `IGI`, cuenta `17841414941035664` (diluu.espanol), `settings: {"report_type": "AccountMedia"}`, los últimos 60 días
+   y los campos `timestamp, media_product_type, media_permalink, media_caption, media_views, media_reach, interactions,
+   media_saved, media_shares, media_follows`. Casa cada publicación con su pieza (por `url` si ya la tiene; si no, por
+   la fecha y el principio del texto) y escribe en la pieza, con `db_write` (merge): `estado: 'publicado'`, `url`,
+   `vistas`, `alcance`, `inter`, `guard`, `comp`, `seg` y `mFecha`. Las historias, con el informe `AccountMediaStory`
+   (`media_story_views`, `media_story_reach`, `media_story_replies`): solo se pueden leer mientras están vivas o poco
+   después, así que se leen cada lunes. Lo que no se pueda casar con una pieza se nombra en el registro.
+   (g) Carrusel de la semana (fijo `carrusel`, domingo): si falta el de las dos semanas siguientes, proponlo en el
+   registro con el anuncio del que saldría (un reel del calendario a 21 días o más: `reutilizar.dias`). Se monta con
+   `python3 scripts/contenido-carrusel.py scripts/carruseles/<id>.json` (fotogramas del anuncio recortados por encima de
+   los subtítulos, texto con la tipografía de Diluu) y se enseña a Lucia antes de pasarlo a «listo».
+2 quater. SEO en Plan 2027 (desde el 20 dic 2026): tras `git pull` (la rutina seo-lunes del domingo sube su registro
+   desde la nube), reescribe `seo.foto` en `dashboard/plan-2027-data.js` con la última entrada de
+   `docs/registros/seo-semanal.md`: `fecha` (último día con datos), hasta cuatro `cifras` ({k, v, s}: clics de padres
+   del mes frente al objetivo, sesiones desde asistentes de IA, respuestas de las IA con Diluu, menciones y fichas) y
+   `resumen` (dos o tres frases: qué se publicó, qué sube o baja y por qué). Se publica con el paso 2 bis. La herramienta
+   «SEO Diluu» no se incrusta (la edita Bárbara, que es de fuera de la organización): Líneas enseña esta foto y el enlace.
+   El tablero de Lanzamientos no pide nada: sale de las tareas y decisiones con `l: '<id>'`.
    Los pasos de cada lanzamiento son las tareas con `l: '<id>'`: di su avance (hechos de total) si hay alguno en curso.
 3. Sin Slack (quitado el 19 oct): lo que Lucia tiene que decidir va en el bloque "Pendientes para Lucia" del registro
    y en el foco del dashboard; ella lo lee cuando abre la sesión.

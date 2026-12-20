@@ -189,6 +189,9 @@ table.canales td .small{display:block}
 table.canales td.n .small{font-size:12px}
 table.canales tr.tot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0}
 table.cierre{min-width:560px}
+table.ofe{min-width:900px}
+table.ofe td:first-child{min-width:230px}
+table.ofe tr.off td{color:var(--ink2)}
 #cierre{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
 #cierre h3{margin-bottom:6px}
 /* Lanzamientos: la fecha manda. Arriba, los hitos en fila con el día de lanzamiento resaltado; debajo, pasos, canales y medida. */
@@ -210,6 +213,37 @@ table.cierre{min-width:560px}
 .lz-pct b{font-family:var(--display);font-size:40px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
 .lz-sig{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);margin-top:6px}
 .lz .prog-bar{height:12px;background:var(--prep-bg)}
+/* Tablero de lanzamientos: una tarjeta por lanzamiento (fecha, avance, avisos y lo siguiente). Debajo solo se abre el elegido,
+   con las secciones de consulta plegadas, para ver cómo van todos sin recorrer la página entera. */
+.lzb{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.lzc{font:inherit;text-align:left;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0;cursor:pointer}
+.lzc:hover{border-color:var(--accent)}
+.lzc[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--accent);background:var(--accent-soft)}
+.lzc>span{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lzc-top{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.lzc-n{font-family:var(--display);font-size:18px;font-weight:900;line-height:1.2;text-wrap:balance}
+.lzc-pct{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lzc-pct b{font-family:var(--display);font-size:26px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.lzc-pct span{font-size:13px;color:var(--ink2)}
+.lzc .prog-bar{display:block;height:8px;background:var(--prep-bg)}
+.lzc[aria-pressed="true"] .prog-bar{background:var(--surface)}
+.lzc-av{display:flex;gap:6px;flex-wrap:wrap}
+.lzc-sig{font-size:13px;color:var(--ink2);overflow-wrap:anywhere}
+.lzc-sig b{color:var(--ink)}
+.lz-res{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
+details.sec{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0}
+details.sec>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap;padding:13px 18px;font-family:var(--display);font-weight:800;font-size:18px;border-radius:12px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::before{content:'+';flex:none;width:14px;color:var(--accent);font-weight:900}
+details.sec[open]>summary::before{content:'−'}
+details.sec>summary small{font-family:var(--body);font-weight:500;font-size:13px;color:var(--ink2)}
+details.sec>summary:hover{background:var(--prep-bg)}
+details.sec[open]>summary{border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+.sec-in{display:flex;flex-direction:column;gap:16px;padding:16px 18px;min-width:0}
+.sec-in .col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sec-in ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+.lz-secs{display:flex;flex-direction:column;gap:10px}
+.lin-u{display:block;font-size:13px;margin-top:2px}
 details.brief{border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg)}
 details.brief>summary{cursor:pointer;font-weight:700;padding:11px 0;color:var(--accent)}
 details.brief[open]>summary{border-bottom:1px solid var(--line)}
@@ -234,6 +268,7 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
   <button role="tab" data-v="vamos" aria-selected="true">Cómo vamos</button>
   <button role="tab" data-v="pendientes" aria-selected="false">Pendientes<span class="n" id="n-pend" hidden></span></button>
   <button role="tab" data-v="lanzamientos" aria-selected="false">Lanzamientos</button>
+  <button role="tab" data-v="ofertas" aria-selected="false">Ofertas</button>
   <button role="tab" data-v="lineas" aria-selected="false">Líneas</button>
   <button role="tab" data-v="calendario" aria-selected="false">Calendario</button>
 </nav>
@@ -318,7 +353,23 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
 
 <!-- ============ LANZAMIENTOS ============ -->
 <div class="view" id="v-lanzamientos" hidden>
-  <div id="lanz" style="display:flex;flex-direction:column;gap:40px"></div>
+  <div class="lz-res"><h2>Cómo va cada lanzamiento</h2><span class="small" id="lz-res"></span></div>
+  <div class="lzb" id="lzb" role="group" aria-label="Lanzamientos: elige uno para ver su plan"></div>
+  <div id="lanz" style="display:flex;flex-direction:column;gap:24px"></div>
+</div>
+
+<!-- ============ OFERTAS ============ -->
+<div class="view" id="v-ofertas" hidden>
+  <section class="panel">
+    <div class="phead"><h2>Ofertas de 2027</h2><div class="key" id="of-resumen"></div></div>
+    <div class="tablewrap"><table class="ofe" id="of-plan"></table></div>
+    <p class="small">Coste por familia en contribución, sobre lo que deja una familia en doce meses (£248). Las aprobadas tienen sus pasos en Pendientes; las propuestas no arrancan hasta que Lucia las apruebe.</p>
+  </section>
+  <section class="panel">
+    <div class="phead"><h2>Ofertas que hemos probado</h2><span class="small" id="of-fecha"></span></div>
+    <p class="small" id="of-lectura"></p>
+    <div class="tablewrap"><table class="ofe" id="of-probadas"></table></div>
+  </section>
 </div>
 
 <!-- ============ LÍNEAS ============ -->
@@ -328,6 +379,12 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
     <p class="small">Metas mensuales de pruebas y familias desde redes, y lo que se publica esta semana. Es la herramienta que rellena Daniela: lo que cambie allí se ve aquí.</p>
     <p id="co-foto" hidden></p>
     <div class="embc" data-emb='{"vista":"resumen"}' title="Contenido orgánico de Diluu: cómo vamos"><p class="small">Aquí se ve el resumen cuando la página se abre en Claude. <a data-co target="_blank" rel="noopener">Abrir Contenido orgánico de Diluu</a></p></div>
+  </section>
+  <section class="panel" id="p-seo" hidden>
+    <div class="phead"><h2>SEO y asistentes de IA</h2><a class="lnk-co" id="seo-url" target="_blank" rel="noopener">Abrir SEO Diluu</a></div>
+    <p class="small" id="seo-que"></p>
+    <div class="tiles" id="seo-tiles"></div>
+    <p id="seo-foto" hidden></p>
   </section>
   <section class="panel">
     <h2>Líneas de trabajo y su estado</h2>
@@ -769,12 +826,16 @@ function avance(id) {
 // Gestor de contenido de redes (artefacto aparte): se enlaza y se incrusta en directo en Líneas y en cada lanzamiento.
 const CO = P.contenido && /^https:\/\//.test(P.contenido.url || '') ? P.contenido : null;
 const briefTexto = z => 'Brief para desarrollo · ' + z.web.url + ' (' + z.n + ')\n\n' + z.web.brief.map(([h, l]) => h.toUpperCase() + '\n' + l.map(x => '- ' + x).join('\n')).join('\n\n') + '\n';
+const TAGL = { Oferta: 't-camp', Libro: 't-libro', Idioma: 't-idioma', Evento: 't-evento' };
+let selL = null;                     // lanzamiento abierto bajo el tablero
+const sec = (h, sub, cuerpo, extra) => `<details class="sec"${extra || ''}><summary>${esc(h)}${sub ? ` <small>${esc(sub)}</small>` : ''}</summary><div class="sec-in">${cuerpo}</div></details>`;
 function renderLanz() {
+  $('#lzb').innerHTML = LZ.map(z => `<button type="button" class="lzc" data-lz-sel="${esc(z.id)}" aria-pressed="false" aria-controls="lz-${esc(z.id)}"><span data-lzc="${esc(z.id)}"><span class="lzc-n">${esc(z.corto || z.n)}</span></span></button>`).join('');
   $('#lanz').innerHTML = LZ.map(z => {
     const w = z.web, id = esc(z.id);
-    return `<article class="lz" id="lz-${id}" aria-labelledby="lzt-${id}">
+    return `<article class="lz" id="lz-${id}" aria-labelledby="lzt-${id}" hidden>
     <section class="panel">
-      <div class="lz-top"><span class="tag t-libro">${esc(z.tipo)}</span><span class="chip c-info">${esc(z.estado)}</span><span class="chip c-off" data-lz-cd="${id}"></span><span class="chip c-warn" data-lz-n="${id}" hidden></span></div>
+      <div class="lz-top"><span class="tag ${TAGL[z.tipo] || 't-prep'}">${esc(z.tipo)}</span><span class="chip c-info">${esc(z.estado)}</span><span class="chip c-off" data-lz-cd="${id}"></span><span class="chip c-warn" data-lz-n="${id}" hidden></span></div>
       <h2 id="lzt-${id}">${esc(z.n)}</h2>
       <p class="lead">${esc(z.resumen)}</p>
       <ol class="lz-hitos" data-lz-h="${id}"></ol>
@@ -792,36 +853,37 @@ function renderLanz() {
       </div>
       <div class="panel"><h2>Decisiones</h2><ul class="tasks" data-lz-d="${id}"></ul></div>
     </section>
-    ${w ? `<section class="panel"><h2>Web por crear</h2><div class="lz-web"><b>${esc(w.url)}</b><span class="chip c-warn">${esc(w.estado)}</span><span class="small">Lista el ${esc(w.fecha)} · ${esc(w.quien)}</span></div>${lista(w.que)}<p class="note">${esc(w.porque)}</p>`
-          + (w.brief ? `<details class="brief" id="brief-${id}"><summary>Brief para desarrollo</summary><div class="brief-in"><div class="brief-acc"><button type="button" class="btn" data-copiar="${id}">Copiar el brief</button><span class="small" role="status" data-copiado="${id}"></span></div>${w.brief.map(([h, l]) => `<h3>${esc(h)}</h3>${lista(l)}`).join('')}</div></details>` : '') + '</section>' : ''}
-    <section class="tiles" aria-label="Cifras del lanzamiento">${z.cifras.map(c => `<div class="tile"><span class="k">${esc(c.k)}</span><b>${esc(c.v)}</b><span class="s">${esc(c.s)}</span></div>`).join('')}</section>
-    ${(z.estudios || []).map(e => `<section class="panel"><div class="phead"><h2>${esc(e.h)}</h2>${e.chip ? `<span class="chip ${e.ok ? 'c-ok' : 'c-warn'}">${esc(e.chip)}</span>` : ''}</div><p class="small">${esc(e.intro)}</p>${e.filas ? tabla(e.cab, e.filas) : ''}${lista(e.puntos)}</section>`).join('')}
-    <section class="panel">
-      <h2>Canales</h2>
+    <div class="lz-res"><h3>El plan, por partes</h3><button type="button" class="lnk" data-lz-todo="${id}">Desplegar todo</button></div>
+    <div class="lz-secs">
+    ${sec('Cifras y canales', z.canales.length + (z.canales.length === 1 ? ' canal' : ' canales'), `<div class="tiles" aria-label="Cifras del lanzamiento">${z.cifras.map(c => `<div class="tile"><span class="k">${esc(c.k)}</span><b>${esc(c.v)}</b><span class="s">${esc(c.s)}</span></div>`).join('')}</div>
       <div class="tablewrap"><table>
         <thead><tr><th style="width:17%">Canal</th><th style="width:35%">Qué se hace</th><th style="width:15%">Cuándo</th><th>Alcance y avisos</th></tr></thead>
         <tbody>${z.canales.map(c => `<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td>${esc(c[3])}</td></tr>`).join('')}</tbody>
-      </table></div>
-    </section>
-    ${CO && !z.sinRedes ? `<section class="panel">
-      <div class="phead"><h2>Redes: las piezas de este lanzamiento</h2><a class="lnk-co" data-co target="_blank" rel="noopener">Abrir la herramienta</a></div>
-      <p class="small">En directo desde «${esc(CO.n)}»: lo que se va a publicar, en qué estado está y lo que consiguió.</p>
+      </table></div>`)}
+    ${w ? sec('Web por crear', w.estado + ' · lista el ' + w.fecha, `<div class="lz-web"><b>${esc(w.url)}</b><span class="chip c-warn">${esc(w.estado)}</span><span class="small">Lista el ${esc(w.fecha)} · ${esc(w.quien)}</span></div>${lista(w.que)}<p class="note">${esc(w.porque)}</p>`
+          + (w.brief ? `<details class="brief" id="brief-${id}"><summary>Brief para desarrollo</summary><div class="brief-in"><div class="brief-acc"><button type="button" class="btn" data-copiar="${id}">Copiar el brief</button><span class="small" role="status" data-copiado="${id}"></span></div>${w.brief.map(([h, l]) => `<h3>${esc(h)}</h3>${lista(l)}`).join('')}</div></details>` : '')) : ''}
+    ${(z.estudios || []).map(e => sec(e.h, e.chip || '', `<p class="small">${esc(e.intro)}</p>${e.filas ? tabla(e.cab, e.filas) : ''}${lista(e.puntos)}`)).join('')}
+    ${CO && !z.sinRedes ? sec('Redes: las piezas de este lanzamiento', 'en directo desde «' + CO.n + '»', `<div class="phead"><p class="small">Lo que se va a publicar, en qué estado está y lo que consiguió.</p><a class="lnk-co" data-co target="_blank" rel="noopener">Abrir la herramienta</a></div>
       ${CO.foto && CO.foto.camps && CO.foto.camps[z.id] ? `<p><b>Al ${esc(corta(CO.foto.fecha))}:</b> ${esc(CO.foto.camps[z.id])}</p>` : ''}
-      <div class="embc" data-emb='${esc(JSON.stringify({ camp: z.id }))}' title="Piezas de redes de ${esc(z.corto || z.n)}"><p class="small">Aquí se ven las piezas cuando la página se abre en Claude. <a data-co target="_blank" rel="noopener">Abrir ${esc(CO.n)}</a></p></div>
-    </section>` : ''}
-    <section class="two">
-      <div class="panel"><h2>Cómo sabremos si ha funcionado</h2><dl class="lz-kv">${z.medida.map(m => `<dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd>`).join('')}</dl></div>
-      <div class="panel"><h2>${esc(z.reglasT || 'Valoraciones: qué se puede pedir')}</h2>${lista(z.reglas)}</div>
-    </section>
-    <section class="two">
-      <div class="panel"><h2>Riesgos</h2>${lista(z.riesgos)}</div>
-      <div class="panel"><h2>Lo que falta por saber</h2>${lista(z.falta)}</div>
-    </section>
+      <div class="embc" data-emb='${esc(JSON.stringify({ camp: z.id }))}' title="Piezas de redes de ${esc(z.corto || z.n)}"><p class="small">Aquí se ven las piezas cuando la página se abre en Claude. <a data-co target="_blank" rel="noopener">Abrir ${esc(CO.n)}</a></p></div>`) : ''}
+    ${sec('Cómo sabremos si ha funcionado', z.medida.length + ' medidas', `<div class="two"><div class="col"><dl class="lz-kv">${z.medida.map(m => `<dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd>`).join('')}</dl></div><div class="col"><h3>${esc(z.reglasT || 'Valoraciones: qué se puede pedir')}</h3>${lista(z.reglas)}</div></div>`)}
+    ${sec('Riesgos y lo que falta por saber', (z.riesgos || []).length + ' riesgos · ' + (z.falta || []).length + ' sin saber', `<div class="two"><div class="col"><h3>Riesgos</h3>${lista(z.riesgos)}</div><div class="col"><h3>Lo que falta por saber</h3>${lista(z.falta)}</div></div>`)}
+    </div>
     </article>`;
   }).join('') || '<p class="small">Todavía no hay ningún lanzamiento en el plan.</p>';
+  $('#lz-res').parentElement.hidden = $('#lzb').hidden = !LZ.length;
+}
+// Qué lanzamiento se ve bajo el tablero. Sin elección (o con una que ya no existe), el primero del tablero: el más próximo.
+function elegirL(id, mover) {
+  if (!LZ.some(z => z.id === id)) id = ($('#lzb .lzc') || { dataset: {} }).dataset.lzSel || null;
+  selL = id;
+  LZ.forEach(z => { const a = document.getElementById('lz-' + z.id); if (a) a.hidden = z.id !== selL; });
+  document.querySelectorAll('#lzb .lzc').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lzSel === selL)));
+  if (mover && selL) document.getElementById('lz-' + selL).scrollIntoView({ behavior: calma ? 'auto' : 'smooth', block: 'start' });
 }
 function renderLanzEstado() {
   const q = (a, id) => document.querySelector(`[${a}="${id}"]`), tarea = id => P.tareas.find(t => t.id === id);
+  const orden = [];
   LZ.forEach(z => {
     if (!q('data-lz-t', z.id)) return;
     const a = avance(z.id), venc = a.falta.filter(x => F(x) < HOY).length, sig = a.falta.slice(0, 6);
@@ -837,12 +899,32 @@ function renderLanzEstado() {
     // Hitos y cuenta atrás: siguen a su tarea si se le ha cambiado la fecha.
     q('data-lz-h', z.id).innerHTML = z.hitos.map(h => { const t = tarea(h.tid), mov = t && F(t) !== t.f; return `<li class="lz-h${h.big ? ' big' : ''}"><b>${esc(mov ? corta(F(t)) : h.d)}</b><span class="ht">${esc(h.t)}</span><span class="hs">${esc(h.s)}</span></li>`; }).join('');
     const td = tarea(z.tdia), d = dias(td ? F(td) : z.dia), cd = q('data-lz-cd', z.id);
-    cd.textContent = d > 1 ? 'Faltan ' + d + ' días' : d === 1 ? 'Es mañana' : d === 0 ? 'Es hoy' : 'Lanzado hace ' + (-d) + (d === -1 ? ' día' : ' días');
-    cd.className = 'chip ' + (d >= 0 && d <= 14 ? 'c-warn' : 'c-off');
+    const cuenta = d > 1 ? 'Faltan ' + d + ' días' : d === 1 ? 'Es mañana' : d === 0 ? 'Es hoy' : 'Lanzado hace ' + (-d) + (d === -1 ? ' día' : ' días');
+    const cuentaCls = 'chip ' + (d >= 0 && d <= 14 ? 'c-warn' : 'c-off');
+    cd.textContent = cuenta; cd.className = cuentaCls;
     const ds = P.decisiones.filter(x => x.l === z.id), dp = ds.filter(x => !hecha(x.id)).length;
     q('data-lz-d', z.id).innerHTML = ds.map(x => filaDecision(x, 'lz')).join('') || '<li class="small" style="padding:8px 0">Ninguna.</li>';
     const n = q('data-lz-n', z.id); n.hidden = !dp; n.textContent = dp + (dp === 1 ? ' decisión abierta' : ' decisiones abiertas');
+    // Tarjeta del tablero: lo mismo, resumido.
+    const s0 = a.falta[0], todo = a.n > 0 && a.h === a.n;
+    const avisos = (venc ? `<span class="chip c-bad">${venc}${venc === 1 ? ' vencido' : ' vencidos'}</span>` : '')
+      + (dp ? `<span class="chip c-warn">${dp}${dp === 1 ? ' decisión abierta' : ' decisiones abiertas'}</span>` : '')
+      + (!venc && !dp ? `<span class="chip c-ok">${todo ? 'Todo hecho' : 'Al día'}</span>` : '');
+    q('data-lzc', z.id).innerHTML = `<span class="lzc-top"><span class="tag ${TAGL[z.tipo] || 't-prep'}">${esc(z.tipo)}</span><span class="${cuentaCls}">${cuenta}</span></span>
+      <span class="lzc-n">${esc(z.corto || z.n)}</span>
+      <span class="lzc-pct"><b>${a.pct} %</b><span>${a.h} de ${a.n} pasos</span></span>
+      <span class="prog-bar${todo ? ' ok' : ''}"><i style="width:${(a.n ? 100 * a.h / a.n : 0).toFixed(1)}%"></i></span>
+      <span class="lzc-av">${avisos}</span>
+      <span class="lzc-sig">${s0 ? `<b>Lo siguiente · ${esc(corta(F(s0)))}</b> ${esc(s0.t)}` : 'No queda ningún paso pendiente.'}</span>`;
+    orden.push({ id: z.id, d, venc, dp, falta: a.falta.length });
   });
+  // Orden del tablero: primero lo que viene (lo más próximo delante); después lo ya lanzado, lo más reciente delante.
+  orden.sort((x, y) => (x.d < 0) - (y.d < 0) || (x.d < 0 ? y.d - x.d : x.d - y.d));
+  const caja = $('#lzb'), ahora = [...caja.children].map(b => b.dataset.lzSel).join('|');
+  if (orden.length && ahora !== orden.map(o => o.id).join('|')) orden.forEach(o => caja.appendChild(q('data-lz-sel', o.id)));
+  const vivos = orden.filter(o => o.d >= 0 || o.falta).length, tv = orden.reduce((s, o) => s + o.venc, 0), tdp = orden.reduce((s, o) => s + o.dp, 0);
+  $('#lz-res').textContent = orden.length ? `${orden.length === 1 ? '1 lanzamiento' : orden.length + ' lanzamientos'} · ${vivos} en marcha · ${tv === 1 ? '1 paso vencido' : tv + ' pasos vencidos'} · ${tdp === 1 ? '1 decisión abierta' : tdp + ' decisiones abiertas'}. Elige uno para ver su plan.` : '';
+  elegirL(selL, false);
 }
 
 /* ---------- Líneas ---------- */
@@ -852,7 +934,24 @@ function renderLineas() {
   const grupos = []; P.lineas.forEach(l => { let g = grupos.find(x => x.g === l.g); if (!g) grupos.push(g = { g: l.g, l: [] }); g.l.push(l); });
   $('#lineas').innerHTML = grupos.map(g => `<div class="grp"><h3>${esc(g.g)}</h3><div class="tablewrap"><table>
     <thead><tr><th style="width:21%">Línea</th><th style="width:13%">Estado</th><th style="width:27%">Hoy</th><th style="width:27%">Meta</th><th>Revisión</th></tr></thead>
-    <tbody>${g.l.map(l => `<tr><td><b>${esc(l.n)}</b></td><td><span class="chip ${(EST[l.e] || EST.pendiente)[1]}">${(EST[l.e] || EST.pendiente)[0]}</span></td><td>${esc(l.hoy)}</td><td>${esc(l.meta)}</td><td class="small">${esc(l.rev)}</td></tr>`).join('')}</tbody></table></div></div>`).join('');
+    <tbody>${g.l.map(l => `<tr><td><b>${esc(l.n)}</b>${/^https:\/\//.test(l.u || '') ? `<a class="lnk-co lin-u" href="${esc(l.u)}" target="_blank" rel="noopener">Abrir ${esc(l.un || 'la herramienta')}</a>` : ''}</td><td><span class="chip ${(EST[l.e] || EST.pendiente)[1]}">${(EST[l.e] || EST.pendiente)[0]}</span></td><td>${esc(l.hoy)}</td><td>${esc(l.meta)}</td><td class="small">${esc(l.rev)}</td></tr>`).join('')}</tbody></table></div></div>`).join('');
+}
+
+/* ---------- Ofertas ---------- */
+const OFE = { aprobada: ['Aprobada', 'c-info'], idea: ['Idea, por decidir', 'c-warn'], propuesta: ['Propuesta, sin decidir', 'c-warn'], no: ['Descartada', 'c-off'] };
+const OFV = { si: ['Funciona', 'c-ok'], medio: ['A medias', 'c-warn'], no: ['No funciona', 'c-bad'] };
+function renderOfertas() {
+  const O = P.ofertas, tab = document.querySelector('.tabs button[data-v="ofertas"]');
+  if (!O) { tab.hidden = true; return; }
+  const chip = (m, k) => `<span class="chip ${(m[k] || ['', 'c-off'])[1]}">${esc((m[k] || [k])[0])}</span>`;
+  const cuenta = {}; O.plan.forEach(o => { cuenta[o.e] = (cuenta[o.e] || 0) + 1; });
+  $('#of-resumen').innerHTML = Object.keys(OFE).filter(k => cuenta[k]).map(k => `<span class="chip ${OFE[k][1]}">${cuenta[k]} · ${OFE[k][0]}</span>`).join('');
+  $('#of-plan').innerHTML = '<thead><tr><th style="width:21%">Oferta</th><th style="width:10%">Estado</th><th style="width:11%">Cuándo</th><th style="width:15%">A quién</th><th style="width:20%">Coste por familia</th><th>Qué tiene que pasar</th></tr></thead><tbody>' +
+    O.plan.map(o => `<tr${o.e === 'no' ? ' class="off"' : ''}><td><b>${esc(o.n)}</b></td><td>${chip(OFE, o.e)}</td><td>${esc(o.cuando)}</td><td>${esc(o.quien)}</td><td>${esc(o.coste)}</td><td>${esc(o.exito)}</td></tr>`).join('') + '</tbody>';
+  $('#of-probadas').innerHTML = '<thead><tr><th style="width:26%">Oferta</th><th style="width:11%">Veredicto</th><th style="width:13%">Cuándo</th><th style="width:18%">A quién</th><th>Resultado</th></tr></thead><tbody>' +
+    O.probadas.map(o => `<tr><td><b>${esc(o.n)}</b></td><td>${chip(OFV, o.v)}</td><td>${esc(o.cuando)}</td><td>${esc(o.quien)}</td><td>${esc(o.res)}</td></tr>`).join('') + '</tbody>';
+  $('#of-lectura').textContent = O.lectura || '';
+  $('#of-fecha').textContent = O.fecha ? 'Datos al ' + Number(O.fecha.slice(8)) + ' ' + ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'][+O.fecha.slice(5, 7) - 1] + ' ' + O.fecha.slice(0, 4) + ' · base de producción' : '';
 }
 
 /* ---------- Calendario ---------- */
@@ -865,9 +964,11 @@ function renderCal() {
   </article>`).join('');
 }
 
-/* ---------- Pestañas (#vamos, #pendientes, #lanzamientos, #lineas, #calendario) ---------- */
-const VISTAS = ['vamos', 'pendientes', 'lanzamientos', 'lineas', 'calendario'];
+/* ---------- Pestañas (#vamos, #pendientes, #lanzamientos, #ofertas, #lineas, #calendario) ---------- */
+const VISTAS = ['vamos', 'pendientes', 'lanzamientos', 'ofertas', 'lineas', 'calendario'];
 function ver(v) {
+  const [base, sub] = String(v || '').split('/');
+  v = base; if (v === 'lanzamientos' && sub) elegirL(decodeURIComponent(sub), false);
   if (!VISTAS.includes(v)) v = 'vamos';
   VISTAS.forEach(k => { $('#v-' + k).hidden = k !== v; });
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
@@ -932,8 +1033,9 @@ async function guardarFecha(id, valor) {
   } else guardarLocal();
 }
 function verBrief(id) {
-  ir('lanzamientos');
+  ir('lanzamientos'); elegirL(id, false);
   const d = document.getElementById('brief-' + id); if (!d) return;
+  const pl = d.closest('details.sec'); if (pl) pl.open = true;
   d.open = true; d.scrollIntoView({ behavior: calma ? 'auto' : 'smooth', block: 'start' });
 }
 document.addEventListener('click', e => {
@@ -948,6 +1050,10 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-fecha-no]')) { editFecha = null; aviso(''); pintarEstado(); return; }
   const fl = e.target.closest('[data-filtro]');
   if (fl) { filtroL = fl.dataset.filtro || null; renderPend(); return; }
+  const ls = e.target.closest('[data-lz-sel]');
+  if (ls) { elegirL(ls.dataset.lzSel, true); try { history.replaceState(null, '', '#lanzamientos/' + encodeURIComponent(selL)); } catch {} return; }
+  const lt = e.target.closest('[data-lz-todo]');
+  if (lt) { const ds = [...document.querySelectorAll('#lz-' + (window.CSS && CSS.escape ? CSS.escape(lt.dataset.lzTodo) : lt.dataset.lzTodo) + ' details.sec')], abrir = ds.some(d => !d.open); ds.forEach(d => { d.open = abrir; }); lt.textContent = abrir ? 'Plegar todo' : 'Desplegar todo'; return; }
   const lz = e.target.closest('[data-lz-ir]');
   if (lz) { filtroL = lz.dataset.lzIr; ir('pendientes'); renderPend(); $('#v-pendientes').scrollIntoView({ block: 'start' }); return; }
   const br = e.target.closest('[data-brief]');
@@ -993,7 +1099,15 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); guardarNota(editando.id); }
 });
 
-renderCabecera(); renderTiles(); renderChart(); renderCanales(); renderTabla(); renderLineas(); renderCal(); renderLanz(); pintarEstado(); ver(location.hash.slice(1));
+renderCabecera(); renderTiles(); renderChart(); renderCanales(); renderTabla(); renderLineas(); renderOfertas(); renderCal(); renderLanz(); pintarEstado(); ver(location.hash.slice(1));
+const SEO = P.seo && /^https:\/\//.test(P.seo.url || '') ? P.seo : null;
+if (SEO) {   // herramienta de SEO (artefacto aparte, la de Bárbara): enlace y la foto que deja la rutina de cada semana
+  $('#p-seo').hidden = false; $('#seo-url').href = SEO.url; $('#seo-url').textContent = 'Abrir ' + SEO.n;
+  $('#seo-que').textContent = SEO.que || '';
+  const f = SEO.foto || {};
+  $('#seo-tiles').innerHTML = (f.cifras || []).map(c => `<div class="tile"><span class="k">${esc(c.k)}</span><b>${esc(c.v)}</b><span class="s">${esc(c.s)}</span></div>`).join('');
+  if (f.resumen) { const p = $('#seo-foto'), b = document.createElement('b'); b.textContent = 'Al ' + corta(f.fecha) + ': '; p.append(b, f.resumen); p.hidden = false; }
+}
 if (CO) {
   $('#p-contenido').hidden = false; document.querySelectorAll('a[data-co]').forEach(a => { a.href = CO.url; });
   if (CO.foto && CO.foto.resumen) { const p = $('#co-foto'), b = document.createElement('b'); b.textContent = 'Al ' + corta(CO.foto.fecha) + ': '; p.append(b, CO.foto.resumen); p.hidden = false; }

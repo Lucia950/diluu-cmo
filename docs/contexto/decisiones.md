@@ -1,5 +1,504 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-20** · **Las tres cuentas de español ya pasan la validación para publicar; historias en tres días con tres
+  papeles, métricas leídas por Claude y primer carrusel de prueba** (Lucia, ≈ 20:45 Bali; artefacto «Contenido orgánico
+  de Diluu», versión 1797763077-531b).
+  (1) **Supermetrics: Instagram (`diluu.espanol`, id 17841414941035664), la página de Facebook «Diluu español»
+  (703735490069252, conectada con el usuario de Laura) y TikTok (`diluu.espanol`) validan un reel programado sin
+  publicarlo**: licencia, permiso de publicación y vídeo, correctos (vídeo de prueba: «4 etapas», 101 MB, 35 s; el
+  `.mov` del 5 ene también pasa en Instagram). **Queda un paso:** la escritura está apagada en las tres cuentas, así que
+  la primera publicación devuelve un enlace de aprobación que la enciende (o se enciende antes en
+  hub.supermetrics.com/write-settings). **Nada publicado ni programado.** Leído de paso: los seguidores de Instagram
+  están más conectados de 19:00 a 21:00, hora de Londres (≈ 7.200 a las 20:00, media de 30 días), y la lectura de
+  publicaciones funciona (3 reels de septiembre con «Comenta PRUEBA»: 835–1.032 vistas).
+  (2) **Historias** (Lucia: alternar «escríbeme» y enlace para clicar; pregunta cómo se reparten las tres).
+  **Propuesta de Claude, montada en el gestor y confirmada por Lucia (≈ 21:00 Bali: «Vale el reparto»):** tres días
+  distintos, tres papeles. Martes: el reel de
+  la semana compartido con pegatina de enlace (lo sube Daniela desde el móvil). Jueves: testimonio de una familia con
+  «Escríbeme PRUEBA» escrito en la imagen (se puede programar). Sábado: una encuesta o pregunta, sin vender (desde el
+  móvil). Motivos: una historia dura 24 horas, así que tres días son tres días arriba en vez de uno; **Supermetrics no
+  deja poner pegatinas (enlace, encuesta) al programar una historia**, solo imagen o vídeo. Sin dato propio de qué
+  convierte más, enlace o mensaje: los dos llevan utm distinto (`ig` y `manychat`) y se compara el 15 feb. Cuentas de
+  Claude: con 147 vistas por historia son ≈ 1.900 vistas al mes; a la tasa del único precedente (801 vistas → 1 prueba)
+  serían 2–3 pruebas al mes. Las historias no llevan a 50: sirven para convertir a quien ya sigue la cuenta.
+  Llamada nueva «Escríbeme una palabra por mensaje» (`cta: dm`); el pendiente de ManyChat (4 ene) incluye ahora que
+  salte por mensaje directo y al contestar una historia. La ficha admite varios enlaces de Drive, uno por línea
+  (carrusel de 2 a 10, historias seguidas hasta 10) y `scripts/contenido-media.py` los comprueba todos.
+  (3) **Métricas fuera de la ficha** (Lucia): quitado «Cuando esté publicada»; nadie apunta nada a mano. Claude lee cada
+  lunes las métricas de Instagram con Supermetrics y las escribe en la pieza (paso 2 ter (f) de registro-semanal); la
+  pestaña «Qué convierte» pasa a llamarse «Métricas».
+  (4) **Carrusel de prueba, hecho por Claude:** «Un idioma no se pierde de golpe, se pierde en 4 etapas», 7
+  diapositivas de 1080 × 1350 con fotogramas del anuncio recortados por encima de los subtítulos
+  (`scripts/contenido-carrusel.py`; guion en `scripts/carruseles/270110-4-etapas.json`; imágenes en
+  `data/contenido-carruseles/270110-carrusel-4-etapas`, fuera de git). Pieza `270110-carrusel-4-etapas` creada como
+  idea para el domingo 10 ene. **Por revisar por Lucia**: textos, colores (naranja y magenta un punto más oscuros que
+  los de marca) y pie de publicación, todos de Claude. Sin subir a Drive. Las imágenes de familias del anuncio están
+  hechas con IA.
+  (5) **Cada carrusel dice de qué anuncio sale** (Lucia: que pase tiempo suficiente entre el vídeo y el mismo
+  contenido en carrusel): campo `de` de la pieza; el calendario avisa si hay menos de **21 días** entre los dos (cifra
+  de Claude, sin dato propio; `reutilizar.dias`). El de prueba sale 26 días antes que su reel (5 feb).
+  (6) **Al plan** (base del artefacto «Plan 2027 de Diluu»): `tareas/u-261220-linktree`, mejorar el Linktree de Diluu
+  español (Lucia; 4 ene y «Lucia y Claude», de Claude), y `tareas/u-261220-yt-miniaturas`, cambiar las miniaturas de
+  YouTube con el nombre de HeySpanish (31 ene, de Claude; Lucia preguntó si estaba en el plan: los títulos sí, 15 y
+  31 ene; las miniaturas no estaban). Sin contar cuántas miniaturas son.
+  (7) **Perfiles, al plan** (Lucia, ≈ 21:10 Bali): `tareas/u-261220-perfiles`, revisar los perfiles de Instagram,
+  Facebook y TikTok para dejarlos lo más optimizados posible (4 ene y «Lucia, Daniela y Claude», de Claude; entendido
+  como los de español). Sin mirar todavía ninguno.
+
+- **2026-12-20** · **Plan Growth de Supermetrics contratado; faltan los permisos de publicación de cada cuenta. Carrusel
+  y tres historias con enlace, fijos de cada semana** (Lucia, ≈ 19:10 Bali; artefacto «Contenido orgánico de Diluu»,
+  versión 1797761338-dd93).
+  (1) **Lucia contrata Growth con 7 fuentes** (licencia 2312894, 2 usuarios, vence el 20 ene 2027). La validación sin
+  publicar ya no falla por licencia: falla por permisos (`SCOPE_UPGRADE_REQUIRED` en la página de Facebook «Diluu
+  español»). Estado leído: Facebook Insights conectado sin permiso de publicación; Instagram Insights y TikTok Organic,
+  sin conectar; TikTok Ads sigue apareciendo conectado. Claude dejó abiertas en el Chrome de Lucia las tres pantallas
+  (Instagram, TikTok y reconexión de Facebook; los enlaces valen 24 h): autorizar es de Lucia. Después hay que activar
+  la escritura en hub.supermetrics.com/write-settings. **Nada publicado; sin validar todavía ningún vídeo.**
+  (2) **«3 ideas para practicar español en casa» (5 ene) estaba bien: el error era de la comprobación de Claude.** Drive
+  sirve los `.mov` como `application/octet-stream` y el script solo aceptaba `video/*`. Corregido
+  (`scripts/contenido-media.py`: saca el tipo del nombre del fichero): 112 MB, 73 s, correcto. Quedan dos con error de
+  verdad: «Si le hablas en español…» (6 ene, 469 MB) y «Top 5 canciones» (16 ene, 306 MB).
+  (3) **La comprobación de enlaces de Drive, cada lunes** (Lucia): va en el paso 2 ter (e) de registro-semanal, que
+  corre la tarea `cmo-semana-diluu-2` (activa; próxima ejecución, lunes 21 dic ≈ 14:43 Bali).
+  (4) **Fijos nuevos de cada semana en el gestor, desde el 5 ene** (Lucia: «añade esto al plan», sobre la propuesta de
+  Claude): **tres historias con enlace a la clase de prueba** (la del testimonio cuenta como una) y **un carrusel
+  sacado de un anuncio ya rodado**, con «Comenta PRUEBA». Salen como hueco en el calendario la semana en que faltan.
+  Puesto por Claude: que el carrusel lleve «Comenta PRUEBA» y la revisión el 15 feb. Nadie ha hecho todavía el primer
+  carrusel; no hay ninguno medido.
+
+- **2026-12-20** · **Publicar en redes: Supermetrics vale con cualquier plan que incluya la fuente; enlaces de Drive
+  comprobados, vista «Feed» y colaboraciones ya publicadas, fuera** (Lucia, ≈ 18:45 Bali; artefacto «Contenido orgánico de
+  Diluu», versión 1797760371-abcb).
+  (1) **Qué hace falta para que Claude publique** (guía de Supermetrics, 20 dic): cualquier plan sirve si la suscripción
+  incluye la fuente (Instagram Insights, Facebook Insights, TikTok Organic); se cambia una fuente por otra (una cada 30
+  días, pide estar en la última versión del paquete y pierde la fuente antigua) o se añade aparte. Programa en sus
+  servidores hasta 75 días antes, 50 publicaciones por aprobación; no depende de Chrome ni de este ordenador. Además:
+  conectar cada cuenta con permiso de publicación, activar la escritura en hub.supermetrics.com/write-settings y la
+  aprobación de Lucia por tanda. **Growth** (captura de Lucia: $177 al mes facturado anual, 7 fuentes) cubriría
+  Facebook Ads, Google Ads, GA4, Search Console, Instagram, Facebook y TikTok orgánico, sin TikTok Ads; hoy paga $147,6
+  al mes (≈ +$353 al año y compromiso anual). **Propuesta de Claude, sin decidir:** antes de subir de plan, cambiar
+  TikTok Ads por Instagram en el plan actual (el test de TikTok Ads cerró el 29 nov con £238 y 0 pruebas; todas las
+  pruebas orgánicas vienen de Instagram) y validar una publicación. Sin mirar: precio de añadir una fuente suelta y si
+  el plan actual está en la última versión. Otros conectores que programan sin Chrome (registro de conectores): Buffer
+  y Metricool; sin mirar precio ni probar.
+  (2) **Enlaces de Drive comprobados** (`scripts/contenido-media.py`, nuevo; límites de Meta para Reels por API, leídos
+  hoy: MP4 o MOV, de 3 s a 15 min, 300 MB). La ficha avisa al escribir si el enlace es de una carpeta o no es de un
+  fichero y no deja guardarlo; que el fichero se abra y su peso los comprueba Claude cada lunes (paso 2 ter (e) de
+  registro-semanal) o cuando Lucia lo pida, porque la página no puede leer Drive por sí sola. Resultado de hoy, 24
+  piezas con enlace: 21 bien y **3 con error**: «3 ideas para practicar español en casa» (5 ene, el fichero no está
+  compartido), «Si le hablas en español…» (6 ene, 469 MB) y «Top 5 canciones» (16 ene, 306 MB y 101 s). Los enlaces
+  que Daniela tenía en «Enlace de la publicación» (16 piezas) han pasado al campo del vídeo. Sin probar: que
+  Supermetrics acepte el enlace directo (no hay licencia para validarlo).
+  (3) **Vista «Feed»** (Lucia la pide): la cuadrícula del perfil con las 36 piezas sin publicar, lo último arriba, con
+  un fotograma del primer segundo como portada (23 con imagen). La portada real se elige al publicar.
+  (4) **Las colaboraciones que la creadora ya publicó etiquetando a Diluu no se vuelven a subir** (Lucia). Descartadas
+  «Las primeras clases de Luca» y «Mis hijas y el alemañol»; quedan 8 anuncios reutilizados. Claude no comprobó si la
+  de Luca se publicó así. La regla está en la guía del gestor y en el mensaje para el Claude de Daniela.
+  (5) **ManyChat, al plan** (Lucia): pendiente `tareas/u-261220-manychat` del artefacto «Plan 2027 de Diluu», 4 ene
+  (fecha y «Lucia y Daniela», de Claude): comprobar que «Comenta PRUEBA» responde con el enlace medido antes del reel
+  del 6 ene. Claude no pudo mirarlo: ManyChat pide iniciar sesión.
+  (6) **utm de la bio, sin arreglar:** Linktree (`linktr.ee/heyspanish`) pide iniciar sesión. Leído hoy: el primer
+  enlace sigue siendo `https://diluu.com/trial-sp/` sin utm. Cambio preparado:
+  `https://diluu.com/trial-sp/?utm_source=linktree&utm_medium=social&utm_campaign=es&utm_content=link_in_bio`
+  (`linktree` ya lo reconocen `scripts/canales-datos.cjs` y `stripe-redes.sql`). El Linktree arrastra además enlaces
+  de HeySpanish (Instagram `heyspanish`, dos bit.ly).
+  (7) **Formatos, opinión de Claude sin aprobar:** el calendario tiene 32 reels, 1 carrusel y 1 tanda de historias. Los
+  reels siguen siendo la base (único formato que llega a quien no sigue la cuenta: 800–2.800 vistas frente a 147 de una
+  historia); añadir un carrusel a la semana sacado de un anuncio ya rodado y tres historias a la semana con enlace
+  (son el único formato con enlace que se pulsa). Sin dato propio de carruseles: no hay ninguno medido.
+
+- **2026-12-20** · ***Aprendo a leer y escribir en español*: A+ en alemán y en francés de Canadá, aprobados; España,
+  Francia e India, abiertas en Chrome para que Lucia inicie sesión** (Lucia, ≈ 17:30 Bali: «envíalos tú»; artefacto
+  «Plan 2027 de Diluu», versión 1797759542-c25b).
+  (1) **Alemán** (kdp.amazon.de, id `2ecd8b26-d317-4491-a75f-3af0de9ee351`): Claude revisó la vista previa y lo envió
+  ≈ 17:34 Bali; a las ≈ 17:38 KDP lo da por «Approved». Texto de Claude, sin revisar por nadie que hable alemán.
+  (2) **Francés de Canadá** (id `22f92794-acd7-4145-9652-762c252845b4`): al entrar Claude (≈ 17:36) ya estaba enviado
+  el 20 dic y «Approved», con el libro en «Publishing». **Claude no lo envió y no sabe quién lo hizo.** El inglés de
+  Canadá sigue «Approved» y con el libro en «Published»: el aviso «Override existing content» no lo ha quitado en KDP.
+  (3) **Fichas públicas por curl, ≈ 17:36:** Reino Unido y Australia enseñan el texto propio (Australia no enseñaba
+  nada a las ≈ 15:15); España sigue con la copia («1. Rastro»); Canadá (inglés y francés) y Amazon.de en alemán, sin
+  ningún texto nuestro todavía.
+  (4) **Abiertas en el Chrome de Lucia (≈ 17:37):** Amazon.es (verificación en dos pasos), amazon.fr y amazon.in
+  (inicio de sesión). **kdp.amazon.it no se deja abrir desde Claude in Chrome** («Cannot access this page», antes de la
+  pantalla de inicio de sesión): el italiano lo tendría que montar Lucia, o se deja la copia de Amazon. Sin decidir.
+
+- **2026-12-20** · **Gestor de contenido solo para las redes de español, diez anuncios pasados a orgánico y publicar
+  desde la herramienta, parado por la licencia de Supermetrics** (Lucia, ≈ 17:35 Bali; artefacto «Contenido
+  orgánico de Diluu», versión 1797758999-6308).
+  (1) **La herramienta es solo para las redes de español** (Lucia). Quitado el desplegable «Cuenta» y la cuenta de la
+  ficha; «Quién la hace» ofrece solo a Daniela y Laura (fuera Marta, Morgane, Lucia y Evelyn). **Hecho por Claude, sin
+  pedirlo Lucia:** quitadas las campañas de portugués, del libro de francés y de la Francofonía (ninguna pieza las
+  usaba) y retocados los textos de dos pilares.
+  (2) **Cada pieza lleva dos campos nuevos, «Vídeo o imagen final (enlace de Drive)» y «Texto de la publicación»**
+  (`media` y `texto`). El enlace de Drive que Daniela apuntaba en «Enlace de la publicación» aparece ya en el campo nuevo.
+  (3) **La carpeta de Drive del orgánico sirve** (corrige el «no valen tal cual» de la entrada de abajo: aquel fichero
+  no estaba compartido). Compartido como «cualquier persona con el enlace», el id del fichero se convierte en
+  `https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t`, que devuelve el vídeo (probado
+  con 2 de la carpeta y 5 del tracker). La carpeta solo tiene mayo–junio, julio y agosto (11 vídeos en agosto).
+  (4) **Publicar desde la herramienta no se puede hoy: la licencia de Supermetrics no lo incluye** (corrige el «hoy,
+  solo en Facebook» de la entrada de abajo). Plan «Supermetrics Starter», 5 fuentes de 5 (Facebook Ads, Google Ads,
+  GA4, Search Console y TikTok Ads), $147,6 al mes, renueva el 16 ene 2027. La validación sin publicar devuelve
+  `LICENSE_DATA_SOURCE_NOT_AVAILABLE` para la página de Facebook, Instagram y TikTok orgánico. Conectar las cuentas no
+  lo arregla: hay que cambiar una fuente por otra o subir de plan (precio sin mirar). Pestañas de conexión de Instagram
+  y TikTok y la de la suscripción, abiertas en el Chrome de Lucia; Claude no ha autorizado ni cambiado nada. **Nada
+  publicado.** Sin probar: publicar por Meta Business Suite desde Chrome y el peso máximo que admite cada red (los
+  anuncios pesan 97–448 MB).
+  (5) **Diez anuncios pasados al calendario orgánico** (Lucia: los que ya no se usan, no los que no se enseñaron lo
+  suficiente). Criterio de Claude: español, vídeo, sin impresiones en Meta del 7 al 20 dic (Supermetrics, dos cuentas),
+  ≥ £100 gastadas, sin promoción caducada y fuera del banquillo y de la cola. 6 ene «Si le hablas en español y te
+  responde…» (Reel 1 Daniela: £2.923, 70 reservas, thumbstop 14,6 %), 8 ene Testimonio Karem (£1.035), 13 ene
+  «Hablarle todos los días no es suficiente» (£1.104), 15 ene «50 países, 2.000 familias» (£410), 27 ene «¡No estás
+  fallando!» (£200), 29 ene Testimonio Cindy (£315), 3 feb «Videollamada con los abuelos» (£198), 5 feb «4 etapas» en
+  30 s (£166) y, como idea porque piden permiso de la creadora, 10 feb «Las primeras clases de Luca» (£322) y 16 feb
+  «Mis hijas y el alemañol» (£304). Todas con «Comenta PRUEBA» y enlace medido; el texto es el del anuncio, por revisar.
+  Fuera: los 22 anuncios con impresiones, banquillo y cola, promociones de Black Friday y **las 14 «cerradas sin leer»
+  del 10 dic** (Tutoría Sara V1, thumbstop 13,1 %; Andy Vídeo 2, 12,8 %…), que Claude no ha metido por la regla de
+  Lucia: **sin decidir**. El calendario pasa de 29 a 39 piezas de 2027 (≈ 3,4 → ≈ 4,6 por semana hasta el 3 mar).
+  (6) **Reutilizar formatos: probado a medias.** Claude sacó cinco fotogramas del anuncio «4 etapas» leyéndolo desde
+  Drive con ffmpeg (1440 × 2560, 35 s). Los vídeos llevan subtítulos palabra a palabra incrustados, así que un
+  fotograma no vale tal cual como diapositiva: el carrusel se monta en Canva con el texto del tracker. Sin transcripción
+  automática en este ordenador. Ningún carrusel hecho.
+  (7) **Plan orgánico, propuestas de Claude sin aprobar.** De las 29 piezas de 2027 que había, solo 4 pedían «comenta
+  una palabra» y una de ellas lleva a Amazon; 14 piden comentar o compartir sin enlace y 10 mandan a la bio. Precedentes
+  (muestra de 1): «Comenta PRUEBA» del 8 sep, 801 vistas → 10 sesiones → 1 prueba; la bio, ≈ 15 pruebas con ≈ 29 mil
+  vistas al mes. Propuestas: «Comenta PRUEBA» en todos los reels de problema, testimonio y preguntas; 5 reels a la
+  semana desde el 5 ene con los anuncios ya rodados; dos colaboraciones al mes con madres en primera persona (el 83 %
+  de las vistas del trimestre fueron dos reels así); arreglar el utm de la bio; punto de control el 15 feb. Sin dato:
+  si la respuesta automática por comentario sigue montada.
+
+- **2026-12-20** · **Ofertas de 2027 decididas, objetivo del orgánico en una cifra y Google Ads, SEO y web con portugués
+  apuntados en el plan** (Lucia, ≈ 15:30 Bali; artefactos «Plan 2027 de Diluu», versión 1797752022-6bbc, y «Contenido
+  orgánico de Diluu», versión 1797752024-1929).
+  (1) **Ofertas** (pestaña nueva «Ofertas» del plan: las de 2027 con su estado y las siete ya probadas con su
+  resultado; `ofertas` de plan-2027-data.js). **Aprobadas por Lucia:** curso directo sin prueba con dos semanas gratis
+  en tráfico frío de Meta (16 feb–29 mar, tope £4.000, éxito: la familia que paga el segundo mes cuesta ≤ £100);
+  «un mes gratis por cada familia que traigas», a prueba (abril y mayo, fechas de Claude); repetir «Diciembre gratis»
+  en Black Friday; y **en cuanto acabe Black Friday, «Enero al 50 %» manteniendo «Diciembre gratis»** (Lucia; desde el
+  30 nov hasta la pausa). **Descartada:** «las dos primeras semanas son gratis» tras la prueba («no me convence»).
+  Sin contestar: prueba a 9 $ descontable, «paga 3 y el cuarto gratis», primer mes del hermano y «Agosto gratis».
+  Aviso de Claude sobre «Enero al 50 %» con «Diciembre gratis»: ≈ £60 por familia si entra a primeros de diciembre
+  (2026: ≈ £43), sin decidir a qué público va; en anuncios en frío el 50 % daba 2,6:1 con el CAC de noviembre.
+  (2) **Idea de Lucia para verano: intensivo de 5 clases a la semana y, si asiste a todas, se le devuelve la mitad**
+  (como Lingoda). Se decide el 15 mar con la oferta de verano. Datos (base de producción, `v3-student-attendances`):
+  del 6 jul al 2 ago de 2026 se asistió al 56 % de las clases (6.313 de 11.315) y del 5 oct al 1 nov al 74 %; sin
+  incentivo, asiste a todo en cuatro semanas el 5–8 % de los alumnos con 3 o más clases a la semana (4 de 72 en julio,
+  4 de 49 en octubre) y el 11–20 % de los que tienen dos. Cuentas de Claude (estimación): 20 clases a ≈ 10 € son
+  ≈ £171; quien no completa deja ≈ £94 de contribución y quien completa, ≈ £9; con la mitad de los alumnos
+  completando, ≈ £51 por alumno en el mes frente a ≈ £34 de una familia normal. Propuesta de Claude, sin decidir:
+  devolverlo en clases de septiembre en vez de en dinero. Sin dato: cuántos completarían con el incentivo, si hay
+  profes y grupos diarios en julio y las reglas exactas de Lingoda.
+  (3) **Orgánico: el objetivo pasa a ser una cifra, 50 pruebas pagadas al mes desde redes, sumando Instagram,
+  Facebook y TikTok** (Lucia: el anterior estaba «muy enrevesado»). Sustituye a la rampa del 16 dic (645 pruebas y 258
+  familias, con metas de piezas y colaboraciones). Familias y piezas publicadas siguen como dato, sin objetivo. Hoy
+  son 14–15 al mes. **Filtro «Quién la hace»** arriba en el calendario del gestor, para que Laura vea sus piezas:
+  tiene cinco (cuatro ya puestas en la herramienta; Claude le pasó «¿Cómo le ayudo en casa a leer en español?», 28 ene,
+  que estaba a nombre de Daniela). El reel del lanzamiento es «El libro por dentro, con la voz de una profe» (19 ene).
+  (4) **Publicar en redes desde la herramienta: hoy, solo en Facebook.** En Supermetrics están conectadas la página
+  de Facebook y la ficha de Google; Instagram y TikTok orgánico, no (los conecta Lucia). Los enlaces de Drive de las
+  piezas no sirven tal cual: el de prueba devuelve una página, no el vídeo. Cada tanda pide la aprobación de Lucia y
+  las piezas no tienen todavía un campo con el texto de la publicación. Sin probar ninguna publicación.
+  (5) **Web general: rediseño para incluir portugués** (Lucia). El 20 dic la portada en inglés y en español no nombra
+  el portugués y `/portuguese-classes-for-kids/` y `/pt/` dan 404; solo existe `/trial-pt/`. Línea nueva y tres
+  pendientes, con fechas de Claude: brief el 29 dic, portugués en portada, menú y página de clases el 5 ene, rediseño
+  publicado el 29 ene.
+  (6) **Google Ads y SEO, al plan** (Lucia: «apúntalo en el plan»; 10 pendientes con fechas de Claude). Google Ads:
+  campañas sin marca juntas y conversión de Marca arreglada (4 ene), sin marca solo en Reino Unido e Irlanda (4 ene),
+  segunda prueba de EE. UU. con página propia (12 ene–8 feb, tope £600, ≥ 10 pruebas a ≤ £60; revisión 15 feb). SEO:
+  Bing Webmaster Tools (8 ene), página de clases de español con el molde de la de francés (29 ene), páginas de
+  portugués (5 ene), los cuatro artículos de las preguntas de las familias (15 ene–26 feb) y dato propio para medios
+  (encuesta 26 feb, nota 31 mar). Nada cambiado en Google Ads: los cambios en la cuenta piden el OK de Lucia.
+
+- **2026-12-20** · ***Aprendo a leer y escribir en español*: A+ con textos propios y sin la copia automática de
+  Amazon; el reenvío repone el texto propio** (Lucia, ≈ 14:45 Bali: «ok, hazlo así», sobre la propuesta de Claude del
+  mismo día; artefacto «Plan 2027 de Diluu», versión 1797751001-6c4e; decisión `d-leer-aplus-copias`, marcada).
+  (1) **Copia automática apagada por Claude** (ajustes «Amazon stores translation» de cada gestor, todo desmarcado y
+  guardado): Reino Unido, Canadá y Australia (copiaba a Japón). El de Amazon.com sale apagado después de guardar el de
+  Canadá: es el mismo ajuste. El de Alemania ya estaba apagado. Sin tocar: España (ver 4).
+  (2) **Reino Unido, reenviado sin cambios (≈ 14:53 Bali) y aprobado.** A las ≈ 15:03 la ficha de Amazon.co.uk seguía
+  con la copia traducida desde el español; a las ≈ 15:12 y ≈ 15:15 enseña el texto propio («one letter at a time»,
+  «1. Trace», «From Diluu»; leído por curl). **Comprobado: reenviar repone el texto propio.**
+  (3) **Montados por Claude como borrador, con el libro `B0HWF8HRH7` asignado y sin enviar** (no hay OK de Lucia para
+  enviarlos): **alemán** en kdp.amazon.de («Aprendo a leer y escribir - DE German», id
+  `2ecd8b26-d317-4491-a75f-3af0de9ee351`; texto de Claude, sin revisar por nadie que hable alemán) y **francés de
+  Canadá** en kdp.amazon.ca («… - CA French», id `22f92794-acd7-4145-9652-762c252845b4`; texto de Claude, por revisar
+  por Morgane). Sin abrir la vista previa de ninguno. Al asignar el libro al francés, Amazon avisó «Applying this content
+  will override the existing content on these detail pages»; Claude aceptó: el inglés de Canadá sigue «Approved» y con
+  el libro. Sin comprobar qué pasa con el inglés cuando se apruebe el francés.
+  (4) **Sin hacer, por falta de sesión:** España (kdp.amazon.es pide la verificación en dos pasos de Amazon.es; su
+  ficha sigue con la copia traducida desde el inglés, «1. Rastro», ≈ 15:12), Francia (kdp.amazon.fr pide iniciar
+  sesión), Italia e India (sin probar). Las inicia Lucia; después Claude apaga la copia y reenvía España y monta las
+  otras tres. Pendiente `t-261220-leer-aplus` reescrito (21 dic).
+  (5) **Sin comprobar:** si las copias ya creadas (Amazon.com en español, México, Brasil, Países Bajos, Japón; Francia e
+  Italia hasta que tengan texto propio) se quedan o se retiran con la copia apagada; las fichas de Canadá y Australia
+  siguen sin enseñar ningún A+ (≈ 15:15), aunque KDP los da por aprobados; Amazon.de en inglés sigue con la copia
+  traducida desde el español. Sin decidir: qué se hace con las copias de Amazon.com en español, México y Brasil, que no
+  tienen gestor propio.
+
+- **2026-12-20** · **Ofertas, Google Ads y SEO para 2027: tres propuestas de Claude, sin aprobar; tablero de
+  lanzamientos y SEO Diluu enlazado en Líneas** (Lucia lo pide, ≈ 16:00 Bali; artefacto «Plan 2027 de Diluu», versión
+  1797749457-2cff). (1) **Herramienta, hecho:** la pestaña Lanzamientos abre con una tarjeta por lanzamiento (tipo,
+  cuenta atrás, % de pasos, vencidos, decisiones abiertas y lo siguiente) y debajo solo el lanzamiento elegido, con el
+  detalle plegado; la pestaña Líneas lleva un panel «SEO y asistentes de IA» con enlace a SEO Diluu y cuatro cifras
+  fijas (`seo.foto` de plan-2027-data.js, que registro-semanal reescribe cada lunes, paso 2 quater). SEO Diluu no se
+  puede incrustar en directo: lo edita alguien de fuera de la organización. Probado en local; sin mirar en vivo.
+  (2) **Ofertas** (docs/analisis/ofertas-2027-2026-12-20.md; base de producción, 1 oct–19 dic). No todas han ido bien:
+  «Diciembre gratis» de Black Friday, 121 altas en 8 días frente a 75; **«Enero al 50 %», 11 familias hasta el 19 dic,
+  10 de las 220 con prueba reciente y 1 de las 1.712 que cancelaron; «Propósito 2027» (solo trimestral), 0 matrículas
+  pagadas y 4 cestas abiertas desde el 8 dic**, sin dato de tráfico leído (la copia local del diario de Meta acaba el 7 dic; la rutina en la nube lo sigue subiendo a GitHub: corregido el 20 dic); el trimestral
+  es el 7–8 % de los pedidos. Lectura de Claude: mueve «empieza ya con menos riesgo y menos dinero hoy», no «comprométete
+  más y ahorra un poco», y el descuento no recupera a quien se fue. Ocho ofertas propuestas, ninguna con prueba gratis;
+  las dos primeras: «las dos primeras semanas son gratis» en las 48 h tras la prueba (≈ £17 por familia; pide pasar de
+  ≈ 42 % a ≥ 46 %; 2 feb–1 mar) y curso directo sin prueba con dos semanas gratis en tráfico frío (tope £4.000;
+  16 feb–29 mar).
+  (3) **Google Ads** (docs/analisis/google-ads-seo-2027-2026-12-20.md; Supermetrics, 1 sep–19 dic): limitado por
+  ranking, no por presupuesto; keywords EN en Reino Unido £51 por conversión frente a £127 en el resto; EE. UU. sin
+  marca apagado desde el 19 oct con cuota del 12,5 %. Propuesta: juntar campañas y arreglar la conversión de Marca antes
+  del 5 ene, sin marca solo en Reino Unido e Irlanda, segunda prueba de EE. UU. (tope £600, 12 ene–8 feb, ≥ 10 pruebas
+  a ≤ £60) y familias que educan en casa (tope £300, febrero). Tamaño: ≈ 150–200 familias en el año (estimación).
+  (4) **SEO:** búsqueda, directo e IA traen 159 de 536 familias nuevas (30 %). Propuesta: rehacer la página de clases
+  de español con el molde de la de francés, páginas de portugués antes del 5 ene, Bing Webmaster Tools e IndexNow,
+  artículos con las cuatro preguntas que las familias hacen a ventas, un dato propio para medios en vez de contacto en
+  frío (87 contactos, 0 menciones) y «¿cómo nos conociste?» en el pago de la prueba.
+  (5) **Unificar los tres proyectos:** el plan del 13 oct sigue en pie (22–23 dic). Estado leído hoy: FACEBOOK ADS
+  517 MB, 16 cambios sin commit y último commit local el 7 dic (GitHub va por delante: el diario lo sube la rutina en la nube); GOOGLE ADS ya tiene repo (`diluu-google-ads`) pero no
+  CLAUDE.md, 4 cambios sin commit; al menos cinco tareas programadas son de esos proyectos (dos de Meta y tres de
+  Google Ads; sin abrir a qué carpeta apunta cada una). Propuesta de Claude, sin decidir:
+  que la raíz sea la carpeta CMO (de ella cuelgan las rutinas en la nube, los artefactos y la memoria) y los otros dos
+  entren como `meta/` y `google/`, en vez de crear una carpeta `growth/` nueva.
+
+- **2026-12-20** · ***Aprendo a leer y escribir en español*: A+ aprobado en las cinco tiendas montadas; las copias
+  automáticas de Amazon han pisado los textos propios de Reino Unido y España** (Lucia, ≈ 14:15 Bali; artefacto «Plan
+  2027 de Diluu», versión 1797749156-bffe). (1) **Canadá y Australia, enviados por Lucia y aprobados** (leído por Claude
+  en KDP ≈ 14:40 Bali). A Lucia le salió «Content validation failed: HttpRequestError»; al entrar Claude después, el
+  borrador de Canadá llegaba sin fallos hasta la pantalla de envío (Claude no pulsó «Submit for approval») y minutos más
+  tarde los dos salían «Approved». Causa sin confirmar; lo más probable, la sesión caducada de esas dos tiendas.
+  **Canadá se envió con la copia a otras tiendas marcada:** en cola, francés de Canadá, México y Brasil; las dos de
+  EE. UU. dan error y no tocan Amazon.com. (2) **Casilla «AI-generated people»: se queda sin marcar** (Lucia: «está bien
+  sin marcar»). (3) **Fichas públicas leídas por curl el 20 dic ≈ 14:40 Bali** (ASIN `B0HWF8HRH7`): **Amazon.co.uk enseña
+  la copia traducida desde el español** («letter by letter», «1. Review», «By Diluu») **y Amazon.es la traducida desde el
+  inglés** («una letra a la vez», «1. Rastro», «Desde Diluu»), no los textos que montamos. Amazon.com en inglés, bien;
+  en español y México, «1. Rastro»; Brasil, «1. Rastreamento» y «3. Reproduzir»; Francia, «1. Trace»; Italia, «Una
+  cartella di lavoro illustrata»; Países Bajos, «1. Traceren»; Amazon.de en alemán, sin A+; Canadá y Australia, todavía
+  sin verse. La portada sigue siendo la imagen `71yNRD59sPL` en todas. (4) **India no se arregla reintentando:** el error
+  es «The target store and language are not currently supported when translating from the provided source store and
+  language». **El alemán no lo ofrece la copia automática** (ajustes del gestor de Reino Unido: Alemania solo tiene «UK
+  English» y «NL Dutch»), aunque Amazon.de admite A+ en alemán (ayuda de KDP «Create A+ Content»): las dos se crean a
+  mano en kdp.amazon.de y kdp.amazon.in, con la sesión iniciada por Lucia. Texto en alemán escrito por Claude, sin
+  revisar, en el lanzamiento. (5) **Sin hacer: la versión francesa de Canadá con texto propio** (Lucia: «hazla»): al probar
+  kdp.amazon.de, Chrome se quedó en una página bloqueada y no volvió. (6) **Propuesta de Claude, sin decidir**
+  (`d-leer-aplus-copias`; pendiente `t-261220-leer-aplus`, 21 dic): apagar la copia automática en los gestores, volver a
+  enviar los textos propios en Reino Unido y España y montar a mano francés (Canadá y Francia), alemán, italiano e India.
+  Sin comprobar que el reenvío vuelva a poner el texto propio.
+
+- **2026-12-19** · ***Aprendo a leer y escribir en español*: A+ de Reino Unido y España, aprobados; Canadá y Australia,
+  montados como borrador** (Lucia inicia sesión en las dos tiendas, ≈ 23:40 Bali; artefacto «Plan 2027 de Diluu», versión
+  1797695773-f3e2). (1) **Lucia envió los de Reino Unido y España y KDP los da por «Approved»** el mismo 19 dic (leído por
+  Claude ≈ 23:55 Bali; las fichas públicas, sin mirar). (2) **Montados por Claude, en inglés, con los mismos módulos e
+  imágenes y el libro `B0HWF8HRH7` asignado, sin enviar:** Canadá (id `aa3a3bc2-2399-49ed-906e-71749bd9dba6`) y Australia
+  (id `d9cd55bb-410e-44e7-9614-fe5d010302f3`). Los revisa y los envía Lucia (pendiente `t-261220-leer-aplus`, 21 dic).
+  (3) **Copias de Amazon en cola** (traducción pendiente): Francia, Italia, Países Bajos y Alemania (inglés y neerlandés;
+  el alemán no aparece), casi todas por duplicado, desde Reino Unido y desde España; India da error desde las dos.
+  **También se han cruzado:** España tiene en cola una copia del de Reino Unido y Reino Unido una del de España, con el
+  libro asignado. Sin comprobar si sustituyen al texto propio: mirar las dos fichas cuando acabe la traducción.
+  (4) **Propuesta de Claude, sin decidir:** en Canadá, desmarcar la copia a otras tiendas antes de enviarlo (tiene marcadas
+  México, Brasil y EE. UU., que ya reciben la de Amazon.com); Australia copia solo a Japón. Sin hacer: la versión en
+  francés de Canadá. Sigue sin decidir la casilla «AI-generated people».
+
+- **2026-12-19** · ***Aprendo a leer y escribir en español*: A+ de Amazon.es montado como borrador, con los textos
+  propios en español** (Lucia inicia sesión en Amazon.es, ≈ 23:20 Bali; artefacto «Plan 2027 de Diluu», versión
+  1797694256-40cb). (1) «Aprendo a leer y escribir - ES Spanish» (id `ddc19be9-5e20-4e8b-a46f-d9358ecca8fc`): cinco
+  módulos, las mismas imágenes y el libro `B0HWF8HRH7` asignado; **sin enviar: lo revisa y lo envía Lucia**. El título
+  del módulo de las tres imágenes, «Tres pasos con cada letra», es de Claude, sin aprobar. El de Reino Unido sigue en
+  borrador (leído ≈ 23:30). (2) **Copias cruzadas, sin decidir:** los ajustes de traducción del gestor de España tienen
+  marcadas Francia, Países Bajos, Reino Unido, Alemania, India e Italia, y los de Reino Unido, España: cada uno copiaría
+  al otro. Sin comprobar qué hace Amazon si la tienda ya tiene contenido propio. Propuesta de Claude: que copie solo el de
+  Reino Unido y desmarcar todas las tiendas en los ajustes del de España antes de enviarlo. (3) **Canadá y Australia,
+  sin hacer:** las dos piden iniciar sesión (amazon.ca y amazon.com.au).
+
+- **2026-12-19** · **Portugués: hay que crear la página de Facebook** (Lucia). Pendiente nuevo en el artefacto «Plan 2027 de
+  Diluu» (base del artefacto, `tareas/u-261219-pt-facebook`; fecha 23 dic y «Lucia» como responsable, puestos por Claude).
+  Tiene que existir antes del primer anuncio (campañas previstas para el 5 ene). «Diluu Português» es el nombre que usan la
+  ficha y el informe de FACEBOOK ADS del 4 nov; sin confirmar por Lucia.
+
+- **2026-12-19** · ***Aprendo a leer y escribir en español*: A+ de Amazon.co.uk montado como borrador; Canadá y
+  Australia siguen sin hacer** (Lucia, ≈ 23:00 Bali: «Ya inicié sesión»; artefacto «Plan 2027 de Diluu», versión
+  1797693129-c4d5). (1) **Con la sesión de Reino Unido iniciada por Lucia, `kdp.amazon.co.uk` sí abre** y Claude montó
+  el mismo contenido que en Amazon.com: «Aprendo a leer y escribir - UK English», en inglés, cinco módulos, las mismas
+  imágenes (la biblioteca es común a todas las tiendas) y el libro `B0HWF8HRH7` asignado. Guardado como borrador (id
+  `27de5c2f-f0bf-417a-bf0e-f5660b3b3e35`), revisado en la vista previa y **sin enviar: lo revisa y lo envía Lucia**.
+  (2) **Qué copia Amazon desde Reino Unido** (ajustes «Amazon stores translation» de ese gestor, leídos sin tocar):
+  Alemania, Francia, España, Italia, Países Bajos e India, traducido por Amazon, cuando se envíe y se apruebe; mientras
+  es borrador, su pestaña «Additional stores» sale vacía. Los textos propios de Claude en español, francés e italiano
+  solo harían falta si esas traducciones salen flojas; ponerlos exige entrar en el gestor de cada tienda. **Sin decidir.**
+  (3) **Canadá y Australia no entran en ninguna copia.** El cambio de tienda ofrece las dos (Canadá admite inglés y
+  francés), pero Canadá redirige a iniciar sesión en amazon.ca y España también acaba en una página bloqueada para
+  Claude; Australia, sin probar. Hace falta que Lucia inicie sesión en cada una. Pendiente `t-261220-leer-aplus`
+  reescrito: enviar el de Reino Unido (21 dic, fecha puesta por Claude). Sin decidir todavía: la casilla «AI-generated
+  people» de las imágenes.
+
+- **2026-12-19** · **SMS en EE. UU. y Canadá: a la solicitud de Brevo no le falta nada; Canadá va dentro de la misma**
+  (Lucia pega el aviso genérico de Brevo sobre el número gratuito y pregunta qué falta, ≈ 22:30 Bali; leído por Claude en
+  Brevo › Configuración › Campañas › Id. de remitente SMS, sin escribir nada). (1) **Estado:** `+18669599482`, «United
+  States», «En revisión» desde el 18 dic, sin aviso de acción requerida; queda un borrador sin enviar, `TFN_PENDING_24`.
+  (2) **Contrastado con la guía de Brevo** («Register a Sender ID to send SMS messages»): captura del consentimiento subida
+  y la casilla en vivo coincide (`trial-sp/app.js`, versión `sms-consent-2026-12-18`); la cláusula literal está en
+  `diluu.com/privacy-policy-2/`; la sección 6 de `diluu.com/terminos-y-condiciones/` (en inglés) lleva empresa, descripción,
+  8 mensajes al mes, tarifas, soporte y STOP; contacto info@diluu.com; dos mensajes de muestra con marca y STOP/HELP.
+  (3) **Canadá no se pide aparte** (Lucia dio el OK a que Claude preparase y enviase la solicitud): el formulario solo
+  ofrece «USA + Puerto Rico + Canada» como un único país, que es la solicitud ya enviada; Claude no envió un duplicado.
+  Sin confirmar con Brevo que la fila «United States» cubra Canadá al aprobarse. (4) **Australia:** sin solicitud (va por
+  un formulario de Airtable); no hay SMS a Australia en el plan. (5) **Aviso de plazo:** el panel dice «5 días hábiles» y
+  la guía, hasta 4–6 semanas para EE. UU. y Canadá (15–29 ene): la ventana del 5–17 ene y el SMS del libro del 19 ene
+  pueden quedarse sin número. (6) **Posible pega, opinión de Claude:** en la captura el campo del teléfono dice «Your
+  WhatsApp number» y la casilla habla de SMS. (7) El encargo a Daniel de guardar `smsConsent` en el backend ya está hecho
+  (Lucia); sin comprobar si está en producción.
+
+- **2026-12-19** · ***Aprendo a leer y escribir en español*: el A+ de Amazon.com, aprobado; las tiendas europeas siguen
+  sin poder abrirse desde Claude** (Lucia, ≈ 22:55 Bali: «¿puedes ver si ya te deja?»; artefacto «Plan 2027 de Diluu»,
+  versión 1797692226-69a0). (1) **Lucia envió el A+ de Amazon.com a revisión y KDP lo da por aprobado y publicado el
+  mismo 19 dic** (leído por Claude: «Approved», «Published on 19/12/2026», 1 ASIN). A las ≈ 22:55 Bali la ficha pública
+  de Amazon.com todavía no enseñaba el A+ ni la portada nueva (sigue la imagen `71yNRD59sPL`).
+  (2) **Lo que Amazon copia solo** (pestaña «Additional stores» del contenido, 5 filas): US Spanish, MX Spanish y BR
+  Portugues, con el libro asignado y la traducción pendiente; **CA English y CA French dan «Errors detected»** («The
+  target store and language are not currently supported when translating from the provided source store and
+  language») y quedan sin libro: Canadá no lo recibe por esta vía.
+  (3) **Las demás tiendas siguen sin hacer.** Claude in Chrome vuelve a funcionar y abre kdp.amazon.com, pero el gestor
+  de Reino Unido está en `kdp.amazon.co.uk/aplus/content-manager`, que redirige a iniciar sesión en amazon.co.uk: esa
+  página Claude la tiene bloqueada y la contraseña solo la pone Lucia. Esta vez el navegador no quedó inutilizado (la
+  prueba se hizo en una pestaña aparte, que Claude no puede cerrar). Sin comprobar: si, con la sesión ya iniciada por
+  Lucia, kdp.amazon.co.uk se deja abrir; qué dirección usan .de, .nl, .es, .fr, .it y .com.au; y si el cambio de tienda
+  ofrece Canadá. Pendiente `t-261220-leer-aplus` reescrito: montar a mano .co.uk, .de, .nl, .es, .fr, .it, .com.au y
+  .ca (21 dic, fecha puesta por Claude).
+
+- **2026-12-19** · ***Aprendo a leer y escribir en español*: imagen nueva en el A+ de Amazon.com y las demás tiendas,
+  sin hacer** (Lucia, ≈ 22:40 Bali: «sí, cámbiala» y «hazlo en todos»). (1) **Imagen del tercer módulo cambiada:** el
+  saludo de Pepe con Ana y Lulu y «Este cuaderno es de:» (página 2 del interior; `3-hola` en
+  `scripts/libro-leer-materiales.py`) en lugar de «Mi mamá me ama.». Borrador guardado (revisión `1797690985825`),
+  sigue en «Draft» y sin enviar; abierto en el Chrome de Lucia en modo edición para que lo envíe ella.
+  (2) **Las demás tiendas no están montadas: Claude no puede abrirlas.** Al cambiar de tienda (Switch Marketplace ›
+  Amazon.co.uk › Open marketplace) el gestor sale de kdp.amazon.com a una página que Claude in Chrome tiene bloqueada;
+  la pestaña se queda inutilizada hasta que Lucia la cierra. Quedan a mano: .co.uk, .de, .nl y .com.au (inglés), .es
+  (español), .fr y .it. (3) **Leído en los ajustes del gestor de Amazon.com** («Amazon stores translation», sin tocar):
+  están marcadas todas las tiendas e idiomas de América (MX Spanish, CA English, CA French, BR Portugues, US English, US
+  Spanish), así que Amazon copia y traduce el contenido de Amazon.com a esas; sin comprobar el resultado hasta que esté
+  aprobado. «Duplicate» copia dentro de la misma tienda. (4) **Textos en francés e italiano, escritos por Claude y sin
+  revisar** (bloque «Contenido A+ en las demás tiendas» del lanzamiento; el francés, para Morgane). (5) **Sin decidir:**
+  la casilla «AI-generated people» que Amazon pide con cada imagen quedó sin marcar en las siete; las ilustraciones son
+  de IA y la cubierta y el diploma llevan niños dibujados. Artefacto «Plan 2027 de Diluu» actualizado (versión
+  1797691217-c08b).
+
+- **2026-12-19** · ***Aprendo a leer y escribir en español*: contenido A+ de Amazon.com montado como borrador y portada
+  definitiva confirmada** (Lucia, ≈ 18:55 Bali: «sí, móntalo»; artefacto «Plan 2027 de Diluu», versión
+  1797677674-ccbb). (1) **La portada definitiva es la del fichero «cubierta definitiva» del 18 dic** (título en arco;
+  Lucia). Es la que ya llevan la muestra en PDF y la cabecera del A+: nada que regenerar. A las ≈ 18:55 Bali Amazon
+  seguía enseñando la del título recto (imagen `71yNRD59sPL`) y los precios antiguos en euros (Amazon.es 9,90 € y
+  Amazon.de 9,28 € antes de IVA): si el lunes 21 sigue igual, mirar en KDP qué cubierta quedó subida.
+  (2) **Contenido A+, creado por Claude en KDP (A+ Content Manager, tienda Amazon.com): borrador «Aprendo a leer y
+  escribir - US English»**, en inglés, con los cinco módulos (Image & Dark Text Overlay, Three Images & Text, Single
+  Left Image, Single Right Image, Single Left Image con el logotipo), sus seis imágenes con texto alternativo y el libro
+  `B0HWF8HRH7` asignado (Amazon lo da por apto). **Sin enviar a revisión: lo revisa y lo envía Lucia** (pendiente nuevo
+  `t-261220-leer-aplus`, 20 dic, fecha puesta por Claude). Visto en el editor: el recuadro del texto del primer módulo
+  va a la derecha en ordenador y debajo de la imagen en móvil; admite cinco módulos; aceptó todos los textos (límites de
+  caracteres sin anotar). **Añadido por Claude, sin aprobar:** el título «Three steps for every letter» del módulo de las
+  tres imágenes. La imagen del tercer módulo («Mi mamá me ama.» sobre fondo liso) es la más floja. Aviso: la revisión
+  tarda hasta 8 días hábiles, así que enviado el 20–21 dic puede no verse el 28 dic (email de vacaciones). Sin hacer:
+  las demás tiendas (.co.uk, .ca, .com.au, .de, .nl en inglés; .es en español) y las versiones en francés e italiano.
+
+- **2026-12-19** · ***Aprendo a leer y escribir en español*: email «para las vacaciones» el 28 dic, enlace por país
+  creado y cambios de KDP publicados** (Lucia, ≈ 18:45 Bali; artefacto «Plan 2027 de Diluu», versión 1797676836-c2e5).
+  (1) **El lanzamiento sigue el 19 ene y antes sale un email a las 718 familias** (Lucia: «ok, ponlo en la herramienta»).
+  **Puesto por Claude, sin confirmar:** lunes 28 dic en dos tandas (05:00 UTC Asia y Oceanía, 15:00 UTC Europa y América);
+  puerta el 27 dic (una copia en papel revisada y la portada final en Amazon; si no, 2 ene; si tampoco, no se envía);
+  botón principal a Amazon y secundario a la muestra; sin petición de valoración, sin código de prueba y sin descuento.
+  Pendiente nuevo `t-261228-leer-vacaciones`, hito y bloque con el brief en el lanzamiento; la muestra pasa del 15 ene al
+  24 dic (falta un enlace público). **Propuesta de Claude, sin decidir** (`d-leer-email28`): quitar el email del 28 ene
+  (cómo usarlo en casa), porque con el de vacaciones serían cuatro del libro en cinco semanas a las mismas familias, más el
+  de portugués del 7 ene. El objetivo de 30 días no cambia y cuenta las copias desde el 16 dic (propuesta de Claude).
+  (2) **Enlace único por país: `mybook.to/aprendoaleer`** (BookLinker; cuenta creada por Lucia, enlace creado por Claude
+  en su Chrome). Probado por curl desde EE. UU., Reino Unido, España, Alemania, Francia, Italia, Países Bajos, Canadá y
+  Australia: cada uno llega a su tienda con el mismo código. Es el enlace de la muestra (regenerada) y de los emails; el
+  enlace corto de Diluu para redes sigue pendiente (8 ene) y apuntará a este.
+  (3) **Lucia publica en KDP los cambios del 19 dic.** Leído por Claude ≈ 18:45 Bali: la estantería dice «Live» (ya no
+  «With unpublished changes») y la descripción nueva se ve en Amazon; **los precios nuevos en euros todavía no**
+  (Amazon.es 9,90 € más IVA; Amazon.de 9,28 €). **La portada que se ve en Amazon lleva el título recto y el fichero
+  «cubierta definitiva» del 18 dic lo lleva en arco:** sin saber cuál es la final; la muestra y la cabecera del A+ usan
+  la del fichero. El borrador duplicado sin cubierta sigue en la estantería.
+  (4) **El equipo compra el libro para las fotos, no para valorar** (Lucia). **SMS a EE. UU.:** Lucia espera la aprobación
+  de Brevo (número gratuito en revisión desde el 18 dic; 638 teléfonos con alta); si llega, un SMS el 19 ene a las
+  familias de EE. UU. con alta (canal nuevo en el lanzamiento); no entra en el email del 28 dic. Sin dato: cuántas de las
+  311 familias del libro en EE. UU. tienen el alta.
+  (5) **Contenido A+: dónde se sube.** kdp.amazon.com › Marketing › A+ Content › tienda › Manage A+ Content
+  (`kdp.amazon.com/aplus/content-manager`); gestor vacío el 19 dic; trae traducción entre tiendas en pruebas. Claude in
+  Chrome abre esa página (no abre amazon.com). Sin crear nada: falta el OK de Lucia para montarlo como borrador.
+  Único dato de entrega (dirección de Bulgaria): Amazon.es y .de, 28 dic; .co.uk, 7 ene; .com, 2–19 ene.
+
+- **2026-12-19** · ***Aprendo a leer y escribir en español*: contenido A+ escrito, muestra en PDF hecha y enlaces
+  comprobados** (Lucia, ≈ 17:50 Bali; artefacto «Plan 2027 de Diluu», versión 1797673776-6894, tres bloques nuevos en el
+  lanzamiento). **Decidido por Lucia:** los tres emails del lanzamiento los escribe ella; el contenido A+ lo escribe
+  Claude, en inglés y en español; el equipo comprará el libro la semana del 21 dic (de ahí sale la foto).
+  (1) **Contenido A+**: cinco módulos con título, texto y texto alternativo en los dos idiomas, y sus imágenes, sacadas
+  del interior final y de la cubierta nueva (`scripts/libro-leer-materiales.py`; salida en `data/libro-leer-es/a-plus`,
+  fuera de git). Ya se puede enviar (el libro está publicado); Amazon tarda hasta 8 días hábiles. Sin subir a KDP. Francia
+  e Italia solo admiten francés e italiano: sin texto. Sin comprobar: límites de caracteres por módulo.
+  (2) **Muestra en PDF**, hecha por Claude: 8 páginas (portada nueva, página de familias, las tres de vocales, la M entera
+  y una página final con botón a Amazon; 6 de las 44 del libro), en `data/libro-leer-es/`. Sin el código ni el QR de
+  prueba gratis. El botón lleva a amazon.com/dp/B0HWF8HRH7 hasta que haya enlace por país. Por revisar y subir a Drive.
+  (3) **Enlace único por país:** es BookLinker (booklinker.com, de Geniuslink; enlaces `mybook.to/…`, gratis, se quedan
+  con la comisión de afiliado de Amazon; pide cuenta para editar). Alternativas: Books2Read (página intermedia) y Amazon
+  OneLink (pide Afiliados; sin comprobar). Los enlaces `l.diluu.com` no redirigen por país. **Sin decidir**; propuesta de
+  Claude: BookLinker detrás de un enlace corto de Diluu para redes, bio y muestra, y en los emails la tienda de cada
+  familia. Claude no ha creado ninguna cuenta ni enlace.
+  (4) **Enlace de valoración**, probado: `amazon.<tienda>/review/create-review?asin=B0HWF8HRH7` pide iniciar sesión y abre
+  el formulario en .com, .co.uk, .de, .fr, .nl, .ca y .se; en .es, .it y .com.au Amazon bloqueó la prueba automática, y
+  Claude in Chrome no abre amazon.com («not allowed»): sin probar con sesión iniciada. La ficha responde en diez tiendas.
+  (5) **Aviso de Claude: el equipo no puede dejar las primeras opiniones.** Normas de la comunidad de Amazon (leídas el
+  19 dic): no admite contenido sobre productos propios ni de amigos, familiares, empleadores o socios, y retira las
+  valoraciones de quien tenga interés en el producto; para valorar en Amazon.com hay que haber gastado 50 $ en doce
+  meses. Las copias del equipo sirven para la foto y para revisar la impresión; las valoraciones, de familias embajadoras.
+  (6) **Adelantar el lanzamiento a Navidad: propuesta de Claude, sin decidir.** No mover el lanzamiento del 19 ene (sin
+  clases del 22 dic al 5 ene no hay profes, que son el único canal directo en EE. UU. además del email; nadie ha visto
+  una copia impresa; portada, descripción y precios en euros nuevos siguen sin publicar y pasan hasta 72 h de revisión),
+  pero sí un email «para las vacaciones» a las 718 familias en cuanto haya copia revisada y la portada nueva esté viva
+  (≈ 26–28 dic). Sin dato: cuánto compran estas familias en diciembre y cuánto tarda Amazon en entregar. Dos decisiones
+  abiertas nuevas en el artefacto (`d-leer-navidad`, `d-leer-enlace`). Bloque «Ficha de Amazon» y estado del
+  lanzamiento, puestos al día con lo leído en KDP esta mañana.
+
+- **2026-12-19** · ***Aprendo a leer y escribir en español* ya está a la venta; descripción nueva y precios de la zona
+  euro y Suecia, guardados en KDP sin publicar** (Lucia, OK ≈ 16:45 Bali: «Sí, guárdalos»). Ficha pública
+  (`B0HWF8HRH7`, ocho tiendas) y KDP leídos por Claude: «Live» desde el 16 dic (no quedó programado para el 8 ene);
+  título, subtítulo, edad, las tres categorías y las siete palabras clave, como la propuesta del 16 dic; $9,99 · £7,99 ·
+  C$13,99. **Los precios en euros y coronas no estaban como se aprobó el 11 dic** y cobraban el 50 %: España 9,90 € sin
+  IVA (1,05 € por copia), Alemania, Francia, Italia, Países Bajos, Bélgica e Irlanda 9,28 € automático desde el dólar
+  (0,74 €) y Suecia 105,30 kr (8,90 kr). **Guardado como borrador:** 9,99 € en las siete tiendas de euro (60 %, 2,10 € por
+  copia; con IVA 10,39 € en España e Italia, 10,69 € en Alemania, 10,54 € en Francia) y 110 kr (22,25 kr). Australia se
+  queda en A$15,54 automático (aprobado A$13,99; ya cobra el 60 %); Japón y Polonia, automáticos. **Descripción nueva,
+  guardada:** el público arriba («niños que hablan español en casa y van al colegio en otro idioma»), una línea en inglés
+  en el segundo párrafo, fuera «Cada letra tiene dos páginas» (el 11 dic solo valía para 11 letras; sin volver a comprobar
+  en el interior final) y aviso de que es para niños que ya entienden español (criterio de Claude, sin dato de
+  conversión). La estantería dice «Live With unpublished changes»: **en Amazon no cambia nada hasta que Lucia pulse
+  publicar**, junto con la portada nueva (una sola revisión, hasta 72 h). **Sin decidir:** quitar el «Miss» de la autora
+  (los campos de título y autora seguían editables hoy; KDP dice que solo en las 72 h tras publicar) y añadir páginas
+  interiores con contenido A+ (la ficha solo enseña la cubierta). El borrador duplicado sin cubierta sigue en la
+  estantería. Sin actualizar: el bloque «Ficha de Amazon» del artefacto «Plan 2027 de Diluu».
+
+- **2026-12-18** · **Cambiar la portada de *Aprendo a leer y escribir en español*, el sábado 19 dic** (Lucia, ≈ 18:20
+  Bali). Pendiente nuevo en el artefacto «Plan 2027 de Diluu» (base del artefacto, `tareas/u-261218-leer-portada`,
+  lanzamiento `libro-leer-es`; «Lucia» como responsable, puesto por Claude). Sin dato aquí de qué cambia en la portada
+  ni de quién la rehace (los PDF del 14 dic los hizo Laura). **Aviso de Claude:** el libro está «In review» en KDP desde
+  el 16 dic; mientras dura la revisión no se puede editar y una cubierta nueva pasa otra revisión (hasta 72 h), lo que
+  mueve las primeras copias en papel (pendiente del 21 dic). Si cambian el título o el subtítulo de la cubierta, tienen
+  que seguir coincidiendo con la ficha (en papel no se cambian después de publicar). Sin comprobar hoy el estado en KDP.
+
+- **2026-12-18** · **Plantillas de marketing de WhatsApp, también por SMS para EE. UU.: revisión a finales de diciembre**
+  (Lucia, ≈ 18:10 Bali). Pendiente nuevo en el artefacto «Plan 2027 de Diluu» (base del artefacto,
+  `tareas/u-261218-waba-sms`; fecha 30 dic y «Lucia y Claude», puestos por Claude): revisar las plantillas de marketing de
+  WhatsApp y dejar de cada una una versión en SMS para los números de EE. UU., donde Meta no entrega el WhatsApp de
+  marketing (41 % de las familias activas y 33 % de los exalumnos, 10 dic). Depende del alta de SMS de la base de EE. UU.
+  (`tareas/u-261218-smsalta`, de otra sesión de hoy: remitente de Brevo en borrador, sin enviar). Sin hacer: Claude no ha
+  listado las plantillas ni ha leído Brevo. **Aviso de Claude:** un SMS no lleva botones ni imagen y con tildes baja a 70
+  caracteres por tramo, así que cada plantilla pide un texto propio, no una copia; primer uso posible, la ventana de
+  retargeting del 5–17 ene, solo si el remitente está aprobado para entonces.
+
 - **2026-12-18** · **Portugués: Europa entera menos Portugal, sin límite de gasto diario y búsqueda de Google** (Lucia,
   ≈ 17:45 Bali; ficha docs/planes/portugues-2027-ficha-experimento.md; pendiente «variante y mercados decididos» marcado).
   (1) **La campaña de Europa lleva todos los países menos Portugal** y se ve dónde convierte mejor (Lucia). Sustituye a

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contenido orgánico de Diluu</title>
-<meta name="claude:search" content="Gestor de contenido de redes sociales de Diluu para 2027, ligado al plan de marketing. Enseña las metas mensuales de pruebas pagadas y familias nuevas que vienen de Instagram, TikTok, Facebook y YouTube, un calendario de piezas por semana que se crean y se editan aquí, y una tabla de qué contenido convierte. Es un calendario editorial con métricas por pieza y una guía para rellenarlo hablando con Claude.">
+<meta name="claude:search" content="Gestor de contenido de redes sociales de Diluu para 2027, ligado al plan de marketing. Enseña el objetivo mensual de pruebas pagadas que vienen de Instagram, Facebook y TikTok, un calendario de piezas por semana que se crean y se editan aquí, y una tabla de qué contenido convierte. Es un calendario editorial con métricas por pieza y una guía para rellenarlo hablando con Claude.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -129,6 +129,24 @@ select,.ed input[type=text],.ed input[type=date],.ed input[type=number],.ed text
 .lista li{display:flex;gap:10px;align-items:baseline;font-size:14px}
 .lista .f{flex:none;width:72px;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .vacio{color:var(--ink2);font-size:14px}
+/* Feed: la cuadrícula del perfil con lo programado */
+.feedwrap{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.phone{flex:0 1 372px;min-width:280px;background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden;padding-top:14px}
+.ph-top{display:flex;gap:12px;align-items:center;padding:0 14px 12px}
+.ava{flex:none;width:44px;height:44px;border-radius:50%;background:var(--yellow);color:#2B2B2B;font-weight:800;font-size:20px;display:grid;place-items:center}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.ft{position:relative;aspect-ratio:3/4;border:0;padding:0;margin:0;font:inherit;color:#fff;background:#3A3F4A;overflow:hidden;cursor:pointer;text-align:left}
+.ft:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.ft img{width:100%;height:100%;object-fit:cover;display:block}
+.ft .sin{position:absolute;inset:0;padding:22px 7px 22px;font-size:11px;line-height:1.25;font-weight:700;overflow:hidden;overflow-wrap:anywhere}
+.ft.p1{background:#1E64C9}.ft.p2{background:#1A7F5A}.ft.p3{background:#8A5A00}.ft.p4{background:#7A3E9D}.ft.p5{background:#B4381F}.ft.p0{background:#4A5160}
+.ft .ic{position:absolute;right:5px;top:5px;width:16px;height:16px;fill:#fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.7))}
+.ft .fd{position:absolute;left:4px;bottom:4px;font-size:11px;font-weight:700;background:rgba(0,0,0,.68);color:#fff;border-radius:4px;padding:1px 5px;font-variant-numeric:tabular-nums}
+.ft .pb{position:absolute;right:4px;bottom:4px;font-size:10px;font-weight:700;border-radius:4px;padding:1px 5px;background:#B4381F;color:#fff}
+.phone.sinfechas .fd{display:none}
+.ph-fin{padding:10px 14px 14px;margin:0;text-align:center}
+.feednota{flex:1 1 300px;max-width:520px}
+.m-ok{color:var(--ok)}.m-warn{color:var(--warn)}.m-bad{color:var(--bad);font-weight:700}
 /* Incrustada en otra página (Plan 2027): solo el resumen o las piezas de una campaña */
 body.emb .wrap{padding:4px 2px 8px;gap:14px}
 body.emb .wrap>header,body.emb .wrap>nav,body.emb .wrap>section,body.emb #ed{display:none!important}
@@ -159,7 +177,7 @@ ol.pasos{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;m
   <div id="emb" class="view" hidden></div>
   <header>
     <span class="eyebrow">Diluu · Redes orgánicas 2027</span>
-    <h1>Contenido orgánico: de <span class="mark">15 pruebas al mes</span> a un canal</h1>
+    <h1>Contenido orgánico: de 15 a <span class="mark">50 pruebas al mes</span></h1>
     <p class="lead" id="cab-lead"></p>
     <p class="small" id="cab-estado">Cargando los datos…</p>
     <p class="err" id="aviso" role="alert" hidden></p>
@@ -168,7 +186,8 @@ ol.pasos{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;m
   <nav class="tabs" role="tablist" aria-label="Vistas">
     <button type="button" role="tab" data-v="vamos" aria-selected="true">Cómo vamos</button>
     <button type="button" role="tab" data-v="calendario" aria-selected="false">Calendario</button>
-    <button type="button" role="tab" data-v="convierte" aria-selected="false">Qué convierte</button>
+    <button type="button" role="tab" data-v="feed" aria-selected="false">Feed</button>
+    <button type="button" role="tab" data-v="convierte" aria-selected="false">Métricas</button>
     <button type="button" role="tab" data-v="guia" aria-selected="false">Guía</button>
   </nav>
 
@@ -178,7 +197,7 @@ ol.pasos{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;m
       <div class="panel">
         <div class="phead"><h2>Pruebas pagadas desde redes, mes a mes</h2><span class="small">Stripe, por el origen del pago</span></div>
         <div id="chart"></div>
-        <div class="legend"><span><i style="background:var(--accent)"></i>Conseguidas</span><span><i style="background:var(--off-bg);border:1px solid var(--ink2)"></i>Meta del mes</span></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>Conseguidas</span><span><i style="background:var(--off-bg);border:1px solid var(--ink2)"></i>Objetivo del mes</span></div>
       </div>
       <div class="panel">
         <h2>Esta semana</h2>
@@ -186,16 +205,16 @@ ol.pasos{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;m
       </div>
     </div>
     <div class="panel">
-      <div class="phead"><h2>Metas y resultados por mes</h2><span class="ctrl" id="metas-acc"></span></div>
+      <div class="phead"><h2>Objetivo y resultados por mes</h2><span class="ctrl" id="metas-acc"></span></div>
       <p class="note" id="metas-nota"></p>
       <div class="tablewrap"><table id="tabla"></table></div>
-      <p class="small">Pruebas: pagos de la clase de prueba cuyo origen es una red social sin anuncio (bio, respuesta por comentario, historia o enlace de creadora). Familias: las que se matriculan entre las que hicieron esas pruebas; se cuenta por el mes de la prueba y se da por cerrado a los 14 días. Piezas: publicadas en el mes, sin contar historias.</p>
+      <p class="small">Pruebas: pagos de la clase de prueba cuyo origen es una red social sin anuncio (bio, respuesta por comentario, historia o enlace de creadora). El objetivo es solo de pruebas. Familias (las que se matriculan entre las que hicieron esas pruebas, por el mes de la prueba y cerrado a los 14 días) y piezas publicadas (sin contar historias) son datos para entender el mes, sin objetivo.</p>
     </div>
   </section>
 
   <section class="view" id="v-calendario" hidden>
     <div class="ctrl">
-      <label>Cuenta<select id="f-cuenta"></select></label>
+      <label>Quién la hace<select id="f-quien"></select></label>
       <label>Campaña del plan<select id="f-camp"></select></label>
       <label>Estado<select id="f-estado"></select></label>
       <label class="sw" style="flex-direction:row;align-self:flex-end;padding-bottom:6px"><input type="checkbox" id="f-pasadas">Ver semanas pasadas</label>
@@ -205,8 +224,25 @@ ol.pasos{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;m
     <div id="cal" class="view"></div>
   </section>
 
+  <section class="view" id="v-feed" hidden>
+    <div class="feedwrap">
+      <div class="phone" id="phone">
+        <div class="ph-top"><span class="ava" aria-hidden="true">D</span><div><b>diluu.espanol</b><div class="small" id="feed-n"></div></div></div>
+        <div class="fgrid" id="feed"></div>
+        <p class="small ph-fin">Debajo sigue lo que ya está publicado hoy en el perfil.</p>
+      </div>
+      <div class="panel feednota">
+        <h2>Cómo quedará la cuadrícula</h2>
+        <p class="lead">Así se verá el perfil de Instagram cuando salga todo lo que hay en el calendario sin publicar: lo último, arriba a la izquierda.</p>
+        <ul class="lista" id="feed-res"></ul>
+        <label class="sw" style="flex-direction:row"><input type="checkbox" id="feed-fechas" checked>Ver la fecha de cada pieza</label>
+        <p class="small">La portada es un fotograma del primer segundo del vídeo, recortado como lo recorta el perfil; la portada de verdad se elige al publicar. Las miniaturas las saca Claude al comprobar el enlace de Drive: una pieza con enlace nuevo sale sin imagen hasta entonces. Las historias no aparecen en la cuadrícula.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="view" id="v-convierte" hidden>
-    <p class="lead">Solo piezas publicadas. Las vistas y las interacciones las apunta quien publica, a los siete días. Las sesiones, las pruebas y las familias las rellena Claude cada lunes con el enlace medido de la pieza: sin enlace propio no se puede saber qué trajo.</p>
+    <p class="lead">Solo piezas publicadas. Nadie apunta nada a mano: cada lunes Claude lee de Instagram las vistas, el alcance y las interacciones de cada pieza, y de Stripe las sesiones, las pruebas y las familias que entraron por su enlace medido. Sin enlace propio no se puede saber qué trajo.</p>
     <div class="two">
       <div class="panel"><h2>Por formato</h2><div class="tablewrap"><table id="t-formato" style="min-width:420px"></table></div></div>
       <div class="panel"><h2>Por pilar</h2><div class="tablewrap"><table id="t-pilar" style="min-width:420px"></table></div></div>
@@ -246,17 +282,55 @@ const IDS_MES = (() => { const a = []; for (let y = 2026, m = 10; y < 2028; m++)
 
 /* ---------- Estado ---------- */
 const S = { piezas: {}, meses: {}, metas: {}, modo: 'cargando' };
-const ui = { cuenta: '', camp: '', estado: '', pasadas: false, ed: null, metasEd: false, emb: null };
+const ui = { quien: '', cuenta: '', camp: '', estado: '', pasadas: false, ed: null, metasEd: false, emb: null };
 let db = null;
+// Quién hace cada pieza: `quien` es texto libre («Laura», «Lucia y Daniela»); se parte en personas para el filtro.
+const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+const personasDe = p => String(p.quien || '').split(/\s*(?:,|\/|&|\+|\sy\s)\s*/i).map(x => x.trim()).filter(Boolean);
+const hace = (p, q) => personasDe(p).some(x => norm(x) === norm(q));
 const lista = () => Object.entries(S.piezas).map(([id, p]) => Object.assign({}, p, { id })).filter(p => p.t && /^\d{4}-\d{2}-\d{2}$/.test(p.f || ''));
 const meta = id => { const b = by(C.metas, id), o = S.metas[id]; return b || o ? Object.assign({}, b, o) : null; };
 const viva = p => p.estado !== 'publicado' && p.estado !== 'descartado';
+// Material para publicar. El enlace es de Drive; `mediaCheck` y `mini` los escribe Claude al comprobarlo (scripts/contenido-media.py).
+const driveId = u => { const m = /\/file\/d\/([\w-]{20,})/.exec(u || '') || /[?&]id=([\w-]{20,})/.exec(u || ''); return m ? m[1] : ''; };
+const driveIds = u => String(u || '').split(/\s+/).filter(Boolean).map(driveId);
+const mediaDe = p => p.media || (/drive\.google\.com/.test(p.url || '') ? p.url : '');
+function mediaEstado(enlace, chk) {   // null si no hay enlace; para: no se puede guardar así. Varios enlaces (carrusel, historias): uno por línea
+  const ls = String(enlace || '').split(/\s+/).filter(Boolean), n = ls.length, que = n > 1 ? 'Material' : 'Vídeo';
+  if (!n) return null;
+  if (n > 10) return { c: 'bad', corto: 'Demasiados enlaces', largo: 'Son ' + n + ' enlaces y el máximo son 10.', para: true };
+  for (let i = 0; i < n; i++) {
+    const e = ls[i], pre = n > 1 ? 'Enlace ' + (i + 1) + ': ' : '';
+    if (!/^https:\/\//.test(e)) return { c: 'bad', corto: 'Enlace no válido', largo: pre + 'tiene que empezar por https://', para: true };
+    if (/drive\.google\.com\/.*folders\//.test(e)) return { c: 'bad', corto: 'Es una carpeta', largo: pre + 'es el enlace de una carpeta. Abre el fichero en Drive y copia su enlace.', para: true };
+    if (!driveId(e)) return { c: 'bad', corto: 'Enlace no válido', largo: pre + 'no es un enlace de Drive a un fichero. Tiene que parecerse a https://drive.google.com/file/d/…/view', para: true };
+  }
+  const fid = ls.map(driveId).join(',');
+  if (!chk || chk.fid !== fid) return { c: 'off', corto: que + ' sin comprobar', largo: (n > 1 ? 'Los ' + n + ' enlaces tienen' : 'El enlace tiene') + ' buena forma. Falta que Claude compruebe que puede abrir ' + (n > 1 ? 'los ficheros y cuánto pesan' : 'el fichero y cuánto pesa') + ': lo hace cada lunes, o antes si Lucia se lo pide.' };
+  const det = [n > 1 ? n + ' ficheros' : chk.tipo === 'imagen' ? 'imagen' : 'vídeo', chk.mb != null ? Math.round(chk.mb) + ' MB' : '', n === 1 && chk.seg ? Math.round(chk.seg) + ' s' : ''].filter(Boolean).join(', ');
+  const cuando = chk.cuando ? ' Comprobado el ' + fch(chk.cuando) + '.' : '';
+  if (chk.estado === 'error') return { c: 'bad', corto: que + ' con problema', largo: (chk.msg || 'Claude no puede subir este fichero.') + cuando };
+  if (chk.estado === 'aviso') return { c: 'warn', corto: que + ' con aviso', largo: 'Claude puede subirlo (' + det + '). Aviso: ' + (chk.msg || '') + cuando };
+  return { c: 'ok', corto: que + ' listo', largo: 'Claude puede subirlo: ' + det + '.' + cuando };
+}
+// Una pieza que reutiliza el contenido de otra (`de`): entre las dos tienen que pasar C.reutilizar.dias. null si no reutiliza nada.
+const REUSO = (C.reutilizar || {}).dias || 21;
+function reusoEstado(p) {
+  if (!p.de) return p.fijo === 'carrusel' ? { c: 'warn', corto: 'Falta el anuncio de origen', largo: 'Di de qué anuncio o reel sale este carrusel, para comprobar que no se publica pegado a su vídeo.' } : null;
+  const o = S.piezas[p.de];
+  if (!o) return { c: 'off', corto: '', largo: 'La pieza de origen ya no está en el calendario.' };
+  if (o.estado === 'descartado') return { c: 'ok', corto: '', largo: '«' + o.t + '» no se publica en orgánico (descartada): no hay que esperar.' };
+  const dd = Math.abs(Math.round((D(p.f) - D(o.f)) / 864e5));
+  return dd < REUSO ? { c: 'warn', corto: 'A ' + dd + ' días de su vídeo', largo: '«' + o.t + '» sale el ' + fch(o.f) + ', a ' + dd + ' días de esta pieza. Deja al menos ' + REUSO + ' entre el vídeo y el mismo contenido en otro formato.' }
+    : { c: 'ok', corto: '', largo: '«' + o.t + '» sale el ' + fch(o.f) + ', a ' + dd + ' días de esta pieza (el mínimo son ' + REUSO + ').' };
+}
+const miniDe = p => { const c = p.mediaCheck; return typeof p.mini === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.mini) && c && c.fid === driveIds(mediaDe(p)).join(',') ? p.mini : ''; };
 function hechoMes(id) {
   const ps = lista().filter(p => p.estado === 'publicado' && p.f.slice(0, 7) === id);
   return { piezas: ps.filter(p => p.formato !== 'historia').length, colabs: ps.filter(p => p.formato === 'colab').length };
 }
 function ritmo(real, m, id) {
-  if (m == null) return ['off', 'Línea base, sin meta'];
+  if (m == null) return ['off', 'Línea base, sin objetivo'];
   if (id > MES) return ['off', 'Aún no empieza'];
   if (real == null) return ['off', 'Sin dato todavía'];
   let parte = 1;
@@ -272,19 +346,24 @@ function aviso(t) { const a = $('#aviso'); a.textContent = t || ''; a.hidden = !
 // Un fijo por cada cuenta que lo lleva. Está cubierto la semana en que hay una pieza (no descartada) de esa cuenta con su formato y su pilar.
 const FIJOS = (C.fijos || []).flatMap(f => (f.cuentas || []).map(id => ({ f, c: by(C.cuentas, id) })).filter(x => x.c));
 const fijosSem = k => FIJOS.filter(x => mas(k, 6) >= x.c.desde);
-const piezaFijo = (x, k) => lista().filter(p => lunes(p.f) === k && p.cuenta === x.c.id && p.formato === x.f.formato && p.pilar === x.f.pilar && p.estado !== 'descartado')
-  .sort((a, b) => (b.estado === 'publicado') - (a.estado === 'publicado') || a.f.localeCompare(b.f))[0];
+// Una pieza cubre un fijo si lleva su id en `fijo`; sin él, si tiene su formato y su pilar (o solo su formato, en un fijo `suelto`).
+const DIASEM = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+const piezasFijo = (x, k) => lista().filter(p => lunes(p.f) === k && p.cuenta === x.c.id && p.estado !== 'descartado' && (p.fijo ? p.fijo === x.f.id : p.formato === x.f.formato && (x.f.pilar ? p.pilar === x.f.pilar : !!x.f.suelto)))
+  .sort((a, b) => (b.estado === 'publicado') - (a.estado === 'publicado') || a.f.localeCompare(b.f));
+const piezaFijo = (x, k) => piezasFijo(x, k)[0];
+const faltanFijo = (x, k) => Math.max(0, (x.f.veces || 1) - piezasFijo(x, k).length);
+const cadaFijo = f => f.dia != null ? 'Cada ' + DIASEM[f.dia] : (f.veces || 1) > 1 ? f.veces + ' cada semana' : 'Cada semana';
 const btnFijo = (x, k, cls, txt) => `<button type="button" class="${cls}" data-fijo="${esc(x.f.id)}" data-c="${esc(x.c.id)}" data-k="${esc(k)}">${esc(txt)}</button>`;
 function filaFijo(x, k) {
   const pas = mas(k, 6) < HOY;
-  return `<div class="fj"><span class="f">Fijo</span><span class="tag f-${esc(x.f.formato)}">${esc(nom(C.formatos, x.f.formato))}</span><span class="t"><b>${esc(x.f.n)}</b><span>${esc('Cada semana · ' + x.c.n + ' · ' + x.c.quien)}</span></span><span class="ch">${pas ? '<span class="chip c-bad">No se publicó</span>' : '<span class="chip c-warn">Falta</span>' + btnFijo(x, k, 'btn', '+ Añadir')}</span></div>`;
+  return `<div class="fj"><span class="f">Fijo</span><span class="tag f-${esc(x.f.formato)}">${esc(nom(C.formatos, x.f.formato))}</span><span class="t"><b>${esc(x.f.n)}</b><span>${esc(cadaFijo(x.f) + ' · ' + x.c.quien + (x.f.manual ? ' · desde el móvil' : ''))}</span></span><span class="ch">${pas ? `<span class="chip c-bad">${(x.f.veces || 1) > 1 ? 'Faltaron ' + faltanFijo(x, k) : 'No se publicó'}</span>` : `<span class="chip c-warn">${(x.f.veces || 1) > 1 ? 'Faltan ' + faltanFijo(x, k) + ' de ' + x.f.veces : 'Falta'}</span>` + btnFijo(x, k, 'btn', '+ Añadir')}</span></div>`;
 }
 function abrirFijo(fid, cid, k) {
   const f = by(C.fijos || [], fid), c = by(C.cuentas, cid);
   if (!f || !c || !/^\d{4}-\d{2}-\d{2}$/.test(k || '')) return;
-  let d = mas(k, 2);   // miércoles de esa semana, salvo que la cuenta empiece después o ya haya pasado
+  let d = mas(k, f.dia != null ? f.dia : 2);   // su día de la semana (miércoles si no tiene), salvo que la cuenta empiece después o ya haya pasado
   [c.desde, HOY].forEach(m => { if (d < m && m <= mas(k, 6)) d = m; });
-  abrir(null, { t: f.t || f.n, f: d, cuenta: c.id, formato: f.formato, pilar: f.pilar, camp: 'siempre', estado: 'idea', redes: f.redes || ['ig'], cta: f.cta || 'ninguna', destino: f.cta === 'historia' ? c.prueba : '', quien: c.quien });
+  abrir(null, { t: f.t || f.n, f: d, cuenta: c.id, formato: f.formato, pilar: f.pilar || '', camp: 'siempre', estado: 'idea', redes: f.redes || ['ig'], cta: f.cta || 'ninguna', palabra: f.palabra || '', destino: f.cta === 'historia' || f.cta === 'comentario' || f.cta === 'dm' ? c.prueba : '', quien: c.quien, nota: f.nota || '', fijo: f.id });
 }
 
 /* ---------- Enlace medido de una pieza ---------- */
@@ -304,10 +383,11 @@ function enlace(p) {
 
 /* ---------- Cabecera ---------- */
 function renderCab() {
-  // El objetivo del año sale de las metas mensuales (las del fichero más los cambios de Lucia): si cambian, cambia la frase.
-  const ms = C.metas.map(x => meta(x.id) || {}), suma = k => ms.reduce((a, x) => a + (x[k] || 0), 0);
-  const pico = Math.max(0, ...ms.map(x => x.familias || 0));
-  $('#cab-lead').textContent = C.base + ' El objetivo de 2027: ' + fmt(suma('pruebas')) + ' pruebas pagadas y ' + fmt(suma('familias')) + ' familias nuevas desde redes en el año, hasta llegar a ' + fmt(pico) + ' familias al mes. Aquí se planifica cada pieza, se apunta lo que consigue y se ve qué contenido trae familias.';
+  // Objetivo (Lucia, 20 dic 2026): una sola cifra, pruebas pagadas al mes entre las redes de C.objetivo.redes. Sale de las
+  // metas mensuales (las del fichero más los cambios de Lucia): si todos los meses piden lo mismo, se dice esa cifra.
+  const ps = C.metas.map(x => (meta(x.id) || {}).pruebas).filter(v => v != null), mn = Math.min(...ps), mx = Math.max(...ps);
+  const redes = (C.objetivo || {}).redes || 'redes';
+  $('#cab-lead').textContent = C.base + (ps.length ? ' El objetivo de 2027: ' + (mn === mx ? fmt(mn) : 'de ' + fmt(mn) + ' a ' + fmt(mx)) + ' pruebas pagadas al mes desde redes, sumando ' + redes + '.' : '') + ' Aquí se planifica cada pieza, se apunta lo que consigue y se ve qué contenido trae pruebas.';
   const e = $('#cab-estado'); e.textContent = '';
   const txt = S.modo === 'cargando' ? 'Cargando los datos…' : S.modo === 'db' ? 'Los cambios se guardan para todo el que tenga acceso. ' : S.modo === 'local' ? 'Vista previa en este ordenador: los cambios no se guardan. ' : 'No se ha podido conectar con los datos de la página. Ábrela con tu sesión de Claude iniciada. ';
   e.append(txt);
@@ -319,17 +399,14 @@ function renderTiles() {
   const m = meta(MES), r = S.meses[MES] || {}, h = hechoMes(MES), sig = IDS_MES.find(id => id > MES && meta(id));
   const tile = (k, real, obj, s, st) => `<div class="tile"><span class="k">${esc(k)}</span><b>${fmt(real)}${obj != null ? ` <small>de ${fmt(obj)}</small>` : ''}</b>${obj ? `<div class="bar"><i style="width:${Math.min(100, Math.round((real || 0) / obj * 100))}%"></i></div>` : ''}<span class="s">${esc(s)}</span><span class="chip c-${st[0]}">${esc(st[1])}</span></div>`;
   const hasta = r.hasta ? 'Hasta el ' + D(r.hasta).getDate() + ' de ' + MESES[D(r.hasta).getMonth()] + '. ' : '';
-  const sigTxt = !m && sig ? 'Meta de ' + nomMes(sig) + ': ' : '';
+  const sigTxt = !m && sig ? 'Objetivo de ' + nomMes(sig) + ': ' : '';
   const ult = IDS_MES.filter(id => id <= MES && S.meses[id] && S.meses[id].familias != null).pop();
-  const ru = ult ? S.meses[ult] : {}, mu = ult ? meta(ult) : null;
-  const metaAnio = C.metas.reduce((a, x) => a + ((meta(x.id) || {}).pruebas || 0), 0);
-  const realAnio = IDS_MES.filter(id => id.startsWith('2027')).reduce((a, id) => a + ((S.meses[id] || {}).pruebas || 0), 0);
+  const ru = ult ? S.meses[ult] : {};
+  const dato = ['off', 'Dato, sin objetivo'];
   $('#tiles').innerHTML =
-    tile('Pruebas desde redes · ' + nomMes(MES), r.pruebas, m && m.pruebas, hasta + (m ? '' : sigTxt + (sig ? meta(sig).pruebas + ' pruebas.' : '')), ritmo(r.pruebas, m && m.pruebas, MES)) +
-    tile('Familias nuevas · ' + (ult ? nomMes(ult) : 'sin dato'), ru.familias, mu && mu.familias, ult ? 'De ' + fmt(ru.pruebas) + ' pruebas. ' + (ru.nota || '') : 'Se lee de la base de producción.', ult ? ritmo(ru.familias, mu && mu.familias, ult) : ['off', 'Sin dato todavía']) +
-    tile('Piezas publicadas · ' + nomMes(MES), h.piezas, m && m.piezas, m ? 'Sin contar historias.' : sigTxt + (sig ? meta(sig).piezas + ' piezas.' : ''), ritmo(h.piezas, m && m.piezas, MES)) +
-    tile('Colaboraciones · ' + nomMes(MES), h.colabs, m && m.colabs, m ? 'Con creadoras, publicadas.' : sigTxt + (sig ? meta(sig).colabs + ' colaboraciones.' : ''), ritmo(h.colabs, m && m.colabs, MES)) +
-    tile('Pruebas en 2027', realAnio, metaAnio, 'Suma de las metas de los doce meses.', MES < '2027-01' ? ['off', 'Empieza el 5 de enero'] : ['info', Math.round(realAnio / (metaAnio || 1) * 100) + ' % del año']);
+    tile('Pruebas desde redes · ' + nomMes(MES), r.pruebas, m && m.pruebas, hasta + (m ? 'El objetivo: sumando ' + ((C.objetivo || {}).redes || 'las redes') + '.' : sigTxt + (sig ? meta(sig).pruebas + ' pruebas.' : '')), ritmo(r.pruebas, m && m.pruebas, MES)) +
+    tile('Familias nuevas · ' + (ult ? nomMes(ult) : 'sin dato'), ru.familias, null, ult ? 'De ' + fmt(ru.pruebas) + ' pruebas. ' + (ru.nota || '') : 'Se lee de la base de producción.', dato) +
+    tile('Piezas publicadas · ' + nomMes(MES), h.piezas, null, 'Sin contar historias. Colaboraciones: ' + fmt(h.colabs) + '.', dato);
 }
 function renderChart() {
   const W = 720, H = 250, L = 34, R = 8, T = 16, B = 30, n = IDS_MES.length, sw = (W - L - R) / n;
@@ -346,7 +423,7 @@ function renderChart() {
     g += `<text x="${x + sw / 2}" y="${H - 12}" text-anchor="middle"${v.id === MES ? ' style="font-weight:700;fill:var(--accent)"' : ''}>${M3[+v.id.slice(5) - 1]}</text>`;
     if (v.id.endsWith('-01') || i === 0) g += `<text x="${x + sw / 2}" y="${H - 1}" text-anchor="middle">${v.id.slice(0, 4)}</text>`;
   });
-  $('#chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Pruebas pagadas desde redes por mes, conseguidas y meta">${g}</svg>`;
+  $('#chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Pruebas pagadas desde redes por mes, conseguidas y objetivo">${g}</svg>`;
 }
 function renderSemana() {
   const ps = lista(), fin = mas(HOY, 7);
@@ -357,20 +434,20 @@ function renderSemana() {
   const sigP = ps.filter(p => viva(p) && p.f > fin).sort((a, b) => a.f.localeCompare(b.f))[0];
   const k0 = lunes(HOY), fs = fijosSem(k0), ini = FIJOS.map(x => x.c.desde).sort()[0];
   const fijos = !FIJOS.length ? '' : `<div><h3>Fijos de esta semana</h3>` + (fs.length ? `<ul class="lista">${fs.map(x => {
-    const p = piezaFijo(x, k0);
-    return `<li><span class="f">${esc(x.c.n)}</span><span>${p ? `<button type="button" class="lnk" data-pz="${esc(p.id)}" style="text-align:left">${esc(x.f.n)}</button> · ${esc(p.estado === 'publicado' ? 'publicado' : 'previsto el ' + fch(p.f))}` : `${esc(x.f.n)} · <b>falta</b> · ${btnFijo(x, k0, 'lnk', 'Añadir')}`}</span></li>`;
+    const p = piezaFijo(x, k0), fl = faltanFijo(x, k0), v = x.f.veces || 1;
+    return `<li><span class="f">${esc(nom(C.formatos, x.f.formato) || '')}</span><span>${!fl ? `<button type="button" class="lnk" data-pz="${esc(p.id)}" style="text-align:left">${esc(x.f.n)}</button> · ${esc(v > 1 ? 'las ' + v + ' están en el calendario' : p.estado === 'publicado' ? 'publicado' : 'previsto el ' + fch(p.f))}` : `${esc(x.f.n)} · <b>${v > 1 ? 'faltan ' + fl + ' de ' + v : 'falta'}</b> · ${btnFijo(x, k0, 'lnk', 'Añadir')}`}</span></li>`;
   }).join('')}</ul>` : `<p class="vacio">${esc(C.fijos.map(f => f.n).join(', ') + ': desde la semana del ' + D(lunes(ini)).getDate() + ' de ' + MESES[D(lunes(ini)).getMonth()] + '.')}</p>`) + '</div>';
   $('#semana').innerHTML = `<div class="view" style="gap:14px">${fijos}<div>${blq('Se publican en los próximos siete días', prox, sigP ? 'Nada hasta el ' + fch(sigP.f) + '.' : 'No hay piezas con fecha.')}</div><div>${blq('Con la fecha pasada y sin publicar', tarde, 'Ninguna.')}</div><div>${blq('Publicadas hace más de siete días, sin métricas', sinM, 'Ninguna.')}</div></div>`;
 }
 function renderTabla() {
   const ed = ui.metasEd;
   $('#metas-nota').textContent = C.metasNota || ''; $('#metas-nota').hidden = !C.metasNota;
-  $('#metas-acc').innerHTML = ed ? '<button type="button" class="btn pri" id="metas-ok">Guardar metas</button><button type="button" class="btn" id="metas-no">Cancelar</button>' : '<button type="button" class="btn" id="metas-ed">Cambiar metas</button>';
-  const par = (real, obj, k, id) => ed && id >= '2027-01' ? `<td class="n">${fmt(real)} <i>de</i> <input type="number" min="0" inputmode="numeric" id="mt-${id}-${k}" data-mt="${id}" data-k="${k}" value="${obj ?? ''}" aria-label="Meta de ${k} de ${nomMes(id)}"></td>` : `<td class="n">${fmt(real)}${obj != null ? ` <i>de ${fmt(obj)}</i>` : ''}</td>`;
-  $('#tabla').innerHTML = '<thead><tr><th>Mes</th><th class="n">Pruebas desde redes</th><th class="n">Familias nuevas</th><th class="n">Piezas publicadas</th><th class="n">Colaboraciones</th><th class="n">% de todas las pruebas</th><th>Estado</th><th>Nota</th></tr></thead><tbody>' +
+  $('#metas-acc').innerHTML = ed ? '<button type="button" class="btn pri" id="metas-ok">Guardar</button><button type="button" class="btn" id="metas-no">Cancelar</button>' : '<button type="button" class="btn" id="metas-ed">Cambiar el objetivo</button>';
+  const obj = id => { const v = (meta(id) || {}).pruebas; return ed && id >= '2027-01' ? ` <i>de</i> <input type="number" min="0" inputmode="numeric" id="mt-${id}-pruebas" data-mt="${id}" data-k="pruebas" value="${v ?? ''}" aria-label="Objetivo de pruebas de ${nomMes(id)}">` : v != null ? ` <i>de ${fmt(v)}</i>` : ''; };
+  $('#tabla').innerHTML = '<thead><tr><th>Mes</th><th class="n">Pruebas desde redes</th><th>Estado</th><th class="n">% de todas las pruebas</th><th class="n">Familias nuevas</th><th class="n">Piezas publicadas</th><th>Nota</th></tr></thead><tbody>' +
     IDS_MES.map(id => {
       const m = meta(id) || {}, r = S.meses[id] || {}, h = hechoMes(id), st = ritmo(r.pruebas, m.pruebas, id), pas = id <= MES;
-      return `<tr class="${id === MES ? 'now' : ''}"><td>${esc(nomMes(id).replace(/^./, c => c.toUpperCase()))}</td>${par(r.pruebas, m.pruebas, 'pruebas', id)}${par(r.familias, m.familias, 'familias', id)}${par(pas ? h.piezas : null, m.piezas, 'piezas', id)}${par(pas ? h.colabs : null, m.colabs, 'colabs', id)}<td class="n">${r.pruebas != null && r.total ? (r.pruebas / r.total * 100).toFixed(1).replace('.', ',') + ' %' : '—'}</td><td><span class="chip c-${st[0]}">${esc(st[1])}</span></td><td class="muted">${esc((r.hasta ? 'Hasta el ' + D(r.hasta).getDate() + ' de ' + MESES[D(r.hasta).getMonth()] + '. ' : '') + (r.nota || ''))}</td></tr>`;
+      return `<tr class="${id === MES ? 'now' : ''}"><td>${esc(nomMes(id).replace(/^./, c => c.toUpperCase()))}</td><td class="n">${fmt(r.pruebas)}${obj(id)}</td><td><span class="chip c-${st[0]}">${esc(st[1])}</span></td><td class="n">${r.pruebas != null && r.total ? (r.pruebas / r.total * 100).toFixed(1).replace('.', ',') + ' %' : '—'}</td><td class="n">${fmt(r.familias)}</td><td class="n">${fmt(pas ? h.piezas : null)}</td><td class="muted">${esc((r.hasta ? 'Hasta el ' + D(r.hasta).getDate() + ' de ' + MESES[D(r.hasta).getMonth()] + '. ' : '') + (r.nota || ''))}</td></tr>`;
     }).join('') + '</tbody>';
 }
 
@@ -378,14 +455,28 @@ function renderTabla() {
 function opciones(sel, arr, todas) { sel.innerHTML = `<option value="">${esc(todas)}</option>` + arr.map(x => `<option value="${esc(x.id)}">${esc(x.n)}</option>`).join(''); }
 function filaPz(p) {
   const e = by(C.estados, p.estado) || C.estados[0];
-  const sub = [nom(C.cuentas, p.cuenta), nom(C.pilares, p.pilar), p.quien, p.creadora ? 'con ' + p.creadora : ''].filter(Boolean).join(' · ');
+  const sub = [nom(C.pilares, p.pilar), p.quien, p.creadora ? 'con ' + p.creadora : ''].filter(Boolean).join(' · ');
   const camp = p.camp && p.camp !== 'siempre' ? `<span class="chip c-info">${esc(nom(C.campanas, p.camp) || p.camp)}</span>` : '';
   const dato = p.estado === 'publicado' ? (p.pruebas != null ? `<span class="chip c-ok">${fmt(p.pruebas)} ${p.pruebas === 1 ? 'prueba' : 'pruebas'}</span>` : p.vistas != null ? `<span class="chip c-off">${fmt(p.vistas)} vistas</span>` : '<span class="chip c-warn">Sin métricas</span>') : '';
-  return `<button type="button" class="pz${viva(p) && p.f < HOY ? ' late' : ''}" data-pz="${esc(p.id)}"><span class="f">${esc(fch(p.f))}</span><span class="tag f-${esc(p.formato)}">${esc(nom(C.formatos, p.formato) || 'Pieza')}</span><span class="t"><b>${esc(p.t)}</b><span>${esc(sub)}</span></span><span class="ch">${camp}${dato}<span class="chip c-${e.c}">${esc(e.n)}</span></span></button>`;
+  const me = viva(p) ? mediaEstado(mediaDe(p), p.mediaCheck) : null;
+  const mat = me ? (me.c === 'ok' ? '' : `<span class="chip c-${me.c}">${esc(me.corto)}</span>`) : viva(p) && p.estado === 'listo' && p.formato !== 'historia' ? '<span class="chip c-warn">Falta el vídeo</span>' : '';
+  const ru = viva(p) ? reusoEstado(p) : null, reu = ru && ru.c === 'warn' ? `<span class="chip c-warn">${esc(ru.corto)}</span>` : '';
+  return `<button type="button" class="pz${viva(p) && p.f < HOY ? ' late' : ''}" data-pz="${esc(p.id)}"><span class="f">${esc(fch(p.f))}</span><span class="tag f-${esc(p.formato)}">${esc(nom(C.formatos, p.formato) || 'Pieza')}</span><span class="t"><b>${esc(p.t)}</b><span>${esc(sub)}</span></span><span class="ch">${camp}${dato}${mat}${reu}<span class="chip c-${e.c}">${esc(e.n)}</span></span></button>`;
+}
+function personas() {   // las del fichero, quien lleva cada cuenta y quien figure en alguna pieza, sin repetir
+  const m = new Map(), suma = x => { const k = norm(x); if (k && !/por confirmar|por asignar/.test(k) && !m.has(k)) m.set(k, x.trim()); };
+  (C.personas || []).forEach(suma); C.cuentas.forEach(c => suma(c.quien)); lista().forEach(p => personasDe(p).forEach(suma));
+  return [...m.values()].sort((a, b) => a.localeCompare(b, 'es'));
+}
+function renderQuien() {   // el desplegable se rehace al cargar las piezas; el número son sus piezas sin publicar ni descartar
+  const sel = $('#f-quien'), ps = lista().filter(viva), ns = personas();
+  if (ui.quien && !ns.some(x => norm(x) === norm(ui.quien))) ui.quien = '';
+  sel.innerHTML = '<option value="">Todas las personas</option>' + ns.map(x => { const n = ps.filter(p => hace(p, x)).length; return `<option value="${esc(x)}"${norm(x) === norm(ui.quien) ? ' selected' : ''}>${esc(x)}${n ? ' · ' + n + (n === 1 ? ' pieza por hacer' : ' piezas por hacer') : ''}</option>`; }).join('');
 }
 function renderCal() {
+  renderQuien();
   const desde = lunes(HOY);
-  let ps = lista().filter(p => (!ui.cuenta || p.cuenta === ui.cuenta) && (!ui.camp || p.camp === ui.camp) && (!ui.estado || p.estado === ui.estado));
+  let ps = lista().filter(p => (!ui.quien || hace(p, ui.quien)) && (!ui.cuenta || p.cuenta === ui.cuenta) && (!ui.camp || p.camp === ui.camp) && (!ui.estado || p.estado === ui.estado));
   const total = ps.length;
   if (!ui.pasadas) ps = ps.filter(p => p.f >= desde || (viva(p) && p.f < HOY));
   ps.sort((a, b) => a.f.localeCompare(b.f) || a.t.localeCompare(b.t));
@@ -393,7 +484,7 @@ function renderCal() {
   ps.forEach(p => { (sems[lunes(p.f)] = sems[lunes(p.f)] || []).push(p); });
   // Fijos de cada semana: se enseñan como hueco en la semana en que falta la pieza. Con filtro de estado o de otra campaña no salen.
   const verFijos = !ui.estado && (!ui.camp || ui.camp === 'siempre');
-  const huecos = k => verFijos ? fijosSem(k).filter(x => (!ui.cuenta || x.c.id === ui.cuenta) && !piezaFijo(x, k)) : [];
+  const huecos = k => verFijos ? fijosSem(k).filter(x => (!ui.cuenta || x.c.id === ui.cuenta) && (!ui.quien || norm(x.c.quien) === norm(ui.quien)) && faltanFijo(x, k)) : [];
   for (let i = 0; i < 4; i++) { const k = mas(desde, 7 * i); if (huecos(k).length) sems[k] = sems[k] || []; }   // las cuatro semanas que vienen salen aunque no tengan piezas
   const ks = Object.keys(sems).sort();
   $('#cal').innerHTML = ks.length ? ks.map(k => {
@@ -403,7 +494,28 @@ function renderCal() {
   }).join('') : `<p class="vacio">${S.modo === 'cargando' ? 'Cargando las piezas…' : total ? 'No hay piezas desde esta semana con esos filtros. Marca «Ver semanas pasadas» para ver las anteriores.' : 'Todavía no hay ninguna pieza con esos filtros. Crea la primera con «+ Nueva pieza».'}</p>`;
 }
 
-/* ---------- Qué convierte ---------- */
+/* ---------- Feed ---------- */
+const ICO = { reel: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', carrusel: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h13a1 1 0 0 1 1 1v13h-2V5H7z"/><rect x="3" y="7" width="14" height="14" rx="1"/></svg>' };
+function renderFeed() {
+  const ps = lista().filter(p => viva(p) && p.formato !== 'historia' && p.formato !== 'directo').sort((a, b) => b.f.localeCompare(a.f) || a.t.localeCompare(b.t));
+  const pil = C.pilares.map(x => x.id);
+  let con = 0, mal = 0;
+  $('#feed').innerHTML = ps.map(p => {
+    const m = miniDe(p), me = mediaEstado(mediaDe(p), p.mediaCheck), d = D(p.f);
+    if (m) con++; if (me && me.c === 'bad') mal++;
+    const k = pil.indexOf(p.pilar);
+    return `<button type="button" class="ft${m ? '' : ' p' + (k < 0 ? 0 : 1 + k % 5)}" data-pz="${esc(p.id)}" title="${esc(fch(p.f) + ' · ' + p.t)}">${m ? `<img src="${esc(m)}" alt="${esc(p.t)}" loading="lazy">` : `<span class="sin">${esc(p.t)}</span>`}${ICO[p.formato === 'colab' ? 'reel' : p.formato] || ''}<span class="fd">${d.getDate()} ${M3[d.getMonth()]}</span>${me && me.c === 'bad' ? '<span class="pb">Revisar</span>' : ''}</button>`;
+  }).join('') || `<p class="vacio" style="grid-column:1 / -1;padding:14px">${S.modo === 'cargando' ? 'Cargando las piezas…' : 'No hay piezas sin publicar en el calendario.'}</p>`;
+  $('#feed-n').textContent = ps.length ? ps.length + (ps.length === 1 ? ' pieza programada' : ' piezas programadas') : '';
+  const por = {}; ps.forEach(p => { por[p.formato] = (por[p.formato] || 0) + 1; });
+  $('#feed-res').innerHTML = ps.length ? [
+    ['Piezas', Object.entries(por).map(([f, n]) => n + ' ' + (nom(C.formatos, f) || f).toLowerCase()).join(' · ')],
+    ['Con imagen', con + ' de ' + ps.length + '. El resto no tiene todavía vídeo en Drive, o Claude no lo ha comprobado.'],
+    ...(mal ? [['Revisar', mal + (mal === 1 ? ' pieza tiene' : ' piezas tienen') + ' un enlace que Claude no puede subir: ábrela para ver por qué.']] : [])
+  ].map(([a, b]) => `<li><span class="f">${esc(a)}</span><span>${esc(b)}</span></li>`).join('') : '';
+}
+
+/* ---------- Métricas ---------- */
 const mediana = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2); };
 function renderConv() {
   const pub = lista().filter(p => p.estado === 'publicado');
@@ -434,11 +546,13 @@ function promptClaude() {
     '- cuenta: ' + C.cuentas.map(x => x.id).join(' | ') + '. formato: ' + C.formatos.map(x => x.id).join(' | ') + '.',
     '- pilar: ' + C.pilares.map(x => x.id).join(' | ') + '. camp: ' + C.campanas.map(x => x.id).join(' | ') + '.',
     '- estado: ' + C.estados.map(x => x.id).join(' | ') + '. quien: quién la hace. redes: lista con ' + C.redes.map(x => x.id).join(', ') + '.',
-    '- cta: ' + C.ctas.map(x => x.id).join(' | ') + '. palabra: la palabra que se pide comentar. destino: página a la que lleva (https://…).',
-    '- creadora, guion, nota: texto. url: enlace de la publicación en Instagram, cuando esté publicada.',
-    '- A los siete días de publicar: vistas, alcance, inter, guard, comp, seg (números) y mFecha (AAAA-MM-DD).',
-    ...(C.fijos || []).map(f => 'Fijo de cada semana: «' + f.n + '». Es una pieza por semana (de lunes a domingo) y por cuenta (' + (f.cuentas || []).join(', ') + '; cada una desde que arranca) con formato ' + f.formato + ', pilar ' + f.pilar + ' y cta ' + f.cta + '. Si al planificar una semana no existe, créala o avísame de que falta.'),
-    'Reglas: el id de una pieza nueva es AAMMDD más tres o cuatro palabras con guiones (ejemplo: 270121-comenta-leer) y no se cambia nunca, porque va en el enlace medido. No borres piezas: pásalas a «descartado». No toques las colecciones «meses» ni «metas», ni los campos ses, pruebas y familias: los rellena Lucia con los datos de Stripe.',
+    '- cta: ' + C.ctas.map(x => x.id).join(' | ') + '. palabra: la palabra que se pide comentar o escribir por mensaje. destino: página a la que lleva (https://…).',
+    '- creadora, guion, nota: texto. media: enlace de Drive al vídeo o imagen final (el del fichero, no el de la carpeta; compartido como «cualquier persona con el enlace»; 300 MB como máximo); en un carrusel o unas historias seguidas, un enlace por línea. texto: el texto de la publicación.',
+    '- fijo: id del fijo semanal que cubre la pieza (' + (C.fijos || []).map(f => f.id).join(' | ') + '). de: id de la pieza cuyo contenido reutiliza (un carrusel sacado de un reel); entre las dos, al menos ' + REUSO + ' días.',
+    '- mediaCheck y mini los escribe el Claude de Lucia al comprobar el enlace de Drive: no los toques.',
+    '- url, vistas, alcance, inter, guard, comp, seg y mFecha los escribe el Claude de Lucia cada lunes con los datos de Instagram: no los toques.',
+    ...(C.fijos || []).map(f => 'Fijo de cada semana: «' + f.n + '» (fijo: ' + f.id + '). ' + cadaFijo(f) + ', formato ' + f.formato + (f.pilar ? ', pilar ' + f.pilar : '') + ', cta ' + f.cta + (f.palabra ? ' (palabra ' + f.palabra + ')' : '') + (f.manual ? '; se sube desde el móvil' : '') + '. Si al planificar una semana falta, créala o avísame.'),
+    'Reglas: el id de una pieza nueva es AAMMDD más tres o cuatro palabras con guiones (ejemplo: 270121-comenta-leer) y no se cambia nunca, porque va en el enlace medido. No borres piezas: pásalas a «descartado». No toques las colecciones «meses» ni «metas», ni los campos ses, pruebas y familias: los rellena Lucia con los datos de Stripe. Una colaboración que la creadora ya publicó etiquetando a Diluu no se vuelve a subir a la cuenta.',
     'Al terminar, dime qué piezas has creado o cambiado, con su fecha.'
   ].join('\n');
 }
@@ -453,21 +567,24 @@ function renderGuia() {
       <ol class="pasos">
         <li>Cada pieza se crea en el <b>Calendario</b> con su fecha, su formato, su pilar y la campaña del plan a la que pertenece.</li>
         <li>Va cambiando de estado: ${C.estados.filter(e => e.id !== 'descartado').map(e => esc(e.n.toLowerCase())).join(' → ')}. Lo que no se hace pasa a «descartado»; no se borra.</li>
-        <li>Si la pieza pide una acción (comentar una palabra, pulsar el enlace de una historia) o es de una creadora, la ficha da su <b>enlace medido</b>. Se usa ese enlace tal cual: es lo que permite saber cuántas pruebas trajo.</li>
-        <li>Al publicarla se marca «Publicado» y se pega el enlace de la publicación.</li>
-        <li><b>Siete días después</b> se apuntan las vistas, el alcance, las interacciones, los guardados, los compartidos y los seguidores nuevos (Instagram › Estadísticas de la publicación). Sin contar lo que venga de anuncios.</li>
-        <li>Cada lunes Claude rellena las sesiones, las pruebas pagadas y las familias de cada pieza y el total del mes.</li>
+        <li>Si la pieza pide una acción (comentar una palabra, escribirla por mensaje, pulsar el enlace de una historia) o es de una creadora, la ficha da su <b>enlace medido</b>. Se usa ese enlace tal cual: es lo que permite saber cuántas pruebas trajo.</li>
+        <li>Cuando el vídeo está terminado se pega en la ficha su <b>enlace de Drive</b> (el del fichero, compartido como «cualquier persona con el enlace») y el <b>texto de la publicación</b>. Un carrusel o unas historias seguidas llevan un enlace por línea. Claude comprueba cada lunes que puede abrirlo y que no pesa más de 300 MB; si algo falla, la pieza lo dice en el calendario. En <b>Feed</b> se ve cómo quedará la cuadrícula del perfil.</li>
+        <li>Una colaboración que la creadora ya publicó etiquetando a Diluu no se vuelve a subir a la cuenta.</li>
+        <li>Un carrusel sacado de un anuncio dice en su ficha <b>de qué pieza sale</b>. Entre el vídeo y el mismo contenido en otro formato tienen que pasar al menos ${REUSO} días; si no, el calendario avisa.</li>
+        <li>Lo que se sube a mano se marca «Publicado» al subirlo. Lo que programa Claude lo marca Claude.</li>
+        <li><b>Nadie apunta métricas.</b> Cada lunes Claude lee de Instagram las vistas, el alcance y las interacciones de cada pieza publicada, y de Stripe las sesiones, las pruebas pagadas y las familias. Se ven en <b>Métricas</b>.</li>
       </ol>
     </div>
     ${(C.fijos || []).length ? `<div class="panel"><h2>Fijos de cada semana</h2>
       <p class="lead">Además de las piezas sueltas, esto se publica todas las semanas. En el calendario sale como un hueco con «+ Añadir» la semana en que falta, y desaparece al crear la pieza.</p>
-      <dl class="kv">${C.fijos.map(f => `<dt>${esc(f.n)}</dt><dd>${esc(f.s || '')} <span class="small">${esc(FIJOS.filter(x => x.f === f).map(x => x.c.n + ', desde el ' + D(x.c.desde).getDate() + ' de ' + MESES[D(x.c.desde).getMonth()]).join(' · '))}.</span></dd>`).join('')}</dl>
-      <p class="small">Un fijo se da por hecho la semana (de lunes a domingo) en que hay una pieza de esa cuenta con su formato y su pilar. Las historias no cuentan para la meta de piezas del mes.</p>
+      <dl class="kv">${C.fijos.map(f => `<dt>${esc(f.n)}</dt><dd>${esc(f.s || '')} <span class="small">${esc(FIJOS.filter(x => x.f === f).map(x => cadaFijo(f) + ', desde el ' + D(x.c.desde).getDate() + ' de ' + MESES[D(x.c.desde).getMonth()]).join(' · '))}.</span></dd>`).join('')}</dl>
+      <p class="small">Las tres historias van en días distintos (una historia dura 24 horas: así la cuenta está arriba tres días y no uno) y cada una hace una cosa: la del martes lleva a la prueba con un enlace, la del jueves pide escribir «PRUEBA» por mensaje y la del sábado solo pregunta. Cada historia puede tener hasta tres pantallas. Las historias no cuentan en las piezas publicadas del mes.</p>
     </div>` : ''}
     <div class="panel"><h2>Qué se puede medir y qué no</h2>
       <dl class="kv">
         <dt>Comenta una palabra</dt><dd>La respuesta automática manda el enlace medido de la pieza. Se sabe cuántas pruebas trajo esa pieza.</dd>
-        <dt>Enlace en la historia</dt><dd>Igual: cada historia lleva su enlace medido.</dd>
+        <dt>Escríbeme una palabra</dt><dd>Igual, por mensaje directo: sirve en historias, que no tienen comentarios, y se puede programar.</dd>
+        <dt>Enlace en la historia</dt><dd>Cada historia lleva su enlace medido en la pegatina de enlace. La pegatina solo se puede poner desde el móvil.</dd>
         <dt>Colaboración</dt><dd>La creadora usa su enlace (lleva su nombre). Se sabe cuántas pruebas trajo cada creadora y cada pieza.</dd>
         <dt>Enlace de la bio</dt><dd>Es el mismo para todas las piezas: se sabe cuántas pruebas trae la bio al mes, no qué pieza las provocó. Esas piezas se juzgan por sus vistas y por las pruebas de la bio en los tres días siguientes.</dd>
         <dt>Comentar o Compartir</dt><dd>La pieza pide una interacción y no lleva enlace: se juzga por los comentarios y los compartidos, no por pruebas.</dd>
@@ -483,11 +600,13 @@ function renderGuia() {
 
 /* ---------- Ficha de una pieza ---------- */
 function abrir(id, pre) {   // pre: datos de partida de una pieza nueva (la de un fijo de la semana)
-  const base = id ? S.piezas[id] : Object.assign({ f: HOY < '2027-01-05' ? '2027-01-05' : HOY, cuenta: ui.cuenta || 'es', formato: 'reel', pilar: '', camp: ui.camp || 'siempre', estado: 'idea', redes: ['ig', 'fb', 'tt', 'yt'], cta: 'bio' }, pre);
+  const base = id ? S.piezas[id] : Object.assign({ f: HOY < '2027-01-05' ? '2027-01-05' : HOY, quien: ui.quien || '', cuenta: ui.cuenta || 'es', formato: 'reel', pilar: '', camp: ui.camp || 'siempre', estado: 'idea', redes: ['ig', 'fb', 'tt', 'yt'], cta: 'bio' }, pre);
   if (!base) return;
   const p = Object.assign({ id: id || '' }, base);
   if (!p.quien) p.quien = (by(C.cuentas, p.cuenta) || {}).quien || '';
-  ui.ed = { id: id || null }; aviso('');
+  // El vídeo final va en `media`. Hasta el 20 dic 2026 se apuntaba en `url`: si ahí hay un enlace de Drive, se enseña como material.
+  const enDrive = /drive\.google\.com/.test(p.url || ''), media = p.media || (enDrive ? p.url : ''); if (enDrive) p.url = '';
+  ui.ed = { id: id || null, chk: p.mediaCheck || null, fijo: p.fijo || '' }; aviso('');
   const sel = (n, arr, v, vacio) => `<select id="ed-${n}" name="${n}">${vacio != null ? `<option value="">${esc(vacio)}</option>` : ''}${arr.map(x => `<option value="${esc(x.id)}"${x.id === v ? ' selected' : ''}>${esc(x.n)}</option>`).join('')}</select>`;
   const n = (k, t) => `<label>${t}<input type="number" min="0" inputmode="numeric" id="ed-${k}" name="${k}" value="${p[k] ?? ''}"></label>`;
   $('#ed').innerHTML = `<form id="ed-form" novalidate>
@@ -495,31 +614,40 @@ function abrir(id, pre) {   // pre: datos de partida de una pieza nueva (la de u
     <label>Título o gancho<input type="text" id="ed-t" name="t" value="${esc(p.t)}" maxlength="160" required></label>
     <div class="g">
       <label>Fecha de publicación<input type="date" id="ed-f" name="f" value="${esc(p.f)}" min="2026-01-01" max="2028-12-31" required></label>
-      <label>Cuenta${sel('cuenta', C.cuentas, p.cuenta)}</label>
       <label>Formato${sel('formato', C.formatos, p.formato)}</label>
       <label>Estado${sel('estado', C.estados, p.estado)}</label>
       <label>Pilar${sel('pilar', C.pilares, p.pilar, 'Sin clasificar')}</label>
       <label>Campaña del plan${sel('camp', C.campanas, p.camp)}</label>
-      <label>Quién la hace<input type="text" id="ed-quien" name="quien" value="${esc(p.quien)}" maxlength="60"></label>
+      <label>Quién la hace<input type="text" id="ed-quien" name="quien" list="dl-quien" value="${esc(p.quien)}" maxlength="60"><datalist id="dl-quien">${personas().map(x => `<option value="${esc(x)}">`).join('')}</datalist></label>
       <label>Creadora (si es colaboración)<input type="text" id="ed-creadora" name="creadora" value="${esc(p.creadora)}" maxlength="60"></label>
     </div>
     <fieldset><legend>Dónde se publica</legend><div class="redes">${C.redes.map(r => `<label class="sw" style="flex-direction:row"><input type="checkbox" id="ed-red-${r.id}" name="redes" value="${r.id}"${(p.redes || []).includes(r.id) ? ' checked' : ''}>${esc(r.n)}</label>`).join('')}</div></fieldset>
     <label>Guion o idea<textarea id="ed-guion" name="guion" maxlength="4000">${esc(p.guion)}</textarea></label>
+    <fieldset><legend>Material para publicar</legend>
+      <label>Vídeo o imágenes finales (enlaces de Drive, uno por línea)<textarea id="ed-media" name="media" rows="2" style="min-height:58px" placeholder="https://drive.google.com/file/d/…" maxlength="2000">${esc(media)}</textarea></label>
+      <div class="small" id="ed-media-estado" role="status"></div>
+      <label>Reutiliza el contenido de<select id="ed-de" name="de"><option value="">Nada: es contenido nuevo</option>${lista().filter(x => x.id !== id && x.estado !== 'descartado' && (x.formato === 'reel' || x.formato === 'colab')).sort((a, b) => a.f.localeCompare(b.f)).map(x => `<option value="${esc(x.id)}"${x.id === p.de ? ' selected' : ''}>${esc(fch(x.f) + ' · ' + x.t.slice(0, 70))}</option>`).join('')}</select></label>
+      <div class="small" id="ed-de-estado" role="status"></div>
+      <label>Texto de la publicación<textarea id="ed-texto" name="texto" maxlength="2200">${esc(p.texto)}</textarea></label>
+      <p class="small">Un reel, un enlace. Un carrusel, de 2 a 10 imágenes; unas historias seguidas, hasta 10: un enlace por línea, en el orden en que salen. Cada uno tiene que ser el enlace del fichero (no de la carpeta), compartido como «cualquier persona con el enlace»; un vídeo, de 300 MB como máximo. Con eso y el texto, Claude puede programarla cuando Lucia apruebe la tanda.</p>
+    </fieldset>
     <fieldset><legend>Llamada a la acción y enlace medido</legend>
       <div class="g">
         <label>Qué se pide${sel('cta', C.ctas, p.cta || 'bio')}</label>
-        <label>Palabra que se comenta<input type="text" id="ed-palabra" name="palabra" value="${esc(p.palabra)}" maxlength="30"></label>
+        <label>Palabra que se pide<input type="text" id="ed-palabra" name="palabra" value="${esc(p.palabra)}" maxlength="30"></label>
         <label>Página a la que lleva<input type="text" id="ed-destino" name="destino" value="${esc(p.destino)}" list="ed-destinos" placeholder="https://diluu.com/trial-sp/" maxlength="300"></label>
       </div>
       <datalist id="ed-destinos">${C.cuentas.map(c => `<option value="${esc(c.prueba)}">Clase de prueba de ${esc(c.n.toLowerCase())}</option>`).join('')}</datalist>
       <div class="enl"><span id="ed-enlace"></span> <button type="button" class="lnk" id="ed-copiar" hidden>Copiar enlace</button><div class="small" id="ed-enlace-por"></div></div>
     </fieldset>
-    <fieldset><legend>Cuando esté publicada</legend>
-      <label>Enlace de la publicación<input type="text" id="ed-url" name="url" value="${esc(p.url)}" placeholder="https://www.instagram.com/reel/…" maxlength="300"></label>
-      <div class="g">${n('vistas', 'Vistas (sin anuncios)')}${n('alcance', 'Cuentas alcanzadas')}${n('inter', 'Interacciones')}${n('guard', 'Guardados')}${n('comp', 'Compartidos')}${n('seg', 'Seguidores nuevos')}</div>
-      <p class="small">Se apuntan a los siete días de publicar${p.mFecha ? '. Últimas apuntadas el ' + esc(fch(p.mFecha)) : ''}.</p>
-      <dl class="kv"><dt>Lo que trajo</dt><dd>${p.ses != null || p.pruebas != null || p.familias != null ? `${fmt(p.ses)} sesiones · ${fmt(p.pruebas)} pruebas pagadas · ${fmt(p.familias)} familias${p.rFecha ? ' (leído el ' + esc(fch(p.rFecha)) + ')' : ''}` : 'Lo rellena Claude cada lunes con los datos de Stripe.'}</dd></dl>
-    </fieldset>
+    ${p.estado === 'publicado' || p.vistas != null || p.pruebas != null ? `<fieldset><legend>Resultados</legend>
+      <dl class="kv">
+        ${/^https:\/\//.test(p.url || '') ? `<dt>Publicación</dt><dd><a href="${esc(p.url)}" target="_blank" rel="noopener">Abrir en Instagram</a></dd>` : ''}
+        <dt>En Instagram</dt><dd>${p.vistas != null ? `${fmt(p.vistas)} vistas · ${fmt(p.alcance)} cuentas · ${fmt(p.inter)} interacciones · ${fmt(p.guard)} guardados · ${fmt(p.comp)} compartidos${p.mFecha ? ' (leído el ' + esc(fch(p.mFecha)) + ')' : ''}` : 'Sin leer todavía.'}</dd>
+        <dt>Lo que trajo</dt><dd>${p.ses != null || p.pruebas != null || p.familias != null ? `${fmt(p.ses)} sesiones · ${fmt(p.pruebas)} pruebas pagadas · ${fmt(p.familias)} familias${p.rFecha ? ' (leído el ' + esc(fch(p.rFecha)) + ')' : ''}` : 'Sin leer todavía.'}</dd>
+      </dl>
+      <p class="small">Lo rellena Claude cada lunes; todas las piezas juntas, en Métricas.</p>
+    </fieldset>` : ''}
     <label>Notas<textarea id="ed-nota" name="nota" maxlength="2000">${esc(p.nota)}</textarea></label>
     <p class="err" id="ed-err" role="alert" hidden></p>
     <div class="pie"><button type="submit" class="btn pri">Guardar</button><button type="button" class="btn" data-cerrar>Cancelar</button><span class="grow"></span><span class="small">${id ? 'Id: ' + esc(id) : 'El id se crea al guardar y no cambia.'}</span></div>
@@ -528,9 +656,8 @@ function abrir(id, pre) {   // pre: datos de partida de una pieza nueva (la de u
 }
 function leerFicha() {
   const f = $('#ed-form'), v = k => f.elements[k].value.trim();
-  const d = { t: v('t'), f: v('f'), cuenta: v('cuenta'), formato: v('formato'), estado: v('estado'), pilar: v('pilar'), camp: v('camp'), quien: v('quien'), creadora: v('creadora'),
-    redes: [...f.querySelectorAll('input[name=redes]:checked')].map(x => x.value), guion: v('guion'), cta: v('cta'), palabra: v('palabra'), destino: v('destino'), url: v('url'), nota: v('nota') };
-  MET.forEach(k => { d[k] = num(f.elements[k].value); });
+  const d = { t: v('t'), f: v('f'), cuenta: C.cuentas[0].id, formato: v('formato'), estado: v('estado'), pilar: v('pilar'), camp: v('camp'), quien: v('quien'), creadora: v('creadora'),
+    redes: [...f.querySelectorAll('input[name=redes]:checked')].map(x => x.value), guion: v('guion'), cta: v('cta'), palabra: v('palabra'), destino: v('destino'), media: v('media').split(/\s+/).filter(Boolean).join('\n'), de: v('de'), texto: v('texto'), nota: v('nota') };
   return d;
 }
 function pintarEnlace() {
@@ -538,19 +665,24 @@ function pintarEnlace() {
   const d = leerFicha(); d.id = ui.ed.id || '';
   const e = enlace(d);
   $('#ed-enlace').textContent = e.url || 'Sin enlace medido.'; $('#ed-enlace-por').textContent = e.por; $('#ed-copiar').hidden = !e.url;
-  $('#ed-palabra').disabled = d.cta !== 'comentario';
+  $('#ed-palabra').disabled = d.cta !== 'comentario' && d.cta !== 'dm';
+  const re = reusoEstado(Object.assign({ fijo: ui.ed.fijo }, d)), elr = $('#ed-de-estado');
+  elr.textContent = re ? re.largo : ''; elr.className = 'small' + (re ? ' m-' + re.c : '');
+  const me = mediaEstado(d.media, ui.ed.chk), el = $('#ed-media-estado');
+  el.textContent = me ? me.largo : ''; el.className = 'small' + (me ? ' m-' + me.c : '');
 }
 function cerrar() { ui.ed = null; $('#ed').hidden = true; $('#ed').innerHTML = ''; }
 async function guardar() {
   const d = leerFicha(), err = $('#ed-err'), fallo = t => { err.textContent = t; err.hidden = false; };
   if (!d.t) return fallo('Falta el título.');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.f) || isNaN(D(d.f))) return fallo('Falta la fecha de publicación.');
-  if (d.url && !/^https:\/\//.test(d.url)) return fallo('El enlace de la publicación tiene que empezar por https://');
+  const me = mediaEstado(d.media, null); if (me && me.para) return fallo(me.largo);
   if (d.destino && !/^https:\/\//.test(d.destino)) return fallo('La página a la que lleva tiene que empezar por https://');
   const nueva = !ui.ed.id, antes = nueva ? null : S.piezas[ui.ed.id], ahora = new Date().toISOString();
   let id = ui.ed.id;
   if (nueva) { const b = d.f.slice(2).replace(/-/g, '') + '-' + (slug(d.t).split('-').slice(0, 4).join('-') || 'pieza'); id = b; for (let i = 2; S.piezas[id]; i++) id = b + '-' + i; d.creado = ahora; }
-  if (MET.some(k => d[k] !== ((antes || {})[k] ?? null))) d.mFecha = HOY;
+  if (nueva && ui.ed.fijo) d.fijo = ui.ed.fijo;
+  if (antes && /drive\.google\.com/.test(antes.url || '')) d.url = '';   // el vídeo se apuntaba ahí hasta el 20 dic 2026
   d.actualizado = ahora;
   S.piezas[id] = Object.assign({}, antes, d); cerrar(); pintar();
   if (S.modo !== 'db') return;
@@ -566,7 +698,7 @@ async function guardarMetas() {
   pintar();
   if (S.modo !== 'db') return;
   try { for (const id of Object.keys(cambios)) await db.doc('metas/' + id).set(S.metas[id]); }
-  catch { S.metas = antes; pintar(); aviso('No se han podido guardar las metas: solo puede cambiarlas la propietaria de la página.'); }
+  catch { S.metas = antes; pintar(); aviso('No se ha podido guardar el objetivo: solo puede cambiarlo la propietaria de la página.'); }
 }
 
 /* ---------- Incrustada en otra página ---------- */
@@ -587,10 +719,10 @@ function incrustar(v) {   // lo que manda la página que la incrusta: {vista: 'r
 
 /* ---------- Pintar y eventos ---------- */
 function pintar() {
-  renderEmb(); renderCab(); renderTiles(); renderChart(); renderSemana(); renderCal(); renderConv();
+  renderEmb(); renderCab(); renderTiles(); renderChart(); renderSemana(); renderCal(); renderFeed(); renderConv();
   if (!ui.metasEd || !document.querySelector('input[data-mt]')) renderTabla();   // no se repinta mientras se escriben metas
 }
-const VISTAS = ['vamos', 'calendario', 'convierte', 'guia'];
+const VISTAS = ['vamos', 'calendario', 'feed', 'convierte', 'guia'];
 function ver(v) {
   if (!VISTAS.includes(v)) v = 'vamos';
   VISTAS.forEach(k => { $('#v-' + k).hidden = k !== v; });
@@ -620,12 +752,13 @@ document.addEventListener('submit', e => { if (e.target.id === 'ed-form') { e.pr
 document.addEventListener('input', e => { if (ui.ed && e.target.closest('#ed-form')) pintarEnlace(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.ed) cerrar(); });
 document.addEventListener('change', e => {
-  const m = { 'f-cuenta': 'cuenta', 'f-camp': 'camp', 'f-estado': 'estado' }[e.target.id];
+  const m = { 'f-quien': 'quien', 'f-camp': 'camp', 'f-estado': 'estado' }[e.target.id];
   if (m) { ui[m] = e.target.value; renderCal(); }
   else if (e.target.id === 'f-pasadas') { ui.pasadas = e.target.checked; renderCal(); }
+  else if (e.target.id === 'feed-fechas') $('#phone').classList.toggle('sinfechas', !e.target.checked);
 });
 
-opciones($('#f-cuenta'), C.cuentas, 'Todas'); opciones($('#f-camp'), C.campanas, 'Todas'); opciones($('#f-estado'), C.estados, 'Todos');
+opciones($('#f-camp'), C.campanas, 'Todas'); opciones($('#f-estado'), C.estados, 'Todos');
 renderGuia(); pintar(); ver(location.hash.slice(1));
 
 (async () => {

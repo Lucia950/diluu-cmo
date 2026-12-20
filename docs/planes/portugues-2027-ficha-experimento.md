@@ -80,7 +80,9 @@ si seguir invirtiendo, no el tamaño final de la línea.
   Preparado el 23 dic: texto, lista y una comprobación: que el código propio valga para la familia que lo tiene (hasta
   ahora se ha usado para familias nuevas) y qué pasa con los 30 $ de recompensa si esa familia se matricula en portugués.
   Se envía con el OK de Lucia.
-- Página «Diluu Português» y landing `/trial-pt/`: **la landing ya responde 200** (18 dic; en portugués de Brasil, con
+- **Crear la página de Facebook «Diluu Português»** (Lucia, 19 dic; pendiente en el artefacto «Plan 2027 de Diluu» para el
+  23 dic, fecha puesta por Claude): hace falta antes del primer anuncio.
+- Landing `/trial-pt/`: **ya responde 200** (18 dic; en portugués de Brasil, con
   conmutador PT/EN; el 10 dic daba 404).
 - Convención de utm y comprobar que llega a los metadatos del cargo de la prueba en Stripe.
 - Repaso de competidores en la biblioteca de anuncios de Meta.
