@@ -9,27 +9,27 @@
 // familias nuevas de la base por el canal de su prueba (scripts/canales-datos.cjs); gasto = Supermetrics, en £. Los costes
 // y el total los calcula la página. `gratis`: sus pruebas no son de pago y no suman en el total.
 window.PLAN = {
-  actualizado: '2026-12-20',
+  actualizado: '2026-12-21',
   // Gestor de contenido de redes (artefacto aparte, compartido con Daniela): piezas, metas mensuales y qué convierte.
   // `foto` es el resumen que se ve aquí aunque la vista en directo no cargue: lo reescribe registro-semanal cada lunes
   // (paso 2 ter) con lo que haya en la base del gestor. `camps` va por id de lanzamiento.
   contenido: { n: 'Contenido orgánico de Diluu', url: 'https://claude.ai/artifact/7WFutaxwR4GPgnjjNKf1jm',
-    foto: { fecha: '2026-12-20',
-      resumen: 'Del 1 al 15 de diciembre, 5 pruebas pagadas desde redes (línea base: 14–15 al mes, casi sin publicar). Objetivo de 2027: 50 pruebas pagadas al mes, sumando Instagram, Facebook y TikTok (Lucia, 20 dic). En la herramienta hay 37 piezas, 8 publicadas.',
-      camps: { 'libro-leer-es': '13 piezas del 7 ene al 4 feb, todas como idea; ninguna publicada. Cuatro responden a las preguntas de las familias (edad, esperar al otro idioma, clases, ayudar en casa). Las del libro llevan a Amazon y se medirán en clics; la de las clases lleva a la prueba y se medirá en pruebas.' } } },
+    foto: { fecha: '2026-12-21',
+      resumen: 'Del 1 al 20 de diciembre, 8 pruebas pagadas desde redes, todas desde la bio de Instagram (3 % de las 267 del mes; línea base: 14–15 al mes, sin publicar desde el 14 nov). Familias del último mes cerrado: sin leer. Objetivo de 2027: 50 pruebas pagadas al mes, sumando Instagram, Facebook y TikTok (Lucia, 20 dic). En la herramienta hay 48 piezas: 8 publicadas, 24 listas, 14 ideas y 2 descartadas; la primera sale el 5 ene. Dos vídeos pesan más de 300 MB y hay que comprimirlos (6 y 16 ene).',
+      camps: { 'libro-leer-es': '13 piezas del 7 ene al 4 feb (5 de Laura), todas como idea; ninguna publicada. Cuatro responden a las preguntas de las familias (edad, esperar al otro idioma, clases, ayudar en casa). Las del libro llevan a Amazon y se medirán en clics; la de las clases lleva a la prueba y se medirá en pruebas.' } } },
   // seo: herramienta «SEO Diluu» (artefacto aparte, la de Bárbara; no se incrusta porque la edita alguien de fuera de la
   // organización). La pestaña Líneas enseña el enlace y esta foto, que registro-semanal reescribe cada lunes con el último
   // registro de docs/registros/seo-semanal.md (cifras: hasta cuatro, {k, v, s}).
   seo: { n: 'SEO Diluu', url: 'https://claude.ai/artifact/JRhyUYfuCAvJf1Bczsrswp',
     que: 'La herramienta diaria de Bárbara: qué toca hoy, artículos, enlaces y los datos de Search Console y GA4. Aquí va la foto de la última semana; las 30 búsquedas, las páginas que convierten y el tablero de enlaces están en la herramienta.',
-    foto: { fecha: '2026-12-13',
+    foto: { fecha: '2026-12-20',
       cifras: [
-        { k: 'Clics de padres', v: '28', s: '1–13 dic (2,2 al día). Noviembre: 150. Objetivo: 110 al mes en diciembre y 150 en marzo' },
-        { k: 'Sesiones desde asistentes de IA', v: '143', s: '1–13 dic, con 64 eventos clave. Noviembre: 265 y 137. Objetivo: 220 al mes' },
-        { k: 'Respuestas de las IA con Diluu', v: '17 de 36', s: 'Ronda del 27 nov (ChatGPT 8, Perplexity 8, Gemini 1). Objetivo de diciembre: 14' },
-        { k: 'Menciones en medios', v: '0 de 3', s: '87 sitios contactados en siete semanas. Fichas de directorio: 10 de 10 si se confirma la de TCKHub' },
+        { k: 'Clics de padres', v: '48', s: '1–19 dic (2,5 al día; ≈ 70–75 en el mes). Semana del 14 al 20: 16. Noviembre: 150. Objetivo: 110 al mes en diciembre y 150 en marzo' },
+        { k: 'Sesiones desde asistentes de IA', v: '210', s: '1–20 dic, con 92 eventos clave. Objetivo: 220 al mes, se cumple hacia el 21' },
+        { k: 'Respuestas de las IA con Diluu', v: '17 de 36', s: 'Ronda a mano del 30 nov; la de diciembre, sin hacer. Objetivo de diciembre: 14' },
+        { k: 'Menciones en medios', v: '0 de 3', s: 'A 11 días del cierre. Fichas de directorio: 10 de 10 si se confirma la de TCKHub' },
       ],
-      resumen: 'Los cuatro artículos y las dos comparativas (español y francés) están publicados e indexados. Los clics de padres caen un 61 % frente a los mismos días de noviembre (72 → 28), casi todo en las páginas de clases, que lleva Lucia; diciembre de 2025 ya cayó un 34 %. Los asistentes de IA van por encima del objetivo. Búsqueda, directo y asistentes de IA trajeron 159 de las 536 familias nuevas del 1 oct al 16 dic (30 %), sin gasto en medios.' } },
+      resumen: 'Del 14 al 20 de diciembre Bárbara no marcó ningún paso ni movió ninguna tarjeta, y la propuesta de las 9 vías (18 dic) no llegó. Los clics de padres siguen en 16–17 a la semana y diciembre cerrará en ≈ 70–75 (objetivo 110): es Navidad y las páginas de clases, que lleva Lucia, son las que caen. Los asistentes de IA cumplen su objetivo. Falta la lista de artículos de enero: sin ella no hay brief para el 4 ene. Búsqueda, directo y asistentes de IA trajeron 164 de las 549 familias nuevas del 1 oct al 20 dic (30 %), sin gasto en medios.' } },
   // Ofertas (pestaña Ofertas; Lucia, 20 dic 2026). `plan`: las de 2027, con su estado (aprobada · idea · propuesta · no).
   // `probadas`: lo que ya se ha probado, con su resultado y veredicto (si · medio · no). Fuente y cuentas:
   // docs/analisis/ofertas-2027-2026-12-20.md. Al cerrar una oferta, su fila pasa de `plan` a `probadas` con el resultado.
@@ -59,20 +59,20 @@ window.PLAN = {
     ]
   },
   objetivo: 8000, suelo: 6000, apertura: 3300,
-  hoy: { fecha: '10 dic 2026', plazas: 3386, ventasMes: 531, ventasMesNombre: 'noviembre', perdida: 9.1, cac: 68, cacNombre: 'noviembre', ltvcac: 3.2, paidAnio: 0 },
+  hoy: { fecha: '21 dic 2026', plazas: 3404, ventasMes: 531, ventasMesNombre: 'noviembre', perdida: 9.0, cac: 64, cacNombre: '1–20 dic', ltvcac: 3.3, paidAnio: 0 },
   // cac = hasta dónde se sube sin freno; cacTope = CAC de medios que equivale a LTV:CAC 3:1 (LTV12 £248, £10 de ventas).
   limites: { ventasMes: 940, perdida: 8.5, cac: 65, cacTope: 73, paidSuelo: 290000, paidTecho: 404000 },
   canales: {
-    fecha: '2026-12-16',
-    mes: { n: 'Diciembre', rango: '1–16 dic' },
-    acum: { n: 'Desde octubre', rango: '1 oct–16 dic 2026' },
-    lectura: 'Desde octubre, Meta trae el 46 % de las familias nuevas (248 de 536) y cada una le cuesta £164 de anuncios; otro 30 % llega por búsqueda o directo, sin anuncio. Repartido entre todas las familias nuevas, el gasto sale a £81 por familia.',
+    fecha: '2026-12-20',
+    mes: { n: 'Diciembre', rango: '1–20 dic' },
+    acum: { n: 'Desde octubre', rango: '1 oct–20 dic 2026' },
+    lectura: 'Desde octubre, Meta trae el 46 % de las familias nuevas (253 de 549) y cada una le cuesta £165 de anuncios; otro 30 % llega por búsqueda o directo, sin anuncio. Repartido entre todas las familias nuevas, el gasto sale a £81 por familia.',
     nota: 'Las familias de un mes vienen en parte de pruebas del mes anterior, así que el coste por familia del mes en curso se mueve mucho. Google Ads incluye la campaña de marca. En 2026 el acumulado empieza el 1 de octubre: antes, una de cada tres pruebas no llevaba origen. Desde enero será el año 2027.',
     filas: [
-      { id: 'meta', n: 'Meta Ads', mes: { gasto: 7867, pruebas: 133, familias: 56 }, acum: { gasto: 40603, pruebas: 596, familias: 248 } },
-      { id: 'google', n: 'Google Ads', mes: { gasto: 267, pruebas: 12, familias: 8 }, acum: { gasto: 2647, pruebas: 68, familias: 36 } },
-      { id: 'organico', n: 'Búsqueda, directo y asistentes de IA', d: 'Sin anuncio: Google, marca, ChatGPT y quien escribe la dirección', mes: { pruebas: 75, familias: 26 }, acum: { pruebas: 349, familias: 159 } },
-      { id: 'redes', n: 'Redes orgánicas', d: 'Enlace de la bio, respuestas por comentario y creadoras', mes: { pruebas: 7, familias: 2 }, acum: { pruebas: 36, familias: 17 } },
+      { id: 'meta', n: 'Meta Ads', mes: { gasto: 8965, pruebas: 150, familias: 61 }, acum: { gasto: 41701, pruebas: 613, familias: 253 } },
+      { id: 'google', n: 'Google Ads', mes: { gasto: 322, pruebas: 13, familias: 10 }, acum: { gasto: 2702, pruebas: 69, familias: 38 } },
+      { id: 'organico', n: 'Búsqueda, directo y asistentes de IA', d: 'Sin anuncio: Google, marca, ChatGPT y quien escribe la dirección', mes: { pruebas: 92, familias: 31 }, acum: { pruebas: 366, familias: 164 } },
+      { id: 'redes', n: 'Redes orgánicas', d: 'Enlace de la bio, respuestas por comentario y creadoras', mes: { pruebas: 8, familias: 3 }, acum: { pruebas: 37, familias: 18 } },
       { id: 'email', n: 'Email y WhatsApp', d: 'Solo las familias cuya prueba vino de un email o un WhatsApp. Lo que cierran las campañas está en la tabla de abajo', mes: { pruebas: 4, familias: 7 }, acum: { pruebas: 25, familias: 16 } },
       { id: 'referidos', n: 'Referidos', gratis: true, d: 'La prueba referida es gratis y no pasa por Stripe', mes: { pruebas: 1, familias: 1 }, acum: { pruebas: 17, familias: 6 } },
       { id: 'otros', n: 'Sin origen conocido', d: 'Pruebas anteriores a julio, reservas hechas por ventas y familias de Seal', mes: { familias: 14 }, acum: { familias: 54 } }
@@ -80,13 +80,13 @@ window.PLAN = {
     // Cierre: familias con un pedido de matrícula pagado cuyo enlace venía de un email o un WhatsApp (scripts/canales-datos.cjs,
     // bloque `cierre`). `nuevas` = no tenían matrícula antes; `ya` = ya habían sido alumnas. No se suma a `filas`: son las mismas familias.
     cierre: {
-      lectura: 'El email casi nunca trae la prueba: cierra la compra. Desde octubre, 57 familias nuevas y 4 que volvieron compraron desde un enlace de email o WhatsApp; Black Friday, 23 nuevas y 4 que volvieron. Ya están contadas arriba, en el canal por el que llegó su prueba.',
+      lectura: 'El email casi nunca trae la prueba: cierra la compra. Desde octubre, 59 familias nuevas y 5 que volvieron compraron desde un enlace de email o WhatsApp; Black Friday, 23 nuevas y 4 que volvieron; «Enero a mitad de precio», 3 y 1 hasta el 20 dic. Ya están contadas arriba, en el canal por el que llegó su prueba.',
       nota: 'Cuenta el enlace desde el que se pagó: no dice cuántas habrían comprado igual, sobre todo en el carrito. Quedan fuera las compras de Black Friday sin enlace medido (10 familias nuevas desde la página de la oferta) y las que cerró ventas con un enlace de pago.',
       filas: [
         { n: 'Black Friday · email', d: 'Compras del 21 nov al 5 dic', mes: { nuevas: 13, ya: 0 }, acum: { nuevas: 19, ya: 2 } },
         { n: 'Black Friday · WhatsApp', mes: { nuevas: 3, ya: 1 }, acum: { nuevas: 4, ya: 2 } },
-        { n: 'Enero a mitad de precio · email', d: 'Enviado el 16 y el 17 dic', mes: { nuevas: 2, ya: 0 }, acum: { nuevas: 2, ya: 0 } },
-        { n: 'Carrito sin pagar · email', d: 'Recordatorio automático a quien deja la compra a medias', mes: { nuevas: 9, ya: 0 }, acum: { nuevas: 32, ya: 0 } }
+        { n: 'Enero a mitad de precio · email', d: 'Enviado el 16, el 17 y el 19 dic; último día, el 21', mes: { nuevas: 3, ya: 1 }, acum: { nuevas: 3, ya: 1 } },
+        { n: 'Carrito sin pagar · email', d: 'Recordatorio automático a quien deja la compra a medias', mes: { nuevas: 10, ya: 0 }, acum: { nuevas: 33, ya: 0 } }
       ] } },
   meses: [
     { id: '2027-01', m: 'Enero', obj: 3900, sue: 3650, ventas: 900, paid: 32200, real: null, big: true, d: 'Vuelta de la pausa (5) · Reyes (6) · vuelta al cole en Australia (fin de mes)',
