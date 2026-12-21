@@ -49,6 +49,29 @@ familias por semana, da para concluir: con menos de 4 semanas, no); (d) cestas d
 sale "sin dato", escribe por qué y da solo la parte de la base. Definición en fuentes.md; mide por familia, nunca con el
 "68 %" por pedido de Stripe.
 
+### 2 bis-0. CSV de conversiones de Google Ads (desde el 21 dic 2026; Lucia: «añádelo al registro semanal»)
+Hazlo lo primero, antes que el resto de la rutina: la rutina diaria de Google Ads corre en la nube, que no lee
+producción, y saca el embudo hasta matrícula de estos ficheros.
+```bash
+node google/exportar_conversiones_offline.cjs
+```
+Tarda ≈ 20 s y regenera `google/conversiones_offline.csv`, `google/resumen_embudo_google.csv`,
+`google/pruebas_google_por_dia.csv` y `google/embudo_generado.json` (identificadores de clic, fechas y recuentos; sin
+datos de contacto). Después:
+1. Vuelca `google/conversiones_offline.csv` en la hoja `10cEUm1NyA5tZQOWJvt4pQmmhkXESwmFWzs16zzaQSZM` (pestaña
+   «Untitled», conector de Google Sheets): `batch_clear_values` de A2:E1000 y `update_values` desde A2 con las filas de
+   datos (sin las 2 primeras líneas del CSV: «Parameters» no va y la cabecera ya está en A1). Relee la hoja y anota
+   cuántas filas hay. Es lo único que esta rutina escribe fuera del repo (aprobado por Lucia el 16 oct 2026).
+2. Sube solo esos cuatro ficheros, en un commit aparte, para que la nube los tenga cuanto antes:
+   `git add` de cada uno, `git commit -m "google ads: CSV de conversiones AAAA-MM-DD"` y `git push origin main`. Si
+   GitHub lo rechaza porque el remoto va por delante (la rutina de Google sube cada día a las 11:00 Bali):
+   `git fetch origin && git merge origin/main` y vuelve a subir; nunca `--force`, ni stash, ni reset.
+3. En «Avisos de datos» del registro, una línea: filas subidas a la hoja y pruebas de Google de la semana según
+   `google/pruebas_google_por_dia.csv`. Si el script falla (plugin diluu-ops, base), dilo ahí y en «Pendientes para
+   Lucia»: la revisión semanal de Google usará los CSV de la semana anterior.
+No abras ni resumas aquí los informes de `google/informes/`: el detalle de Google sigue saliendo de las consultas de
+la sección 3.
+
 ## 3. Supermetrics: siete consultas fijas (data_query, compress true; nada de discovery)
 Fechas: M1 = día 1 del mes, D = domingo de la semana, L = lunes. Cuentas en GBP; cost llega sin moneda.
 1. **Meta por día** · ds `FA` · cuentas `["act_2456974117647730","act_911299640142242"]` · campos

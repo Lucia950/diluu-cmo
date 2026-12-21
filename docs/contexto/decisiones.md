@@ -50,8 +50,30 @@
   cuenta:** 0 pruebas de Google del 14 al 20 dic con £101,52 y 71 clics, también 0 en producción (la semana anterior,
   4–5); Marca, 30 clics y 0 pruebas; sin comprobar si el recorrido del anuncio de marca hasta el pago funciona.
   Pendiente de Lucia, como muy tarde el 22 dic: pausa navideña de las tres genéricas (23 dic–1 ene). La de Meta no
-  se relanzó (escribe en la cuenta y ya había corrido): comprobada por su ejecución de hoy. **Sin probar:** la rutina
-  de Google en la nube (no puede clonar `google/` hasta el push).
+  se relanzó (escribe en la cuenta y ya había corrido): comprobada por su ejecución de hoy.
+  (8) **Subido y encendido** (Lucia, ≈ 21:50 Bali: «Sube los dos»): `diluu-cmo` en 4af0c59 y `diluu-meta-ads` en
+  4ff22cb, así que la rutina de Meta lee la regla de tres tramos desde el 22 dic. El commit de fusión de Google
+  (5630965) ya lo había subido otra sesión con su propio push. Rutina de Google en la nube encendida y lanzada a mano
+  a las 21:52 Bali: clonó el repo, leyó `google/CLAUDE.md` y la skill, vio que el diario de hoy ya existía, contrastó
+  las cifras con Supermetrics (coinciden al céntimo), añadió su nota al diario y subió a `main` (947c8e1) en 40
+  segundos; mandó además un aviso al móvil de Lucia. **Sin probar en la nube todavía:** el historial de cambios
+  (`campaign_and_resource_get`) y el contraste con Stripe, que esa ejecución no usó; la primera pasada completa es la
+  del 22 dic a las 11:00 Bali.
+  (9) **Respuestas de Lucia a lo pendiente (≈ 22:05 Bali).** **Pausa navideña de las tres genéricas de Google, OK**
+  («aplícalo tú o que lo haga la rutina por Supermetrics»): Claude la programó en la interfaz de Google Ads desde el
+  Chrome de Lucia con dos reglas automáticas de una sola ejecución (Tools › Bulk actions › Rules), sobre keywords EN,
+  Francés - idioma Inglés y Francés - keywords FR: pausar el 23 dic entre las 00:00 y la 01:00, hora de Londres
+  (08:00–09:00 Bali), y reactivar el 2 ene 2027 a la misma hora; Marca sigue. **Elegido por Claude:** hacerlo en la
+  interfaz y no dar escritura a la rutina en la nube (`manage_campaign` sigue bloqueado y la rutina, en solo lectura);
+  las reglas avisan por email a Lucia si cambian algo o fallan. Sin comprobar hasta el 23 dic que la regla se ejecuta.
+  Desde hoy, un cambio de Google Ads que Lucia pide aplicar en la conversación lo hace Claude en la interfaz (CLAUDE.md
+  y `google/CLAUDE.md`, al día). **Anuncio de marca:** pendiente `tareas/u-261221-google-marca-pago` del Plan 2027 para
+  el 22 dic (Lucia). **CSV de conversiones:** los regenera y los sube cada lunes el registro semanal (paso 2 bis-0 de la
+  skill, lo primero de la rutina; también vuelca la hoja de conversiones offline). **Consecuencia sin resolver:** la
+  rutina de Google corre a las 11:00 Bali y el registro semanal a las ≈ 14:45, así que la revisión semanal del lunes
+  lee los CSV de la semana anterior; propuesta de Claude, sin decidir: pasar la rutina de Google a las 15:30 Bali.
+  **Tareas locales de Google y carpetas antiguas:** se esperan unos días; pendiente `tareas/u-261221-growth-archivar`
+  (28 dic, fecha de Claude).
 
 - **2026-12-20** · **Las tres cuentas de español ya pasan la validación para publicar; historias en tres días con tres
   papeles, métricas leídas por Claude y primer carrusel de prueba** (Lucia, ≈ 20:45 Bali; artefacto «Contenido orgánico

@@ -134,8 +134,9 @@ semana, y desde agosto cuenta matrículas como compras.
 - Todo experimento con hipótesis, métrica de éxito, presupuesto máximo y fecha de revisión.
 - Nada de escribir en Stripe, Meta, Google Ads o Brevo (crear, editar, enviar) sin el OK
   explícito de Lucia en la conversación. Las reglas deny de .claude/settings.json lo bloquean.
-  Valen para todo el repo, `google/` incluido: los cambios aprobados en Google Ads los aplica Lucia en la interfaz.
-  Esas reglas no se quitan ni se rodean desde una sesión.
+  Valen para todo el repo, `google/` incluido: los cambios aprobados en Google Ads los aplica Lucia en la interfaz,
+  o Claude en la interfaz desde el Chrome de Lucia cuando ella lo pide en la conversación (21 dic 2026); las rutinas
+  en la nube nunca escriben. Esas reglas no se quitan desde una sesión.
 
 ## Equipo: fechas y márgenes
 - Las fechas de entrega de Marta son anteriores a la fecha límite real (docs/equipo/

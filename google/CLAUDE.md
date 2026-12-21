@@ -13,7 +13,9 @@ se escriben desde la raíz del repo.
 - **Solo lectura en la cuenta.** Las reglas deny de `.claude/settings.json` (raíz) bloquean
   `manage_campaign`: desde este repo no se cambia nada en Google Ads, ni en la rutina ni en el chat.
   Los cambios se proponen con el dato que los justifica; cuando Lucia los aprueba, los aplica ella en
-  la interfaz (o levanta ella el bloqueo). Aplicado un cambio, se anota en «Estado de la cuenta» de
+  la interfaz (o levanta ella el bloqueo). **Desde el 21 dic 2026**, si Lucia lo pide en la conversación
+  («aplícalo tú»), Claude lo aplica en la interfaz de Google Ads desde el Chrome de Lucia (solo en una
+  sesión del Mac; la rutina en la nube nunca escribe). Aplicado un cambio, se anota en «Estado de la cuenta» de
   este fichero, en el informe del día y en `google/memoria/google-ads-diluu-contexto.md`.
 - La única conversión que cuenta es **«Purchase (diluu.com/thank-you)»** = compra de una clase de
   prueba (≈ 4 $). Su valor en Google (£131,25) es fijo y no real: no uses ROAS. Las acciones offline
@@ -46,6 +48,7 @@ se escriben desde la raíz del repo.
   matrículas), `google/pruebas_google_por_dia.csv` (pruebas compradas por día y `utm_campaign`, para
   contrastar una semana) y `google/embudo_generado.json` (cuándo se generaron). **En la nube no hay
   producción**: se usan esos ficheros tal como están en el repo, diciendo la fecha de `generado`.
+  Los regenera y los sube cada lunes el registro semanal del CMO (skill `registro-semanal`, paso 2 bis-0).
 - `utm_campaign` → campaña: `marca`, `marca-es`, `marca-fr` = Marca - Diluu; `busqueda-english` =
   keywords EN, grupo Genérico (en agosto y septiembre, el antiguo grupo Inglés de keywords ES);
   `busqueda-english-online` = keywords EN, grupo Online (por confirmar); `busqueda-frances-online` =
@@ -60,7 +63,16 @@ se escriben desde la raíz del repo.
 
 ## Estado de la cuenta (actualizar con cada cambio aprobado)
 
-Última actualización: 14 dic 2026.
+Última actualización: 21 dic 2026.
+
+- **Pausa navideña, programada el 21 dic (Lucia: «OK, aplícalo tú»):** dos reglas automáticas de una
+  sola ejecución, creadas por Claude en la interfaz (Tools › Bulk actions › Rules), sobre keywords EN,
+  Francés - idioma Inglés y Francés - keywords FR: «Pausa navideña genéricas - pausar 23 dic 2026» (pausa
+  el 23 dic entre las 00:00 y la 01:00, hora de Londres) y «Pausa navideña genéricas - reactivar 2 ene
+  2027» (las activa el 2 ene entre las 00:00 y la 01:00). Marca sigue encendida. **Para la rutina:** del
+  23 dic al 1 ene es normal que solo gaste Marca y que el historial muestre esas pausas; no las marques
+  como cambio sin decisión. El 23 dic comprueba que las tres están en pausa y el 2 ene que vuelven a
+  estar activas; si alguna no, va la primera en «Para Lucia». Las dos reglas se pueden borrar después.
 
 - **Activas y presupuesto:** «Búsqueda - Español - keywords EN» £12/día (grupos Online, Heritage e
   «Inglés - Genérico»; sin partners de búsqueda; sin Canadá, Australia ni Francia); «Búsqueda - Francés
@@ -85,8 +97,7 @@ se escriben desde la raíz del repo.
   aplicación automática de recomendaciones, busca en el historial cambios de ese autor y márcalos.
 - **Pendientes de Lucia:** limitar la conversión a la compra de prueba (falta saber si la URL de
   gracias de la prueba se distingue de la de matrícula); confirmar en la interfaz que «Recommendations
-  Auto-Apply» está desactivado (el conector no lo lee); pausa navideña de las genéricas y si keywords EN
-  vuelve a £65; landing de principiantes de Genérico hacia los 90 clics (46 clics, £86, 0 pruebas al
+  Auto-Apply» está desactivado (el conector no lo lee); si keywords EN vuelve a £65; landing de principiantes de Genérico hacia los 90 clics (46 clics, £86, 0 pruebas al
   6 dic).
 - **Puntos de control:** cierre de enero, Francés - idioma Inglés si diciembre queda sin matrículas;
   keywords EN con CPA £80 frente a la semana del 30 nov (£28, 14 clics, CPC £2,00, 1 prueba, 71,5 %
