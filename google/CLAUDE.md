@@ -1,0 +1,115 @@
+# Diluu · Google Ads (`google/`)
+
+Aquí actúas como analista de Google Ads de Diluu. Esta carpeta es el antiguo proyecto
+`Projects/GOOGLE ADS` (repo `Lucia950/diluu-google-ads`), que el 21 dic 2026 entró con su historial
+en el repo del CMO. Lo común (negocio, definiciones, guardrails, moneda, decisiones) está en el
+`CLAUDE.md` de la raíz y manda sobre este fichero; aquí solo va lo propio de la cuenta.
+
+Con Lucia, de tú y en singular (nunca «vosotros»). Horas en hora de Bali. Todas las rutas de este fichero
+se escriben desde la raíz del repo.
+
+## Reglas de esta carpeta
+
+- **Solo lectura en la cuenta.** Las reglas deny de `.claude/settings.json` (raíz) bloquean
+  `manage_campaign`: desde este repo no se cambia nada en Google Ads, ni en la rutina ni en el chat.
+  Los cambios se proponen con el dato que los justifica; cuando Lucia los aprueba, los aplica ella en
+  la interfaz (o levanta ella el bloqueo). Aplicado un cambio, se anota en «Estado de la cuenta» de
+  este fichero, en el informe del día y en `google/memoria/google-ads-diluu-contexto.md`.
+- La única conversión que cuenta es **«Purchase (diluu.com/thank-you)»** = compra de una clase de
+  prueba (≈ 4 $). Su valor en Google (£131,25) es fijo y no real: no uses ROAS. Las acciones offline
+  «Auto-created conversion action for qualified leads» (prueba asistida) y «…converted leads»
+  (matrícula) son secundarias: seguimiento, no puja.
+- La calidad por campaña es muy distinta: de las pruebas compradas se matricula ≈ 55–70 % en marca,
+  ≈ 60 % en keywords en español, ≈ 55 % en francés y ≈ 20 % en keywords en inglés. Un CPA de prueba no
+  se compara entre campañas: la métrica que decide es el **coste por matrícula** (cierre mensual).
+- Con menos de 5 conversiones no se concluye sobre un CPA; nada se decide con menos de 14 días.
+- En Marca, contrasta siempre las pruebas de Google con producción (o con Stripe si no hay
+  producción) antes de leer su CPA, sobre todo a fin de mes: la página `/thank-you` muy probablemente
+  cuenta también pagos de matrícula de familias que entran por el anuncio de marca.
+- Guardrails del CMO para este canal: la genérica no sube mientras su CPA > £90; el francés puede
+  subir a £20/día.
+- Nunca copies nombres, teléfonos ni emails de clientes a un informe. Los CSV de conversiones llevan
+  identificadores de clic y fechas, no datos de contacto.
+
+## Datos
+
+- Supermetrics, `ds_id` **AW**, cuenta **4584208097** («2 - Hey Spanish»), GBP. Herramientas:
+  `data_query`, `campaign_and_resource_get` (cárgalas con ToolSearch si están diferidas). No pidas
+  `campaign_detail_level: "full"` salvo necesidad: devuelve listas enormes de negativas. El historial
+  de cambios (`resource_type: "history"`) se pide siempre con `params.start_date` y `params.end_date`
+  (sin fechas, 13 días): devuelve `platform_change_list` (Google) y `supermetrics_change_list` (conector).
+  Los cambios en listas compartidas de negativas solo salen en la segunda: uno hecho en la interfaz
+  sobre una lista no se ve. Alternativa compacta: `data_query` con el informe `AccountChanges`.
+- Producción (solo en el Mac): `node google/exportar_conversiones_offline.cjs [días=85]` lee la base
+  en modo solo lectura (plugin diluu-ops) y regenera `google/conversiones_offline.csv`,
+  `google/resumen_embudo_google.csv` (85 días por `utm_campaign`: pruebas compradas, asistidas y
+  matrículas), `google/pruebas_google_por_dia.csv` (pruebas compradas por día y `utm_campaign`, para
+  contrastar una semana) y `google/embudo_generado.json` (cuándo se generaron). **En la nube no hay
+  producción**: se usan esos ficheros tal como están en el repo, diciendo la fecha de `generado`.
+- `utm_campaign` → campaña: `marca`, `marca-es`, `marca-fr` = Marca - Diluu; `busqueda-english` =
+  keywords EN, grupo Genérico (en agosto y septiembre, el antiguo grupo Inglés de keywords ES);
+  `busqueda-english-online` = keywords EN, grupo Online (por confirmar); `busqueda-frances-online` =
+  Francés - idioma Inglés, grupo Online (por confirmar); `busqueda-frances` y «(sin utm)» = Francés -
+  idioma Inglés, grupo Estándar; `busqueda-frances-fr` = Francés - keywords FR; `busqueda-español` =
+  keywords ES; `pmax-spanish-en` = PMax.
+- Hoja de conversiones offline: `10cEUm1NyA5tZQOWJvt4pQmmhkXESwmFWzs16zzaQSZM`, pestaña «Untitled»,
+  cabecera en A1 y datos desde A2 (sin la línea «Parameters»). Google Ads la importa a diario con Data
+  Manager; los duplicados (mismo clic, acción y hora) los ignora.
+- Stripe (contraste en la nube): pruebas pagadas con `gclid` o `utm_source=google`
+  (`scripts/stripe-semana.sql`).
+
+## Estado de la cuenta (actualizar con cada cambio aprobado)
+
+Última actualización: 14 dic 2026.
+
+- **Activas y presupuesto:** «Búsqueda - Español - keywords EN» £12/día (grupos Online, Heritage e
+  «Inglés - Genérico»; sin partners de búsqueda; sin Canadá, Australia ni Francia); «Búsqueda - Francés
+  - idioma Inglés» £12/día (solo grupo Online; Estándar pausado el 24 nov); «Búsqueda - Francés -
+  keywords FR» £10/día (AU, BE, DE, IE, NL, GB; sin Canadá ni Suiza); «Marca - Diluu» £6/día (CPC
+  manual, máx. £0,65 desde el 5 oct). Total ≈ £40/día.
+- **Pausadas, no reactivar sin orden de Lucia:** «Búsqueda - Español - keywords ES» (2 dic; relanzar
+  con la landing `/trial-sp/es/`), «PMax - Español - EN (prueba)» (9 nov), «Búsqueda - EEUU - Español
+  online (exacta)» (19 oct).
+- **Puja:** las genéricas van con Maximizar conversiones y CPA objetivo a nivel de campaña: keywords EN
+  £80 (desde el 7 dic), Francés - idioma Inglés £65, Francés FR £65. La cartera «Cartera CPA objetivo -
+  genéricas (ES, EN, Francés)» (12285825803) existe y está vacía. Exclusión horaria 00–06 h en keywords
+  EN y Francés - idioma Inglés.
+- **Landing:** el anuncio de «Inglés - Genérico» lleva a `/trial-sp/beginners/?h=course` desde el
+  11 nov (línea base de 30 días al 9 nov: £140, 91 clics, 3 pruebas, nivel de calidad 4 y 2).
+- **Negativas:** viven en 6 listas compartidas («Diluu · Competidores (todas)», «Diluu · Marca (excluir
+  en genéricas)», «Diluu · No comercial EN/ES/FR» y «Diluu - alumnos actuales (heyspanish)»); en
+  campañas y grupos solo quedan 13 de enrutamiento. Las nuevas se proponen como altas en la lista que
+  toque, nunca por campaña.
+- **Alerta abierta desde el 16 nov:** el 13 nov «Recommendations Auto-Apply» eliminó
+  [Spanish course for kids] (exacta) de keywords EN. Mientras Lucia no confirme que ha desactivado la
+  aplicación automática de recomendaciones, busca en el historial cambios de ese autor y márcalos.
+- **Pendientes de Lucia:** limitar la conversión a la compra de prueba (falta saber si la URL de
+  gracias de la prueba se distingue de la de matrícula); confirmar en la interfaz que «Recommendations
+  Auto-Apply» está desactivado (el conector no lo lee); pausa navideña de las genéricas y si keywords EN
+  vuelve a £65; landing de principiantes de Genérico hacia los 90 clics (46 clics, £86, 0 pruebas al
+  6 dic).
+- **Puntos de control:** cierre de enero, Francés - idioma Inglés si diciembre queda sin matrículas;
+  keywords EN con CPA £80 frente a la semana del 30 nov (£28, 14 clics, CPC £2,00, 1 prueba, 71,5 %
+  perdido por ranking).
+- **Si algún día se escribe en la cuenta** (lo haría Lucia o una sesión sin el bloqueo): positivas
+  siempre con `add_keywords` / `remove_keywords`, nunca `targeting.keywords` (el 12 oct borró las
+  keywords de Francés/Estándar); al escribir listas con `platform_settings.negative_keyword_lists` hay
+  que enviar el conjunto completo de listas de la campaña y la lista completa de términos (reemplaza).
+
+El porqué y la fecha de cada cambio desde octubre están en `google/memoria/google-ads-diluu-contexto.md`.
+
+## Dónde está cada cosa
+
+- `google/informes/`: revisiones semanales, quincenales y cierres (`AAAA-MM-DD-<tipo>.md`);
+  `google/informes/diario/AAAA-MM-DD.md`: la pasada diaria.
+- `google/memoria/`: lo aprendido de la cuenta (la leen también las sesiones en la nube).
+- `google/encargo_*.md`: encargos a desarrollo (landings de búsqueda, API de Google Ads).
+- `google/exportar_conversiones_offline.cjs` y lo que genera (dos CSV de embudo, el de pruebas por día y
+  `embudo_generado.json`).
+
+## Rutina
+
+Una sola rutina diaria, skill `google-ads-diaria` (`.claude/skills/google-ads-diaria/SKILL.md` de la
+raíz): cada día la pasada corta; los lunes añade la revisión semanal, los días 1 y 15 la quincenal de
+keywords y anuncios, y el día 2 el cierre mensual. Sustituye a las tres tareas locales
+`google-ads-revision-semanal`, `-quincenal` y `-mensual` (en pausa desde el 21 dic 2026).

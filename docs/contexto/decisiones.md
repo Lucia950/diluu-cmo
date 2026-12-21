@@ -1,5 +1,58 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-21** · **Growth unificado: la raíz es `Projects/CMO`, con `google/` dentro y `meta/` con su repo propio;
+  Google Ads pasa a una rutina diaria en la nube** (Lucia, ≈ 21:20 Bali, sobre el inventario y las dos opciones de
+  Claude del 20 dic; sustituye al plan del 13 oct de una carpeta `growth/` nueva; permiso para commits locales, sin
+  push).
+  (1) **Google Ads, dentro del repo:** `google/` trae el historial de `Lucia950/diluu-google-ads` (7 commits, hasta
+  e39ddfe; commit de fusión 5630965) y lo que estaba sin subir en la carpeta antigua (revisiones del 7 y 14 dic y los
+  dos CSV). `google/CLAUDE.md` nuevo, con las reglas y el estado de la cuenta al 14 dic (antes vivía en el encargo
+  de la tarea semanal). La skill `commit` pasa a la raíz, adaptada a este repo.
+  (2) **Una sola rutina de Google, diaria y en la nube** (Lucia: «quiero que esté en la rutina diaria y que llegado el
+  día incluya el análisis semanal o el que toque […] en la nube igual que la de meta»; pausó ella las tres tareas
+  locales `google-ads-revision-semanal`, `-quincenal` y `-mensual`). Skill `google-ads-diaria`: pasada corta cada día
+  (gasto, pruebas, medición, historial de cambios), semanal los lunes, quincenal los días 1 y 15 y cierre el día 2; si
+  un día no corrió, lo recupera al siguiente. Rutina creada y **apagada**: «Diluu — rutina diaria Google Ads (11:00
+  Bali)», `trig_01R1AFFw2HC8MJG3hCdw8rEc`, mismo entorno que la de Meta, conectores Supermetrics y Stripe limitados a
+  sus herramientas de lectura. **Puesto por Claude, sin confirmar:** las 11:00 Bali (Google tarda ≈ 3 h en cerrar el
+  día de Londres) y que sea una rutina aparte de la de Meta (clonan repos distintos). **No puede encenderse hasta que
+  `google/` esté en GitHub:** falta el OK de Lucia al push. **Lo que la nube no hace:** no lee producción, así que las
+  conversiones offline de los lunes (hoja de Google) y el embudo hasta matrícula del cierre salen de los dos CSV del
+  repo, que solo se regeneran en el Mac (`node google/exportar_conversiones_offline.cjs`); sin decidir quién lo lanza
+  cada lunes (propuesta de Claude: un paso más del registro semanal, que ya corre en el Mac).
+  (3) **Meta, repo propio dentro de la carpeta:** `meta/` es `Lucia950/diluu-meta-ads` clonado y fuera de este git
+  (`.gitignore`); su rutina diaria en la nube y sus permisos no se tocan. **El diario no estaba parado** (corrige la
+  entrada del 20 dic): lo escribe y lo sube cada día la rutina en la nube (hoy, 08:34 Bali; `informes/diario/
+  2026-12-21.md`); la tarea local está apagada desde el 13 oct y la carpeta del Mac no se actualizaba desde el 7 dic.
+  Lo que había sin subir en el Mac (16 ficheros, entre ellos **la regla de tres tramos del 10 dic**) está aplicado
+  sobre lo último de GitHub, con cuatro choques resueltos conservando los dos lados (`contexto/cuenta-meta.md`,
+  `informes/backlog-propuestas.md`, `memoria/MEMORY.md` y `memoria/whatsapp-anuncios-pagina-sin-vincular.md`), en un
+  commit local de `meta/` (4ff22cb) **sin subir: la rutina de Meta sigue leyendo el `CLAUDE.md` anterior a la regla
+  hasta que Lucia dé el OK a ese push.** El Slack del 14 dic del Mac era un borrador; se queda el de GitHub.
+  (4) **Permisos, sin tocar:** `.claude/settings.json` sigue bloqueando `manage_campaign`, la escritura en Stripe y
+  crear campañas y plantillas en Brevo. **Consecuencia nueva:** desde este repo Claude ya no puede aplicar en Google
+  Ads los cambios que Lucia apruebe (en el proyecto antiguo los aplicaba con `manage_campaign`): los aplica ella en
+  la interfaz, o quita ella esa regla, que entonces también dejaría de proteger la tarea semanal del CMO. Los
+  permisos de lectura que tenía el proyecto de Google (`campaign_and_resource_get`, el script de conversiones) no
+  están en la lista de este repo: una sesión en el Mac los pedirá la primera vez.
+  (5) **Memoria:** la de Meta (97 notas) copiada tal cual a la ruta nueva de `meta/` y enlazada con una línea desde la
+  del CMO; la de Google vive en `google/memoria/` (su contexto, puesto al día con las notas del 7 y 14 dic que solo
+  estaban en el Mac); «de tú, nunca vosotros» pasa al perfil de Lucia. Solo había un `decisiones.md`, este.
+  (6) **Sin hacer:** push de este repo y del de Meta; las carpetas `Projects/FACEBOOK ADS` y `Projects/GOOGLE ADS`
+  quedan intactas como copia (los ≈ 500 MB de vídeos de Meta siguen en la antigua) hasta que Lucia diga que se
+  archivan. Aparte: el aviso diario por Slack de las novedades de Bárbara (`trig_01VNb5bPhpwTNRqbWxU4X1UK`, 9 nov) ya
+  no está entre las rutinas en la nube; sin mirar desde cuándo ni por qué.
+  (7) **Probado el 21 dic, ≈ 21:45 Bali:** la rutina de Google lanzada a mano desde la ruta nueva (pasada diaria y
+  semanal del lunes) lee `google/CLAUDE.md` y escribe `google/informes/diario/2026-12-21.md` y
+  `google/informes/2026-12-21-revision-semanal.md`; regeneró los CSV desde producción y subió 90 filas a la hoja de
+  conversiones offline. De la prueba salieron 14 correcciones a la skill, aplicadas; el script escribe ahora además
+  `google/pruebas_google_por_dia.csv` (recuentos por día y campaña) y `google/embudo_generado.json`. **Dato de la
+  cuenta:** 0 pruebas de Google del 14 al 20 dic con £101,52 y 71 clics, también 0 en producción (la semana anterior,
+  4–5); Marca, 30 clics y 0 pruebas; sin comprobar si el recorrido del anuncio de marca hasta el pago funciona.
+  Pendiente de Lucia, como muy tarde el 22 dic: pausa navideña de las tres genéricas (23 dic–1 ene). La de Meta no
+  se relanzó (escribe en la cuenta y ya había corrido): comprobada por su ejecución de hoy. **Sin probar:** la rutina
+  de Google en la nube (no puede clonar `google/` hasta el push).
+
 - **2026-12-20** · **Las tres cuentas de español ya pasan la validación para publicar; historias en tres días con tres
   papeles, métricas leídas por Claude y primer carrusel de prueba** (Lucia, ≈ 20:45 Bali; artefacto «Contenido orgánico
   de Diluu», versión 1797763077-531b).

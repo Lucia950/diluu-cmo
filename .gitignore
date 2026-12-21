@@ -3,3 +3,6 @@ CLAUDE.local.md
 .env
 .DS_Store
 *.tmp
+
+# Meta Ads: repo propio (Lucia950/diluu-meta-ads) clonado en meta/; no entra en este repo
+/meta/

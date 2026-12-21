@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Genera el CSV de conversiones offline para Google Ads a partir de producción (solo lectura).
-// Uso: node exportar_conversiones_offline.cjs [dias=85]
-// Salida: conversiones_offline.csv (formato de subida de Google Ads) y resumen_embudo_google.csv
+// Uso (desde la raíz del repo): node google/exportar_conversiones_offline.cjs [dias=85]
+// Salida, en esta carpeta: conversiones_offline.csv (formato de subida de Google Ads), resumen_embudo_google.csv,
+// pruebas_google_por_dia.csv (pruebas compradas por día y utm_campaign, para contrastar una semana con Google)
+// y embudo_generado.json (cuándo se generó: la nube lo usa para saber si los CSV están al día).
 const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
@@ -57,9 +59,14 @@ const fmt = (d) => new Date(d).toISOString().slice(0, 19).replace('T', ' ') + '+
 
 const rows = [];
 const embudo = {};
+const porDia = {};
 for (const o of orders) {
   const gclid = param(o.url, 'gclid');
   const camp = param(o.url, 'utm_campaign') || '(sin utm)';
+  const dia = String(iso(o.createdAt) || '').slice(0, 10);
+  const d = (porDia[dia + ',' + camp] = porDia[dia + ',' + camp] || { pruebas: 0, conGclid: 0 });
+  d.pruebas++;
+  if (gclid) d.conGclid++;
   const e = (embudo[camp] = embudo[camp] || { pruebas: 0, asistidas: 0, matriculas: 0, sinGclid: 0 });
   e.pruebas++;
   if (!gclid) e.sinGclid++;
@@ -85,6 +92,13 @@ fs.writeFileSync(path.join(__dirname, 'conversiones_offline.csv'), csv);
 const res = ['campaña (utm),pruebas compradas,pruebas asistidas,matrículas,sin gclid']
   .concat(Object.entries(embudo).map(([c, v]) => [c, v.pruebas, v.asistidas, v.matriculas, v.sinGclid].join(','))).join('\n') + '\n';
 fs.writeFileSync(path.join(__dirname, 'resumen_embudo_google.csv'), res);
+
+// Pruebas compradas por día (fecha UTC del pedido) y campaña: solo recuentos, sin datos de clientes
+const dias_csv = ['fecha (UTC),campaña (utm),pruebas compradas,con gclid']
+  .concat(Object.keys(porDia).sort().map((k) => [k, porDia[k].pruebas, porDia[k].conGclid].join(','))).join('\n') + '\n';
+fs.writeFileSync(path.join(__dirname, 'pruebas_google_por_dia.csv'), dias_csv);
+fs.writeFileSync(path.join(__dirname, 'embudo_generado.json'), JSON.stringify(
+  { generado: new Date().toISOString(), dias, desde: desde.slice(0, 10), pedidos: orders.length, filas: rows.length }, null, 2) + '\n');
 
 console.log(`Pedidos de prueba desde Google (${dias} días): ${orders.length}`);
 console.log(`Filas para subir a Google Ads: ${rows.length}`);

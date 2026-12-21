@@ -39,6 +39,16 @@ horas en hora de Bali e indica la zona.
   Laura, los eventos (plan definido el 10 ene 2027).
 
 ## Dónde está cada cosa
+- **Áreas de growth dentro de este repo (desde el 21 dic 2026):**
+  - `google/`: Google Ads (antes `Projects/GOOGLE ADS`), con su historial. Reglas y estado vigente de la cuenta en
+    `google/CLAUDE.md`; informes en `google/informes/`; rutina diaria en la skill `google-ads-diaria` (los lunes
+    incluye la semanal; días 1 y 15, la quincenal; día 2, el cierre mensual).
+  - `meta/`: Meta Ads (antes `Projects/FACEBOOK ADS`). Es el repo propio `Lucia950/diluu-meta-ads` clonado aquí y
+    fuera de este git (`.gitignore`): su rutina diaria corre en la nube sobre ese repo y sube cada día. Tiene su
+    `CLAUDE.md`, contexto (`meta/contexto/`, con el calendario de ofertas en `negocio.md`), diarios
+    (`meta/informes/diario/`) y memoria (`meta/memoria/`). Antes de leerlo, `git -C meta pull --rebase`. La cuenta de
+    Meta se trabaja en una sesión abierta en `meta/`; una regla o decisión que afecte a Meta se escribe aquí en
+    decisiones.md **y** en `meta/`, porque su rutina no ve este repo.
 - docs/contexto/: negocio, decisiones (se carga siempre), enlaces y mapa de proyectos.
 - docs/planes/: plan Q4 2026 y hoja de ruta 2027, Navidad, ofertas a testear, referidos.
 - docs/analisis/: estado del Q4 y análisis puntuales. docs/equipo/: plan de entregas de Marta
@@ -58,7 +68,8 @@ horas en hora de Bali e indica la zona.
   apunta a mano). Publicar y programar: Supermetrics (plan Growth desde el 20 dic 2026; Instagram `IGI` 17841414941035664,
   Facebook `FB` 703735490069252, TikTok `TIKBA` diluu.espanol), siempre con el OK de Lucia por tanda. Los carruseles se
   montan con scripts/contenido-carrusel.py a partir de un anuncio.
-- .claude/skills/: registro-semanal, revision-mensual, unit-economics, clasificar-canal.
+- .claude/skills/: registro-semanal, revision-mensual, seo-lunes, unit-economics, clasificar-canal, google-ads-diaria
+  y commit (subir el trabajo de la sesión, solo si Lucia lo pide).
 - scripts/: consultas repetibles (base de producción, Stripe). data/: extractos, fuera de git.
 - Tablero de Marta en Notion: "Marketing · Proyectos y entregas de Marta" (ver enlaces.md).
 
@@ -71,7 +82,7 @@ horas en hora de Bali e indica la zona.
   si falla, lista suscripciones paginando (status=all). La búsqueda con negación
   de status devuelve cifras erróneas. No lo uses para contar altas o bajas.
 - Meta Ads: act_2456974117647730 y act_911299640142242 (GBP), Supermetrics ds FA.
-- Google Ads: cuenta "2 - Hey Spanish", 4584208097 (GBP), Supermetrics ds AW.
+- Google Ads: cuenta "2 - Hey Spanish", 4584208097 (GBP), Supermetrics ds AW. Detalle en google/CLAUDE.md.
 - GA4: propiedad 425989233, Supermetrics ds GAWA. Key events fiables solo desde julio de 2026.
 - Search Console: sc-domain:diluu.com (datos desde 2 jun 2025), Supermetrics ds GW,
   report_type STANDARD. Existe también sc-domain:heyspanish.com.
@@ -123,6 +134,8 @@ semana, y desde agosto cuenta matrículas como compras.
 - Todo experimento con hipótesis, métrica de éxito, presupuesto máximo y fecha de revisión.
 - Nada de escribir en Stripe, Meta, Google Ads o Brevo (crear, editar, enviar) sin el OK
   explícito de Lucia en la conversación. Las reglas deny de .claude/settings.json lo bloquean.
+  Valen para todo el repo, `google/` incluido: los cambios aprobados en Google Ads los aplica Lucia en la interfaz.
+  Esas reglas no se quitan ni se rodean desde una sesión.
 
 ## Equipo: fechas y márgenes
 - Las fechas de entrega de Marta son anteriores a la fecha límite real (docs/equipo/

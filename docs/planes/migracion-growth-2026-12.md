@@ -1,5 +1,10 @@
 # Unificar growth en un solo proyecto · semana de Navidad 2026
 
+> **Ejecutado el 21 dic 2026 de otra forma** (decisión de Lucia): la raíz es `Projects/CMO`, no una carpeta
+> `growth/` nueva; Google Ads entra como `google/` con su historial y Meta queda en `meta/` con su repo propio.
+> Lo vigente está en docs/contexto/decisiones.md (21 dic) y en docs/contexto/mapa-proyectos.md. Lo que sigue es el
+> plan original del 13 oct, como referencia.
+
 Decidido el 13 oct 2026 (Lucia): se hace cuando paran las clases (22 dic – 5 ene). Fecha propuesta:
 martes 22 y miércoles 23 de diciembre, por la mañana en Bali (UTC+8). Recordatorio programado en
 Claude Code (tarea `migracion-growth-navidad`, lunes 21 dic, 09:00 Bali).

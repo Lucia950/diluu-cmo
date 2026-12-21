@@ -1,4 +1,4 @@
-- [Contexto Google Ads Diluu](google-ads-diluu-contexto.md) — ids de cuenta, qué mide la conversión, cruce con producción y rutinas
+- [Contexto Google Ads Diluu](google-ads-diluu-contexto.md) — ids de cuenta, qué mide la conversión, cruce con producción y el porqué de cada cambio desde octubre (el estado vigente está en `google/CLAUDE.md`)
 - [Marco del CMO para Google Ads](google-ads-cmo-marco.md) — cómo sigue el CMO la inversión (£1.700/mes, 5-10 pruebas/semana, F24), peso de Google en el total de pruebas
 - [Tuteo con Lucia](lucia-tuteo.md) — de tú, nunca «vosotros»
-- [Repo GitHub y skill commit de Google Ads](google-ads-repo-github.md) — Lucia950/diluu-google-ads por SSH, qué sube /commit y qué no
+- [Dónde vive Google Ads](google-ads-repo-github.md) — desde el 21 dic 2026, carpeta `google/` del repo Lucia950/diluu-cmo; skill commit y rutina `google-ads-diaria` en la raíz
