@@ -95,8 +95,9 @@ Fichero: `google/informes/AAAA-MM-DD-revision-semanal.md`.
   generaron los CSV (`generado` de `google/embudo_generado.json`; no uses la fecha del commit, que
   engaña) y, si tiene más de 8 días, ponlo en «Para Lucia»: hay que regenerarlos en el Mac y subirlos.
   Desde el 21 dic 2026 los regenera y los sube cada lunes el registro semanal del CMO (paso 2 bis-0 de
-  la skill `registro-semanal`, en el Mac, ≈ 14:45 Bali): si esta rutina corre antes, los CSV del lunes
-  son los de la semana anterior; dilo y no lo trates como fallo.
+  la skill `registro-semanal`, en el Mac, ≈ 14:45 Bali), y esta rutina corre a las 15:30 Bali para
+  leerlos recién hechos. Si un lunes `generado` no es de hoy, el registro semanal no ha corrido (Mac
+  apagado o fallo): haz la semanal con los CSV que hay, di su fecha y ponlo en «Para Lucia».
   En los dos casos añade por campaña las pruebas asistidas y las matrículas que muestra Google
   (`data_query` con `ConversionTypeName` y `AllConversions`, que va por fecha del clic; pide también
   `allConversionsByConversionDate`). Lo subido hoy a la hoja no se ve en Google hasta la siguiente

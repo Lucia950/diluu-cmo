@@ -70,8 +70,10 @@
   y `google/CLAUDE.md`, al día). **Anuncio de marca:** pendiente `tareas/u-261221-google-marca-pago` del Plan 2027 para
   el 22 dic (Lucia). **CSV de conversiones:** los regenera y los sube cada lunes el registro semanal (paso 2 bis-0 de la
   skill, lo primero de la rutina; también vuelca la hoja de conversiones offline). **Consecuencia sin resolver:** la
-  rutina de Google corre a las 11:00 Bali y el registro semanal a las ≈ 14:45, así que la revisión semanal del lunes
-  lee los CSV de la semana anterior; propuesta de Claude, sin decidir: pasar la rutina de Google a las 15:30 Bali.
+  rutina de Google corría a las 11:00 Bali y el registro semanal a las ≈ 14:45, así que la revisión semanal del lunes
+  leería los CSV de la semana anterior. **Resuelto (Lucia, ≈ 22:30 Bali: «Pásala a 15:30»):** la rutina de Google corre
+  desde el 22 dic a las 15:30 Bali (`CRON_TZ=Asia/Makassar 30 15 * * *`; nombre y encargo, al día); el informe diario
+  llega por la tarde. Commit 69d65ff subido a GitHub con el OK de Lucia («Súbelo»).
   **Tareas locales de Google y carpetas antiguas:** se esperan unos días; pendiente `tareas/u-261221-growth-archivar`
   (28 dic, fecha de Claude).
 

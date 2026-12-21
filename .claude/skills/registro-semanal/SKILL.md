@@ -64,7 +64,7 @@ datos de contacto). Después:
    cuántas filas hay. Es lo único que esta rutina escribe fuera del repo (aprobado por Lucia el 16 oct 2026).
 2. Sube solo esos cuatro ficheros, en un commit aparte, para que la nube los tenga cuanto antes:
    `git add` de cada uno, `git commit -m "google ads: CSV de conversiones AAAA-MM-DD"` y `git push origin main`. Si
-   GitHub lo rechaza porque el remoto va por delante (la rutina de Google sube cada día a las 11:00 Bali):
+   GitHub lo rechaza porque el remoto va por delante (las rutinas en la nube también suben a `main`; la de Google, cada día a las 15:30 Bali):
    `git fetch origin && git merge origin/main` y vuelve a subir; nunca `--force`, ni stash, ni reset.
 3. En «Avisos de datos» del registro, una línea: filas subidas a la hoja y pruebas de Google de la semana según
    `google/pruebas_google_por_dia.csv`. Si el script falla (plugin diluu-ops, base), dilo ahí y en «Pendientes para
