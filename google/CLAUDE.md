@@ -63,7 +63,7 @@ se escriben desde la raíz del repo.
 
 ## Estado de la cuenta (actualizar con cada cambio aprobado)
 
-Última actualización: 21 dic 2026.
+Última actualización: 22 dic 2026.
 
 - **Pausa navideña, programada el 21 dic (Lucia: «OK, aplícalo tú»):** dos reglas automáticas de una
   sola ejecución, creadas por Claude en la interfaz (Tools › Bulk actions › Rules), sobre keywords EN,
@@ -83,7 +83,7 @@ se escriben desde la raíz del repo.
   con la landing `/trial-sp/es/`), «PMax - Español - EN (prueba)» (9 nov), «Búsqueda - EEUU - Español
   online (exacta)» (19 oct).
 - **Puja:** las genéricas van con Maximizar conversiones y CPA objetivo a nivel de campaña: keywords EN
-  £80 (desde el 7 dic), Francés - idioma Inglés £65, Francés FR £65. La cartera «Cartera CPA objetivo -
+  £65 (desde el 22 dic; £80 del 7 al 22 dic), Francés - idioma Inglés £65, Francés FR £65. La cartera «Cartera CPA objetivo -
   genéricas (ES, EN, Francés)» (12285825803) existe y está vacía. Exclusión horaria 00–06 h en keywords
   EN y Francés - idioma Inglés.
 - **Landing:** el anuncio de «Inglés - Genérico» lleva a `/trial-sp/beginners/?h=course` desde el
@@ -95,14 +95,20 @@ se escriben desde la raíz del repo.
 - **Alerta abierta desde el 16 nov:** el 13 nov «Recommendations Auto-Apply» eliminó
   [Spanish course for kids] (exacta) de keywords EN. Mientras Lucia no confirme que ha desactivado la
   aplicación automática de recomendaciones, busca en el historial cambios de ese autor y márcalos.
-- **Aprobado el 22 dic, lo aplica Lucia en la interfaz (comprobar en el historial; el 2 ene, que keywords EN arranca a £65):** keywords EN, CPA objetivo £80 → £65; Francés FR, titular «Réservez un cours d'essai» → «Cours de français pour enfants».
+- **Aplicado el 22 dic, ≈ 15:05 Bali (07:05 de Londres), por Claude en la interfaz desde el Chrome de
+  Lucia (aprobado por Lucia ese día):** keywords EN, CPA objetivo £80 → £65; Francés FR, grupo «Français -
+  Enfants en ligne», anuncio adaptable 829400582765 (editado en sitio, mismo id), titular 4 «Réservez un
+  cours d'essai» → «Cours de français pour enfants»; los otros 11 titulares, sin tocar; Google lo revisó
+  al guardar sin incidencias de política. Releídos los dos después de guardar. **Para la rutina:** esos
+  dos cambios en el historial son los aprobados; el 2 ene comprueba que keywords EN arranca a £65.
 - **Pendientes de Lucia:** limitar la conversión a la compra de prueba (falta saber si la URL de
   gracias de la prueba se distingue de la de matrícula); confirmar en la interfaz que «Recommendations
-  Auto-Apply» está desactivado (el conector no lo lee); si keywords EN vuelve a £65; landing de principiantes de Genérico hacia los 90 clics (46 clics, £86, 0 pruebas al
+  Auto-Apply» está desactivado (el conector no lo lee); landing de principiantes de Genérico hacia los 90 clics (46 clics, £86, 0 pruebas al
   6 dic).
 - **Puntos de control:** cierre de enero, Francés - idioma Inglés si diciembre queda sin matrículas;
-  keywords EN con CPA £80 frente a la semana del 30 nov (£28, 14 clics, CPC £2,00, 1 prueba, 71,5 %
-  perdido por ranking).
+  keywords EN, de vuelta a CPA £65 desde el 22 dic: primera lectura con 14 días tras la reactivación del
+  2 ene (referencia con £65, semana del 30 nov: £28, 14 clics, CPC £2,00, 1 prueba, 71,5 % perdido por
+  ranking).
 - **Si algún día se escribe en la cuenta** (lo haría Lucia o una sesión sin el bloqueo): positivas
   siempre con `add_keywords` / `remove_keywords`, nunca `targeting.keywords` (el 12 oct borró las
   keywords de Francés/Estándar); al escribir listas con `platform_settings.negative_keyword_lists` hay
