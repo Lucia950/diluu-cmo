@@ -95,6 +95,7 @@ se escriben desde la raíz del repo.
 - **Alerta abierta desde el 16 nov:** el 13 nov «Recommendations Auto-Apply» eliminó
   [Spanish course for kids] (exacta) de keywords EN. Mientras Lucia no confirme que ha desactivado la
   aplicación automática de recomendaciones, busca en el historial cambios de ese autor y márcalos.
+- **Aprobado el 22 dic, lo aplica Lucia en la interfaz (comprobar en el historial; el 2 ene, que keywords EN arranca a £65):** keywords EN, CPA objetivo £80 → £65; Francés FR, titular «Réservez un cours d'essai» → «Cours de français pour enfants».
 - **Pendientes de Lucia:** limitar la conversión a la compra de prueba (falta saber si la URL de
   gracias de la prueba se distingue de la de matrícula); confirmar en la interfaz que «Recommendations
   Auto-Apply» está desactivado (el conector no lo lee); si keywords EN vuelve a £65; landing de principiantes de Genérico hacia los 90 clics (46 clics, £86, 0 pruebas al
