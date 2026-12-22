@@ -19,7 +19,7 @@ Ninguna keyword cumple la regla de pausa: ninguna pasa de £60 sin conversiones 
 
 Las que convierten: «diluu español» £49,18 / 23 = £2; «diluu» £27,05 / 5 = £5; «online french lessons for kids» £29,52 / 1; «online spanish lessons for kids» £20,88 / 1; «spanish classes for kids online» £13,09 / 1; «spanish for bilingual children» £4,10 / 1; «diluu francais» £6,83 / 1. Con una conversión no se lee ningún CPA.
 
-Sin marca, el mes son 5 pruebas con unos £350: demasiado poco para juzgar keyword a keyword. Lo que sí se ve es el precio del clic en keywords EN / Online desde el 7-dic.
+Sin marca, el mes son 4 pruebas con unos £407: demasiado poco para juzgar keyword a keyword. Lo que sí se ve es el precio del clic en keywords EN / Online desde el 7-dic.
 
 ## Nivel de calidad: las 15 keywords con más gasto
 
