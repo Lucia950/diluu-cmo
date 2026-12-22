@@ -33,7 +33,8 @@ horas en hora de Bali e indica la zona.
   docs/planes/plan-2027-objetivo-8000.md.
 - Equipo de marketing: Lucia lleva Meta Ads y Google Ads con Claude. Daniela (contenido ES) y
   Morgane (contenido FR). Marta (prácticas, 20 h/semana, desde octubre 2026: creatividades,
-  Black Friday, email marketing y campañas; no hace informes de anuncios ni SEO). Bárbara (ventas y SEO a fondo con Claude; no toca
+  Black Friday, email marketing y campañas; no hace informes de anuncios ni SEO; **desde el 22 dic 2026 ya no lleva las
+  creatividades de la campaña de enero: las lleva Lucia**). Bárbara (ventas y SEO a fondo con Claude; no toca
   Brevo). Lucía F. y Virginia (ventas; las reseñas de Google las pide todo el equipo de ops).
   Genesis (operaciones). En 2027: Daniela lleva el orgánico de español y Evelyn el de portugués; Victoria, los libros;
   Laura, los eventos (plan definido el 10 ene 2027).

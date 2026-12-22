@@ -1,5 +1,49 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-22** · **Ads de enero: la vuelta del 31 dic repone el nivel de primeros de diciembre, portugués arranca
+  el 31 dic y las creatividades de enero las lleva Lucia** (Lucia, ≈ 22:15 Bali, sobre el repaso de Claude de esa
+  tarde; artefacto «Plan 2027 de Diluu», versión 1797949021-5924).
+  (1) **Nivel de la vuelta:** el 31 dic Meta vuelve al nivel de primeros de diciembre (**£520/día comprometidos del
+  2 al 6 dic**; hoy, £215/día), no sube desde £215 con el tope del 20 % semanal. El +20 % por semana de la regla de
+  tres tramos cuenta desde ese nivel. El reparto por línea lo propone la rutina de Meta el 28 dic y lo aprueba Lucia.
+  **Interpretación de Claude, sin confirmar:** los £40/día de portugués van aparte de esos £520.
+  (2) **CAC de medios de diciembre, hasta el 21 dic: £61** (Meta £9.266 + Google £329 = £9.595, Supermetrics; 157
+  suscripciones creadas del 1 al 21 dic y vivas el 22, Stripe Sigma: 82 del 1 al 7, 33 del 8 al 14, 42 del 15 al 21).
+  Hoy sería tramo «subir». **El mes no está cerrado:** con ≈ £2.550 más de gasto del 22 al 31 (estimación de Claude:
+  £215/día hasta el 30 y la vuelta el 31), cierra en ≤ £65 si entran ≥ 30 suscripciones más, entre £65 y £73 si
+  entran de 10 a 29 y por encima de £73 con menos de 10. Noviembre releído hoy: 293 vivas de 321 → £69 (era £68 con
+  299 el 10 dic).
+  (3) **Portugués arranca el 31 dic** (Lucia; el plan decía 5 ene y el repo de Meta, 1 ene). Calendario de Claude,
+  sin confirmar: 23 dic, utm comprobado en Stripe; 24 dic, piezas, textos y convención de utm; **lunes 28 dic, las dos
+  campañas creadas en Meta con inicio programado el 31** (la revisión de Meta suele tardar menos de 24 h, pero en
+  fiestas y con página y landing nuevas puede alargarse, y un rechazo pide segunda vuelta); 30 dic, anuncios
+  aprobados, reserva de punta a punta y búsqueda de Google preparada; 31 dic, arranque y lectura diaria; primera
+  lectura a 14 días, el 14 ene (antes 19 ene). **Puesto por Claude, sin confirmar:** que la búsqueda de Google de
+  portugués se encienda también el 31 dic (las genéricas vuelven el 2 ene).
+  (4) **Piezas de portugués, suficientes** (hoja «VIDEOS A REPLICAR EN 🇵🇹» leída el 22 dic): 10 vídeos entregados
+  (filas 2 a 10 y 17, «Propósito 2027»; la 7 en dos versiones, Portugal y Brasil) y 4 carteles (12, 13, 14 y 16).
+  Sin vídeo: la madre real (fila 11) y el cartel de la escuela del sábado (15). No consta el vídeo de la profe que se
+  presenta. Con £20/día por campaña no caben más de 3 o 4 anuncios por campaña.
+  (5) **Profes de portugués** (Lucia): Evelyn ha puesto mucha disponibilidad en enero, suficiente para Europa; otra
+  profe pondrá la suya para dar más huecos a EE. UU. Leído por Claude: la API pública ofrece los 672 huecos de la
+  semana del 4 ene en portugués, ninguno con profe asignada (en español, 557 de 672).
+  (6) **utm de portugués en Stripe, sin comprobar:** no hay ningún cargo ni intento de pago con `landing: /trial-pt/`
+  desde el 1 dic. Stripe guarda `landing`, `utm_campaign`, `utm_content`, `utm_id`, `utm_source`, `utm_medium` y
+  `utm_term` en cada prueba: portugués se distinguirá por `landing = /trial-pt/`. Falta que alguien llegue al paso de
+  pago desde un enlace con utm.
+  (7) **La página «Diluu Português» sale en la cuenta publicitaria** act_2456974117647730 (Supermetrics, 22 dic), sin
+  Instagram vinculado. Ninguna campaña de portugués creada todavía.
+  (8) **Creatividades de enero: las lleva Lucia, ya no Marta** (Lucia). CLAUDE.md y el pendiente
+  `t-261214-creat-enero`, al día. Lo que falta, según el repo de Meta: «¿Cuánto cuesta…?» en vídeo, cartel y
+  carrusel (Daniela, 4 ene; Morgane, 11 ene), la profe que se presenta en francés y en portugués, y las
+  colaboraciones nuevas (solo está Noelia).
+  (9) **Diluu Wrapped 2026 no se hace** (Lucia, ≈ 22:40 Bali; caducaba el 5 ene y seguía sin decidir).
+  (10) **Calendario de portugués, confirmado por Lucia** (campañas creadas el lunes 28 dic) y **profes apuntadas en
+  el plan**: el pendiente del 30 dic (`t-261230-pt-comprobar`) incluye comprobar que la segunda profe ha puesto su
+  disponibilidad para EE. UU.
+  **En `meta/`:** apuntado en `contexto/negocio.md`, en el diario del 22 dic y en el plan de creativos de enero;
+  subido a GitHub el 22 dic con el OK de Lucia («Sí, súbelo»).
+
 - **2026-12-21** · **Growth unificado: la raíz es `Projects/CMO`, con `google/` dentro y `meta/` con su repo propio;
   Google Ads pasa a una rutina diaria en la nube** (Lucia, ≈ 21:20 Bali, sobre el inventario y las dos opciones de
   Claude del 20 dic; sustituye al plan del 13 oct de una carpeta `growth/` nueva; permiso para commits locales, sin

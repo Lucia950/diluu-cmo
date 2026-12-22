@@ -13,6 +13,23 @@ Lo previo de creatividades está en el proyecto FACEBOOK ADS (`informes/portugue
 | Variante y mercados | Portugués de Brasil. Dos campañas: EE. UU. y Europa (Lucia, 10 dic). **Europa = todos los países menos Portugal** (Lucia, 18 dic); se lee por país. Búsqueda de Google en portugués, sí (Lucia, 18 dic) |
 | Gasto diario | £20 al día en EE. UU. y £20 al día en Europa, para comparar el coste de adquisición (Lucia, 11 dic). **Sin límite de gasto diario ni punto de lectura por importe; se mira cada día** (Lucia, 18 dic) |
 
+## Arranque: 31 dic 2026 (Lucia, 22 dic)
+
+Las campañas de Meta arrancan el jueves 31 dic (antes, 5 ene). Calendario de Claude; Lucia confirmó el 22 dic
+que las campañas se crean el lunes 28:
+
+| Fecha | Qué |
+| --- | --- |
+| Mié 23 dic | utm comprobado en Stripe: alguien llega al paso de pago de `/trial-pt/` desde un enlace con utm y Claude lee el intento (`landing`, `utm_campaign`, `utm_id`). El 22 dic no hay ninguno |
+| Jue 24 dic | Piezas y textos elegidos (10 vídeos y 4 carteles en la hoja de Evelyn; 3 o 4 por campaña) y convención de utm fijada |
+| Lun 28 dic | Dos campañas creadas en Meta, en la sesión de `meta/` y con el OK de Lucia, con inicio programado el 31 dic. Margen de tres días para la revisión de Meta y una segunda vuelta si rechaza algo |
+| Mié 30 dic | Anuncios aprobados, reserva de prueba de punta a punta, huecos de enero visibles con horario de Europa y de EE. UU., búsqueda de Google preparada |
+| Jue 31 dic | Arranque y lectura diaria (pruebas de Stripe con `landing = /trial-pt/`) |
+| Jue 14 ene | Primera lectura a 14 días y decisión sobre Japón, Australia y Canadá (antes, 19 ene) |
+
+Profes (Lucia, 22 dic): Evelyn cubre Europa con su disponibilidad de enero; otra profe pondrá la suya para EE. UU.
+La página «Diluu Português» ya sale en la cuenta act_2456974117647730 (22 dic), sin Instagram vinculado.
+
 ## Cómo se mide
 
 - **Coste por prueba pagada** = gasto de las campañas de portugués (Meta, y Google si se abre) ÷ pruebas pagadas de Stripe
