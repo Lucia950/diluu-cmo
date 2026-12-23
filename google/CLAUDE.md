@@ -73,6 +73,8 @@ se escriben desde la raíz del repo.
   23 dic al 1 ene es normal que solo gaste Marca y que el historial muestre esas pausas; no las marques
   como cambio sin decisión. El 23 dic comprueba que las tres están en pausa y el 2 ene que vuelven a
   estar activas; si alguna no, va la primera en «Para Lucia». Las dos reglas se pueden borrar después.
+  **Comprobado el 23 dic (≈ 13:25 Bali):** las tres están en pausa (leído en la campaña; la pausa no sale
+  en el historial de cambios) y Marca sigue activa.
 
 - **Activas y presupuesto:** «Búsqueda - Español - keywords EN» £12/día (grupos Online, Heritage e
   «Inglés - Genérico»; sin partners de búsqueda; sin Canadá, Australia ni Francia); «Búsqueda - Francés
