@@ -74,7 +74,8 @@ se escriben desde la raíz del repo.
   como cambio sin decisión. El 23 dic comprueba que las tres están en pausa y el 2 ene que vuelven a
   estar activas; si alguna no, va la primera en «Para Lucia». Las dos reglas se pueden borrar después.
   **Comprobado el 23 dic (≈ 13:25 Bali):** las tres están en pausa (leído en la campaña; la pausa no sale
-  en el historial de cambios) y Marca sigue activa.
+  en el historial de cambios) y Marca sigue activa. **24 dic:** la pausa ya sale en el historial (23 dic 00:11, hora del
+  conector, autor «Bulk Actions»: es la regla).
 
 - **Activas y presupuesto:** «Búsqueda - Español - keywords EN» £12/día (grupos Online, Heritage e
   «Inglés - Genérico»; sin partners de búsqueda; sin Canadá, Australia ni Francia); «Búsqueda - Francés
