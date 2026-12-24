@@ -3,7 +3,8 @@
 
 Genera, en la carpeta de salida:
   - muestra-aprendo-a-leer-y-escribir.pdf  (portada, página de familias, vocales, la M y una
-    página final con botón al cuaderno completo)
+    página final con botón al cuaderno completo; en la nota «Para las familias» se quita
+    «izquierda» y «derecha», que en un PDF suelto no existen)
   - a-plus/recomendado y a-plus/minimo     (imágenes del contenido A+ de Amazon)
 
 Uso (python3 -I para no cargar nada de la carpeta de los PDF):
@@ -13,6 +14,7 @@ El enlace es a donde lleva el botón de la última página de la muestra.
 """
 import os
 import sys
+from statistics import median
 
 sys.path.append(sys.argv[1])
 from PIL import Image, ImageDraw, ImageFilter, ImageFont  # noqa: E402
@@ -103,8 +105,105 @@ def pagina_final(portada, pepe):
     return im, boton
 
 
+def _grupos(v, minhueco=1):
+    g, ini, fin, hueco = [], None, 0, 0
+    for i, x in enumerate(v):
+        if x:
+            if ini is None:
+                ini = i
+            fin, hueco = i, 0
+        elif ini is not None:
+            hueco += 1
+            if hueco >= minhueco:
+                g.append((ini, fin))
+                ini = None
+    if ini is not None:
+        g.append((ini, fin))
+    return g
+
+
+def familias_sin_lados(img):
+    """Nota «Para las familias» de la página 2 sin «izquierda» ni «derecha» (en un PDF suelto no hay
+    páginas enfrentadas): «En cada letra se repasa, se lee y se juega.» La letra del libro (Century
+    Gothic) no está en este ordenador, así que la frase se recompone con las palabras de la propia
+    página y el resto del párrafo se vuelve a repartir en líneas."""
+    X0, X1, Y0, Y1 = 150, 1990, 1975, 2190  # el párrafo, bajo el título de la nota
+    z = img.crop((X0, Y0, X1, Y1))
+    w, h = z.size
+    px = z.load()
+    fondo = tuple(int(median(px[x, y][c] for x in range(0, w, 7) for y in range(0, h, 5))) for c in range(3))
+    osc = [[sum(abs(px[x, y][c] - fondo[c]) for c in range(3)) > 60 for x in range(w)] for y in range(h)]
+    lineas = _grupos([any(r) for r in osc], 3)
+    assert len(lineas) == 3, lineas
+    M = 5  # margen sobre y bajo la tinta de cada línea
+    palabras, glifos = [], []
+    for (s, e) in lineas:
+        gl = _grupos([any(osc[y][x] for y in range(s, e + 1)) for x in range(w)], 1)
+        pal, act = [], [gl[0]]
+        for a, b in zip(gl, gl[1:]):
+            if b[0] - a[1] - 1 >= 10:  # espacio entre palabras (entre letras no pasa de 7)
+                pal.append(act)
+                act = []
+            act.append(b)
+        pal.append(act)
+        palabras.append(pal)
+    assert [len(p) for p in palabras] == [18, 14, 8], [len(p) for p in palabras]
+
+    def trozo(li, x_ini, x_fin, filas=None):
+        s, e = lineas[li]
+        t = z.crop((x_ini, s - M, x_fin + 1, e + M + 1))
+        if filas:  # solo esas filas (de la línea); el resto, fondo
+            limpio = Image.new("RGB", t.size, fondo)
+            limpio.paste(t.crop((0, filas[0] + M, t.width, filas[1] + M + 1)), (0, filas[0] + M))
+            t = limpio
+        return t
+
+    def pal(li, i, quitar=0):
+        g = palabras[li][i]
+        g = g[:len(g) - quitar] if quitar else g
+        return trozo(li, g[0][0], g[-1][1])
+
+    def hueco(li, i):  # espacio original entre la palabra i y la siguiente
+        return palabras[li][i + 1][0][0] - palabras[li][i][-1][1] - 1
+
+    ESP = 16
+    # La coma sale de la mitad de abajo del punto y coma de «lee;».
+    pyc = palabras[0][10][-1]
+    s0, e0 = lineas[0]
+    fil = _grupos([any(osc[y][x] for x in range(pyc[0], pyc[1] + 1)) for y in range(s0, e0 + 1)], 1)
+    assert len(fil) == 2, fil
+    coma = trozo(0, pyc[0], pyc[1], filas=fil[1])
+    pega = pyc[0] - palabras[0][10][-2][1] - 1  # lo que separa «lee» de su punto y coma
+
+    # (imagen, espacio que la separa de lo anterior)
+    serie = [(pal(0, 0), 0), (pal(2, 6), ESP), (pal(1, 6, quitar=1), ESP), (pal(0, 6), ESP),
+             (pal(0, 7), hueco(0, 6)), (coma, pega), (pal(0, 9), ESP), (pal(0, 10, quitar=1), hueco(0, 9)),
+             (pal(0, 8), ESP), (pal(0, 16), ESP), (pal(0, 17), hueco(0, 16))]
+    for li in (1, 2):
+        for i in range(len(palabras[li])):
+            serie.append((pal(li, i), hueco(li, i - 1) if i else ESP + 2))
+    ANCHO = palabras[0][-1][-1][1] - palabras[0][0][0][0] + 12  # la línea más larga del original
+    x_izq = palabras[0][0][0][0]
+    filas_out, x = [[]], 0
+    for t, esp in serie:
+        if x and x + esp + t.width > ANCHO:
+            filas_out.append([])
+            x = 0
+        x += esp if x else 0
+        filas_out[-1].append((t, x))
+        x += t.width
+    assert len(filas_out) <= 3, len(filas_out)
+    out = img.copy()
+    out.paste(fondo, (X0 + x_izq - 6, Y0 + lineas[0][0] - M - 2, X0 + palabras[0][-1][-1][1] + 8, Y0 + lineas[2][1] + M + 3))
+    for k, fila in enumerate(filas_out):
+        for t, x in fila:
+            out.paste(t, (X0 + x_izq + x, Y0 + lineas[k][0] - M))
+    return out
+
+
 def muestra(interior, portada):
     hojas = [portada] + [pagina(interior, n) for n in range(2, 8)]  # familias, vocales y la M
+    hojas[1] = familias_sin_lados(hojas[1])
     pepe = pagina(interior, 1).crop((860, 1720, 1290, 2260))
     final, boton = pagina_final(portada, pepe)
     hojas.append(final)

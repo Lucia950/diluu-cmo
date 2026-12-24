@@ -1,5 +1,37 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-24** · ***Aprendo a leer y escribir en español*: muestra corregida y subida a Drive con enlace público**
+  (Lucia, ≈ 14:10 Bali, sobre el repaso de Claude de esa hora; pendiente `t-270115-leer-muestra` del Plan 2027, marcado
+  por Claude; artefacto «Plan 2027 de Diluu», versión 1798092890-fd72).
+  (1) **La cubierta que quedó subida en KDP es la del título en arco** (Lucia), la misma de la muestra: no se regenera
+  la portada. **La ficha pública de Amazon.com seguía enseñando la del título recto** el 24 dic a las ≈ 14:00 Bali
+  (imagen `71yNRD59sPL`, la misma que el 19 dic; curl). Sin mirar en KDP por qué no ha cambiado. La puerta del 27 dic
+  para el email del 28 pide la portada final en la ficha.
+  (2) **Nota «Para las familias» de la muestra, cambiada** (Lucia: «ok arregla esto»): «En cada letra se repasa, se lee
+  y se juega.» en lugar de «En la página de la izquierda se repasa y se lee; en la de la derecha se juega.» (en un PDF
+  suelto no hay páginas enfrentadas). **La frase es de Claude, sin revisar.** Como Century Gothic no está en el
+  ordenador, está recompuesta con las palabras de la propia página (`familias_sin_lados` en
+  `scripts/libro-leer-materiales.py`); las otras siete páginas son idénticas, píxel a píxel, a las del 19 dic. El libro
+  impreso no cambia.
+  (3) **En Drive, con acceso «cualquier persona con el enlace»** (Lucia: «sí»): «Aprendo a leer y escribir en español -
+  Muestra.pdf», id `1UUOFW5cpoESlOtgSwFm4Ew6MSilX2iFM`, en la raíz del Drive conectado a Claude (la cuenta personal de
+  Lucia, no una de Diluu). Vista: `https://drive.google.com/file/d/1UUOFW5cpoESlOtgSwFm4Ew6MSilX2iFM/view`; descarga
+  directa: `https://drive.usercontent.google.com/download?id=1UUOFW5cpoESlOtgSwFm4Ew6MSilX2iFM&export=download&confirm=t`
+  (probada sin sesión: baja el mismo fichero, 2,7 MB). El botón de la página 8 sigue llevando a
+  `mybook.to/aprendoaleer`.
+  (4) **Corrección de Claude a lo que dijo antes de subirla:** no puede sustituir el contenido de un fichero ya subido
+  (el conector de Drive solo cambia nombre, carpeta y permisos); si la muestra cambia, o la sustituye Lucia en Drive
+  («Gestionar versiones») o cambia el enlace. **Enlace corto creado por Claude (Lucia, ≈ 14:15 Bali: «Sí, créalo»;
+  skill `enlaces-qr`): `l.diluu.com/leer-muestra`** (alias `l.diluu.com/KF3Q`), hacia la vista de Drive; es el que va
+  en el botón del email. Probado por curl como móvil sin sesión: redirige y Drive enseña el PDF. Si la muestra se
+  vuelve a subir, se cambia el destino del enlace corto. **Puesto por Claude, sin confirmar:** las UTM (`email` /
+  `email` / `libro-leer-es` / `muestra`; Drive las ignora) y que las profes (18 ene) y ventas (19 ene) lleven su
+  propio enlace corto cuando toque, sin crear. Sus primeras visitas son las pruebas de Claude.
+  (5) **Para el email del 28 dic** (Lucia: «apúntatelo para cuando hagamos el mail»): una línea que diga que la muestra
+  hay que imprimirla; el PDF no lo dice. Apuntado en la nota del pendiente `t-261228-leer-vacaciones` y en el brief del
+  email del lanzamiento. Sin comprobar: que las 718 familias estén en una lista de Brevo. El pendiente de las copias
+  en papel (`t-261221-leer-copias`) está marcado desde el 21 dic, sin nota: sin dato de si alguien la ha revisado ya.
+
 - **2026-12-22** · **Ads de enero: la vuelta del 31 dic repone el nivel de primeros de diciembre, portugués arranca
   el 31 dic y las creatividades de enero las lleva Lucia** (Lucia, ≈ 22:15 Bali, sobre el repaso de Claude de esa
   tarde; artefacto «Plan 2027 de Diluu», versión 1797949021-5924).
