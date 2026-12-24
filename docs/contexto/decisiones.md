@@ -32,6 +32,51 @@
   email del lanzamiento. Sin comprobar: que las 718 familias estén en una lista de Brevo. El pendiente de las copias
   en papel (`t-261221-leer-copias`) está marcado desde el 21 dic, sin nota: sin dato de si alguien la ha revisado ya.
 
+- **2026-12-24** · **Web general con portugués: brief para el developer, escrito; decisiones de Claude, sin confirmar**
+  (Lucia lo pide, ≈ 13:30 Bali; escrito ≈ 14:05; docs/analisis/encargo-dev-2026-12-24-web-portugues.md; pendiente
+  `t-261229-web-pt-brief`). **Leído el 24 dic por curl:** las tres portadas no nombran el portugués (título, bloque
+  «Two languages, one method: play» con dos tarjetas y ventana de idioma con dos opciones, que carga la landing en un
+  `iframe`); `/portuguese-classes-for-kids/`, `/pt/` y `/pt-br/` dan 404; **`/trial-pt/` sigue con `noindex, nofollow`**
+  y su hreflang es `pt-BR`; sitemap estático, 184 URL (50 que no son del blog); la API de precios (16 dic) no distingue
+  idioma y no tiene reales. **Búsqueda (Keyword Planner, 24 dic):** «aulas de português para crianças» y «português
+  para crianças», 50 y 90 al mes en Brasil y ≈ 10 en EE. UU.; el planificador no da cifra para ninguna búsqueda en
+  inglés con «for kids». Lectura de Claude: la web no trae familias por Google en el primer trimestre; sirve para que
+  quien llega por el email del 3 ene o por el menú encuentre el portugués.
+  **Puesto por Claude, sin confirmar:** (1) dos bloques: A para el 2 ene (página de clases en inglés,
+  `/portuguese-classes-for-kids/`, y en portugués, `/pt/aulas-de-portugues-para-criancas-online/`, con el molde de la
+  de francés; portadas con tres idiomas; ventana de idioma; `/pt/` con 302; hreflang; sitemap; `llms.txt`; landing a
+  `index`; menú y pie de las 50 páginas) y B para después (versiones en español y francés, portada en portugués,
+  fichas de profes); si A no llega, lo primero que se cae es el menú y el pie; (2) portugués existe en inglés y en
+  portugués, y las portadas y menús en español y francés enlazan la página en inglés; (3) el H1 en portugués dice
+  «crianças que crescem fora do Brasil»; (4) hreflang `pt` y no `pt-BR` (el público vive fuera de Brasil); (5) sin
+  páginas por edad, herencia ni lectoescritura hasta el 6 abr; (6) las reseñas son las seis de la landing con su
+  aviso y los vídeos de familias se quitan; (7) todos los textos del brief (inglés, español, francés y portugués).
+  **Seis marcas [CONFIRMAR] para Lucia:** nombres, país y fotos de las profes; si todas son de Brasil; fecha de las
+  primeras clases; si eventos y amigos por carta valen para portugués; si hay lectoescritura; y la revisión del
+  portugués por Evelyn, sin la que la página en portugués no se publica. **Visto de paso:** `/es/` dice «decides si
+  seguís» (vosotros), en la página y en el schema; va en el brief. Sin enviar al developer: lo pega Lucia. El menú
+  del blog se cambia desde el repo del blog cuando la página exista.
+  **Respuestas de Lucia (≈ 14:20 Bali) y segunda versión del brief (≈ 14:40):** (a) **las cuatro versiones de la
+  página de clases para el email del 3 ene** (inglés, portugués, español y francés; deja sin efecto el reparto en dos
+  bloques de Claude): `/es/clases-de-portugues-para-ninos-online/` y `/fr/cours-de-portugais-pour-enfants-en-ligne/`
+  (slugs de Claude), hreflang a cuatro, selector con los cuatro idiomas en esas páginas, y tarjetas, menús y pies de
+  cada idioma a su versión; sitemap 184 → 188; (b) **profes: Evelyn y Sylvain, de Brasil**; foto de Sylvain subida
+  por Lucia (`data/web-portugues/profe-sylvain.png`, fuera de git); **falta la foto de Evelyn** (sin ella, el bloque de
+  profes va sin fichas); (c) **primeras clases, lunes 4 ene**; (d) **eventos de la comunidad sí, amigos por carta no**;
+  (e) **hay lectoescritura en portugués en enero**; (f) **Evelyn revisa el portugués cuando la página esté subida**,
+  no antes de publicar. **Puesto por Claude, sin confirmar:** la lectoescritura va solo como pregunta frecuente, sin
+  decir si es individual o en grupo (no lo sé); desde las páginas en español y francés el botón de prueba abre la
+  landing en inglés (`/trial-pt/?lang=en`), como ya hace la página de francés en español; Evelyn en la tarjeta «en
+  directo» del hero; si no llega todo el 2 ene, se cae primero el menú y el pie y después la versión en francés.
+  Pendiente `t-261229-web-pt-brief`, marcado. Sin cambiar: el texto de `t-270105-web-pt-minimo` en el Plan 2027, que
+  sigue diciendo «en inglés y en portugués».
+  **≈ 14:50 Bali: Lucia sube la foto de Evelyn** (`data/web-portugues/profe-evelyn.png`, 504 × 516 px, fuera de
+  git). El bloque de profes va con las dos fichas y el encargo queda sin ninguna marca [CONFIRMAR] abierta: listo
+  para que Lucia lo pegue en el proyecto del developer.
+  **≈ 15:00 Bali: la lectoescritura en portugués es solo individual** (Lucia), como en español y francés. La
+  pregunta frecuente de las cuatro versiones lo dice así («in one-to-one classes», «em aulas individuais», «en clases
+  individuales», «en cours individuels»), sin precio propio en el texto.
+
 - **2026-12-22** · **Ads de enero: la vuelta del 31 dic repone el nivel de primeros de diciembre, portugués arranca
   el 31 dic y las creatividades de enero las lleva Lucia** (Lucia, ≈ 22:15 Bali, sobre el repaso de Claude de esa
   tarde; artefacto «Plan 2027 de Diluu», versión 1797949021-5924).
