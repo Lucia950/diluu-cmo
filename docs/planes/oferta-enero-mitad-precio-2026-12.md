@@ -281,3 +281,9 @@ Coste: $0,06–0,08 por mensaje; ≈ $50–105 según a cuántas familias que ca
 - Si el backend puede limitar `ENERO50` al plan mensual.
 - La letra pequeña copia las condiciones de Black Friday («el pago de enero no es reembolsable»): la confirma Lucia.
 - Las traducciones al inglés y al francés son de Claude, sin revisión nativa.
+
+**WhatsApp, decidido (Lucia, 25 dic):** a las 102 familias que recibieron «Hoy es el último día» el 21 dic no se les
+vuelve a escribir por WhatsApp; no se crea plantilla «sigue hasta el 31». El 31 dic sale la misma plantilla
+(`enero50_ultimo_dia_prueba_{esp|fra}_v2`) solo a las familias de fuera de EE. UU. y Canadá que no la recibieron el 21
+(36 según el plan del 22 dic; se recuenta ese día). El script del envío ya excluye por teléfono a quien figura en
+`whatsapp_enero50_enviados.json`.

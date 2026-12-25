@@ -1,5 +1,19 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-25** · **«Enero al 50 %»: no se crea plantilla de WhatsApp «la oferta sigue hasta el 31»; el 31 dic sale
+  «Hoy es el último día» solo a quien no la recibió el 21** (Lucia, ≈ 14:40 Bali, al preguntar si había plantilla para
+  avisar de la ampliación fuera de EE. UU.). Cada familia recibe ese WhatsApp una sola vez: las **102 familias de
+  prueba sin curso** que lo recibieron el 21 dic (73 de Europa, Asia, Oceanía y África y 29 de América sin EE. UU.;
+  registro del envío, `whatsapp_enero50.log`) no reciben otro WhatsApp de la oferta. El 31 va la plantilla ya aprobada
+  `enero50_ultimo_dia_prueba_{esp|fra}_v2` (es, en, fr) a las familias de fuera de EE. UU. y Canadá que no la
+  recibieron (36 según el plan del 22 dic; se recuenta ese día), con el OK de Lucia al envío. Es el pendiente
+  `t-261231-e50-whatsapp-final`, que no cambia. Descartada la propuesta de Claude de una plantilla nueva para las 102.
+  **Leído el 25 dic en la cuenta de WhatsApp:** no existe ninguna plantilla de envío masivo que diga «hasta el 31»;
+  las `call_2_no_contesta_enero50` (y `_v2`) sí lo dicen, pero son de ventas («Te acabo de llamar…»); las
+  `enero50_ultimo_dia_ex_*` no se llegaron a enviar (el 21 no fue a ninguna familia que canceló). **Sin cambios:** el
+  SMS a las 93 familias de EE. UU. (`t-261223-e50-sms-93`), que Lucia movió al 28 dic y depende de que Brevo apruebe
+  el número (rechazado el 22 dic; sin volver a comprobar). Sin mirar: cuántas de las 102 se han matriculado desde el 21.
+
 - **2026-12-24** · ***Aprendo a leer y escribir en español*: muestra corregida y subida a Drive con enlace público**
   (Lucia, ≈ 14:10 Bali, sobre el repaso de Claude de esa hora; pendiente `t-270115-leer-muestra` del Plan 2027, marcado
   por Claude; artefacto «Plan 2027 de Diluu», versión 1798092890-fd72).
