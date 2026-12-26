@@ -26,6 +26,76 @@
   mensual (2 ene) y la auditoría mensual de Meta (1 ene). Las sesiones antiguas de la app abiertas en esas dos
   carpetas conservan el historial, pero no se pueden continuar.
 
+- **2026-12-26** · **Vuelta del 31 dic: reparto por línea, aprobado en su segunda versión (punto 13)** (Lucia la pide hoy,
+  ≈ 16:40 Bali, en vez de esperar a la rutina de Meta del lunes 28; pendiente `t-261223-enero-probada`, que ella movió
+  del 28 al 26 dic; en `meta/` es la propuesta A120 del backlog).
+  (1) **Estado leído el 26 dic:** reparto sin proponer; español listo (test de EE. UU. con 4 de 4 anuncios); francés en
+  pausa (campaña principal hasta el 31, test desde el 11 dic); **ninguna campaña de portugués creada** (prevista el
+  28 dic con inicio el 31; piezas, utm y página, listos). Comprometido hoy: £215/día (núcleo ES 75, test ES 90, pool
+  50) más ≈ £20 reales de retargeting.
+  (2) **Referencia, 2–6 dic (£520 comprometidos; £512/día de gasto real, Supermetrics):** núcleo ES 150, test ES 90,
+  pool 50, Canadá ES 55, «Ya nos conocen» 25, núcleo FR 90, test FR 60; el retargeting a 14 días (≈ £20) iba fuera
+  de la suma.
+  (3) **Propuesta para el 31 dic (£/día):** núcleo ES 75 → 150 · test ES 90 → 135 · pool Europa 50 → 65, solo si su
+  lectura a 14 días del 28 dic da ≤ £50 por prueba · Canadá ES vuelve a 40 (estaba en pausa «hasta enero») · núcleo
+  FR vuelve a 45, no a 90 · test FR vuelve a 60 con las piezas 213 y 222 · retargeting igual · «Ya nos conocen» no
+  vuelve · £25 sin asignar hasta la lectura del 7–8 ene. Suma £495 más ≈ £20 de retargeting; portugués (£40), aparte
+  (sigue siendo interpretación de Claude). Enero saldría en ≈ £17.200 de Meta.
+  (4) **Datos** (diario de Meta del 25 dic, familias con primera prueba del 4 al 17 dic; £ por prueba y por familia
+  matriculada): núcleo ES 57 y 257 · test ES 53 y 152 · pool 37 y 99 · núcleo FR 85 y 312 · retargeting 53 y 239;
+  Meta entero 57 y 191. En la semana con el francés en pausa entraron 8 pruebas francesas sin anuncio. Canadá,
+  30 nov–13 dic: £74 por prueba, 2 de 9 familias matriculadas. Muestras de 3 a 8 matrículas por línea.
+  (5) **Tramo de gasto: diciembre va en £63,9 de CAC de medios** (1–25 dic: Meta £10.149 + Google £336 = £10.485,
+  Supermetrics; 164 suscripciones creadas en diciembre y vivas, Stripe Sigma, 157 del 1 al 21 y 7 del 22 al 25).
+  Cierra en ≤ £65 solo con ≈ 23 suscripciones más del 26 al 31; al ritmo de estos días, ≈ £70 (estimación de Claude,
+  con ≈ £1.665 más de gasto): tramo «mantener». La vuelta a £520 se sostiene porque la decidió Lucia el 22 dic, pero
+  el +20 % semanal no se podría usar en enero. Con ≈ £18.500 de paid en enero, ≤ £65 pide ≥ 285 suscripciones vivas.
+  (6) **Riesgos:** núcleo ES +100 % y test ES +50 % en un solo paso reinician el aprendizaje (la regla por campaña es
+  +20–30 %); del 31 dic al 3 ene no hay clases, así que la primera lectura que decide es la del 14 ene.
+  (7) **Lista del grupo de control de la ventana del 5–17 ene** (Lucia pregunta de dónde sale): no existe todavía.
+  Sale del sorteo de los segmentos de la ventana, como en «Enero al 50 %» (`publico.py` de
+  `design-system/landings/_email-preview/enero-50/`: 10 % al azar por tramo, fijado en `control.json` y cargado en
+  Brevo como `ENERO50_control`); esa lista, con email y teléfono, se sube en Ads Manager como público de clientes y
+  se excluye en el ad set de retargeting. Con la propuesta de dos segmentos del 25 dic serían ≈ 52 familias; con los
+  cuatro segmentos aprobados el 10 dic, ≈ 1.000. **Sin comprobar:** que Meta acepte como exclusión una lista tan
+  pequeña. Depende de que se apruebe la ventana (`t-261228-ventana-enero`).
+  (8) **Hecho por Claude:** apuntado para el próximo brief de creativos (Lucia: «apúntalo»): «¿Cuánto cuesta…?» en
+  vídeo, cartel y carrusel y la profe que se presenta en francés y portugués, en
+  `meta/informes/plan-creativos-enero-2027.md` y en la nota del pendiente `t-261214-creat-enero`. **Nada cambiado en
+  la cuenta de Meta; los cambios de `meta/`, sin subir a GitHub.**
+  **Respuestas de Lucia (≈ 17:15 Bali) y segunda versión de Claude.**
+  (9) **Decidido por Lucia: la ventana de retargeting del 5–17 ene va sin grupo de control** («mejor sin grupo de
+  control»). Deja sin efecto, para esta ventana, el control del 10 % aprobado el 10 dic y el punto (7): no hay lista
+  que sortear ni exclusión que subir a Meta. Consecuencia: no se podrá saber cuántas familias habrían vuelto solas;
+  el éxito se lee en altas brutas de los segmentos. **Interpretación de Claude, sin confirmar:** vale solo para
+  enero; las ventanas de agosto y noviembre siguen como se aprobaron.
+  (10) **Decidido por Lucia: los briefs de creativos son siempre los lunes; el vídeo de la profe en francés se le
+  pide a Morgane y el de portugués a Evelyn, cuando Evelyn lleve algunas clases** (empieza el 4 ene; todavía no ha
+  dado ninguna). **Puesto por Claude, sin confirmar:** francés, en el brief del lunes 28 dic; portugués, como pronto
+  en el del lunes 18 ene (dos semanas de clases).
+  (11) **Lucia pregunta si, visto el riesgo de aprendizaje, es mejor dejar lo que hay y crear campañas nuevas.**
+  Opinión de Claude: campañas nuevas para el mismo público, no (empiezan de cero, parten las compras entre dos
+  campañas y repiten el error n.º 1 de la cuenta); pero el salto del test sí sobra. Cuentas: a £53 por prueba, £75 al
+  día son ≈ 10 compras a la semana y £150, ≈ 20; Meta pide ≈ 50 a la semana para salir de aprendizaje, así que dos
+  campañas de £75 aprenden peor que una de £150. La campaña principal ya estuvo en £150 hace tres semanas con el
+  mismo coste por prueba (≈ £53 frente a £52–59 a £75). Sin leer en la cuenta el estado de aprendizaje de cada
+  campaña. **Segunda versión del reparto, sin aprobar (£/día):** principal de español 75 → 150 en un paso · **test
+  de español se queda en 90** (sin tocar; sus dos anuncios nuevos se leen el 8 ene) · pool Europa 50 → 65 con la
+  misma condición · Canadá 40 · francés principal 45 · test de francés 60 · retargeting igual · **£70 sin asignar
+  hasta la lectura del 7–8 ene** (antes £25). Suma £450 más ≈ £20 de retargeting; portugués (£40), aparte.
+  (12) **Lucia: «podemos subir el presupuesto si fuese necesario».** Sí, no hay techo; pero la regla sube el gasto
+  cuando el CAC es ≤ £65, no cuando faltan suscripciones: quedarse corto de 285 es tener el CAC por encima de £65, y
+  ahí la regla dice mantener. **Propuesta de Claude, sin aprobar:** no esperar al 1 feb para poder subir; lectura el
+  lunes 18 ene del CAC de medios del 1 al 17 ene (Stripe) y, si es ≤ £65, +20 % esa semana.
+  (13) **Aprobado por Lucia (≈ 17:30 Bali: «Sí, apruébalo»): el reparto de (11) para el jueves 31 dic.** Principal de
+  español £150, test de español £90 (sin tocar), pool £65 solo si su lectura del 28 dic da ≤ £50 por prueba (si no,
+  £50), Canadá £40, francés principal £45, test de francés £60 con las piezas 213 y 222, retargeting igual y £70 sin
+  asignar hasta la lectura del 7–8 ene; £450 comprometidos más ≈ £20 de retargeting, portugués aparte. Lo aplica la
+  rutina de Meta en la ventana del jueves 31. **Fuera de esta aprobación:** la lectura del 18 ene de (12), a qué
+  línea van los £70 y las campañas de portugués (sin crear). En `meta/`: A120 marcada como aprobada en el backlog y
+  apuntado en `contexto/cuenta-meta.md`; **subido a GitHub con el OK de Lucia** (commit ecb4ad1 de `diluu-meta-ads`). Pendiente `t-261223-enero-probada`
+  del Plan 2027, marcado por Lucia (≈ 17:10 Bali); Claude añadió el reparto en la nota. Nada cambiado todavía en la cuenta.
+
 - **2026-12-25** · **«Enero al 50 %»: no se crea plantilla de WhatsApp «la oferta sigue hasta el 31»; el 31 dic sale
   «Hoy es el último día» solo a quien no la recibió el 21** (Lucia, ≈ 14:40 Bali, al preguntar si había plantilla para
   avisar de la ampliación fuera de EE. UU.). Cada familia recibe ese WhatsApp una sola vez: las **102 familias de
