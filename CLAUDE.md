@@ -50,6 +50,9 @@ horas en hora de Bali e indica la zona.
     (`meta/informes/diario/`) y memoria (`meta/memoria/`). Antes de leerlo, `git -C meta pull --rebase`. La cuenta de
     Meta se trabaja en una sesión abierta en `meta/`; una regla o decisión que afecte a Meta se escribe aquí en
     decisiones.md **y** en `meta/`, porque su rutina no ve este repo.
+  - Las carpetas antiguas `FACEBOOK ADS` y `GOOGLE ADS` están archivadas desde el 26 dic 2026 en
+    `~/Documents/Claude/Archivo/` (ahí siguen los vídeos y el material pesado de Meta, que no está en git). No se
+    trabaja en ellas.
 - docs/contexto/: negocio, decisiones (se carga siempre), enlaces y mapa de proyectos.
 - docs/planes/: plan Q4 2026 y hoja de ruta 2027, Navidad, ofertas a testear, referidos.
 - docs/analisis/: estado del Q4 y análisis puntuales. docs/equipo/: plan de entregas de Marta

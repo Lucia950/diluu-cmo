@@ -133,4 +133,5 @@ El porqué y la fecha de cada cambio desde octubre están en `google/memoria/goo
 Una sola rutina diaria en la nube (15:30 Bali desde el 21 dic 2026), skill `google-ads-diaria` (`.claude/skills/google-ads-diaria/SKILL.md` de la
 raíz): cada día la pasada corta; los lunes añade la revisión semanal, los días 1 y 15 la quincenal de
 keywords y anuncios, y el día 2 el cierre mensual. Sustituye a las tres tareas locales
-`google-ads-revision-semanal`, `-quincenal` y `-mensual` (en pausa desde el 21 dic 2026).
+`google-ads-revision-semanal`, `-quincenal` y `-mensual` (retiradas el 26 dic 2026; sus encargos están en
+`~/Documents/Claude/Archivo/tareas-programadas/`, junto a la carpeta antigua `Archivo/GOOGLE ADS`).

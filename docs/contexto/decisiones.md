@@ -1,5 +1,31 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-26** · **Carpetas antiguas de Meta y Google Ads, archivadas; cinco tareas locales antiguas, retiradas**
+  (Lucia, ≈ 17:25 Bali: «Sí, hazlo todo», sobre la comprobación de Claude de las ≈ 17:15; pendiente
+  `u-261221-growth-archivar` del Plan 2027, marcado dos días antes de su fecha).
+  (1) **Comprobado antes de mover:** la rutina de Google en la nube ha subido su diario los seis días del 21 al
+  26 dic (hoy, 15:34 Bali) y la de Meta, hasta hoy a las 08:40; todo `GOOGLE ADS` está en `google/` con su historial
+  (e39ddfe) y sus cuatro cambios sin subir; los 16 cambios sin subir de `FACEBOOK ADS` están en `meta/` (tres líneas
+  no coinciden al pie de la letra porque GitHub tiene la versión posterior).
+  (2) **Movidas, no borradas:** `Projects/FACEBOOK ADS` (512 MB) y `Projects/GOOGLE ADS` (864 KB) están ahora en
+  `~/Documents/Claude/Archivo/`. Dentro de la de Meta sigue lo que no está en git ni en GitHub: `creativos/`
+  (260 MB), tres carpetas `_to_delete_chunks…` (146 MB), cuatro vídeos sueltos (96 MB), el CSV del público de clientes
+  activos de agosto (datos personales), dos HTML del bonus de Daniela y un zip de julio.
+  (3) **Tareas:** las tres de Google (`google-ads-revision-semanal`, `-quincenal`, `-mensual`) ya estaban borradas de
+  la app y solo quedaba su carpeta; `diluu-auditoria-mensual-meta`, igual. `diluu-analisis-diario-meta` (apagada
+  desde el 13 oct) la borró Claude de la app: sus 8 sesiones de ejecución quedan archivadas. Los cinco encargos
+  están en `Archivo/tareas-programadas/`. **Ya no hay respaldo local de la rutina de Meta:** si la nube falla, se
+  abre una sesión en `meta/`.
+  (4) **Rutas al día:** CLAUDE.md, mapa de proyectos, `google/CLAUDE.md`, `google/memoria/`, cinco notas de la
+  memoria del CMO y tres ficheros de `meta/` (dos notas de memoria y un brief). **Los cambios de `meta/`, subidos a
+  GitHub con el OK de Lucia** («Sí, súbelos», ≈ 17:45 Bali; commit 2ec093c de `diluu-meta-ads`).
+  (5) **Puesto por Claude, sin confirmar:** el borrado definitivo se decide el 15 ene 2027 (fecha del plan de
+  migración del 13 oct). **Sin hacer:** las tres rutinas antiguas de Google Ads en la nube, apagadas (chequeo de
+  averías, quincenal y estrategia mensual), que Claude no puede borrar desde aquí; el repo `diluu-google-ads` sigue
+  en GitHub, sin uso. **Sin probar todavía en la nube:** el primer lunes completo de Google (28 dic), su cierre
+  mensual (2 ene) y la auditoría mensual de Meta (1 ene). Las sesiones antiguas de la app abiertas en esas dos
+  carpetas conservan el historial, pero no se pueden continuar.
+
 - **2026-12-25** · **«Enero al 50 %»: no se crea plantilla de WhatsApp «la oferta sigue hasta el 31»; el 31 dic sale
   «Hoy es el último día» solo a quien no la recibió el 21** (Lucia, ≈ 14:40 Bali, al preguntar si había plantilla para
   avisar de la ampliación fuera de EE. UU.). Cada familia recibe ese WhatsApp una sola vez: las **102 familias de
