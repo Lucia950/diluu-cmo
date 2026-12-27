@@ -1,5 +1,85 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-27** · **Google Ads, etiqueta de conversión de `/thank-you`: revisada por Claude, no está rota; sin compra
+  real de prueba** (Lucia: «mírame esto», sobre el pendiente `u-261221-google-marca-pago`; ≈ 16:00–16:45 Bali; nada
+  cambiado en Google Ads, en la web ni en el Plan 2027).
+  (1) **Cómo está montada:** «Purchase (diluu.com/thank-you)» (id 7681960219) es una conversión por URL, sin código en
+  la página: la etiqueta `AW-722667474` la envía sola cuando carga una página de `https://diluu.com` cuya dirección
+  contiene `thank-you` (regla leída en el `gtag.js` en vivo). `/thank-you/` y `/trial-sp/` cargan esa etiqueta; no hay
+  modo de consentimiento que la bloquee. La página en vivo es idéntica a la del repo de landings.
+  (2) **A dónde llega la familia tras pagar:** `/thank-you/?order_id=…&value=…&currency=…` más la query de entrada
+  (utm, gclid, `lang`); con PayPal, iDEAL, Link o 3DS, además `payment_intent`, `payment_intent_client_secret` y
+  `redirect_status`. El anuncio de marca lleva a `/trial-sp/?lang=es&utm_source=google&utm_medium=cpc&utm_campaign=marca-es`.
+  (3) **Probado en el Chrome de Lucia** (sin pedido, sin pago y sin cookie de clic de Google, así que no cuenta como
+  conversión): al cargar `/thank-you/` sale la llamada `googleadservices.com/pagead/conversion/722667474/` con su
+  etiqueta y responde 200. La landing de marca carga con `app.js?v=88`, las dos etiquetas y sin errores de consola.
+  **Sin probar:** el recorrido entero con pago real desde un clic en el anuncio (Claude no introduce datos de pago).
+  (4) **Las dos pruebas de Stripe que Google no contó:** la del 26 dic (Australia, francés) llega con el identificador
+  del anuncio 817581160729, que no recibe un clic desde septiembre (Supermetrics): es un enlace guardado, fuera de la
+  ventana de conversión. La del 17 dic (EE. UU., clic de marca a las 02:25 UTC, pago a las 02:30) sí es un clic real y
+  no se contó; GA4 sí registró la compra en `/thank-you/`. Del 1 al 13 dic, de 10 pruebas de Stripe con clic de Google
+  dentro de ventana, Google contó 9: una sin contar entra en lo normal.
+  (5) **Lo que sí ha caído:** Marca, 42 clics y 1 prueba real del 14 al 25 dic, frente a una cada ≈ 7–8 clics en la
+  primera quincena; no es la etiqueta (Stripe tampoco tiene más). Sin explicar; coincide con la pausa de clases.
+  (6) **Visto de paso:** la conversión cuenta cualquier carga de `/thank-you/` tras un clic (matrículas, reservas
+  gratis con `free=1`, pagos fallidos), no solo pruebas pagadas; y la URL de gracias lleva el
+  `payment_intent_client_secret` de Stripe, que acaba en GA4 (y en lo que lean los píxeles de la página).
+  **Hecho por Claude:** la skill `google-ads-diaria` (paso de medición) y `google/memoria` dicen ahora que una prueba
+  de Stripe con `gclid` solo cuenta como «no contada» si su clic (`attr_ts`) tiene menos de 30 días. Sin subir a GitHub.
+
+- **2026-12-27** · **Ventana de retargeting de enero: el pendiente se parte en tres planes, uno por público** (Lucia, por
+  la tarde, Bali; hecho por ella en la pestaña Pendientes del Plan 2027). `t-261228-ventana-enero` queda marcado
+  (27 dic, ≈ 16:15 Bali) y lo sustituyen tres pendientes suyos: «Plan retargeting para los que cancelaron»
+  (`u-261225-n759y5`, 27 dic; su nota: «Uso de SMS para USA si no vieron el mail de la oferta»), «Plan retargeting
+  para los que probaron y no se apuntaron» (`u-261225-6gu8r5`, 29 dic) y «Plan retargeting de los que no llegaron a
+  probar» (`u-261225-859wqv`, 2 ene). **Consecuencia, lectura de Claude:** el tercer público (pago de la prueba sin
+  terminar, no presentados y leads) vuelve a tener plan propio; la propuesta de Claude del 25 dic lo dejaba solo con
+  el boletín del 21 ene. Sigue sin aprobar qué recibe cada público. **Avisos de Claude:** (a) SMS a EE. UU.: el
+  número de Brevo estaba en revisión tras el rechazo del 22 dic, sin volver a comprobar; (b) con el tercer plan el
+  2 ene, una plantilla de WhatsApp nueva para ese público llegaría a Meta tres días antes del 5 ene; (c) 90 de las
+  351 exfamilias de ≤ 90 días y 84 de las 310 personas con el pago de la prueba sin terminar no están en Brevo (25
+  dic). **Sin confirmar:** que la ventana siga siendo del 5 al 17 ene para los tres públicos.
+
+- **2026-12-26** · **Portugués: las dos campañas de Meta, creadas y programadas para el 29 dic** (Lucia, por la tarde,
+  Bali: «¿puedes dejar las campañas de portugués programadas para que empiecen el 29/12?»; hecho por Claude en Ads
+  Manager desde el Chrome de Lucia, publicadas ≈ 17:20–17:30 Bali; pendiente `t-261228-pt-meta` del Plan 2027, marcado).
+  (1) **Decidido por Lucia:** las campañas se crean hoy (antes, el 28 dic) y **empiezan el 29 dic** (antes, 31 dic).
+  Impacto en gasto: £40 al día desde el 29 dic, ≈ £80 más en diciembre que con el inicio del 31.
+  (2) **Qué quedó, leído por API después de publicar:** `PT — Prospecting — USA — Compra de prueba`
+  (`120251904434940115`; ad set `120251904434950115`, Estados Unidos) y `PT — Prospecting — Europa — Compra de prueba`
+  (`120251904962670115`; ad set `120251904962700115`, 30 países de Europa sin Portugal). Las dos: ventas, presupuesto de
+  campaña £20 al día, mayor volumen, optimizadas a la conversión «Compra de prueba» del píxel, inicio el 29 dic a las
+  00:00 de Londres (08:00 Bali), sin fecha de fin, página «Diluu Português», destino `https://diluu.com/trial-pt/`, utm de
+  la cuenta, titular «Aulas de português ao vivo para crianças de 4 a 12 anos». Cuatro anuncios por campaña, las mismas
+  piezas (filas 2, 17, 12 y 13 de la hoja de Evelyn); **los 8, en revisión de Meta** (`IN_REVIEW`). Anuncios de EE. UU.:
+  `120251904434960115` (Minha meta 2027), `120251904687820115` (Nunca foi útil), `120251904687830115` (Buscamos pais),
+  `120251904687840115` (Portuguese classes, cartel en dólares). Europa: `120251904962680115`, `120251904962720115`,
+  `120251904962710115` y `120251904962690115` (cartel en euros).
+  (3) **Puesto por Claude, sin confirmar:** hacerlo por Ads Manager (la escritura por Supermetrics sigue bloqueada);
+  público Advantage+ con «Lived in Brazil» como sugerencia, 18–65+, todos los idiomas; excluidos «Clientes activos y en
+  prueba» y «Purchase pixel 180d - sept26» (no los visitantes de la landing a 14 días); ubicaciones Advantage+;
+  botón «See details» (el que pone Meta); el texto del cartel 13 de Europa cerrado con «for only €3» (EE. UU., «$4
+  USD»); titular en portugués también en el cartel en inglés; carteles 4:5 con su 9:16 propio; los dos vídeos subidos
+  comprimidos (9 y 9,6 MB); apagados el catálogo de Shopify, los textos, imágenes y vídeos generados por IA, la
+  traducción y las mejoras de Advantage+; quedan encendidos, como los deja Meta, «Multi-advertiser ads», comentarios
+  relevantes, efectos de vídeo y ajuste de brillo. En la campaña de Europa, anunciante y pagador de la UE = «HeySpanish»
+  (el valor guardado en la cuenta): así saldrá en la Biblioteca de anuncios.
+  (4) **Avisos:** el vídeo «Nunca foi útil» dura 104,5 s (la hoja decía 30 s) y dice «3 euros» (en EE. UU. la prueba
+  cuesta 4 $); el cartel en dólares lleva «4.9 with 200+ Google reviews» y tres citas, y el de euros no (Google tenía
+  108 reseñas el 2 nov); **la reserva de punta a punta de `/trial-pt/` y la disponibilidad de la segunda profe para
+  EE. UU. siguen sin comprobar y los anuncios entregan desde el 29 a las 08:00 Bali**: Claude movió el pendiente
+  `t-261230-pt-comprobar` del 29 al 28 dic. La primera lectura a 14 días se queda en el jueves 14 ene (los 14 días se
+  cumplen el 11 ene; de Claude). La búsqueda de Google de portugués sigue prevista para el 31 dic.
+  **Sin comprobar:** que Meta apruebe los 8 anuncios (se mira el 27–28 dic); que el catálogo no salga en la entrega (la
+  API da `product_extensions` y la experiencia de compra en `OPT_OUT`, pero `product_browsing` en `OPT_IN`); la API
+  guarda en los 8 anuncios un enlace de sitio en francés hacia `/trial-fr/` con las extensiones de sitio apagadas.
+  Los 2 borradores ajenos de Ads Manager, sin tocar.
+  (5) **Registrado:** las 4 piezas, en la pestaña CREATIVOS del tracker (filas 241–244); Plan 2027 (base del
+  artefacto): `t-261228-pt-meta` hecho, lectura diaria al 29 dic, notas en el arranque y en la lectura a 14 días; ficha
+  de portugués. **En `meta/`:** `contexto/negocio.md`, `contexto/cuenta-meta.md`, el diario del 26 dic y la nota de la
+  hoja de Evelyn, **subidos a GitHub el 26 dic con el OK de Lucia** («Sí, súbelo»; commit 9124e0b de
+  `diluu-meta-ads`): la rutina del 28 dic ya lee que las campañas existen y que no hay que crearlas.
+
 - **2026-12-26** · **Carpetas antiguas de Meta y Google Ads, archivadas; cinco tareas locales antiguas, retiradas**
   (Lucia, ≈ 17:25 Bali: «Sí, hazlo todo», sobre la comprobación de Claude de las ≈ 17:15; pendiente
   `u-261221-growth-archivar` del Plan 2027, marcado dos días antes de su fecha).
@@ -96,6 +176,198 @@
   apuntado en `contexto/cuenta-meta.md`; **subido a GitHub con el OK de Lucia** (commit ecb4ad1 de `diluu-meta-ads`). Pendiente `t-261223-enero-probada`
   del Plan 2027, marcado por Lucia (≈ 17:10 Bali); Claude añadió el reparto en la nota. Nada cambiado todavía en la cuenta.
 
+- **2026-12-26** · **Profe y madre en Escocia como cara fija del orgánico de español: propuesta de Claude para la
+  reunión del lunes 28 dic, sin aprobar** (Lucia la pide, ≈ 14:30 Bali; pendiente `u-261221-alba-contenido`).
+  (1) **Leído en producción el 26 dic:** fue clienta antes que profe (familia desde may 2025, profe desde oct 2025);
+  su hijo tiene 7 años, lleva 19 meses en Diluu y ha pasado del programa 4–6 de comprensión al de conversación 7–9
+  (1 plaza activa); ella da 17 plazas en 10 grupos (4–6 y 7–9, conversación, comprensión y teatro), tiene
+  lectoescritura entre sus programas (hoy sin alumnos) y no ha dado ninguna prueba asistida del 1 jul al 5 dic.
+  Tarifa: 8,50 € la clase de 30 min y 12 € la de 45 (≈ 16–17 € la hora).
+  (2) **Propuesta:** piloto de 8 semanas, un reel a la semana publicado desde @diluu.espanol (no como colaboración
+  desde su cuenta: así se puede fijar y usar en anuncios), del 11 ene al 7 mar; ella graba en bruto en dos tandas al
+  mes y Daniela edita y publica. Tres series: orgullo e identidad con su hijo (las ideas de febrero que piden una
+  familia real), las preguntas de las familias sobre leer y escribir (enero, con el libro) y su historia («apunté a
+  mi hijo y acabé dando clase»). Pago: 25 € por pieza entregada, la plaza de su hijo gratis mientras dure y 30 € por
+  familia matriculada desde sus piezas; tope del piloto 400 €. Éxito: ≥ 8 pruebas pagadas con el utm de sus piezas
+  (Stripe) y mediana ≥ 5.000 vistas orgánicas; lectura intermedia el 15 feb y decisión el 15 mar.
+  **Todas las cifras son de Claude, sin precedente propio** (único dato: 801 vistas → 1 prueba; reels de madres, 18,9
+  y 52,6 mil vistas frente a 800–2.800 de los propios).
+  (3) **Sin saber, para preguntar el lunes:** si ella y el padre aceptan que el niño salga en pantalla, si tiene
+  cuenta propia y con cuántos seguidores, cuántas horas tiene, qué idiomas se hablan en casa y si el niño contesta
+  en español. Sin hacer: documento de cesión de imagen.
+  **Respuestas de Lucia (≈ 15:00 Bali):** (a) **el variable por familia no vale**: publicando desde nuestra cuenta
+  las familias entran por el enlace de la bio y no se sabe cuáles vienen por ella; plantea un fijo por horas o por
+  vídeo, «tal vez 100 €»; (b) **no tiene cuenta propia**. **Segunda propuesta de Claude, sin aprobar:** fijo por
+  pieza entregada, no por horas; 50 € por vídeo (100 € son ≈ 6 h de su tarifa por ≈ 1–2 h de trabajo en bruto,
+  estimación sin medir, y 8 vídeos serían 800 €), con cesión para anuncios incluida, la plaza del hijo gratis y un
+  extra de 50 € por cada reel que pase de 10.000 vistas orgánicas a 14 días (se lee de Instagram, no pide
+  atribución); techo al negociar, 75 €. Los dos primeros vídeos, como prueba pagada antes de comprometer los otros
+  seis (no hay nada suyo en cámara que ver). El éxito pasa a medirse por vistas (mediana ≥ 5.000, frente a las demás
+  piezas propias de las mismas semanas); las pruebas, solo como dato en las piezas con «Comenta PRUEBA», que sí
+  llevan utm. Tres variantes según el niño: con cara (8 piezas, las tres series, firma de los dos progenitores y
+  anuncios solo con permiso aparte), sin cara (voz, manos, de espaldas: la que Claude llevaría como oferta de
+  partida) y solo ella (6 piezas, sin la serie de orgullo, umbral de 3.000 vistas).
+  **Decidido por Lucia (≈ 15:15 Bali: «50 € con extra»): a la reunión del 28 dic lleva 50 € por vídeo entregado más
+  50 € por cada reel que pase de 10.000 vistas orgánicas a 14 días.** Dentro de la propuesta, sin que Lucia lo
+  nombrara: la plaza del hijo gratis, el techo de 75 €, los dos primeros vídeos como prueba, las fechas (11 ene–7
+  mar, lectura 15 feb, decisión 15 mar) y la variante sin cara como oferta de partida. Nada hablado todavía con la
+  profe ni con Daniela.
+  **Temas de los 8 vídeos, propuesta de Claude, sin aprobar ni cargar en el gestor** (Lucia los pide): 11 ene «Soy
+  profe de español y mi hijo va a clase con otra profe»; 18 ene «Lee en inglés en el cole. ¿Y en español?»; 26 ene
+  «¿Necesita clases para aprender a leer en español?»; 2 feb «El español es su superpoder»; 9 feb «Cosas que dice un
+  niño que crece entre Escocia y España»; 16 feb «Hablas raro»; 23 feb «Nadie te dice lo cansado que es ser la única
+  que habla español en casa»; 2 mar «Hace año y medio me contestaba en inglés». Los dos primeros son la prueba
+  pagada. Cuatro ya estaban en el calendario como idea (26 ene, 2, 16 y 23 feb) y uno sustituye a otra (11 feb): el
+  piloto añade tres piezas nuevas, no ocho. **Supuestos sin confirmar con ella:** que el niño lee en inglés en el
+  colegio, que antes contestaba en inglés y que ella es la única que habla español en casa.
+
+- **2026-12-25** · **Ventana de retargeting de enero (5–17 ene): lectura de los precedentes y propuesta de Claude, sin
+  aprobar** (Lucia lo pide, ≈ 15:10 Bali; consultas en el scratchpad de la sesión, solo recuentos).
+  (1) **Plan vigente** (aprobado el 10 dic): cuatro segmentos, hasta 3 emails y 1 WhatsApp, control del 10 %, éxito
+  ≥ 40 altas sobre el control, oferta «Propósito 2027» y vuelta de exalumnos; preparación el 28 dic
+  (`t-261228-ventana-enero`). En el repo no consta nada preparado (sin mirar borradores ni listas de Brevo).
+  (2) **«Enero al 50 %», del 16 al 25 dic (base de producción, `enrolment_orders`):** 24 familias; 23 con prueba sin
+  curso (prueba de hace 0–7 días 9, 8–30 días 10, 31–90 días 4) y **1 exfamilia de ≈ 1.500 que recibieron dos
+  emails**; 10 de las 24 compraron el 21 dic, el último día, y 2 desde la ampliación; por enlace, email 10, página sin
+  utm 10, WhatsApp 4; EE. UU. y Canadá 12; 11 familias con cesta sin pagar. **Sin lectura frente al control** (la del
+  23 dic no consta y la lista de control no está en el repo). Brevo: prueba, 49 % de apertura y 6,1 % de clic en el
+  email 1; exfamilias, 41 % → 37 % y 1,9 % → 1,0 % del email 1 al 2, con 22 bajas de la lista.
+  (3) **«Propósito 2027»:** 0 pedidos pagados y 4 cestas desde el 8 dic; los dos ad sets de público templado gastaron
+  £135 y £112 sin ningún pedido y se pausaron el 15 dic (`meta/`). GA4 no devuelve sesiones de esas páginas.
+  (4) **Exfamilias que vuelven sin oferta** (familia con matrícula nueva cuando no tenía ninguna plaza viva): sep 59,
+  oct 44, nov 30, 1–25 dic 22; entre el 80 y el 90 %, con menos de 90 días fuera. Motivo de las 351 que llevan ≤ 90
+  días fuera: tiempo o asuntos familiares 62, pausa larga o viaje 52, no les gustan las clases 40, dinero 17.
+  (5) **Pruebas de diciembre:** asistieron 181 familias del 7 al 24 dic y se ha matriculado el 35 % (semana del 30 nov:
+  44 %); llegar al 44 % son ≈ 17 familias más. Hoy, 169 familias con prueba desde el 1 dic y sin curso (110 en
+  EE. UU. y Canadá).
+  (6) **Retargeting de pago en Meta** (visitantes 14 d, cohorte del diario del 25 dic): 9 pruebas, 2 familias, £239
+  por familia (pool de Europa £99).
+  (7) **Propuesta de Claude, sin aprobar:** sin «Propósito 2027» y sin descuento nuevo; dos segmentos (pruebas desde
+  el 1 dic sin curso, con ventas y un email de vuelta a clase; exfamilias de ≤ 90 días, con email, WhatsApp fuera de
+  EE. UU. y Canadá y llamada de operaciones a las de pausa o viaje), como mucho 2 emails (5 y 12 ene) y 1 WhatsApp;
+  fuera de la ventana, exfamilias de más de 90 días, pruebas antiguas, no presentados y leads, que solo reciben el
+  boletín del 21 ene; control del 10 % en los dos segmentos; éxito ≥ 25 altas sobre el control (estimación de Claude:
+  15–25); retargeting de pago sin presupuesto extra. Sin cambiar: el pendiente del 28 dic ni el Plan 2027.
+  **Respuestas de Lucia (≈ 15:40 Bali) y segunda lectura de Claude (hasta ≈ 16:30):** Lucia pide algo más ingenioso
+  que otra oferta, llamadas con familias, mensajes según el motivo, email + WhatsApp + SMS en EE. UU., pensar qué
+  recupera a las exfamilias, una revisión del embudo para ver quién se queda fuera de las listas, y considera poco
+  dejar a los tramos fríos solo con el boletín. Recuerda que «Enero al 50 %» sigue viva hasta el 31 dic.
+  (8) **Corrección de Claude: Black Friday sí movió a quien no había probado.** De 80 familias, 35 sin prueba previa
+  (28 por anuncio, 4 por email, 3 sin utm; 24 en EE. UU. y Canadá), 33 con prueba asistida, 9 que reservaron y no
+  asistieron y 3 exfamilias. La entrada sin prueba funcionó con tráfico de anuncios, no con la lista de leads.
+  (9) **Vuelta a 90 días según el motivo de baja** (salidas de familia del 1 may al 25 sep, 638): pago fallido 18 de
+  47 (38 %); otro 13 de 58; no les gustan las clases 5 de 47; inconformes 3 de 28; tiempo o asuntos familiares 10 de
+  114 (9 %); pausa o viaje 9 de 98 (9 %); no responde 0 de 84; no lo necesitan 0 de 33; presenciales 0 de 25; dinero
+  0 de 21. Sin las que no son bajas reales, 62 de 590 (10,5 %). Retención intentada en 210 de 676 plazas canceladas
+  de oct a dic. **Motivo de no compra:** oct–nov, «más adelante» 60, en proceso de venta 55, no les gustó 27, precio
+  o dinero 15, sin clasificar 128; **diciembre, 205 de 207 familias sin motivo apuntado.**
+  (10) **Quién está en Brevo** (14.677 contactos leídos hoy; 956 dados de baja del email): **90 de las 351
+  exfamilias de ≤ 90 días no están** (41 de las 96 que salieron en noviembre y 49 de las 98 de diciembre); no hay
+  lista permanente, solo 190 listas de campaña; inferencia de Claude: las familias activas no estaban en Brevo hasta
+  la importación de hoy y nada las añade al darse de baja. Pago de la prueba empezado y no terminado desde el 1 oct:
+  310 personas (232 en EE. UU. y Canadá), 84 fuera de Brevo. Pruebas y no presentados, 99–100 % dentro. Sin mirar:
+  quién preguntó por WhatsApp y no llegó a reservar (`v3-kommo-lead-stage-changes`, 25.374 cambios de etapa).
+  (11) **SMS:** Claude no encuentra el permiso: ninguna colección de producción tiene `smsConsent` y en Brevo solo 1
+  de las 110 familias de EE. UU. y Canadá con prueba en diciembre tiene teléfono de SMS (693 contactos lo tienen, 344
+  con prefijo +1, 176 de ellos no presentados antiguos). Sin localizar la lista de 93 familias con permiso del 22 dic.
+  (12) **Pruebas de diciembre sin curso:** 225 resultados de prueba, 217 con curso recomendado por la profe y 117 con
+  comentario útil, de 62 profes. **Propuesta de Claude, sin aprobar:** nota personal de la profe de la prueba con el
+  nivel, el curso y el grupo con hueco; email de una sola pregunta («¿qué te frenó?») que clasifica y responde según
+  el motivo; 12–15 llamadas de Lucia y ventas; mensaje por motivo a las exfamilias y nada a los motivos con 0 %;
+  revisión de cobertura del embudo el 29–30 dic, antes de la ventana.
+
+- **2026-12-25** · **Email de portugués a las familias activas: enfoque de Lucia y borrador de Claude; WhatsApp el
+  3 ene a quien no abra, sin aprobar** (Lucia, ≈ 15:00 Bali; docs/planes/email-portugues-familias-activas-2026-12.md).
+  (1) **Enfoque, de Lucia:** el portugués es el protagonista; con su código de referido las familias invitan a otras
+  a una prueba gratis; se recuerda que las clases vuelven el 4 de enero y que 2027 trae más eventos (cocina,
+  manualidades, culturales) y un libro para leer y escribir en casa. Lucia plantea además un WhatsApp unos días
+  después a quien no abra el email, el 3 de enero, que sirva de recordatorio de la vuelta, y pide opinión.
+  (2) **Borrador de Claude en español, inglés y francés, y texto del WhatsApp, sin revisar.** Nada creado en Brevo ni
+  en WhatsApp. De tú, con dos botones (página de clases de portugués y «Ver mi código», al panel) y una posdata: el
+  código vale también para español y francés.
+  (3) **Leído el 25 dic:** 2.022 familias activas (contacto en español 1.177, inglés 497, francés 348; EE. UU. 836,
+  41 %; ninguna en Brasil ni en Portugal; base de producción). **El código propio no le vale a la familia que lo
+  tiene** (`REFERRAL_OWN_CODE` en la landing): cierra la comprobación pendiente del 11 dic.
+  `diluu.com/trial-pt/?code=…` deja el código escrito; sin probar una reserva gratis de portugués. **Brevo no tiene
+  lista de familias activas ni ninguna campaña a ese público desde el 1 oct**: sin tasa de apertura propia.
+  Referidos, 1 oct–25 dic: 996 familias con código, 8 que han invitado, 17 pruebas y 5 familias matriculadas.
+  (4) **Opinión de Claude, sin aprobar:** email el miércoles 30 dic en dos tandas; WhatsApp el domingo 3 ene, sí,
+  abriendo con la vuelta a clase, solo a quien no abrió y solo fuera de EE. UU. y Canadá (1.154 familias como
+  máximo; Meta no entrega marketing a números de EE. UU.); para EE. UU., reenvío del email con otro asunto el 4 ene
+  (5 días justos), que retrasa el email del libro al 9 ene para esas familias. Plantilla nueva a Meta el 28 dic.
+  Con el precedente de referidos, el email traerá pocas pruebas de portugués (estimación de Claude: 0–5).
+  **Sin decidir:** fecha, el WhatsApp, la línea del libro para las familias de francés y qué se ofrece a una familia
+  activa que quiera portugués para sus hijos. **Sin cambiar:** fechas del Plan 2027.
+  **≈ 15:20–15:45 Bali, respuestas de Lucia y borrador montado.**
+  (5) **Decidido por Lucia:** el email sale el **miércoles 30 dic** (ya estaba en el Plan 2027 en vivo, versión
+  1798181913-21ee, puesto por otra sesión de hoy); **el libro de francés sale en febrero**; **las familias activas
+  que quieran portugués para sus hijos reservan una prueba gratis con un código** («vamos a crear un código en
+  Stripe»); para EE. UU., SMS si para entonces vale y, si no, otro email; el WhatsApp de Nochevieja es de utilidad
+  (en la cuenta las tres plantillas `nochevieja_2026_invitacion_*` figuran como MARKETING, leído el 25 dic).
+  (6) **Hecho por Claude en Brevo con la orden de Lucia («ok créala», «monta el borrador»):** seis listas nuevas
+  (195–200, carpeta `PT_ACTIVAS_30DIC`) con **2.008 familias** (2.010 con alguna plaza que sigue después del 4 ene,
+  menos 2 profes; español 1.083 + 85 de Asia y Oceanía, inglés 463 + 31, francés 298 + 48) y seis campañas en
+  **borrador, sin fecha** (514–519, etiqueta `pt-lanzamiento-activas`). Es campaña clásica y no plantilla del panel
+  (como Navidad, Papá Noel o Nochevieja), para tener aperturas por contacto. Fuente:
+  `~/workspaces/design-system/landings/_email-preview/portugues-activas/`. **Puesto por Claude, sin confirmar:**
+  saludo sin nombre; bloque «¿Y para tus hijos?»; una sola línea del libro para todas las familias («el de español
+  llega en enero y el de francés, en febrero»); quedan fuera las 12 familias cuya última clase es anterior al 4 ene.
+  (7) **El código de las familias activas no existe y uno de Stripe no vale en la prueba:** la reserva solo acepta
+  códigos de referido (el propio, rechazado) y códigos de prueba gratis de la plataforma, que son solo para familias
+  nuevas. Hace falta Daniel. El borrador dice «[CÓDIGO PENDIENTE]» y su nombre «FALTA EL CÓDIGO».
+  (8) **Plan 2027 (base del artefacto):** `t-261223-email-pt-prep` marcado; nota en `t-270107-email-pt`; pendientes
+  nuevos `u-261225-pt-codigo-activas` (28 dic, Lucia y Daniel), `u-261225-pt-whatsapp-3ene` (3 ene) y
+  `u-261225-pt-usa-4ene` (4 ene). Fechas y responsables, de Claude. **Sin hacer:** la plantilla de WhatsApp no se
+  ha enviado a Meta (falta el OK de Lucia) y nada está programado.
+  **≈ 16:00–16:15 Bali: el email lo monta Lucia con el sistema de diseño.**
+  (9) **Los seis borradores de (6) se borraron de Brevo** (Lucia: «borra estos que hiciste»; campañas 514–519,
+  comprobado que eran borradores sin fecha antes de borrarlas y que ya no existen). **Las seis listas (195–200)
+  siguen** y son las del envío. El `build.mjs` de `_email-preview/portugues-activas/` queda marcado como sustituido.
+  (10) **Lucia da el OK a los pendientes del Plan 2027 de (8)** («todo ok a esto»), con sus fechas.
+  (11) **Copy, de Lucia:** más entusiasmo, y el bloque de invitar pasa de «una familia que hable portugués en casa» a
+  «alguna familia que quiera que sus hijos aprendan o mejoren su portugués», **porque las clases son también para
+  principiantes**. Texto nuevo de Claude en español, inglés y francés (brief para el sistema de diseño) y plantilla
+  de WhatsApp (`vuelta_clases_portugues_2027_{es|en|fr}`, marketing, con botón «Ver mi código») en
+  docs/planes/email-portugues-familias-activas-2026-12.md. **Puesto por Claude, sin confirmar:** el asunto «¡Diluu ya
+  habla portugués! 🇧🇷», «el mismo método de juego» y el botón de la plantilla. Sin enviar a Meta.
+
+- **2026-12-25** · ***Aprendo a leer*: la puerta del email se cumple, regla de 5 días entre emails y fechas en el aire**
+  (Lucia, ≈ 14:45–14:55 Bali, al preguntar si el email «para las vacaciones» estaba listo).
+  (1) **La puerta del 27 dic se cumple** (Lucia): la copia en papel está bien y **la portada que enseña Amazon es la
+  final, la del título en arco**. **Corrección de Claude:** las lecturas del 19, 24 y 25 dic que decían que la ficha
+  seguía con «la del título recto» estaban mal; la imagen `71yNRD59sPL` es la portada en arco. No hay nada que mirar
+  en KDP por la cubierta.
+  (2) **Regla nueva: al menos 5 días entre dos emails a las mismas familias** (Lucia). **Interpretación de Claude, sin
+  confirmar:** vale para los envíos de marketing a la base activa, no para avisos de servicio.
+  (3) **El email no estaba hecho** (Brevo, 25 dic: ni borrador, ni envío programado, ni lista de las 718). Lucia pide
+  que lo redacte Claude (el 19 dic quedó en que lo escribía ella); **la lista no se saca todavía**. Borrador en español
+  e inglés entregado en la conversación; **sin guardar en la herramienta ni en Brevo** hasta que haya fecha.
+  (4) **Fechas, sin decidir.** Lucia propuso primero el 29 o el 30 dic y, minutos después, **esperar a tener unas 5
+  opiniones en Amazon: email de portugués el 30 dic y el del libro el 7–8 ene**; pide opinión. **Leído el 25 dic:** la
+  ficha tiene **1 valoración (5 estrellas)** en Amazon.com, .es y .co.uk (curl); **8 copias en papel procesadas del 1
+  al 25 dic** (informe de pedidos de KDP, desde el Chrome de Lucia; incluye las que compró el equipo, que no puede
+  valorar; sin saber cuántas son); el email de portugués sigue sin preparar (`t-261223-email-pt-prep`, que Lucia movió
+  al 28 dic, sin marcar) y la reserva de punta a punta está prevista para el 30 dic (`t-261230-pt-comprobar`).
+  **Opinión de Claude, sin aprobar:** portugués el 30 dic, sí, adelantando la prueba de la reserva al 29; el del libro
+  el 7–8 ene ya no es un email de vacaciones sino el de lanzamiento, así que uno solo (no ese y otro igual el 19 ene),
+  atado a la condición y no a la fecha: sale cuando la ficha tenga ≥ 5 valoraciones, no antes del 7 ene y como muy
+  tarde el 19 ene; para eso las primeras lectoras (20–30 familias embajadoras, previstas del 11 al 17 ene) se piden
+  ya; quedarían dos emails del libro (lanzamiento y petición de valoración el 2 feb) en vez de cuatro.
+  (5) **Aprobado por Lucia (≈ 15:15 Bali: «Sí, lo dejamos así»): el email de portugués a las familias activas sale el
+  30 dic (antes 3 ene) y el libro tiene un solo email de lanzamiento, cuando la ficha tenga 5 valoraciones, entre el 7
+  y el 19 ene.** El email «para las vacaciones» del 28 dic no se envía. **Dentro de la propuesta que aprobó, sin que
+  Lucia lo nombrara:** las familias embajadoras se piden ya (pendiente `t-270117-leer-primeras`, del 17 ene al 28 dic,
+  fecha de Claude); la reserva de portugués de punta a punta pasa al 29 dic (`t-261230-pt-comprobar`); y el email del
+  28 ene («cómo usarlo en casa») no se envía (cerrado en la base con esa nota): quedan dos emails del libro,
+  lanzamiento y petición de valoración (2 feb). **Hecho por Claude:** Plan 2027 actualizado (versión
+  1798181913-21ee): fechas, hitos, brief nuevo «Email de lanzamiento (7–19 ene)» y el borrador en español e inglés en
+  un bloque propio de Lanzamientos; el pendiente `t-261228-leer-vacaciones` conserva su id y pasa a ser el email de
+  lanzamiento (7 ene). También al día la ficha de portugués y plan-2027-objetivo-8000.md. **Sin decidir:** el boletín
+  de enero (21 ene) va a toda la lista; si el email de lanzamiento sale después del 16 ene, quedan menos de 5 días
+  entre los dos. **Sin hacer:** el email de portugués (texto, lista y comprobar el código de referido; el 28 dic),
+  la lista de las 718 y nada en Brevo. Sin abrir el artefacto en vivo tras publicarlo (sintaxis del fichero
+  comprobada con Node).
+
 - **2026-12-25** · **«Enero al 50 %»: no se crea plantilla de WhatsApp «la oferta sigue hasta el 31»; el 31 dic sale
   «Hoy es el último día» solo a quien no la recibió el 21** (Lucia, ≈ 14:40 Bali, al preguntar si había plantilla para
   avisar de la ampliación fuera de EE. UU.). Cada familia recibe ese WhatsApp una sola vez: las **102 familias de
@@ -109,6 +381,118 @@
   `enero50_ultimo_dia_ex_*` no se llegaron a enviar (el 21 no fue a ninguna familia que canceló). **Sin cambios:** el
   SMS a las 93 familias de EE. UU. (`t-261223-e50-sms-93`), que Lucia movió al 28 dic y depende de que Brevo apruebe
   el número (rechazado el 22 dic; sin volver a comprobar). Sin mirar: cuántas de las 102 se han matriculado desde el 21.
+
+- **2026-12-25** · **Meta: anuncio de colaboración de Noelia (fila 238) creado en Ads Manager; el test español vuelve a
+  4 de 4** (Lucia: «haz esto por chrome», sobre el pendiente del diario de Meta del 25 dic; hecho por Claude desde su
+  Chrome, ≈ 13:55–14:10 Bali). Ad **`120251892242970115`**, `Noelia Video 9 colab (fila 238) - partnership utm fijos -
+  USA Conversion ES CdP dic26`, en la campaña `USA — TEST Conversión — ES` (`120250527648680115`), ad set `USA 18+
+  Español — Conversión (Compra de prueba)` (`120250804378050115`). Partnership ad con el **Post ID
+  `17921562216518036`** (Creator Marketing Hub: `instagram.com/p/DhBhu9MyaIi/`, noey.cocoon, «Ad ready — Full profile
+  permission», nunca usado); identidades 1 @noey.cocoon y 2 Diluu español / @diluu.espanol, identidad dinámica; botón
+  «Learn more»; `https://diluu.com/trial-sp/`; utm fijos (`utm_source=facebook`, `utm_medium=paid`, `utm_campaign` y
+  `utm_content` con el nombre de la campaña y del ad set, `utm_term` = nombre del anuncio, `utm_id=120250527648680115`,
+  codificados). Publicado activo; a las ≈ 14:10 Bali, «Processing». **Impacto en gasto: £0** (dentro de los £90 al día
+  del test). Los dos borradores ajenos que había en la cuenta, sin tocar. Lectura a 14 días: 8 ene.
+  **Puesto por Claude, sin confirmar:** el nombre del anuncio (el de The Dunn Fam del 18 nov con «dic26»); **«Browser
+  add-ons» en «None»** (Meta traía marcado «WhatsApp», que añade un botón de WhatsApp sobre la landing; quitado para que
+  el anuncio se compare en compras de prueba con los otros tres); el resto, como lo deja Meta y como quedó The Dunn
+  Fam: «Multi-advertiser ads» activado y formatos Carrusel y Colección con el catálogo de Shopify («Add product
+  browsing»). **Visto de paso:** el rótulo del vídeo dice «Propósitos para 2026» y el texto de la publicación habla de
+  2027 y da el código `NOEY`; el texto no se puede cambiar en una publicación existente. **Sin comprobar:** que pase
+  la revisión y entregue (48 h), y que el utm llegue a Stripe. Sin apuntar todavía en el tracker de creativos.
+  **En `meta/`:** apuntado en `contexto/cuenta-meta.md` y en la nota del Creator Hub; **subido a GitHub el 25 dic**
+  con el OK de Lucia («Sí, súbelas»; commit f7f3445 de `diluu-meta-ads`).
+
+- **2026-12-24** · **Web general con portugués: publicada el 24 dic y auditada; páginas por edad de portugués, se
+  deciden el 6 abr** (Lucia pide la auditoría y pregunta por las páginas de edades, ≈ 17:50 Bali; hecho por Claude hasta
+  ≈ 18:00; detalle al final de docs/analisis/encargo-dev-2026-12-24-web-portugues.md).
+  (1) **El developer publicó el encargo entero el 24 dic** («Publícalo ya», Lucia; el plan decía 2 ene): 60 ficheros,
+  las cuatro páginas de clases, portadas, menú, `/pt/`, sitemap, `llms.txt` y la landing en `index`. **Auditado por
+  Claude en vivo (curl y Chrome): todo lo del encargo está y coincide**; 188 URL del sitemap en 200, hreflang `pt`
+  recíproco, precios iguales a la API del 16 dic, 0 palabras vetadas, medición en las cuatro, y la ventana de idioma
+  abre la reserva de portugués (visto el paso 1 de 4; **sin llegar al pago**). Sin volver a medir por Claude: la vista
+  en móvil (la midió el developer en 53 páginas).
+  (2) **Lo que falta, propuesto por Claude, sin aprobar:** párrafo del pie de las otras 46 páginas (sigue en dos
+  idiomas); la pregunta frecuente «¿La profesora hablará su idioma?», que contesta «Sí» y dice lo contrario (heredada
+  del molde de francés); Evelyn y Sylvain en `/our-teachers/`; formato de moneda en portugués, para Evelyn. Fuera del
+  developer: **menú del blog (sin hacer; lo cambia Claude desde `diluu-blog` con el OK de Lucia)**, «Request indexing»
+  y Rich Results de siete URL, reserva hasta el pago (30 dic), revisión de Evelyn y bio del Instagram de portugués.
+  (3) **Hecho por Claude:** `scripts/auditoria-web.py` cuenta las cuatro páginas (39 → 43; pasan sin problemas) y
+  distingue `/pt/` como idioma. Sin tocar: el Plan 2027 (los pendientes `t-270105-web-pt-minimo` y
+  `t-270129-web-pt-rediseno` quedan hechos de facto; sin comprobar si están marcados).
+  (4) **Páginas por edad de portugués: recomendación de Claude, no hacerlas ahora y decidirlo el 6 abr.** Datos, 24 sep–
+  22 dic: las 18 páginas por edad de español y francés suman 112 clics de Google (Search Console; las 6 generales, 579);
+  las 6 en inglés, 658 sesiones de entrada y 216 eventos clave (GA4): directo 252, Google Ads 167, búsqueda 111 y
+  asistentes de IA 106 (71 eventos clave); las 12 en español y francés, ≈ 154 sesiones y 17 eventos. Sirven como
+  destino de anuncios de búsqueda y de asistentes, no por Google. En portugués no hay búsqueda (≈ 10 al mes en EE. UU.,
+  Keyword Planner), ni grupos por edad, ni familias, y serían 12 páginas casi iguales junto a cuatro recién publicadas
+  y sin indexar. Propuesta: si portugués pasa la puerta del 6 abr, seis páginas (inglés y portugués), con el generador
+  que ya existe.
+  **Lucia (≈ 18:05 Bali: «Sí, apúntalo»): se decide el 6 abr.** Pendiente nuevo en el Plan 2027 (base del artefacto,
+  `tareas/u-261224-pt-edades`, 6 abr, «Lucia y Claude», con los datos en la nota). Que sean seis páginas y solo si
+  portugués pasa la puerta sigue siendo propuesta de Claude, sin aprobar.
+
+- **2026-12-24** · **Plan 2027: pestaña «Herramientas» con un botón por herramienta; los gestores de contenido salen de
+  Líneas** (Lucia lo pide, ≈ 14:25 Bali: botones para contenido orgánico de español, de portugués y colaboraciones, todas
+  a la vista sin mucho scroll; artefacto «Plan 2027 de Diluu», versión 1798093726-f50c). Pestaña nueva, la última, con una
+  tarjeta por herramienta (quién la usa, una línea de para qué sirve y botón «Abrir»); el resumen de cada lunes
+  (`contenido.foto`, `contenidoPt.foto`) queda plegado en su tarjeta como «Última lectura». En Líneas ya no están los dos
+  paneles de contenido ni sus vistas en directo incrustadas (620 px cada una); las piezas de cada lanzamiento siguen
+  incrustadas en Lanzamientos. Lista en `herramientas` de `dashboard/plan-2027-data.js`; clave nueva `colaboraciones`
+  con la dirección del artefacto. **Puesto por Claude, sin pedirlo Lucia:** una cuarta tarjeta, «SEO Diluu» (su panel de
+  cifras sigue en Líneas), y los textos de las tarjetas. Colaboraciones no tiene «Última lectura»: la rutina de los
+  lunes no escribe todavía un resumen suyo en el plan. Probado en local (ordenador y móvil); sin abrir en vivo.
+
+- **2026-12-24** · **Herramienta «Colaboraciones de Diluu»: creadoras y familias del programa de contenidos en un solo
+  sitio, con las tres hojas del tracker pasadas** (Lucia la pide, ≈ 13:55 Bali: seguimiento semanal de contactos, fase,
+  condiciones del contrato, si el vídeo llegó cuando tocaba, si asisten a clase; la usarán Evelyn, Morgane y Daniela;
+  hecho por Claude hasta ≈ 14:25).
+  (1) **Artefacto nuevo** (https://claude.ai/artifact/VgdbE2AZm3PbpwYAS3kYU2, slug
+  e848705e-c464-4f4c-8e23-fac45407eab3, versión 1798093076-a02f; fuente `dashboard/colaboraciones.html` y
+  `colaboraciones-data.js`; **privado de Lucia, sin compartir todavía**). Seis vistas: Hoy (avisos y semana a semana),
+  Embudo por fases, Activas (acuerdo, vídeos y clases), Familias, Mensajes (plantillas y cola de envíos) y Guía. Cada
+  persona es una ficha de la colección `colabs` de la base del artefacto: datos, fase, condiciones del acuerdo (tipo,
+  importe, vídeos al mes y en total, fechas, cómo se publica, uso en anuncios, plazas gratis, enlace al contrato y
+  fecha de firma), entregas (fecha acordada y fecha en que llegó) e historial. **Las fichas no están en git** (llevan
+  emails y teléfonos); la semilla de la vista previa local está en `.gitignore`.
+  (2) **Pasadas 64 fichas** de INFLUENCERS SP (33), INFLUENCERS PR (23) y PROGRAMA DE CONTENIDOS (8). **Decidido por
+  Claude, sin confirmar:** las tres «Activa» que en la hoja están «en agendamiento para la clase de prueba» pasan a
+  «Acuerdo cerrado»; las 11 de portugués sin estado ni fecha pasan a «Por contactar» con el aviso de confirmar si ya se
+  les escribió; quién lleva cada una (español Daniela, portugués Evelyn, familias de francés Morgane); y el 30 % como
+  acuerdo de las 8 familias. **Sin pasar:** el texto literal del primer mensaje de cada creadora (queda en la hoja; las
+  plantillas sí están) y las fechas de los vídeos ya entregados por las creadoras (la hoja no las tiene). Las hojas no
+  se han tocado.
+  (3) **Clases y descuentos se leen de producción, no se apuntan** (`scripts/colaboraciones-datos.cjs`, nuevo; cruza por
+  email: plazas activas, asistencia de 8 semanas, acuerdo del panel y próximo cobro; lo escribe registro-semanal cada
+  lunes, paso 2 quinquies). **Leído el 24 dic (clases del 2 nov al 23 dic), 17 de las 64 con familia en el panel:**
+  The Dunn Family, activa, 2 plazas, vino a 5 clases y faltó sin avisar a 9, las 4 últimas seguidas (última clase,
+  6 dic). Noelia: el acuerdo era de agosto a octubre para un hijo y hoy tiene 3 plazas (una acaba el 12 ene); asiste
+  (13 de 15). Andy, en pausa, sigue con 1 plaza y asiste. Ninguna de las tres tiene acuerdo en el panel ni está en el
+  cobro automático (**sin comprobar cómo se les cobra, si se les cobra**). Con plazas gratis aplicadas en el panel:
+  Leszek 4 (24 nov), Alondra 2 (5 dic) y Julieth 1 (25 nov); Carolina, pendiente y sin plaza. Ninguna creadora tiene
+  contrato enlazado. **Familias del programa:** de 8, solo 2 tienen el 30 % aplicado en el panel; 5 con plaza no tienen
+  ningún acuerdo (su precio por clase es bajo: puede que el descuento esté en el precio; sin comprobar) y 1 ya no tiene
+  plaza (última clase, 12 dic); otra acaba el 28 dic. Sin contenido desde hace 72, 61 y 55 días tres de ellas, y una
+  sin ninguna entrega apuntada; las otras cuatro, entre 17 y 29 días. **Fuera de la hoja:** una familia con un 30 %
+  aplicado por contenido (cupón «UGC30%», desde el 22 oct) y otra con un 20 % pendiente (24 nov): nadie las sigue.
+  (4) **Avisos, con cifras de Claude sin dato propio** (`reglas` de `colaboraciones-data.js`): seguimiento a los 5 días
+  del primer mensaje, segundo 7 días después y cierre 7 más tarde; conversación parada 7 días; vídeo vencido desde el
+  día siguiente a la fecha acordada; 2 faltas seguidas sin avisar o el 40 % de 8 semanas; familias, recordatorio a los
+  30 días sin contenido y revisar el descuento a los 45; acuerdo que caduca en 14 días; colaboración terminada que
+  sigue con plazas sin cobro. Meta de 10 contactos nuevos por semana e idioma, también de Claude.
+  (5) **Enviar mensajes** (Lucia pregunta si puede mandarlos Claude). La API de mensajes de Instagram no deja iniciar
+  una conversación, así que el primer mensaje no se puede automatizar sin una persona o un navegador con la sesión
+  abierta. Montado: cada ficha trae el mensaje que toca ya relleno, «Copiar y abrir» (Instagram o WhatsApp),
+  «Personalizar con Claude» y «Que lo envíe Claude», que lo deja en una cola; Claude envía la cola desde el Chrome de
+  Lucia (Instagram), por email o por WhatsApp (plantilla aprobada) **solo con el OK de Lucia a cada tanda**. Ocho
+  plantillas: primer contacto y propuesta de canje, las que ya usaba el equipo; seguimientos, recordatorio de vídeo,
+  aviso de no asistencia y las dos de familias, escritas por Claude (español, portugués, inglés y francés) y sin
+  revisar. **Nada enviado.**
+  (6) **Probado:** en local con los datos reales (avisos, fichas, fechas de entrega, mensajes) y en vivo desde el Chrome
+  de Lucia (carga las 64 fichas; un apunte de prueba se guardó en la base y Claude lo retiró). **Sin probar en vivo:**
+  «Personalizar con Claude» y la cola. **Falta, de Lucia:** compartir el artefacto con Daniela, Morgane y Evelyn como
+  Editoras (quien entra desde fuera de la organización solo guarda con ese nivel) y decidir qué se hace con las tres
+  creadoras y las familias de (3).
 
 - **2026-12-24** · ***Aprendo a leer y escribir en español*: muestra corregida y subida a Drive con enlace público**
   (Lucia, ≈ 14:10 Bali, sobre el repaso de Claude de esa hora; pendiente `t-270115-leer-muestra` del Plan 2027, marcado
@@ -187,6 +571,269 @@
   pregunta frecuente de las cuatro versiones lo dice así («in one-to-one classes», «em aulas individuais», «en clases
   individuales», «en cours individuels»), sin precio propio en el texto.
 
+- **2026-12-24** · **Portugués: piezas del arranque y convención de utm, aprobadas** (Lucia, ≈ 13:50 Bali: «sí»,
+  sobre la propuesta de Claude corregida por ella; pendiente `t-261224-pt-piezas` del Plan 2027, marcado).
+  (1) **Las mismas 4 piezas en las dos campañas (EE. UU. y Europa sin Portugal), para que la comparación sea de país y
+  no de anuncio:** vídeo «nunca foi útil» (fila 2 de la hoja de Evelyn; original Britney V1, 258 reservas a £53,
+  matriculan 72 de 193 familias), vídeo «Minha meta para 2027» (17; sin dato: el original 226 lleva £70 y 2 reservas;
+  **hasta el 30 ene**, Lucia), cartel «Buscamos pais» (12; original 133, 27 reservas a £45) y cartel en inglés
+  «Portuguese classes for kids» (13; en francés, 17 reservas a £49). Fuentes: tracker de creativos (vida de cada
+  concepto) y base de producción (`scripts/creativo-matriculas.cjs`, pruebas pagadas del 23 jul al 5 dic), leídos el
+  24 dic. **De Claude, sin confirmar:** dos vídeos y dos carteles (en octubre llegaron al núcleo 2 de 9 imágenes nuevas
+  y ninguno de ≈ 30 vídeos); primer relevo, el vídeo «…responde no idioma de onde vocês vivem» (3; Reel 1 Daniela, 70
+  reservas a £42) y el cartel «Oi, vovó!» (14); del cartel 13, la versión en dólares en EE. UU. y la de euros en Europa
+  (la carpeta tiene USD, EUR y GBP, Lucia), con el texto de cada una cerrado con su precio.
+  (2) **Correcciones de Lucia a los criterios de Claude:** no hay relación entre el anuncio que se ve y si la prueba
+  convierte, así que no se descarta una pieza por la matrícula de su original («Oi, vovó!», 1 de 9, vuelve a la cola de
+  relevo); las piezas que dicen «responde em inglês» valen para Europa (dato: de 70 familias que reservaron desde los
+  anuncios de español en Europa del 1 ago al 20 dic, 43 son de Países Bajos, Alemania, Italia, Dinamarca y Suecia y 25
+  de Reino Unido e Irlanda; base de producción); el cartel en inglés funciona también con quien vivió en Brasil, porque
+  hay familias con más de 20 años fuera que ya están más cómodas en inglés.
+  (3) **Textos:** el de cada anuncio es el de Evelyn (columna H de su hoja). **Titular, con el visto bueno de Evelyn**
+  (Lucia): «Aulas de português ao vivo para crianças de 4 a 12 anos». Destino `https://diluu.com/trial-pt/`. Fuera del
+  arranque «50 países» (9): su gancho dice que más de 2.000 familias decidieron no perder el portugués y no hay
+  ninguna familia de portugués. Los guiones de los vídeos 2 y 5 dicen «3 euros» y en EE. UU. la prueba cuesta 4 $
+  (Britney V1 en español dice lo mismo y es el núcleo de EE. UU.); Claude no ha visto los vídeos finales.
+  (4) **Convención de utm:** la plantilla de la cuenta, sin cambios
+  (`utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{adset.name}}&utm_term={{ad.name}}&utm_id={{campaign.id}}`);
+  campañas `PT — Prospecting — USA — Compra de prueba` y `PT — Prospecting — Europa — Compra de prueba`; anuncios
+  `PT <pieza> (fila N) - <video|imagen> - <USA|Europa>`, sin «+», tildes ni emojis. En Stripe: portugués por
+  `landing = /trial-pt/`, campaña por `utm_id`, anuncio por `utm_term`, país por el del pago.
+  (5) **No se leerá anuncio a anuncio con Stripe en la primera lectura:** £20 al día son £280 por campaña en 14 días,
+  ≈ 4–6 pruebas (1–2 por anuncio), y solo ≈ 37 % guarda el utm; se lee por campaña y por país.
+  (6) **Las piezas de portugués que se vayan usando se pasan a la pestaña CREATIVOS del tracker** (Lucia). Sin hacer
+  todavía: se añaden al crear los anuncios (28 dic), con su nombre de anuncio.
+  (7) **Enlaces de la hoja, comprobados:** los 10 vídeos tienen enlace de Drive (filas 2–10 y 17; la 7, Portugal y
+  Brasil); los de las filas 2, 3, 4, 5 y 17 se descargan sin sesión (29–104 MB).
+  **En `meta/`:** apuntado en `contexto/negocio.md`, en el plan de creativos de enero y en la nota de la hoja de
+  Evelyn; **subido a GitHub el 24 dic** con el OK de Lucia («Sí, súbelos»; commit a501273 de `diluu-meta-ads`).
+
+- **2026-12-23** · **Umbrales del 15 de febrero para el orgánico de español, aprobados; plan de Evelyn en Notion; 23
+  ideas en el gestor de portugués** (Lucia, ≈ 18:50–19:00 Bali; hecho por Claude hasta ≈ 19:15).
+  (1) **Qué se hace el 15 feb con el reto de 50 pruebas al mes, aprobado por Lucia** («ok me parece bien»; las cifras
+  las propuso Claude, sin dato que las respalde): con enero cerrado, **menos de 25 pruebas pagadas desde redes → se
+  cambia el plan; entre 25 y 40 → se mantiene y se sube la proporción de piezas con «Comenta PRUEBA»; 40 o más → en
+  camino a 50.** Escrito por Claude en el Notion de la reunión con Daniela («28/12/26 - Plan 2027 - Español», sección
+  nueva «11. Qué hacemos el 15 de febrero», al final). Sin definir qué significa «cambiar el plan». Esa página tiene
+  ya diez secciones de Lucia (miniaturas, estilo del texto, requisitos para que publique Claude, carruseles e
+  historias, contenido del mes siguiente, competidores, lo que falta, colaboraciones, vocabulario y eventos).
+  (2) **Plan para Evelyn, en el Notion del equipo** (Lucia: «necesito que el plan para Evelyn esté en este Notion»):
+  subpágina nueva «Plan 2027 - Portugués» dentro de REUNIONES SM
+  (https://app.notion.com/p/43f0218fc6ff80ee9d19f1c669d04345), con el reto de 10 pruebas entre enero y marzo, de dónde
+  partimos, lo visto en la competencia (con la tabla de madres creadoras y los grupos de madres), qué contenido se ve,
+  las tres vías, los perfiles por dejar listos, cómo se trabaja, el umbral del 31 mar y cuatro puntos para decidir en
+  la reunión. Sin presupuesto ni CAC. **Las vías, el umbral del 31 mar y la palabra «AULA» van como propuesta.**
+  Puesto por Claude: el título (sin fecha: no sé cuándo es la reunión con Evelyn) y todo el texto. **El conector de
+  Notion solo ve el espacio personal de Lucia** (404 en las páginas del equipo): las dos páginas se escribieron desde
+  su Chrome; pegar Markdown con un evento de pegado funciona (títulos, listas y tabla), y escribir con atajos de
+  Markdown deja los símbolos dentro del bloque. El borrador del análisis sigue en el espacio personal de Lucia
+  (https://app.notion.com/p/43fba622eef1813c92a2fae180a3b4ec): el equipo no lo ve.
+  (3) **Gestor de portugués, 23 piezas como idea** (Lucia: «sí, cárgalo»), todas a nombre de Evelyn y en la campaña
+  de lanzamiento: 12 reels de escaparate (lunes, miércoles y viernes del 4 al 29 ene), 6 colaboraciones con madres
+  brasileñas (21 y 28 ene, 11 y 25 feb, 11 y 18 mar; sin creadora elegida) y 5 publicaciones en grupos de madres de
+  Facebook (Londres 12 ene, Francia 19 ene, Alemania 26 ene, París 2 feb, EE. UU. 9 feb). **De Claude, sin confirmar:**
+  fechas, títulos (en portugués, sin revisar por Evelyn), guiones, llamadas (11 con «Comenta AULA» y enlace medido) y
+  pilares. **Sin comprobar:** que la respuesta automática por comentario esté montada en el Instagram de portugués,
+  las normas de los grupos, desde qué perfil se publica en ellos, y si el evento de Carnaval del 13 feb es también
+  para portugués. `contenidoPt.foto` del Plan 2027, al día.
+
+- **2026-12-23** · **Gestor de contenido de portugués, creado y enlazado al Plan 2027; conclusiones del análisis de
+  portugués, en Notion** (Lucia lo pide, ≈ 18:15 Bali; hecho por Claude hasta ≈ 18:40).
+  (1) **Artefacto nuevo «Contenido orgánico de portugués · Diluu»** (https://claude.ai/artifact/C8LPGopX65hPPN5FDbzndc,
+  slug 5a1aad6e-ad42-4775-ba08-957f1dc7b4a7, versión 1798022347-e713; privado de Lucia, **sin compartir con
+  Evelyn**). Es el gestor de español con otra configuración: `dashboard/contenido-pt-2027-data.js` y una página que se
+  genera desde la de español (`scripts/contenido-pt-generar.py`; no se edita a mano). Misma base (`piezas`, `meses`,
+  `metas`, con las mismas reglas). **Objetivo en la página: el aprobado el 23 dic, 10 pruebas pagadas desde redes de
+  portugués entre enero y marzo**, como objetivo de trimestre y no de cada mes (`objetivo.periodo`; el estado lo compara
+  con un ritmo parejo, ≈ 3 al mes). **Puesto por Claude, sin confirmar:** los nueve pilares (madres brasileñas en
+  primera persona, orgullo e identidad, cultura infantil brasileña, eventos de la comunidad, leer y escribir, el
+  problema, la profe y cómo es una clase, testimonios, lanzamiento; sin pilar de vocabulario), las tres campañas
+  (siempre, lanzamiento 31 dic–31 mar, Carnaval 13 feb), solo Instagram y Facebook, dos llamadas nuevas (enlace en la
+  publicación de Facebook y enlace en un grupo de Facebook, las dos con `utm_source=facebook_org`), `utm_campaign` con
+  prefijo `pt-`, Evelyn como quien la lleva y el 4 ene como arranque. **Sin fijos semanales y sin ninguna pieza:** el
+  calendario está vacío; las tres vías del análisis siguen sin aprobar y no se han cargado como ideas.
+  (2) **Enlazado al Plan 2027** (versión 1798022247-e6ba): panel «Contenido orgánico de portugués, en directo» en la
+  pestaña Líneas, con enlace, resumen fijo (`contenidoPt.foto` de plan-2027-data.js) y la vista en directo incrustada.
+  Comprobado en vivo desde el Chrome de Lucia (≈ 18:35 Bali): el gestor carga y guarda en su base, y su vista en
+  directo se ve dentro del Plan 2027. **Visto de paso: la vista en directo del gestor de español ya no se muestra
+  dentro del Plan 2027** («no se puede mostrar aquí ahora»); la plataforma no incrusta un artefacto que ha editado
+  alguien de fuera de la organización, y ese gestor lo edita Daniela. Si Evelyn entra como editora de fuera, a la de
+  portugués le pasará lo mismo; el enlace y el resumen fijo siguen funcionando.
+  (3) **Medición:** `scripts/stripe-redes.sql` devuelve ahora la landing del pago (`lp`): portugués = `/trial-pt/`, y
+  esas filas dejan de contar en el gestor de español. **Sin probar en Sigma.** registro-semanal lleva el paso 2 ter
+  (h) para el gestor de portugués. **El Instagram de portugués no está en Supermetrics:** las métricas de cada pieza
+  (vistas, alcance) no se pueden leer solas hasta que Lucia lo conecte; la página lo avisa en Métricas.
+  (4) **Notion, borrador privado de Lucia:** «Portugués como lengua de herencia: quién hay en redes y qué conclusiones
+  sacamos» (https://app.notion.com/p/43fba622eef1813c92a2fae180a3b4ec): conclusiones, tablas, objetivo aprobado y las
+  propuestas de Claude marcadas como sin aprobar; sin cifras de presupuesto ni de CAC.
+  (5) **Aclaración a Lucia sobre «qué se hace el 15 de febrero si no hay señal»** (punto del repaso del plan de Notion
+  del 28 dic): el 15 feb figura como fecha de lectura de cinco cosas del orgánico de español (historias, carrusel,
+  plan de 21 días, pruebas propuestas el 20 dic y punto de control de las metas), pero ninguna decisión dice qué
+  cifra ese día significa seguir, cambiar o parar. Ejemplo de Claude, sin aprobar: con enero cerrado, < 25 pruebas
+  desde redes → se cambia el plan; 25–40 → se mantiene y se sube la proporción de piezas con «Comenta PRUEBA»; ≥ 40
+  → en camino a 50.
+
+- **2026-12-23** · **Bonus de Daniela de noviembre: se queda en 300 $; el vídeo de Navidad (fila 203) no entra**
+  (Lucia, ≈ 17:35 Bali: «Dejarlo en 300 $»). Es el cierre que aprobó el 1 dic (hoja «Bonus Daniela», pestaña
+  «Cierres»): cuatro carteles ganadores a 75 $ (173, 174, 175 y 176), motor 0 $ y mix 0 $; se paga con la nómina de
+  diciembre. La 203 se entregó el 27 nov y sus 14 días fueron del 30 nov al 13 dic: **£857,57 de gasto (Meta, por día,
+  Supermetrics) y 19 familias con prueba pagada y su utm (Stripe Sigma) = £45,14 por familia, sobre un tope de £45**
+  (14 peniques; con las 3 familias del 14 dic, día 15, habría sido £40,9). Claude recomendó darla por buena (375 $);
+  Lucia aplica la regla tal cual, como con «Tutoría Samantha» (£48,2) y el cartel 181 (4 familias en 14 días).
+  Releído de paso: motor de la 175 y la 176, no (ad set de ganadores FR a 14 días, £489 y 6 familias ≈ £82; pide 10 a
+  ≤ £55); The Dunn Fam (200), 5 familias a £71; la 186, 3 familias; 197, 199, 201 y 202, sin entrega. Es el último
+  cierre con esta regla (desde diciembre, sistema por inscripciones). **Hoja actualizada por Claude** (Lucia: «puedes
+  actualizar su documento»): en «Cierres», el total de noviembre (G7) deja de decir «por aprobar los 75 $ de F203» (no
+  sé quién lo escribió) y pasa a «300 $ (definitivo…)», el motor (D7) ya no dice «se leen el 7-dic», y dos filas nuevas
+  de detalle (52 y 53: revisión de la 203 y total definitivo); en «Regla», la fila de noviembre del histórico (28) deja
+  de ser «provisional». **Sin tocar:** `meta/`. Sin comprobar si los 300 $ ya están pagados.
+
+- **2026-12-23** · **Colaboración con Yoandy («Andy» en Meta): análisis hecho; veredicto de Claude, no renovar a 700 €
+  por vídeo; decisión de Lucia, pendiente** (Lucia lo pide, ≈ 16:40 Bali;
+  docs/analisis/yoandy-colaboracion-2026-12-23.md; script nuevo `scripts/creativo-matriculas.cjs`, matrícula en la base
+  de las familias de un anuncio).
+  (1) **2026: tres vídeos (sep–nov), £2.113 de anuncios** (Meta £2.068, Supermetrics; TikTok £45) **y, a 700 € cada
+  uno, 2.100 € (≈ £1.796) de vídeos. Supuesto de Claude: que son tres los pagados.** ≈ 30 reservas con su utm y
+  **5 familias matriculadas seguras + 2 probables** (las dos pruebas de `/trial-sp/` con el utm sin resolver del 6 y el
+  17 nov); las 7 siguen activas, ≥ 13 plazas. Por familia: £302 solo de medios y **£558 con los vídeos** (£423 y £782
+  con las 5 seguras), frente a £164 de Meta entero por familia atribuida y ≈ £165–185 de Britney V1. A doce meses,
+  0,44:1 (LTV12 £248).
+  (2) **Reserva barata, familia cara:** el vídeo 3 en colaboración hizo £46–54 por reserva, pero matriculan 4 de 25
+  familias (16 %), frente a 46 de 140 de Britney (33 %), 7 de 13 de Noelia (54 %) y 32 de 81 del resto de Meta en
+  español (40 %) (Stripe, primera prueba 18 oct–5 dic, leído el 23 dic). Los vídeos 1 y 2: £564 y una familia.
+  (3) **Corrige el «0 de 13» de la auditoría de Meta del 3 dic:** leído hoy son 4 de 25, o 6 de 27 con las probables.
+  No cambia la pausa del 30 nov. `meta/` sigue con la cifra antigua (sin tocar).
+  (4) **Orgánico:** «Que mi hija sea la que…» (27 sep, 52,6 mil vistas orgánicas) dejó ≈ 2–3 pruebas de más en la
+  semana. El pico del 29 sep que se le atribuyó el 6 oct (F2 del backlog de Meta) lleva utm de anuncios en 8 de las 11
+  pruebas de español (6 de Britney V1): probablemente no fue ella (inferencia de Claude).
+  (5) **Propuestas de Claude, sin aprobar:** no más vídeos a fijo de 700 €; si se mantiene, fijo bajo más variable por
+  familia matriculada (ejemplo de Claude: 200 € + 40 € por familia a 30 días) y siempre como anuncio de colaboración
+  desde su cuenta con permiso de 60–90 días, fichero original y código de Spark Ads; pedirle permiso para republicar el
+  reel del 27 sep en enero. Sin leer: su audiencia por país y las vistas actuales de sus reels.
+  (6) **Dirección de Lucia (≈ 18:10 Bali): no seguir a 700 € por vídeo y proponerle para 2027 un vídeo cada tres
+  meses, clases semanales gratis para sus hijas y 30 € por cada familia que se apunte con el código `YOANDY`.**
+  Mensaje para ella redactado por Claude en la conversación; **sin enviar** (lo manda Lucia). Tarifa pública leída el
+  23 dic (`platform.diluu.com/api/public/class-prices`, actualizada el 16 dic), en euros: una clase a la semana, 51 €
+  cada 4 semanas (≈ 640 € al año); dos, 88 € (≈ 1.100 € al año). **Puesto por Claude, sin confirmar:** dos clases a la
+  semana (una por hija; no sé cuántas hijas ni cuántas clases) y «se apunte» = familia que paga su primer mes.
+  **Sin hacer ni decidir:** el código `YOANDY` no existe; qué le da a la familia que lo usa; si las familias que llegan
+  por su anuncio sin escribir el código cuentan para el variable (este año las 7 llegaron por anuncio).
+  (7) **Lucia (≈ 18:25 Bali): además del variable, un fijo por vídeo; importe sin decidir.** Propuesta de Claude:
+  **150 € por vídeo, con 200 € de techo al negociar.** Con la regla del 3:1 no cabe ningún fijo (solo los anuncios
+  ya son £302 por familia frente a un tope de £73): el fijo es el precio de mantenerla, no algo que pague el
+  retorno. Cuentas de Claude con el ritmo de 2026 (2,3 familias por vídeo, 4 vídeos, clases a coste real ≈ 500 € al
+  año, estimado como el 45 % de la tarifa): con 150 €, ≈ 148 € por familia sin anuncios (hoy 300 €) y ella recibe
+  ≈ 495 € por vídeo entre fijo, clases a tarifa y variable; con 200 €, ≈ 170 € y ≈ 545 €. Sin dato de lo que cobran
+  otras creadoras (no consta en el repo ni en `meta/`).
+
+- **2026-12-23** · **Portugués: el rediseño de la web, antes del email a las familias; página de Facebook sin contenido**
+  (Lucia, ≈ 16:10 Bali; artefacto «Plan 2027 de Diluu», versión 1798013755-9fa2).
+  (1) **El rediseño de la web general con portugués tiene que estar publicado cuando salga el email que anuncia
+  portugués a las familias** (Lucia). El email sigue el 7 ene (fecha de Claude del 11 dic, sin confirmar).
+  `t-270129-web-pt-rediseno` pasa del 29 ene al **6 ene**. **Puesto por Claude, sin confirmar:** el 6 ene y el brief
+  (`t-261229-web-pt-brief`) adelantado del 29 al **24 dic**. **Aviso de Claude:** del brief a la publicación quedan
+  7 días laborables (sin contar el 25 dic ni el 1 ene); si no llega, lo que se mueve es el email o se publica solo el
+  mínimo del 5 ene (portada, menú y página de clases). El brief no está escrito.
+  (2) **El pendiente `t-261223-pt-web` es solo la página de Facebook y la landing de reserva**, no la web general.
+  Abierto: el utm en Stripe. `/trial-pt/` (`app.js?v=7`, generada desde la de francés) lee los utm y los manda al
+  crear el intento de pago; enlace de prueba dado a Lucia con `utm_source=test`. Sin comprobar todavía en Stripe.
+  (3) **Página «Diluu Português», leída desde Chrome:** 0 seguidores, una sola publicación (la foto de perfil del
+  20 dic), sin portada; el enlace se ve como `diluu.com`. Lucia pide publicar en ella lo mismo que hay en el Instagram
+  de portugués. **Instagram `@diluu.portugues`, leído:** 28 seguidores, 9 publicaciones, todas del 22 oct, imagen
+  única cuadrada (1254 × 1254) hecha con IA (Instagram las marca «AI content»), 2–3 «me gusta» cada una. Tres textos
+  dicen «link na bio», uno «Ative as notificações» y uno «Siga a gente»; cinco dan el 4 de enero como inicio. **La bio
+  de Instagram enlaza a un formulario de Google** (`forms.gle/uSyHuTPaLw9MgPxm6`), no a `/trial-pt/`.
+  **Nada publicado en Facebook:** ni la página ni el Instagram de portugués están en Supermetrics (Facebook tiene
+  «Diluu», «Diluu Français» y «Diluu español»; Instagram, solo `diluu.espanol`), así que la vía es Meta Business Suite
+  desde el Chrome de Lucia, que pide bajar antes las 9 imágenes; pendiente del OK de Lucia a la tanda y a la descarga.
+  **≈ 17:35 Bali, respuestas de Lucia** (artefacto actualizado, versión 1798018407-07b0).
+  (4) **El email de portugués a las familias activas sale el 3 ene** (Lucia; antes 7 ene, fecha de Claude). El 3 ene es
+  domingo. `t-270107-email-pt` pasa al 3 ene. **Puesto por Claude, sin confirmar:** como la web tiene que estar hecha
+  cuando salga el correo, el rediseño (`t-270129-web-pt-rediseno`) pasa del 6 al **2 ene** y el mínimo
+  (`t-270105-web-pt-minimo`: portada, menú y página de clases) del 5 al **2 ene**, como respaldo si el rediseño no
+  llega. Del brief (24 dic) al 2 ene quedan 5 días laborables (24, 28, 29, 30 y 31 dic). También al día
+  docs/planes/portugues-2027-ficha-experimento.md y plan-2027-objetivo-8000.md.
+  (5) **utm de `/trial-pt/` en Stripe, comprobado.** Lucia hizo la prueba a las ≈ 17:30 Bali y el intento de pago
+  (sin pagar) guarda `landing = /trial-pt/` y los seis utm del enlace (`utm_source`, `utm_medium`, `utm_campaign`,
+  `utm_content`, `utm_term`, `utm_id`), además de `ab_variant` y `first_slot`. Cierra el punto (6) de la entrada de
+  ads de enero del 22 dic. `t-261223-pt-web`, marcado por Claude; en `u-261222-pt-utm` queda solo poner el utm en el
+  enlace de la página de Facebook. Sin mirar: si el pedido de prueba sin pagar deja ocupado el hueco del 5 ene.
+  (6) **Tanda de Facebook, aprobada por Lucia** («Me parecen bien los cambios de los textos»): las 9 publicaciones
+  del Instagram de portugués, en su orden, con «link na bio» → «Agende a aula experimental:» más el enlace con
+  `utm_source=facebook_org&utm_medium=social&utm_campaign=pt`, y «Ative as notificações» → «Siga a página». Lucia
+  pide publicarlas por Supermetrics. **Sin publicar:** la conexión de Facebook de Supermetrics (usuario de Laura)
+  sigue dando solo tres páginas («Diluu», «Diluu Français», «Diluu español»); la de portugués se creó el 20 dic,
+  después de autorizar. Enlace de reconexión con permisos de publicación dado a Lucia (vale 24 h). El enlace de la
+  bio del Instagram de portugués lo cambia Lucia.
+  (7) **≈ 17:55 Bali: Lucia reconecta y «Diluu Português» ya sale en Supermetrics** (Facebook, id
+  `1567439233116447`). Tanda de 9 publicaciones validada y enviada como programada para el 23 dic, de 18:30 a 19:18
+  Bali, una cada 6 minutos, en el orden de Instagram. **Sin publicar todavía:** la escritura está apagada en esa
+  página y Supermetrics pide la aprobación de Lucia por enlace (caduca a las 18:09 Bali; al aprobar se enciende la
+  escritura de Claude en la página). Supermetrics no acepta la dirección de una publicación de Instagram como imagen:
+  se le pasa la dirección directa del fichero (`instagram.com/p/<código>/media/?size=l` redirige a ella sin sesión),
+  1080 × 1080. Frases finales de las dos con enlace, de Claude: «Vagas abertas para janeiro! Agende a aula
+  experimental: <enlace>» y «Garanta a vaga do seu filho. Agende a aula experimental: <enlace>».
+  (8) **≈ 19:05 Bali: ese enlace caducó a las 18:10 sin abrirse y no se publicó nada** (Supermetrics: `expired`,
+  `link_opened: false`; ninguna publicación programada en la página). Lucia había escrito «no hace falta que lo
+  apruebe, publica directamente»: Claude no puede saltarse el enlace, que es el candado de Supermetrics. La misma
+  tanda, reenviada por Claude con horas nuevas (19:40–20:28 Bali, una cada 6 minutos); enlace nuevo, caduca a las
+  19:19 Bali. Sin comprobar en la propia página de Facebook que siga con una sola publicación.
+  **Aprobado por Lucia ≈ 19:05 Bali:** las 9 quedan programadas en Supermetrics (ids 166142–166150) y la escritura
+  de Claude en «Diluu Português» queda encendida. Sin comprobar todavía que hayan salido en la página.
+
+- **2026-12-22** · **Orgullo e identidad en el gestor, plan de Notion del 28 dic revisado y portugués de herencia en
+  redes** (Lucia, ≈ 23:35 Bali; trabajo de Claude hasta ≈ 00:10 del 23 dic).
+  (1) **Las siete ideas de orgullo e identidad, en el gestor** (Lucia: «mételas en el gestor donde haya hueco»).
+  Colección `piezas` del artefacto «Contenido orgánico de Diluu», como idea, reel, a nombre de Daniela: 2 feb «El
+  español es su superpoder», 10 feb «No es solo un idioma: son los abuelos», 11 feb «Cosas que solo entiende un niño
+  que crece con dos idiomas», 16 feb «Hablas raro» (la única con «Comenta PRUEBA» y enlace medido), 18 feb «El día que
+  tradujo para su abuela», 23 feb «Nadie te dice lo cansado que es ser la única que habla español en casa» y 25 feb
+  «El Ratón Pérez, los Reyes y la merienda». **Elegido por Claude, sin confirmar:** las fechas (las semanas del 8, 15 y
+  22 feb tenían 3 piezas, casi todas de vocabulario, y pasan a 5; dos ocupan los huecos de las colaboraciones
+  descartadas del 10 y el 16 feb), las llamadas (compartir o comentar en seis), guiones y un **pilar nuevo, «Orgullo e
+  identidad»** (`orgullo`), para que Métricas lo compare con los demás (artefacto actualizado, versión
+  1797954356-c7fa; fichero de datos local, igual). Tres de las siete piden una familia o alumnos reales en pantalla.
+  Sintaxis del fichero comprobada; sin abrir la página en vivo.
+  (2) **Plan de Notion «28/12/26 - Plan 2027», leído desde el Chrome de Lucia** (el conector de Notion no ve la
+  página: 404). Tiene el reto de 50 pruebas, las miniaturas, la guía de estilo del texto y un punto 3, «Requisitos
+  para que publique Claude», vacío. **Lo que Claude echa en falta para la reunión, sin decidir:** qué llamada lleva
+  cada pieza (de las 38 piezas activas de 2027 antes de añadir las siete, 13 piden «comenta una palabra», 10 mandan a
+  la bio y 14 solo piden compartir o comentar: con eso no salen 50 pruebas); el calendario se acaba el 3 mar; nueve
+  piezas de vocabulario; colaboraciones con madres (2 en el calendario, del libro, y la lista de creadoras es del
+  4 ene); quién sube cada semana las tres historias y el carrusel; ManyChat antes del 6 ene; los dos vídeos que pasan
+  de 300 MB (6 y 16 ene; la última comprobación guardada en la base los da en error); qué se hace si el 15 feb no hay señal; y el reparto
+  entre Instagram, Facebook y TikTok.
+  (3) **Portugués como lengua de herencia en redes** (docs/analisis/competidores-redes-portugues-2026-12-22.md; 35
+  búsquedas y 44 perfiles de Instagram, 13 búsquedas de Facebook, 2 etiquetas de TikTok). **Nadie tiene alcance
+  orgánico vendiendo clases:** mediana de 100–600 vistas por reel; la mejor, Sabiá Dúvida (Londres, 3.671 seguidores,
+  1.503), que con Tagarelas (Australia) es la única con clases en grupo online; 17 de 36 cuentas son una profe sola
+  con menos de 1.500 seguidores. Las cuentas grandes en portugués no son el nicho (LUMA, 19,8 mil, público en Brasil;
+  «filhos bilíngues» es inglés para niños de Brasil). **La audiencia está en las madres brasileñas que viven fuera**
+  (cuentas de 1.400–5.300 seguidores con reels de 73 mil a 1,6 millones de vistas; muestra de 8) **y en los grupos de
+  Facebook** (Mães Brasileiras em Londres y na França, 10 mil cada uno; Brasileiros nos EUA, 136 mil). Lo que más se
+  ve: eventos de la comunidad (Carnaval en Londres, 12,4 mil), orgullo, hablarle a «mãe brasileira que vive fora» y
+  leer y escribir. @diluu.portugues: 27 seguidores, 9 publicaciones, ningún reel. TikTok no tiene nicho.
+  **Objetivo del primer trimestre, aprobado por Lucia (23 dic, ≈ 00:30 Bali: «Sí, vale»): 10 pruebas pagadas desde
+  redes de portugués entre enero y marzo** (Stripe, `landing = /trial-pt/` con utm de redes sin anuncio). El resto
+  sigue siendo propuesta de Claude, sin aprobar: las vías, la cifra de 2027 y el umbral de mantenimiento. Propuesta:
+  primer trimestre, 10 pruebas pagadas desde redes de portugués entre
+  enero y marzo (seis colaboraciones con madres brasileñas, grupos de madres de Facebook desde un perfil personal y
+  la cuenta como escaparate de los anuncios); 2027, 10 al mes en el cuarto trimestre solo si portugués pasa la puerta
+  del 6 abr; con menos de 3 pruebas a 31 mar, cuentas en mantenimiento. Las dos cifras son de Claude, sin precedente
+  en portugués. Sin leer: precios de las competidoras, normas de los grupos, país de la audiencia de las creadoras.
+
+- **2026-12-22** · **Dos auditorías a principios de enero, en el Plan 2027: landings y embudo de ventas** (Lucia,
+  ≈ 23:45 Bali; base del artefacto, colección `tareas`). `u-261222-auditoria-landings` (7 ene) y
+  `u-261222-auditoria-embudo` (8 ene). **Puesto por Claude, sin confirmar:** las dos fechas (landings primero, porque
+  Meta vuelve a ≈ £520/día el 31 dic), «Lucia y Claude» como responsables y el alcance. Landings: `/trial-sp/`,
+  `/trial-fr/`, `/trial-pt/`, curso directo, `/reserva/` y páginas de clases; conversión de visita a prueba pagada por
+  origen y dispositivo (GA4 y Stripe), velocidad en móvil, coherencia anuncio–página, recorrido hasta el pago y utm en
+  el cargo de Stripe. Embudo, entendido como el tramo de la reserva de la prueba al segundo pago: prueba reservada →
+  pagada → asistida → compra sola o con ventas → cesta → segundo pago, por idioma, país y canal, más tiempo al primer
+  contacto, cadencia 0/3/10, motivos de no compra y conversión por vendedora. **Aviso:** Kommo no ha estado
+  disponible para Claude (2 nov); sin ese acceso, el tramo de ventas sale solo con la base de producción. Sin decidir:
+  si entran las landings de ofertas. Ninguna de las dos está empezada.
+
 - **2026-12-22** · **Ads de enero: la vuelta del 31 dic repone el nivel de primeros de diciembre, portugués arranca
   el 31 dic y las creatividades de enero las lleva Lucia** (Lucia, ≈ 22:15 Bali, sobre el repaso de Claude de esa
   tarde; artefacto «Plan 2027 de Diluu», versión 1797949021-5924).
@@ -230,6 +877,190 @@
   disponibilidad para EE. UU.
   **En `meta/`:** apuntado en `contexto/negocio.md`, en el diario del 22 dic y en el plan de creativos de enero;
   subido a GitHub el 22 dic con el OK de Lucia («Sí, súbelo»).
+
+- **2026-12-22** · **Pendiente «Redes: utm, enlace por creadora y perfiles (fase 0)», partido; perfiles de español
+  leídos** (Lucia, ≈ 22:00 Bali: «Sí, pártelo»; base del artefacto «Plan 2027 de Diluu», colección `tareas`).
+  (1) **`t-261222-redes-fase0` queda cerrado por partirlo, no porque esté hecho.** Hecho de la fase 0: Stripe y el
+  registro semanal cuentan los orígenes de redes y el gestor da enlace medido por pieza y por creadora. Lo que queda,
+  en cinco pendientes del 4 ene: `u-261220-linktree` y `u-261220-perfiles` (ya existían) y tres nuevos,
+  `u-261222-creadoras-lista` (Daniela: lista de creadoras en canje, que el plan del 3 dic daba para diciembre; hoy
+  ninguna creadora tiene enlace), `u-261222-pt-perfiles` (Evelyn y Lucia: portada, @, contacto y bio revisada de la
+  página de Facebook, y decidir si se abre Instagram de portugués antes del 5 ene) y `u-261222-pt-utm` (Claude y
+  Lucia: utm en el enlace de la página y comprobar que el utm de `/trial-pt/` llega al cargo de Stripe). **Fechas y
+  responsables, de Claude.** Sin pendiente: «¿cómo nos conociste?» en el pago de la prueba.
+  (2) **Corrección de Claude a la entrada del 20 dic: el Linktree de la bio de Instagram es `linktr.ee/learnwithdiluu`,
+  no `linktr.ee/heyspanish`.** En `learnwithdiluu` la prueba y la web van sin utm. `heyspanish` es otro, antiguo: su
+  enlace de prueba ya lleva el utm preparado el 20 dic (no sé quién lo cambió), pero no lo enlaza ninguno de los tres
+  perfiles. La bio de Instagram tiene además un enlace directo a la prueba que sí va medido (`utm_source=ig`,
+  `utm_content=link_in_bio`): de ahí salen las ≈ 15 pruebas al mes.
+  (3) **Perfiles leídos desde el Chrome de Lucia (≈ 22:10 Bali), sin cambiar nada.** Instagram (17,3 mil; última
+  publicación, 14 nov): nombre bien, bio genérica, enlace de prueba medido pero segundo y con título en inglés, **ninguna
+  publicación fijada**. TikTok (6.722; último vídeo, 10 jul): nombre, bio y enlace medido (`utm_source=tiktok`,
+  `utm_medium=bio`), bien. Facebook (4,4 mil; lo último del muro, 16 jul): **el enlace va a
+  `/spanish-classes-for-kids/` (página en inglés) sin utm y el botón principal es «Message»**, sin botón de reservar.
+  Ningún perfil nombra HeySpanish; queda en el Linktree («Canciones», Spotify). Sin abrir: destacados de Instagram y
+  pestaña de Reels de Facebook.
+  (4) **Propuestas de Claude, sin aprobar ni aplicar:** Instagram: bio «Para niños de 4 a 12 años que crecen entre dos
+  idiomas 🌍 / Clases en directo con profes nativas y grupos pequeños / 👇 Reserva su clase de prueba»; la prueba como
+  primer enlace, con título en español y `utm_campaign=es`; fijar «Que mi hija sea la que…» (52,6 mil vistas
+  orgánicas), «Hasta regañada salí yo…» (18,9 mil) y una pieza de qué es Diluu. Linktree `learnwithdiluu`: utm en la
+  prueba y dejarlo en prueba, comunidad y web. Facebook: enlace y botón «Reservar» a
+  `https://diluu.com/trial-sp/?utm_source=facebook_org&utm_medium=social&utm_campaign=es`, la misma bio y un
+  testimonio fijado. TikTok: nada. **Aviso:** es higiene de medición; lo que limita el canal es que no se publica.
+  (5) **Aplicado por Claude desde el Chrome de Lucia (≈ 22:30–23:00 Bali; Lucia: «Sí, aplícalos»).**
+  **Instagram, bio nueva, acortada por Claude sin consultarlo:** «Para niños de 4 a 12 años que crecen entre dos
+  idiomas 🌍 / Clases en directo con profes nativas / 👇 Reserva su prueba» (115 caracteres). El texto aprobado (142)
+  se guardó primero, pero el perfil corta la bio a los 115 y escondía la línea de la prueba tras «more». Bio anterior:
+  «💙 Español online para niños de 4-12 años. / 💻 ¡Reserva una clase de prueba! / 🎉 La diversión está asegurada».
+  **Instagram, sin hacer: los enlaces y las publicaciones fijadas solo se cambian desde la app del móvil** (la web dice
+  «Editing your links is only available on mobile» y el menú de una publicación no ofrece fijar). Además, los dos
+  reels propuestos para fijar son colaboraciones cuya dueña es la creadora (el de 52,6 mil, de `yoandy_official`).
+  **Facebook «Diluu español», hecho y comprobado como visitante:** bio (primera línea de antes + el texto aprobado
+  entero, 210 de 255 caracteres), enlace «Reserva una clase de prueba» a
+  `diluu.com/trial-sp/?utm_source=facebook_org&utm_medium=social&utm_campaign=es` (antes,
+  `/spanish-classes-for-kids/` sin utm) y botón de acción **«Sign up»** con el mismo enlace más `utm_content=boton`
+  (antes «Send message»; «Message» sigue al lado). «Book now» no vale: exige conectar una herramienta de citas.
+  El botón no se guardó al primer intento; al segundo, sí. **Facebook, sin hacer: fijar un testimonio**; los reels de
+  la página son piezas propias y las colaboraciones de madres no están en Facebook: no hay candidato. Visto de paso:
+  la portada de la página enseña a un niño con camiseta de HeySpanish. Para editar la página Claude cambió la sesión
+  a «Diluu español» y la devolvió al perfil «Laura Fernandez».
+  (6) **Lucia, ≈ 23:15 Bali: la prueba ya es el primer enlace de la bio de Instagram** (lo cambió ella desde el
+  móvil; sin releer por Claude) **y las colaboraciones no se pueden fijar** (la app no deja): para fijar quedan solo
+  piezas propias, ninguna por encima de ≈ 2.800 vistas; sin elegir. **Enlace del libro en la bio, propuesta de
+  Claude, sin aprobar:** enlace propio en los enlaces de la bio de Instagram, segundo tras la prueba (10 de las 13
+  piezas del libro, 7 ene–4 feb, mandan a la bio; ahí está a dos toques y en el Linktree a tres, entre nueve
+  enlaces), y también en el Linktree; como Instagram admite cinco enlaces, sale el de Facebook. No a Amazon directo:
+  enlace corto de Diluu hacia `mybook.to/aprendoaleer` (tienda de cada país), uno por sitio (bio, Linktree y
+  «Comenta LEER») para contar los clics de cada uno; es el pendiente `t-270108-leer-enlace`, sin crear. Cuándo: con
+  la puerta del email del 28 dic (copia en papel revisada y portada final en Amazon) y, como muy tarde, el 6 ene.
+  (7) **Enlaces cortos del libro, creados por Claude** (Lucia, ≈ 23:35 Bali: «Sí, créalos»; skill `enlaces-qr`),
+  los tres hacia `mybook.to/aprendoaleer`: `l.diluu.com/leer-ig` (enlaces de la bio de Instagram),
+  `l.diluu.com/leer-linktree` (Linktree `learnwithdiluu`) y `l.diluu.com/leer-comenta` (respuesta de «Comenta LEER»).
+  Probados por curl: redirigen a BookLinker y de ahí a la ficha de Amazon (`B0HWF8HRH7`); `leer-ig` tiene 1 visita,
+  que es esa prueba. Los finales no se pueden cambiar; el destino, sí. Pendiente `t-270108-leer-enlace`, marcado.
+  **Sin poner todavía en ningún sitio:** el de la bio lo pone Lucia o Daniela desde el móvil; el del Linktree,
+  Claude con la sesión de Lucia; el de «Comenta LEER», con el pendiente de ManyChat del 4 ene. **Sin confirmar por
+  Lucia:** quitar el enlace de Facebook de la bio, el título del enlace y la fecha.
+  (8) **Linktree, sin tocar: la sesión que Lucia dejó abierta (≈ 23:55 Bali) es la de `linktr.ee/heyspanish`**
+  (cuenta «Diluu español», plan gratuito, un solo Linktree, 7 enlaces), no la de `linktr.ee/learnwithdiluu`, que es
+  el que enlaza la bio y pertenece a otra cuenta. Claude no añadió el libro ahí: no lo enlaza ningún perfil. **Bio de
+  Instagram, releída a esa hora:** cuatro enlaces, la prueba primero (su título sigue en inglés, «Book a trial
+  class»), `linktr.ee/learnwithdiluu`, Reviews y YouTube; el de Facebook ya no está, así que cabe el del libro sin
+  quitar ninguno. Falta que Lucia inicie sesión en la cuenta dueña de `learnwithdiluu` (sin saber cuál es) o decida
+  cambiar el enlace de la bio a `heyspanish`.
+  (9) **El Linktree de español pasa a ser `linktr.ee/heyspanish`** (Lucia, 23 dic ≈ 00:00 Bali: «Pasamos a
+  heyspanish»); `learnwithdiluu` se deja de enlazar. **Hecho por Claude en el Linktree `heyspanish` (≈ 00:00 Bali),
+  publicado y comprobado en la página pública:** enlace nuevo «📕 Libro: Aprendo a leer y escribir en español» →
+  `l.diluu.com/leer-linktree`, segundo, justo debajo de la prueba. La prueba ya llevaba el utm
+  (`utm_source=linktree&utm_medium=social&utm_campaign=es&utm_content=link_in_bio`): sin tocar. **Elegido por Claude,
+  sin consultar:** el título y el emoji del enlace. Nada más cambiado: siguen Pepe el Loro, «YOUTUBE 🎵» y «FACEBOOK»
+  (dos bit.ly), la entrevista a las madres y «CANCIONES» (Spotify), y el de Diluulimpiadas de 2024, oculto.
+  **Falta, desde el móvil (Lucia o Daniela):** en la bio de Instagram, cambiar `linktr.ee/learnwithdiluu` por
+  `linktr.ee/heyspanish`; hasta entonces el libro no se ve desde la bio. **El nombre de usuario del Linktree no se cambia** (Lucia, 23 dic ≈ 00:15 Bali: «Déjalo en heyspanish»): la
+  dirección sigue siendo `linktr.ee/heyspanish`. **Sin decidir:** limpiar los enlaces antiguos.
+
+- **2026-12-22** · **Competidores en redes, respuestas de Lucia: plan de 21 días como regalo, revisión mensual de redes
+  el día 1 y páginas de Facebook leídas** (Lucia, por la tarde, Bali; sobre el análisis del 20 dic,
+  docs/analisis/competidores-redes-organico-2026-12-20.md, que queda corregido y ampliado).
+  (1) **Regalo por comentario: un «plan de 21 días para practicar español en casa»** (idea de Lucia). Lo crea ella y,
+  una vez hecho, se publica por orgánico. Dos pendientes en el Plan 2027 (base del artefacto):
+  `tareas/u-261222-plan-21-dias` (Lucia, 9 ene) y `tareas/u-261222-plan-21-dias-organico` (Daniela y Lucia, 12 ene).
+  **Puesto por Claude, sin confirmar:** las dos fechas (enero es el mes de los propósitos y el 19 empieza el libro), la
+  palabra «PLAN», los responsables del segundo y la medida (≥ 50 comentarios; pruebas a 30 días; lectura 15 feb).
+  **Sin decidir:** formato (PDF, emails o mensajes), si se pide el email y a dónde lleva el día 21.
+  (2) **Revisión mensual de redes, el día 1 sobre el mes anterior** (Lucia la pide; incluye decir si hay algún reel
+  que convenga volver a publicar). Skill nueva `.claude/skills/redes-mensual` y tarea programada local
+  `redes-revision-mensual` (día 1 a las 10:00 del reloj del ordenador, ≈ 16:00 Bali; primera, el 1 ene 2027 sobre
+  diciembre; guardada en modo sin preguntar, solo lectura por encargo). Escribe docs/registros/redes-mensual-AAAA-MM.md.
+  **Criterio de «republicar», de Claude, sin dato propio:** vistas orgánicas ≥ 3 veces la mediana de 12 meses,
+  publicado hace ≥ 60 días, no republicado en 6 meses, sin fecha ni promoción caducada, permiso si es de una creadora;
+  como mucho dos al mes. Corre aparte del cierre mensual (`cmo-mes-diluu`, 09:00).
+  (3) **«Por qué entiende pero no habla», contado por una madre experta con sus hijos: apuntado para el plan de ads de
+  enero** (Lucia), en `meta/informes/plan-creativos-enero-2027.md` (**en GitHub desde el 22 dic, ≈ 23:00 Bali:** la nota
+  entró en el commit 6973dd0 de `diluu-meta-ads`, que subió otra sesión con el cambio de la vuelta del 31 dic; Lucia
+  dio el OK a subirla, «Sí, súbela», y Claude comprobó que ya estaba en `origin/main`, sin hacer commit propio). **Aviso de Claude:** ese plan tiene el ángulo de «la razón por la que te responde en inglés» al
+  final de la cola porque trae reservas baratas que no matriculan (Britney: 1 familia de 30, cohorte 30 nov–13 dic, sin
+  madurar); las 127–336 mil vistas de @bilinguitos son orgánicas y no dicen nada de matrícula. Propuesta, sin aprobar:
+  probarlo como tercer gancho del brief de colaboraciones (F66), con una madre que sea profe o lingüista, medido por
+  familias matriculadas a 14 días.
+  (4) **Clase real: retirada del análisis** (Lucia: todas las colaboraciones que tenemos ya enseñan cómo es una clase).
+  (5) **Corrección de Claude a su cifra de vocabulario:** son 9 piezas del pilar educativo, 7 de las 8 publicaciones del
+  14 feb al 3 mar (la otra es de humor), y una sí lleva palabra para comentar («Antónimos», 26 feb); el 20 dic escribí
+  «8 seguidas y sin un solo enlace».
+  (6) **Páginas de Facebook, leídas desde Chrome (pestaña de Reels de 9 páginas, 10 búsquedas): Facebook es un espejo
+  de Instagram y a nadie del nicho le da alcance.** Mediana de vistas por reel: Diluu español 852 (4,4 mil seguidores;
+  la más alta entre quienes venden clases a niños), TruFluency 384, Llamitas 361, Homeschool Spanish Academy 330 (18 mil
+  seguidores), Bilingüitos 253 (13.300 en Instagram), Kids' Club 90. Lo que sí tiene alcance en Facebook no vende
+  clases online de herencia: «Ms. Claudia» (829 mil seguidores; Montessori presencial en Washington, consejos de
+  crianza) y «Spanish for Kids, Teens, and Adults» (Toronto; fichas de vocabulario para quien aprende, 74–274 mil).
+  Sin fechas por reel ni publicaciones que no son reel. Las vistas incluyen anuncios.
+  (7) Ideas de orgullo e identidad (siete) y qué tipo de humor funciona fuera: en el análisis, como propuesta de
+  Claude; nada metido en el gestor.
+
+- **2026-12-22** · **Historia del martes, alterna: una semana el reel de la semana y la siguiente un anuncio subido
+  como historia** (Lucia, ≈ 16:20 Bali: «Sí, martes alterno»; artefacto «Contenido orgánico de Diluu», versión
+  1797928302-d886). Lucia propuso transformar un anuncio en historias con enlace o «deja un comentario», cada semana o
+  cada dos. **Opinión de Claude, aceptada:** no como cuarto fijo (ya hay tres historias a la semana), sino dentro del
+  hueco del martes. Cuentas de Claude: una historia tiene 147 vistas de media (3 dic); con el único precedente (801
+  vistas → 1 prueba) son ≈ 0,7 pruebas al mes si fuera semanal y ≈ 0,4 quincenal: no mueve el objetivo de 50, pero
+  cuesta casi cero porque los anuncios ya están en vertical y se suben tal cual. Sirve además para comparar si el
+  anuncio convierte más que el reel de la semana en el mismo hueco. **En el gestor:** el fijo `historia-reel` lleva
+  `alterna` (dos variantes que se turnan por semanas desde el 4 ene: 5 ene reel, 12 ene anuncio, 19 ene reel…); el
+  hueco del calendario dice cuál toca y «+ Añadir» crea la pieza ya rellena (la del anuncio, con el distintivo «De
+  anuncio» y el aviso de decir de qué anuncio sale, para los 21 días respecto a su reel). El id del fijo no cambia.
+  **Elegido por Claude, sin confirmar:** que empiece por el reel de la semana; que lleve pegatina de enlace (la sube
+  Daniela desde el móvil) y no «Escríbeme PRUEBA», que ya es el papel del jueves; que no se elija todavía qué anuncio
+  va el 12 ene (con la regla de 21 días, de los 8 pasados a orgánico caben «Videollamada con los abuelos», cuyo
+  reel es el 3 feb, y «4 etapas», reel el 5 feb, pero este sale en carrusel el 10 ene, dos días antes). Probado en local con la semilla; sin abrir la página en vivo. No hay ninguna historia de martes
+  creada en la base. Lectura el 15 feb, con el resto de historias.
+
+- **2026-12-22** · **«Enero a mitad de precio» se amplía hasta el 31 de diciembre** (Lucia, ≈ 00:30 Bali; antes cerraba
+  el lunes 21). Pendiente para el 22 dic en el Plan 2027 (base del artefacto, `tareas/u-261221-e50-ampliacion`,
+  colgado del lanzamiento `oferta-enero-50`; «Lucia» como responsable, puesto por Claude): informar a ventas y
+  cambiar la landing. **Leído por Claude esa noche, sin cambiar nada:** (1) la landing (`/enero-50/`, `/enero-50-fr/`)
+  se cierra sola el 22 dic: redirige a `/reserva/` desde las 00:00 del 22 en la hora de cada visitante y, para todos,
+  desde las 12:00 UTC (20:00 Bali) (`build.py` de `~/workspaces/design-system/landings/enero-mitad-precio/`); para
+  Asia y Oceanía ya está cerrada. (2) Sus textos dicen «antes del lunes 21 de diciembre» y «las clases hasta el 22 de
+  diciembre son gratis»: desde el 23 no hay clases, así que la oferta ampliada es solo enero al 50 % empezando el
+  4 ene. (3) El código `ENERO50` caduca en Stripe el 23 dic a las 23:59 UTC: llegar al 31 pide ampliarlo (Lucia, en
+  Stripe). (4) La cortesía `enero-50=2027-01-03` no cambia. **Sin definir:** qué otros cambios lleva la landing, a
+  qué públicos se comunica la ampliación (los emails y el WhatsApp del 16–21 dic decían «hasta el 21») y si la
+  revisión de altas del 23 dic (`t-261223-e50-rev`) pasa al 2 ene. Sin dato todavía de cuántas familias ha traído la
+  oferta desde el 19 dic (11 hasta ese día).
+  **≈ 01:15 Bali (Lucia: «Sí, cámbiala»): landing regenerada en local, sin subir** (`app.js?v=3`; copia de lo que está
+  en vivo en `landings/_backups/enero-50-antes-ampliacion-22dic/`). Cierra el 1 ene 2027 (hora del visitante, o las
+  12:00 UTC), fechas al jueves 31 dic en los tres idiomas y en `?aud=ex`, fuera las clases de diciembre gratis (hero,
+  paso 2, primera pregunta, letra pequeña y línea de tiempo; **textos de Claude, sin revisar**) y el formulario ya no
+  dice «clases gratis hasta el 22 dic» desde el 22. Probado en local con fechas simuladas (22, 23 y 31 dic cargan;
+  1 ene redirige; el horario enseña solo la semana del 4 ene); sin recorrer el pago. **Stripe, leído por el conector:
+  el cupón `noBcKQtQ` caduca el 23 dic a las 23:59 UTC y no se puede alargar** (Stripe solo deja cambiar nombre y
+  metadatos de un cupón, y un código no puede caducar después que su cupón): hacen falta cupón y código nuevos, con
+  el mismo texto `ENERO50` desactivando antes el actual, que lleguen al 1 ene a las 12:00 UTC. La landing nueva
+  funciona con el código actual hasta el 23 dic; después, sin código nuevo, el pago cae al respaldo por WhatsApp.
+  **El código lleva 23 usos** (Stripe, 22 dic ≈ 00:45 Bali; sin cruzar con la base cuántos son familias nuevas).
+  Mensaje nuevo para ventas, propuesto por Claude, en la sección 8 de docs/planes/oferta-enero-mitad-precio-2026-12.md.
+
+- **2026-12-21** · **Tres pendientes de Lucia para el 22 dic, en el Plan 2027** (Lucia, por la noche, Bali; base del
+  artefacto, colección `tareas`). Dos copias de regalo de *Aprendo a leer y escribir en español*
+  (`u-261221-leer-regalo-yoandy` y `u-261221-leer-regalo-luca`, colgadas del lanzamiento `libro-leer-es`) y una
+  conversación con una profe y madre española en Escocia que Lucia ve como posible fichaje para contenido de redes
+  (`u-261221-alba-contenido`). **Puesto por Claude, sin confirmar:** que el libro es el de español (el único de lecto
+  a la venta), «Lucia» como responsable y colgar los dos envíos del lanzamiento. Sin definir qué se le propone a la
+  candidata (piezas al mes, pago o canje de plazas). Encaja con lo que faltaba en el análisis de competidores del
+  20 dic («una madre fija») y con el dato del 3 dic (el 83 % de las vistas orgánicas, dos reels de madres en primera
+  persona).
+
+- **2026-12-21** · **Gestor «Contenido orgánico de Diluu»: distintivo «De anuncio»** (Lucia lo pide, ≈ 21:40 Bali: saber
+  si un contenido salió de un anuncio; artefacto actualizado, versión 1797860294-1d66). El dato ya estaba en la base
+  (campo `origen: 'anuncio'` en las 11 piezas que Claude pasó de anuncios el 20 dic: 8 reels en el calendario, el
+  carrusel de prueba y las 2 colaboraciones descartadas), pero la página no lo enseñaba. Ahora: chip morado «De
+  anuncio» en cada fila del calendario (también en la vista incrustada en el Plan 2027), etiqueta en la miniatura del
+  Feed, filtro «Origen» en el calendario (todos, de anuncio, contenido nuevo), campo «Origen del contenido» en la
+  ficha y, en Métricas, la marca en «Pieza a pieza» y una tabla «Por origen» (anuncio frente a contenido nuevo:
+  piezas, mediana de vistas, pruebas). **Elegido por Claude, sin confirmar:** una pieza que reutiliza otra (`de`)
+  hereda su origen; el fijo del carrusel del domingo crea la pieza ya marcada; las piezas publicadas de sep–nov y las
+  de Daniela cuentan como contenido nuevo (nadie ha revisado si alguna de las suyas sale de un anuncio). Valores en
+  `origenes` de dashboard/contenido-2027-data.js. Probado en local con la semilla; sin abrir la página en vivo.
 
 - **2026-12-21** · **Growth unificado: la raíz es `Projects/CMO`, con `google/` dentro y `meta/` con su repo propio;
   Google Ads pasa a una rutina diaria en la nube** (Lucia, ≈ 21:20 Bali, sobre el inventario y las dos opciones de
@@ -307,6 +1138,77 @@
   llega por la tarde. Commit 69d65ff subido a GitHub con el OK de Lucia («Súbelo»).
   **Tareas locales de Google y carpetas antiguas:** se esperan unos días; pendiente `tareas/u-261221-growth-archivar`
   (28 dic, fecha de Claude).
+
+- **2026-12-21** · ***Aprendo a leer y escribir en español*, A+: fichas leídas el 21 dic; Canadá en francés enseña la
+  copia de Amazon e India no hace falta** (Lucia retoma el tema, ≈ 17:10 Bali; el 20 dic no le funcionó la verificación
+  por SMS de Amazon.es). Fichas públicas por curl, ≈ 17:10 Bali: **con el texto propio**, Amazon.com, Reino Unido,
+  Australia, Canadá en inglés y Amazon.de en alemán. **Canadá en francés enseña la copia traducida por Amazon desde el
+  inglés** («1. Trace», «De Diluu»), no el texto propio que KDP daba por aprobado el 20 dic: falta mirar en KDP si sigue
+  en «Publishing» y, si no, reenviarlo como en Reino Unido. Amazon.de en inglés sigue con la copia traducida desde el
+  español; España, con la copia («1. Rastro»); Francia e Italia, con la de Amazon. **Amazon.in devuelve «Page Not
+  Found» para el libro**: no está a la venta en India (tampoco figura entre las tiendas donde se vende), así que
+  **propuesta de Claude, sin decidir: quitar India de la lista**. Chrome: kdp.amazon.ca vuelve a pedir iniciar sesión
+  y la pestaña del grupo de Claude se quedó bloqueada antes de abrir España y Francia: **nada hecho hoy en KDP**.
+  Siguen pendientes: España (apagar copia y reenviar), Francia (montar), Canadá en francés (reenviar) e Italia (Claude
+  no puede abrir kdp.amazon.it; sin decidir).
+  **≈ 21:00–21:10 Bali:** Lucia inicia sesión en Canadá. En KDP el francés propio seguía «Approved» con el libro en
+  «Publishing» desde el 20 dic; el contenido en inglés tiene una copia de Amazon al francés de Canadá, «Approved» y con
+  el libro asignado, que es la que enseña la ficha. **Claude reenvió el francés propio sin cambios ≈ 21:08 Bali**; sin
+  comprobar todavía si sustituye a la copia. España y Francia, abiertas en la verificación en dos pasos.
+  **22 dic, ≈ 16:40 Bali (curl):** Canadá en francés ya enseña el texto propio («1. Tracer», «À propos de Diluu»):
+  el reenvío funcionó. España y Francia siguen con la copia y a la espera de la sesión de Lucia en Amazon.es y
+  amazon.fr; la portada de la ficha sigue siendo la antigua.
+  **23 dic, ≈ 00:05 Bali:** Lucia pasa la verificación de Amazon.es. La copia automática del gestor de España ya
+  estaba apagada; el contenido propio seguía «Approved» sin llegar a «Published» (como en Canadá) y **Claude lo reenvió
+  sin cambios ≈ 00:07 Bali**. A las ≈ 00:10 la ficha seguía con la copia («1. Rastro»): falta releerla. Francia, sin
+  montar: kdp.amazon.fr vuelve a quedar en el inicio de sesión en la pestaña de Claude.
+  **≈ 00:20 Bali:** la ficha de Amazon.es ya enseña el texto propio («Tres pasos con cada letra», «1. Repasar»).
+  **Lucia no puede iniciar sesión en amazon.fr: queda solo Francia y el pendiente `t-261220-leer-aplus` pasa al
+  26 dic** (Lucia: «dentro de 3 días»; contado por Claude desde el 23 dic de Bali), con la nota en el propio
+  pendiente. Italia sigue sin decidir.
+  **24 dic, ≈ 16:40 Bali (curl, 12 fichas):** con texto propio, Amazon.com en inglés, Reino Unido, España, Canadá
+  (inglés y francés), Australia y Alemania en alemán; con la copia de Amazon, Francia, Italia, Países Bajos,
+  Amazon.com en español y Alemania en inglés.
+  **26 dic, ≈ 14:00 Bali: Francia sigue sin montar.** Lucia pide terminarlo; `kdp.amazon.fr/aplus/content-manager`
+  vuelve a redirigir al inicio de sesión de amazon.fr (el 24 dic, igual), página que Claude tiene bloqueada, y la
+  pestaña del grupo de Claude se queda inutilizada hasta que Lucia la cierra (tampoco deja abrir otra tienda para
+  probar otra vía). La ficha de Amazon.fr sigue con la copia («1. Trace», «De Diluu») y la de Italia, también
+  («1. Traccia»). Sin cambiar la fecha del pendiente `t-261220-leer-aplus`.
+
+- **2026-12-20** · **Competidores en redes: análisis hecho, propuestas de Claude sin aprobar** (Lucia lo pide, por la
+  noche, Bali; docs/analisis/competidores-redes-organico-2026-12-20.md; cubre la mitad del pendiente `t-261223-organico-reunion`,
+  que sigue sin marcar). 44 cuentas de Instagram leídas desde Chrome (Supermetrics no da datos públicos de Instagram con
+  la licencia Growth), 9 perfiles de TikTok y la biblioteca de anuncios de 5 páginas. **Solo una cuenta que vende clases
+  de español a niños bilingües tiene alcance orgánico: @bilinguitos** (52,4 mil seguidores, mediana de 13.300 vistas por
+  reel en 12 meses, 44 reels, 0 anuncios); la segunda somos nosotros (17,3 mil; mediana 1.837 con anuncios). TruFluency
+  Kids (≥ 97 reels, mediana 310 en 90 días) y Kids' Club (sin reels desde oct 2024) venden con anuncios (≈ 20 activos
+  cada una). Nadie del nicho hace funcionar TikTok. Lo que más se ve: «por qué entiende pero no habla» (127–336 mil) y
+  orgullo e identidad, «el español es un superpoder» (586 mil y 249 mil, el mismo guion repetido). Única mecánica con
+  señal de captación: regalo por comentario (584 comentarios en «comenta DEMO»). **Lo que falta en nuestras 38 piezas
+  de 2027:** regalo por comentario que no sea la prueba de pago, orgullo e identidad (0 piezas), clase real (0), repetir
+  los reels que ganaron, reels fijados y una madre fija; y sobra vocabulario (9 piezas, 7 de las 8 publicaciones del 14 feb al 3 mar, corregido el 22 dic;
+  es lo que peor rinde entre quienes venden clases). Cuatro pruebas propuestas a £0, lectura el 15 feb. Sin leer:
+  páginas de Facebook y conversión real de ninguna cuenta (nadie la publica).
+
+- **2026-12-20** · **Página de Facebook «Diluu Português», creada** (Lucia, ≈ 18:45 Bali: «Sí, créala»; hecho por Claude
+  desde el Chrome de Lucia). `facebook.com/profile.php?id=61597931756165`, categoría «Language school» (la de español;
+  la de francés es «Education website»), tipo «Business». Puesto: foto de perfil (el logotipo del favicon de las
+  landings, a sangre), bio en portugués sacada de `diluu.com/trial-pt/` («Aulas de português online, ao vivo, para
+  crianças de 4 a 12 anos que crescem em outro idioma. Professores nativos e grupos pequenos. Agende uma aula
+  experimental!»; **sin revisar por nadie que hable portugués**) y enlace a `diluu.com/trial-pt/`. Con el nombre queda
+  confirmado «Diluu Português». **La dueña es el perfil de Facebook «Laura Fernandez»**, que es la sesión abierta en
+  el Chrome de Lucia y el que administra «Diluu español», «Diluu Français» y «Diluu». Saltado a propósito: conectar
+  WhatsApp, invitar amistades y emails de marketing de Meta. **Sin hacer:** portada, nombre de usuario (@), teléfono y
+  email de contacto e Instagram de portugués. **Comprobado a las ≈ 19:05 Bali (Lucia confirmó la llave de acceso): la
+  página no está en el portfolio de negocio «Diluu» (id 2309726222645065)**, que tiene tres páginas: «Diluu español»
+  (propia), «HeySpanish» (desactivada) y «Diluu Français» (la posee otro portfolio, `diluu.francais`; aquí, acceso
+  parcial de 1 persona). **Añadida al portfolio por Claude a las ≈ 19:10 Bali** (Lucia: «Sí, añádela» y «Sí, márcala y
+  añade»): Ajustes › Páginas › Add › «Add an existing Facebook Page»; Lucia aprobó marcar la casilla de las condiciones
+  comerciales de Meta y las políticas de páginas en nombre del portfolio. Comprobado después: «Diluu Português», id de
+  activo `1567439233116447`, «Owned by: Diluu», 1 persona con acceso total («Lucia Marin (You)», que es la sesión del
+  perfil «Laura Fernandez»). **Sin asignar a nadie más**: ni a `platform-backend` ni a Daniela, que sí están en «Diluu
+  español». Sin comprobar que la página salga al crear un anuncio en las cuentas act_2456974117647730 y
+  act_911299640142242. Pendiente `tareas/u-261219-pt-facebook` del artefacto «Plan 2027 de Diluu», marcado.
 
 - **2026-12-20** · **Las tres cuentas de español ya pasan la validación para publicar; historias en tres días con tres
   papeles, métricas leídas por Claude y primer carrusel de prueba** (Lucia, ≈ 20:45 Bali; artefacto «Contenido orgánico

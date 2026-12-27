@@ -282,8 +282,34 @@ Coste: $0,06–0,08 por mensaje; ≈ $50–105 según a cuántas familias que ca
 - La letra pequeña copia las condiciones de Black Friday («el pago de enero no es reembolsable»): la confirma Lucia.
 - Las traducciones al inglés y al francés son de Claude, sin revisión nativa.
 
+## 8. Ampliación hasta el 31 de diciembre (Lucia, 22 dic, ≈ 00:30 Bali)
+
+La oferta pasa de cerrar el lunes 21 a cerrar el **jueves 31 de diciembre**. Desde el 23 dic no hay clases, así que
+deja de regalar las clases de diciembre: es **enero a mitad de precio, empezando la semana del 4 de enero**.
+
+- **Landing:** regenerada en local el 22 dic (`app.js?v=3`), **sin subir**. Cierra el 1 ene, fechas al 31 dic y sin
+  «clases de diciembre gratis»; detalle y pruebas en `~/workspaces/design-system/landings/enero-mitad-precio/NOTES.md`.
+  La versión en vivo (v=2) se cierra sola el 22 dic.
+- **Stripe (Lucia):** el cupón actual caduca el 23 dic a las 23:59 UTC y no se puede alargar; hace falta cupón y
+  código nuevos (mismo texto `ENERO50`, desactivando antes el actual) que lleguen al 1 ene a las 12:00 UTC.
+- **Dato:** el código lleva 23 usos (Stripe, 22 dic ≈ 00:45 Bali).
+
+**Mensaje de ventas, propuesto por Claude (sustituye al de la sección 6):**
+
+> Te cuento una cosa que solo damos a las familias que ya hicieron la prueba: si reservas antes del jueves 31 de
+> diciembre, pagas la mitad de enero. Eliges ahora el grupo y el horario y empieza la semana del 4 de enero, a la
+> vuelta de vacaciones. Te dejo el enlace: {enlace}
+
+**Qué contar a ventas:** la oferta sigue hasta el 31 dic; ya no hay clases gratis en diciembre (del 23 dic al 3 ene
+no hay clases) y todo el mundo empieza la semana del 4 ene; el enlace y el código son los mismos; no mandar el enlace
+hasta que la landing nueva esté subida.
+
+Sin decidir: si se vuelve a escribir a las familias de los emails y del WhatsApp del 16–21 dic (se les dijo «hasta el
+21») y la fecha de la revisión de altas (hoy, 23 dic).
+
 **WhatsApp, decidido (Lucia, 25 dic):** a las 102 familias que recibieron «Hoy es el último día» el 21 dic no se les
 vuelve a escribir por WhatsApp; no se crea plantilla «sigue hasta el 31». El 31 dic sale la misma plantilla
 (`enero50_ultimo_dia_prueba_{esp|fra}_v2`) solo a las familias de fuera de EE. UU. y Canadá que no la recibieron el 21
 (36 según el plan del 22 dic; se recuenta ese día). El script del envío ya excluye por teléfono a quien figura en
 `whatsapp_enero50_enviados.json`.
+

@@ -56,7 +56,14 @@ Fichero: `google/informes/diario/AAAA-MM-DD.md`.
    (`conversionsByConversionDate`) y con las pruebas reales: en el Mac, regenera y lee
    `google/pruebas_google_por_dia.csv` (`node google/exportar_conversiones_offline.cjs`); en la nube, las
    pruebas pagadas de Stripe con `gclid` o `utm_source=google`. Si las dos fuentes dan cero, no es la
-   etiqueta: es que no ha entrado ninguna prueba, y se dice así.
+   etiqueta: es que no ha entrado ninguna prueba, y se dice así. Una prueba de Stripe solo cuenta como
+   «Google no la contó» si su clic es reciente: saca también `attr_ts` (fecha del clic, en segundos) de
+   los metadatos del cargo y descarta las que tengan más de 30 días entre el clic y el pago (enlaces
+   guardados con un `gclid` viejo: la del 26-dic-2026 venía de un anuncio sin clics desde septiembre).
+   Con todo bien, Google deja sin contar ≈ 1 de cada 10 (1–13 dic 2026: 9 de 10), así que una sola prueba
+   sin contar no es rotura; dos seguidas con clic reciente, sí se mira. La etiqueta se revisó el
+   27-dic-2026: es una conversión por URL (la envía `AW-722667474` al cargar cualquier página de
+   diluu.com con `thank-you` en la dirección) y se dispara; detalle en decisiones.md de esa fecha.
 3. **Integridad:** historial de cambios de las últimas 48 h: `campaign_and_resource_get` con
    `resource_type: "history"` y **siempre** `params.start_date` y `params.end_date` (sin fechas devuelve
    13 días). Con fechas la respuesta llega pequeña, con dos listas: `platform_change_list` (lo que

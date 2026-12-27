@@ -8,7 +8,7 @@
 // Fuentes: docs/analisis/redes-sociales-estado-2026-12-03.md, docs/planes/redes-sociales-2027-plan.md y
 // docs/planes/plan-2027-objetivo-8000.md (sección 7.3). Consulta de Stripe: scripts/stripe-redes.sql.
 window.CONT = {
-  actualizado: '2026-12-20',
+  actualizado: '2026-12-21',
   url: 'https://claude.ai/artifact/7WFutaxwR4GPgnjjNKf1jm',
   plan: { nombre: 'Plan 2027 de Diluu', url: 'https://claude.ai/artifact/WnkhGiP9J3zB6TcRMLnKVV' },
   // Línea base y regla de medición, para la cabecera y la guía.
@@ -32,6 +32,9 @@ window.CONT = {
     { id: 'consejo', n: 'Consejos para casa', s: 'Ideas concretas para criar bilingüe. Se guardan y se comparten.' },
     { id: 'producto', n: 'Lanzamientos y ofertas', s: 'Libros, eventos, idiomas nuevos y campañas del plan 2027.' },
     { id: 'cultura', n: 'Cultura y fechas', s: 'Reyes, Carnaval, Día de Muertos, Herencia Hispana.' },
+    // Orgullo e identidad (Lucia, 22 dic 2026: «mételas en el gestor»; pilar y descripción, de Claude). Sale del análisis de
+    // competidores del 20 dic: es lo que más se ve fuera («el español es un superpoder», 586 mil y 249 mil vistas) y no había ninguna pieza.
+    { id: 'orgullo', n: 'Orgullo e identidad', s: 'El español como algo que une a la familia y de lo que presumir: los abuelos, las raíces, «su superpoder». No enseña ni vende: se comparte.' },
     // Trends, Educativo y Humor: añadidos por Lucia el 18 dic 2026. Las descripciones son de Claude.
     { id: 'trends', n: 'Trends', s: 'Audios, formatos y retos que están de moda, llevados al español en casa.' },
     { id: 'educativo', n: 'Educativo', s: 'Vocabulario, expresiones y curiosidades del idioma: quien lo ve aprende algo.' },
@@ -64,11 +67,20 @@ window.CONT = {
   // distintos con tres papeles (martes enlace, jueves «Escríbeme PRUEBA», sábado pregunta sin vender). De Claude, sin
   // confirmar: que el carrusel vaya el domingo. `dia`: 0 lunes … 6 domingo. `manual`: lleva una pegatina
   // (enlace, encuesta) que no se puede poner al programar: se sube desde el móvil.
+  // `alterna` (Lucia, 22 dic 2026: «Sí, martes alterno»): variantes del fijo que se turnan por semanas, contando desde la
+  // semana en que arranca la cuenta (4 ene: reel de la semana; 11 ene: un anuncio subido tal cual como historia; y así).
+  // Cada variante pisa los campos del fijo que trae (n, t, nota, origen); `de: true` pide decir de qué pieza sale.
+  // El id del fijo no cambia. De Claude, sin confirmar: que empiece por el reel de la semana.
   fijos: [
-    { id: 'historia-reel', dia: 1, n: 'Historia del martes: el reel de la semana, con enlace', t: 'Historia: el reel de la semana, con enlace a la prueba',
+    { id: 'historia-reel', dia: 1, n: 'Historia del martes, con enlace: una semana el reel, otra un anuncio', t: 'Historia: el reel de la semana, con enlace a la prueba',
       formato: 'historia', cta: 'historia', redes: ['ig', 'fb'], cuentas: ['es'], manual: true,
       nota: 'Se sube desde el móvil: se comparte el reel de la semana en historias y se le pone la pegatina de enlace con el enlace medido de esta ficha. La pegatina no se puede poner al programar.',
-      s: 'Se comparte en historias el reel de la semana con la pegatina de enlace a la clase de prueba. Es la única historia con un enlace que se pulsa, y la sube Daniela desde el móvil: al programar una historia no se puede poner la pegatina.' },
+      s: 'Una historia con la pegatina de enlace a la clase de prueba, que alterna: una semana se comparte el reel de la semana y la siguiente se sube un anuncio ya rodado, tal cual (los anuncios ya están en vertical). Es la única historia con un enlace que se pulsa, y la sube Daniela desde el móvil: al programar una historia no se puede poner la pegatina. El hueco del calendario dice cuál toca cada semana.',
+      alterna: [
+        { n: 'Historia del martes: el reel de la semana, con enlace', t: 'Historia: el reel de la semana, con enlace a la prueba' },
+        { n: 'Historia del martes: un anuncio en historia, con enlace', t: 'Historia: un anuncio, con enlace a la prueba', origen: 'anuncio', de: true,
+          nota: 'Se sube desde el móvil: el vídeo de un anuncio ya rodado, tal cual (está en vertical; si dura más de un minuto, Instagram lo parte en varias pantallas), con la pegatina de enlace con el enlace medido de esta ficha. La pegatina no se puede poner al programar. En «Reutiliza el contenido de» di de qué anuncio sale, para que no se publique pegada a su reel.' }
+      ] },
     { id: 'testimonio', dia: 3, n: 'Historia del jueves: testimonio de una familia, «Escríbeme PRUEBA»', t: 'Testimonio de una familia',
       formato: 'historia', pilar: 'testimonio', cta: 'dm', palabra: 'PRUEBA', redes: ['ig', 'fb'], cuentas: ['es'],
       s: 'Lo que cuenta una familia alumna (una reseña de Google o de Trustpilot, un mensaje a ventas o a la profe; con permiso si sale su nombre o el niño) y, escrito en la propia imagen, «Escríbeme PRUEBA y te mando el enlace». La respuesta automática manda el enlace medido. Se puede programar: no lleva pegatinas.' },
@@ -77,11 +89,17 @@ window.CONT = {
       nota: 'Se sube desde el móvil, con la pegatina de encuesta o de preguntas. No vende: lo que contesten las familias sale en una historia o en un reel de la semana siguiente.',
       s: 'Una encuesta o una caja de preguntas («¿En qué idioma te contesta tu hijo?»). No vende: sirve para que las familias contesten y para saber de qué hablar la semana siguiente. La sube Daniela desde el móvil.' },
     { id: 'carrusel', dia: 6, suelto: true, n: 'Carrusel del domingo, sacado de un anuncio', t: 'Carrusel: ',
-      formato: 'carrusel', cta: 'comentario', palabra: 'PRUEBA', redes: ['ig', 'fb'], cuentas: ['es'],
+      formato: 'carrusel', cta: 'comentario', palabra: 'PRUEBA', redes: ['ig', 'fb'], cuentas: ['es'], origen: 'anuncio',
       s: 'La idea de un anuncio ya rodado, en cinco a siete diapositivas, con «Comenta PRUEBA» al final. Las monta Claude con los fotogramas y el guion del anuncio. En la ficha se dice de qué anuncio sale, para que entre el vídeo y su carrusel pasen al menos tres semanas. No hay todavía ningún carrusel medido: se revisa el 15 de febrero.' }
   ],
   // Días que tienen que pasar entre una pieza y otra que reutiliza su contenido en otro formato (de Claude, sin dato propio).
   reutilizar: { dias: 21 },
+  // De dónde sale el contenido de una pieza (campo `origen`; Lucia, 21 dic 2026: un distintivo para saber si salió de un
+  // anuncio). Vacío = contenido nuevo, hecho para orgánico. Una pieza que reutiliza otra (`de`) hereda el origen de esa.
+  // `chip` es el texto del distintivo en el calendario, el feed y Métricas.
+  origenes: [
+    { id: 'anuncio', n: 'Sale de un anuncio', chip: 'De anuncio' }
+  ],
   // Campañas y lanzamientos del plan 2027. El id de un lanzamiento es el mismo que en la pestaña Lanzamientos del plan.
   campanas: [
     { id: 'siempre', n: 'Contenido de siempre', f: 'Todo el año' },

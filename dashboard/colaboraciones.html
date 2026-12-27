@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colaboraciones de Diluu</title>
+<meta name="claude:search" content="Herramienta de Diluu para llevar las colaboraciones con creadoras de contenido y con las familias del programa de contenidos. Enseña qué toca hoy, un embudo por fases, las condiciones de cada acuerdo, los vídeos entregados frente a los acordados y la asistencia a clase. Es un CRM sencillo de influencers con avisos y plantillas de mensajes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Idea: seis vistas. «Hoy» dice qué toca (avisos) y cómo va la semana; «Embudo» es el seguimiento por fases;
+   «Activas» junta acuerdo, vídeos y asistencia de cada creadora; «Familias» es el programa de contenidos (30 % por vídeos);
+   «Mensajes» tiene las plantillas y la cola de envíos para Claude; «Guía» explica las reglas. La ficha se abre encima. */
+:root{
+  --bg:#FAF9F7; --surface:#FFFFFF; --ink:#2B2B2B; --ink2:#5F5F5F; --line:#E5E2DA;
+  --accent:#1E64C9; --accent-soft:#E7EDF6; --yellow:#F5D057;
+  --ok:#1A7F5A; --ok-bg:#E1F4EB; --warn:#8A5A00; --warn-bg:#FCF0CC; --bad:#B4381F; --bad-bg:#FBE9E3; --off:#5F5F5F; --off-bg:#EFEDE7; --ad:#6B3A8C; --ad-bg:#F1E6F7;
+  --display:'Nunito',Arial,sans-serif; --body:'DM Sans',Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#16181C; --surface:#1F2228; --ink:#ECEAE4; --ink2:#A9A69E; --line:#33363D;
+    --accent:#7FB0F5; --accent-soft:#22324A;
+    --ok:#6FD3A8; --ok-bg:#1B3A2E; --warn:#F0C95A; --warn-bg:#3D3317; --bad:#F2997F; --bad-bg:#44261E; --off:#B5B2AA; --off-bg:#2A2D33; --ad:#D9B3F2; --ad-bg:#3B2A4A;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#16181C; --surface:#1F2228; --ink:#ECEAE4; --ink2:#A9A69E; --line:#33363D;
+  --accent:#7FB0F5; --accent-soft:#22324A;
+  --ok:#6FD3A8; --ok-bg:#1B3A2E; --warn:#F0C95A; --warn-bg:#3D3317; --bad:#F2997F; --bad-bg:#44261E; --off:#B5B2AA; --off-bg:#2A2D33; --ad:#D9B3F2; --ad-bg:#3B2A4A;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 56px;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-size:32px;line-height:1.1;font-weight:900}
+h2{font-size:20px;font-weight:800}
+h3{font-size:15px;font-weight:800}
+p{margin:0}
+a{color:var(--accent)}
+.lead{color:var(--ink2);max-width:76ch}
+.small{font-size:13px;color:var(--ink2)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+header{display:flex;flex-direction:column;gap:10px}
+.mark{background:linear-gradient(transparent 62%,var(--yellow) 62%);padding:0 2px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.bar label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:var(--ink2)}
+select,input,textarea,button{font:inherit;color:inherit}
+select,input[type=text],input[type=date],input[type=number],input[type=url],input[type=email],input[type=search],textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-width:0;max-width:100%}
+textarea{width:100%;resize:vertical;min-height:70px}
+button{cursor:pointer}
+.btn{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-weight:700}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.pri{color:#10151d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.pri{color:#10151d}}
+.btn.mini{padding:3px 8px;font-size:13px}
+.btn.link{border:0;background:none;color:var(--accent);padding:0;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tabs button{font-weight:700;color:var(--ink2);background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;border-radius:8px 8px 0 0}
+.tabs button:hover{color:var(--ink);background:var(--off-bg)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tabs .n{font-size:12px;background:var(--bad-bg);color:var(--bad);border-radius:99px;padding:1px 7px;margin-left:5px}
+.view{display:flex;flex-direction:column;gap:22px}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.tile .k{font-size:12px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+.tile .v{font-family:var(--display);font-size:30px;font-weight:900;line-height:1.1}
+.tile .s{font-size:13px;color:var(--ink2)}
+.tile.bad .v{color:var(--bad)} .tile.ok .v{color:var(--ok)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--off-bg);color:var(--off);white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.warn{background:var(--warn-bg);color:var(--warn)} .chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.info{background:var(--accent-soft);color:var(--accent)} .chip.ad{background:var(--ad-bg);color:var(--ad)}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+td .chip{white-space:normal;border-radius:10px}
+.aviso{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
+.aviso:first-of-type{border-top:0}
+.aviso .quien{font-weight:700;min-width:0}
+.aviso .txt{flex:1;min-width:0}
+.aviso .dot{width:9px;height:9px;border-radius:50%;flex:none;transform:translateY(1px)}
+.dot.bad{background:var(--bad)} .dot.warn{background:var(--warn)} .dot.info{background:var(--accent)}
+.grupo h3{display:flex;gap:8px;align-items:center}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.fila{cursor:pointer} tr.fila:hover td{background:var(--off-bg)}
+.nombre{font-weight:700}
+.sem{display:inline-flex;gap:2px;vertical-align:middle}
+.sem i{width:9px;height:16px;border-radius:2px;background:var(--off-bg);display:block}
+.sem i.ok{background:var(--ok)} .sem i.mix{background:var(--warn)} .sem i.bad{background:var(--bad)} .sem i.av{background:var(--accent)}
+
+.kan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--off-bg);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.col h3{display:flex;justify-content:space-between;gap:6px;padding:2px 4px}
+.tar{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;gap:5px;text-align:left;width:100%}
+.tar:hover{border-color:var(--accent)}
+.tar .l1{display:flex;justify-content:space-between;gap:6px;font-weight:700}
+.tar .l2{font-size:13px;color:var(--ink2);overflow-wrap:anywhere}
+
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:0;width:min(880px,96vw);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.fic{display:flex;flex-direction:column;gap:16px;padding:20px 22px 22px}
+.fic .top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.fic .top .x{border:0;background:none;font-size:24px;line-height:1;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.grid label,.fic label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:var(--ink2)}
+.grid label.ancho{grid-column:1/-1}
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.sec>h3{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ent{display:grid;grid-template-columns:auto 130px 130px 1fr auto;gap:8px;align-items:center;font-size:14px}
+@media (max-width:640px){.ent{grid-template-columns:1fr 1fr}}
+.log{display:flex;flex-direction:column;gap:6px;max-height:200px;overflow:auto;font-size:14px}
+.log div b{font-weight:700}
+.msg{white-space:pre-wrap;background:var(--off-bg);border-radius:10px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+.acc{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pie{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--bg);padding:12px 0 0;border-top:1px solid var(--line)}
+.estado{font-size:13px;color:var(--ink2)}
+.banner{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;font-weight:500}
+ul.guia{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-weight:700;font-size:14px;z-index:20}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Diluu · Marketing</span>
+    <h1>Colaboraciones: <span class="mark">creadoras y familias</span></h1>
+    <p class="lead">A quién estamos contactando, en qué fase está cada colaboración, qué se firmó, si el vídeo llegó cuando tocaba y si están viniendo a clase.</p>
+    <div class="bar">
+      <label>Soy <select id="soy"></select></label>
+      <label>Idioma <select id="f-idioma"></select></label>
+      <label>Quién la lleva <select id="f-lleva"></select></label>
+      <label>Buscar <input type="search" id="f-q" placeholder="Nombre o @usuario"></label>
+      <button class="btn pri" id="nueva">+ Añadir</button>
+      <span class="estado" id="estado" role="status"></span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <main>
+    <section class="view" id="v-hoy"></section>
+    <section class="view" id="v-embudo" hidden></section>
+    <section class="view" id="v-activas" hidden></section>
+    <section class="view" id="v-familias" hidden></section>
+    <section class="view" id="v-mensajes" hidden></section>
+    <section class="view" id="v-guia" hidden></section>
+  </main>
+</div>
+<dialog id="dlg"><form method="dialog" class="fic" id="fic"></form></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script src="colaboraciones-data.js"></script>
+<script>
+const C = window.COLAB, R = C.reglas;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const hoyISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const HOY = hoyISO();
+const dias = (a, b = HOY) => a ? Math.round((Date.parse(b) - Date.parse(a)) / 864e5) : null;
+const masDias = (iso, n) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const lunes = iso => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const fecha = iso => { if (!iso) return '—'; const [y, m, d] = iso.split('-'); return `${+d} ${MESES[+m - 1]}${y !== HOY.slice(0, 4) ? ' ' + y : ''}`; };
+const hace = iso => { const n = dias(iso); return n == null ? 'sin fecha' : n === 0 ? 'hoy' : n === 1 ? 'ayer' : n > 0 ? `hace ${n} días` : `en ${-n} días`; };
+const FASE = Object.fromEntries(C.fases.map(f => [f.id, f]));
+const BAND = { es: '🇪🇸', fr: '🇫🇷', pt: '🇧🇷' };
+const VIVAS = ['arranque', 'activa', 'pausa'];
+const urlOk = u => /^https:\/\//.test(u || '');
+
+const S = { colabs: {}, ajustes: {}, modo: 'cargando' };
+const ui = { tab: 'hoy', idioma: '', lleva: '', q: '', cerradas: false, abierta: null, borrador: null, msg: {} };
+let db = null, sample = null;
+try { ui.soy = localStorage.getItem('colab-soy') || ''; } catch { ui.soy = ''; }
+
+/* ---------- Lectura de una ficha ---------- */
+const lista = () => Object.entries(S.colabs).map(([id, c]) => ({ id, ...c }));
+const filtradas = () => lista().filter(c => (!ui.idioma || c.idioma === ui.idioma) && (!ui.lleva || c.lleva === ui.lleva) &&
+  (!ui.q || (c.nombre + ' ' + (c.usuario || '')).toLowerCase().includes(ui.q.toLowerCase())));
+const entregas = c => Array.isArray(c.entregas) ? c.entregas : [];
+const ultimaEntrega = c => entregas(c).map(e => e.entregada).filter(Boolean).sort().pop() || '';
+const toques = c => 1 + (c.historial || []).filter(h => h.k === 'seguimiento').length;   // primer mensaje + seguimientos apuntados
+const nombreCorto = c => { const n = (c.nombre || '').replace(/\s*\(.*\)/, '').trim(); return /^the\s|family|familia|juntos/i.test(n) ? n : n.split(' ')[0]; };
+const acuerdoPanel = c => c.prod && (c.prod.acuerdos || []).filter(a => a.estado === 'aplicado');
+const txtAcuerdoPanel = a => a.tipo === 'FREE' ? 'Gratis' : a.tipo === 'PERCENT' ? `−${a.valor} %` : `${a.tipo} ${a.valor}`;
+const hijoDe = c => c.hijo || (c.prod && c.prod.plazas && c.prod.plazas[0] && c.prod.plazas[0].alumno) || 'tu peque';
+
+/* Avisos: lo que la herramienta ve mal en una ficha. nivel: bad (hay que hacer algo), warn (mirar), info (toca un paso). */
+function avisos(c) {
+  const a = [], add = (k, nivel, t, msg) => a.push({ k, nivel, t, msg });
+  const d = dias(c.fUltimo), P = c.prod, fam = c.tipo === 'familia', n = toques(c);
+  if (c.cola) add('cola', 'info', `En cola para que lo envíe Claude por ${C.canales[c.cola.canal] || c.cola.canal}`);
+  if (c.revisar) add('revisar', 'warn', c.revisar);
+  if (c.fase === 'prospecto') add('contactar', 'info', 'Por contactar: toca el primer mensaje', 'primer');
+  if (c.fase === 'contactada') {
+    if (d == null) { if (!c.revisar) add('sinfecha', 'warn', 'Falta la fecha del último contacto'); }
+    else if (n <= 1 && d >= R.seguimiento1) add('seg', 'info', `Sin respuesta desde ${hace(c.fUltimo)}: toca el seguimiento 1`, 'seg1');
+    else if (n === 2 && d >= R.seguimiento2) add('seg', 'info', `Sin respuesta desde ${hace(c.fUltimo)}: toca el seguimiento 2`, 'seg2');
+    else if (n >= 3 && d >= R.cierre) add('cerrar', 'warn', `Tres mensajes sin respuesta (último ${hace(c.fUltimo)}): pásala a «Sin respuesta»`);
+  }
+  if (c.fase === 'negociacion') {
+    if (d == null) { if (!c.revisar) add('sinfecha', 'warn', 'Falta la fecha del último contacto'); }
+    else if (d >= R.conversacionParada) add('parada', 'warn', `Conversación parada ${hace(c.fUltimo)}`, 'propuesta');
+  }
+  if (c.fase === 'arranque' && d != null && d >= R.arranqueParado) add('arranque', 'warn', `Acuerdo cerrado y sin arrancar ${hace(c.fUltimo)}`);
+  const ac = c.acuerdo || {};
+  if (!fam && ['arranque', 'activa'].includes(c.fase)) {
+    if (!urlOk(ac.contrato)) add('contrato', 'warn', 'Sin contrato enlazado');
+    if (!ac.tipo) add('condiciones', 'warn', 'Faltan las condiciones del acuerdo');
+  }
+  if (VIVAS.includes(c.fase)) for (const e of entregas(c)) {
+    if (e.entregada || !e.vence) continue;
+    const q = dias(e.vence);
+    if (q > 0) add('video', 'bad', `Vídeo sin entregar: tocaba el ${fecha(e.vence)} (${hace(e.vence)})`, 'video');
+    else if (-q <= R.entregaAviso) add('videopronto', 'info', `Vídeo para el ${fecha(e.vence)} (${hace(e.vence)})`);
+  }
+  if (!fam && c.fase === 'activa' && ac.tipo && !entregas(c).some(e => !e.entregada && e.vence)) add('sinfechas', 'warn', 'No hay ninguna fecha de entrega pendiente apuntada');
+  if (ac.hasta && c.fase === 'activa') {
+    const q = dias(ac.hasta);
+    if (q > 0) add('caducado', 'bad', `El acuerdo acabó el ${fecha(ac.hasta)} y sigue activa: renovar o cerrar`);
+    else if (-q <= R.acuerdoCaduca) add('caduca', 'warn', `El acuerdo acaba el ${fecha(ac.hasta)}`);
+  }
+  if (P) {
+    const as = P.asistencia || {}, np = (P.plazas || []).length, tot = (as.vino || 0) + (as.falto || 0);
+    const sinCobro = P.cobros === 'sin-ficha' || (acuerdoPanel(c) || []).some(g => g.tipo === 'FREE');
+    if (np && VIVAS.includes(c.fase)) {
+      if ((as.seguidas || 0) >= R.faltasSeguidas) add('faltas', 'bad', `${as.seguidas} faltas seguidas sin avisar (última clase: ${as.ultima ? fecha(as.ultima) : 'ninguna en 8 semanas'})`, 'asistencia');
+      else if (tot >= 4 && as.falto / tot * 100 >= R.faltasPct) add('faltaspct', 'warn', `Faltó sin avisar a ${as.falto} de ${tot} clases en 8 semanas`, 'asistencia');
+    }
+    if (!fam && np && ['terminada', 'descartada', 'sinrespuesta'].includes(c.fase) && sinCobro) add('fuga', 'bad', `Colaboración ${FASE[c.fase].n.toLowerCase()} y sigue con ${np} plaza${np > 1 ? 's' : ''} sin cobro en el panel`);
+    if (!fam && np && c.fase === 'pausa' && sinCobro) add('pausaplaza', 'warn', `En pausa y sigue con ${np} plaza${np > 1 ? 's' : ''} sin cobro en el panel`);
+    if (!fam && c.fase === 'activa' && ['canje', 'mixto'].includes(ac.tipo) && !np) add('sinplaza', 'warn', 'Canje activo y sin ninguna plaza en clase');
+    if (!fam && ac.plazas && np > ac.plazas) add('plazasdemas', 'warn', `Tiene ${np} plazas y el acuerdo dice ${ac.plazas}`);
+    if (fam && c.fase === 'activa') {
+      if (!np) add('famsinplaza', 'bad', 'Ya no tiene plaza activa: cerrar la ficha');
+      else if (!(acuerdoPanel(c) || []).length) add('famsindesc', 'warn', 'No tiene ningún descuento aplicado en el panel');
+    }
+  } else if (c.email && VIVAS.includes(c.fase) && S.ajustes.prod) add('noprod', 'warn', 'No encuentro a esta familia en el panel con este email');
+  if (fam && c.fase === 'activa') {
+    const u = ultimaEntrega(c), q = dias(u);
+    if (!u) add('famnada', 'bad', 'Ninguna entrega apuntada', 'fam-recordar');
+    else if (q >= R.famRevisar) add('famrevisar', 'bad', `${q} días sin contenido: revisar si mantiene el descuento`, 'fam-descuento');
+    else if (q >= R.famRecordar) add('famrecordar', 'warn', `${q} días sin contenido: toca recordatorio`, 'fam-recordar');
+  }
+  return a;
+}
+const peor = av => av.some(x => x.nivel === 'bad') ? 'bad' : av.some(x => x.nivel === 'warn') ? 'warn' : av.length ? 'info' : '';
+
+/* ---------- Mensajes ---------- */
+const plantilla = id => C.plantillas.find(p => p.id === id);
+function idiomaMsg(c, p) {
+  const pref = c.tipo === 'familia' ? (c.prod && c.prod.idiomaContacto) || c.idioma : c.idioma;
+  return p.textos[pref] ? pref : p.textos.es ? 'es' : Object.keys(p.textos)[0];
+}
+function rellenar(t, c) {
+  const as = (c.prod && c.prod.asistencia) || {}, venc = entregas(c).filter(e => !e.entregada && e.vence).map(e => e.vence).sort()[0];
+  const d = { nombre: nombreCorto(c), hijo: hijoDe(c), dias: dias(ultimaEntrega(c)) ?? '…', faltas: as.seguidas || as.falto || '…', fecha: t.includes('antes del') || t.includes('before') || t.includes('avant') ? fecha(masDias(HOY, 10)) : venc ? fecha(venc) : '…' };
+  return t.replace(/\{(\w+)\}/g, (m, k) => d[k] ?? m);
+}
+const siguienteMsg = c => { const a = avisos(c).find(x => x.msg); return a ? a.msg : c.tipo === 'familia' ? 'fam-recordar' : c.fase === 'prospecto' ? 'primer' : 'propuesta'; };
+const enlaceCanal = (c, canal) => canal === 'instagram' && c.usuario ? 'https://ig.me/m/' + encodeURIComponent(c.usuario.replace(/^@/, '')) :
+  canal === 'whatsapp' && c.tel ? 'https://wa.me/' + c.tel.replace(/\D/g, '') : '';
+
+/* ---------- Escritura ---------- */
+let tAviso;
+function avisar(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(tAviso); tAviso = setTimeout(() => el.hidden = true, 2600); }
+async function guardar(id, cambios, nueva) {
+  S.colabs[id] = { ...(S.colabs[id] || {}), ...cambios };
+  pintar();
+  if (!db) { avisar(S.modo === 'local' ? 'Vista previa: no se guarda' : 'Sin conexión con la base: no se ha guardado'); return false; }
+  try { if (nueva) await db.doc('colabs/' + id).set(S.colabs[id]); else await db.doc('colabs/' + id).update(cambios); return true; }
+  catch (e) { avisar('No se pudo guardar: ¿tienes permiso de edición?'); return false; }
+}
+const apunte = (c, k, t) => [...(c.historial || []), { f: HOY, q: ui.soy || '—', k, t }].slice(-80);
+const copiar = async t => { try { await navigator.clipboard.writeText(t); avisar('Copiado'); } catch { avisar('No se pudo copiar: selecciona el texto a mano'); } };
+
+/* ---------- Pintar ---------- */
+const TABS = [['hoy', 'Hoy'], ['embudo', 'Embudo'], ['activas', 'Activas'], ['familias', 'Familias'], ['mensajes', 'Mensajes'], ['guia', 'Guía']];
+function ver(t) {
+  ui.tab = TABS.some(x => x[0] === t) ? t : 'hoy';
+  for (const [id] of TABS) $('#v-' + id).hidden = id !== ui.tab;
+  pintarTabs();
+  if (location.hash.slice(1) !== ui.tab) { try { history.replaceState(null, '', '#' + ui.tab); } catch {} }
+}
+function pintarTabs() {
+  const urg = filtradas().filter(c => peor(avisos(c)) === 'bad').length;
+  $('#tabs').innerHTML = TABS.map(([id, n]) => `<button role="tab" data-tab="${id}" aria-selected="${id === ui.tab}">${n}${id === 'hoy' && urg ? `<span class="n">${urg}</span>` : ''}</button>`).join('');
+}
+const semanas = c => { const s = c.prod && c.prod.asistencia && c.prod.asistencia.semanas; if (!s) return '';
+  return `<span class="sem" role="img" aria-label="Asistencia de las últimas ${s.length} semanas">${s.map(w => `<i class="${w.falto && !w.vino ? 'bad' : w.falto ? 'mix' : w.vino ? 'ok' : w.aviso ? 'av' : ''}" title="Semana del ${fecha(w.lunes)}: vino ${w.vino}, faltó sin avisar ${w.falto}, avisó ${w.aviso}"></i>`).join('')}</span>`; };
+function clases(c) {
+  const P = c.prod; if (!P) return '<span class="small">Sin familia en el panel</span>';
+  const as = P.asistencia || {}, np = (P.plazas || []).length;
+  if (!np) return `<span class="small">Sin plaza activa${P.ultimaBaja ? ' (última, ' + fecha(P.ultimaBaja) + ')' : ''}</span>`;
+  return `${semanas(c)} <span class="small">${np} plaza${np > 1 ? 's' : ''} · vino ${as.vino} de ${as.vino + as.falto}${as.falto ? ' · <b>' + as.falto + ' sin avisar</b>' : ''}${as.aviso ? ' · ' + as.aviso + ' avisadas' : ''}</span>`;
+}
+const chipsAvisos = (c, max = 2) => { const av = avisos(c).filter(x => x.k !== 'contactar'); return av.slice(0, max).map(x => `<span class="chip ${x.nivel}" title="${esc(x.t)}">${esc(x.t.length > 44 ? x.t.slice(0, 42) + '…' : x.t)}</span>`).join('') + (av.length > max ? `<span class="chip">+${av.length - max}</span>` : ''); };
+const quien = c => `<span class="nombre">${BAND[c.idioma] || ''} ${esc(c.nombre)}</span>${c.usuario ? ` <span class="small">@${esc(c.usuario)}</span>` : ''}`;
+
+function pintarHoy() {
+  const L = filtradas(), cre = L.filter(c => c.tipo !== 'familia');
+  const lun = lunes(HOY), enSemana = (c, k, l = lun) => (c.historial || []).filter(h => h.k === k && h.f >= l && h.f < masDias(l, 7)).length;
+  const suma = (k, l) => L.reduce((t, c) => t + enSemana(c, k, l), 0);
+  const cont = suma('contacto'), meta = R.metaContactos * (ui.idioma ? 1 : Object.keys(C.idiomas).length);
+  const grupos = [
+    ['Vídeos y contenido', ['video', 'famnada', 'famrevisar', 'famrecordar', 'videopronto', 'sinfechas']],
+    ['Clases y descuentos', ['faltas', 'faltaspct', 'fuga', 'pausaplaza', 'sinplaza', 'plazasdemas', 'famsinplaza', 'famsindesc', 'noprod']],
+    ['Seguimiento de contactos', ['seg', 'cerrar', 'parada', 'arranque', 'sinfecha', 'contactar', 'revisar']],
+    ['Acuerdos', ['caducado', 'caduca', 'contrato', 'condiciones']],
+    ['Envíos', ['cola']],
+  ];
+  const todos = L.flatMap(c => avisos(c).map(a => ({ c, a })));
+  const orden = { bad: 0, warn: 1, info: 2 };
+  const vencidos = todos.filter(x => x.a.k === 'video').length, faltas = todos.filter(x => ['faltas', 'faltaspct'].includes(x.a.k)).length;
+  const sf = (S.ajustes.prod && S.ajustes.prod.sinFicha) || [];
+  $('#v-hoy').innerHTML = `
+    <div class="tiles">
+      <div class="tile ${cont >= meta ? 'ok' : ''}"><span class="k">Contactadas esta semana</span><span class="v">${cont}<span class="s"> de ${meta}</span></span><span class="s">Semana del ${fecha(lun)}</span></div>
+      <div class="tile"><span class="k">Respuestas esta semana</span><span class="v">${suma('respuesta')}</span><span class="s">${cre.filter(c => c.fase === 'contactada').length} esperando respuesta</span></div>
+      <div class="tile"><span class="k">En conversación</span><span class="v">${cre.filter(c => c.fase === 'negociacion').length}</span><span class="s">${cre.filter(c => c.fase === 'arranque').length} con acuerdo sin arrancar</span></div>
+      <div class="tile"><span class="k">Activas</span><span class="v">${cre.filter(c => c.fase === 'activa').length}</span><span class="s">${L.filter(c => c.tipo === 'familia' && c.fase === 'activa').length} familias en el programa</span></div>
+      <div class="tile ${vencidos ? 'bad' : 'ok'}"><span class="k">Vídeos vencidos</span><span class="v">${vencidos}</span><span class="s">${suma('entrega')} recibidos esta semana</span></div>
+      <div class="tile ${faltas ? 'bad' : 'ok'}"><span class="k">No vienen a clase</span><span class="v">${faltas}</span><span class="s">${S.ajustes.prod ? 'Panel leído el ' + fecha(S.ajustes.prod.hoy) : 'Sin lectura del panel'}</span></div>
+    </div>
+    ${grupos.map(([n, ks]) => { const xs = todos.filter(x => ks.includes(x.a.k)).sort((p, q) => orden[p.a.nivel] - orden[q.a.nivel]); if (!xs.length) return '';
+      const corto = xs.length > 12 && !ui['mas-' + n];
+      return `<div class="card grupo"><h3>${n} <span class="chip">${xs.length}</span></h3><div>${(corto ? xs.slice(0, 12) : xs).map(({ c, a }) => `<div class="aviso"><span class="dot ${a.nivel}"></span><span class="txt"><button class="btn link" data-abrir="${esc(c.id)}">${BAND[c.idioma] || ''} ${esc(c.nombre)}</button> <span class="small">${esc(c.lleva || '')}</span><br>${esc(a.t)}</span></div>`).join('')}</div>${corto ? `<button class="btn link" data-mas="${esc(n)}">Ver los ${xs.length}</button>` : ''}</div>`; }).join('') || '<div class="card">Nada pendiente con estos filtros.</div>'}
+    ${sf.length ? `<div class="card"><h3>Con descuento por contenido en el panel y sin ficha aquí <span class="chip warn">${sf.length}</span></h3><p class="small">Nadie está siguiendo si mandan contenido. Añádelas como familia del programa o quita el descuento en el panel.</p><div class="tablewrap"><table><thead><tr><th>Familia</th><th>Acuerdo en el panel</th><th>Motivo</th><th>Desde</th></tr></thead><tbody>${sf.map(s => `<tr><td>${esc(s.nombre || '—')}</td><td>${esc(txtAcuerdoPanel(s))} <span class="small">(${esc(s.estado)})</span></td><td class="small">${esc(s.motivo)}</td><td>${fecha(s.desde)}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
+    <div class="card"><h3>Semana a semana</h3><div class="tablewrap"><table><thead><tr><th>Semana del</th><th class="num">Contactadas</th><th class="num">Respondieron</th><th class="num">Acuerdos</th><th class="num">Vídeos recibidos</th></tr></thead><tbody>
+      ${[0, 1, 2, 3, 4, 5].map(i => { const l = masDias(lun, -7 * i); return `<tr><td>${fecha(l)}${i === 0 ? ' <span class="chip info">esta</span>' : ''}</td><td class="num">${suma('contacto', l)}</td><td class="num">${suma('respuesta', l)}</td><td class="num">${suma('acuerdo', l)}</td><td class="num">${suma('entrega', l)}</td></tr>`; }).join('')}
+    </tbody></table></div><p class="small">Cuenta lo que se apunta desde la herramienta (botones «Marcar enviado», «Ha contestado», «Acuerdo cerrado» y «Entregado»). De antes del 24 dic 2026 solo hay la fecha de último contacto de la hoja.</p></div>`;
+}
+
+function pintarEmbudo() {
+  const L = filtradas().filter(c => c.tipo !== 'familia');
+  const tar = c => { const av = avisos(c); return `<button class="tar" data-abrir="${esc(c.id)}"><span class="l1"><span>${BAND[c.idioma] || ''} ${esc(c.nombre)}</span>${peor(av) ? `<span class="dot ${peor(av)}" title="${esc(av.map(x => x.t).join(' · '))}"></span>` : ''}</span><span class="l2">${c.usuario ? '@' + esc(c.usuario) + ' · ' : ''}${esc(c.pais || '')}</span><span class="l2">${c.fUltimo ? 'Último contacto ' + hace(c.fUltimo) : 'Sin fecha de contacto'} · ${esc(c.lleva || '')}</span>${c.motivo ? `<span class="l2">${esc(c.motivo)}</span>` : ''}</button>`; };
+  const col = f => { const xs = L.filter(c => c.fase === f.id).sort((a, b) => (a.fUltimo || '').localeCompare(b.fUltimo || '')); return `<div class="col"><h3><span>${f.n}</span><span class="chip">${xs.length}</span></h3>${xs.map(tar).join('') || '<span class="small">Nadie</span>'}</div>`; };
+  $('#v-embudo').innerHTML = `<div class="kan">${C.fases.filter(f => f.abierta).map(col).join('')}</div>
+    <div class="acc"><button class="btn" data-cerradas>${ui.cerradas ? 'Ocultar cerradas' : 'Ver cerradas'} (${L.filter(c => !FASE[c.fase] || !FASE[c.fase].abierta).length})</button><span class="small">El punto de color avisa: rojo, hay que hacer algo; ámbar, mirar; azul, toca un paso.</span></div>
+    ${ui.cerradas ? `<div class="kan">${C.fases.filter(f => !f.abierta).map(col).join('')}</div>` : ''}`;
+}
+
+function resumenAcuerdo(c) {
+  const a = c.acuerdo || {}, p = [];
+  if (a.tipo) p.push(`<span class="chip ad">${esc(C.tiposAcuerdo[a.tipo].split(' (')[0])}</span>`);
+  if (a.importe) p.push(`${esc(a.importe)} ${esc(a.moneda || '')} por vídeo`);
+  if (a.descuentoPct) p.push(`−${esc(a.descuentoPct)} %`);
+  if (a.videosMes) p.push(`${esc(a.videosMes)} vídeo${a.videosMes > 1 ? 's' : ''} al mes`);
+  if (a.videosTotal) p.push(`${esc(a.videosTotal)} en total`);
+  if (a.desde || a.hasta) p.push(`${fecha(a.desde)} → ${fecha(a.hasta)}`);
+  return (p.join(' · ') || '<span class="small">Sin condiciones apuntadas</span>') + `<br><span class="small">${urlOk(a.contrato) ? `<a href="${esc(a.contrato)}" target="_blank" rel="noopener" data-stop>Contrato</a>${a.firmado ? ' firmado el ' + fecha(a.firmado) : ''}` : 'Sin contrato enlazado'}</span>`;
+}
+function resumenVideos(c) {
+  const es = entregas(c), hechas = es.filter(e => e.entregada).length, a = c.acuerdo || {}, pend = es.filter(e => !e.entregada && e.vence).sort((x, y) => x.vence.localeCompare(y.vence))[0], u = ultimaEntrega(c);
+  return `<b>${hechas}</b>${a.videosTotal ? ' de ' + esc(a.videosTotal) : ''} entregado${hechas === 1 ? '' : 's'}<br><span class="small">${u ? 'Último, ' + fecha(u) : 'Ninguno apuntado'}${pend ? ` · siguiente, ${fecha(pend.vence)}` : ''}</span>`;
+}
+function pintarActivas() {
+  const L = filtradas().filter(c => c.tipo !== 'familia' && VIVAS.includes(c.fase)).sort((a, b) => C.fases.findIndex(f => f.id === b.fase) - C.fases.findIndex(f => f.id === a.fase)).reverse();
+  $('#v-activas').innerHTML = `<p class="lead">Creadoras con acuerdo: qué se firmó, qué han entregado y si vienen a clase. La asistencia y el acuerdo del panel se leen de la plataforma cada lunes.</p>
+  <div class="tablewrap"><table><thead><tr><th>Creadora</th><th>Acuerdo</th><th>Vídeos</th><th>Clases (8 semanas)</th><th>En el panel</th><th>Avisos</th></tr></thead><tbody>
+  ${L.map(c => { const ap = acuerdoPanel(c) || [], P = c.prod; return `<tr class="fila" data-abrir="${esc(c.id)}"><td>${quien(c)}<br><span class="small">${esc(c.pais || '')} · ${esc(c.lleva || '')}</span><br><span class="chip ${c.fase === 'activa' ? 'ok' : c.fase === 'pausa' ? '' : 'info'}">${esc(FASE[c.fase].n)}</span></td><td>${resumenAcuerdo(c)}</td><td>${resumenVideos(c)}</td><td>${clases(c)}</td><td>${!P ? '<span class="small">—</span>' : ap.length ? ap.map(g => `<span class="chip ad">${esc(txtAcuerdoPanel(g))}</span>`).join(' ') + `<br><span class="small">desde ${fecha(ap[0].desde)}</span>` : P.cobros === 'sin-ficha' ? '<span class="small">Sin acuerdo y fuera del cobro automático</span>' : '<span class="small">Sin acuerdo; paga normal</span>'}</td><td><div class="chips">${chipsAvisos(c, 3) || '<span class="chip ok">Al día</span>'}</div></td></tr>`; }).join('') || '<tr><td colspan="6">Ninguna con estos filtros.</td></tr>'}
+  </tbody></table></div>`;
+}
+function pintarFamilias() {
+  const L = filtradas().filter(c => c.tipo === 'familia').sort((a, b) => (ultimaEntrega(a) || '0').localeCompare(ultimaEntrega(b) || '0'));
+  const veredicto = c => { const av = avisos(c); if (c.fase !== 'activa') return `<span class="chip">${esc(FASE[c.fase].n)}</span>`;
+    const k = av.map(x => x.k); return k.includes('famsinplaza') ? '<span class="chip bad">Sin plaza: cerrar</span>' : k.includes('famnada') || k.includes('famrevisar') ? '<span class="chip bad">Revisar descuento</span>' : k.includes('famrecordar') ? '<span class="chip warn">Recordar</span>' : '<span class="chip ok">Al día</span>'; };
+  $('#v-familias').innerHTML = `<p class="lead">Familias con descuento en las clases a cambio de vídeos de sus hijos en clase. A los ${R.famRecordar} días sin contenido toca recordatorio; a los ${R.famRevisar}, revisar si mantienen el descuento.</p>
+  <div class="tablewrap"><table><thead><tr><th>Familia</th><th>Descuento</th><th>Última entrega</th><th class="num">Días sin contenido</th><th>Clases (8 semanas)</th><th>Próximo cobro</th><th>Qué hacer</th></tr></thead><tbody>
+  ${L.map(c => { const ap = acuerdoPanel(c) || [], u = ultimaEntrega(c), P = c.prod, a = c.acuerdo || {}; return `<tr class="fila" data-abrir="${esc(c.id)}"><td>${quien(c)}<br><span class="small">${esc(c.lleva || '')}${urlOk(c.drive) ? ` · <a href="${esc(c.drive)}" target="_blank" rel="noopener" data-stop>Carpeta</a>` : ''}</span></td><td>Acordado: ${a.descuentoPct ? '−' + esc(a.descuentoPct) + ' %' : '—'}<br><span class="small">En el panel:</span> ${!P ? '<span class="small">familia no encontrada</span>' : ap.length ? ap.map(g => `<span class="chip ad">${esc(txtAcuerdoPanel(g))}</span>`).join(' ') : '<span class="chip warn">sin descuento</span>'}</td><td>${u ? fecha(u) : '<span class="small">Ninguna</span>'}</td><td class="num">${u ? dias(u) : '—'}</td><td>${clases(c)}</td><td>${P && P.cobro ? `${esc(P.cobro.importe)} ${esc(P.cobro.moneda)}<br><span class="small">${fecha(P.cobro.fecha)}</span>` : '<span class="small">—</span>'}</td><td title="${esc(avisos(c).map(x => x.t).join(' · '))}">${veredicto(c)}</td></tr>`; }).join('') || '<tr><td colspan="7">Ninguna con estos filtros.</td></tr>'}
+  </tbody></table></div>
+  <p class="small">«En el panel» es lo que hay aplicado en Acuerdos de las familias. Si una familia sale «Sin descuento» puede que el descuento esté metido en su precio y no como acuerdo: eso no lo distingue la herramienta.</p>`;
+}
+function pintarMensajes() {
+  const cola = lista().filter(c => c.cola);
+  $('#v-mensajes').innerHTML = `
+    <div class="card"><h3>Cola de envíos para Claude <span class="chip ${cola.length ? 'info' : ''}">${cola.length}</span></h3>
+      <p class="small">Lo que se pone en cola desde una ficha («Que lo envíe Claude»). No sale solo: Lucia le dice a Claude «envía la cola de colaboraciones», Claude enseña la tanda, Lucia da el OK y Claude lo manda y lo apunta en cada ficha.</p>
+      ${cola.length ? `<div class="tablewrap"><table><thead><tr><th>Para</th><th>Canal</th><th>Mensaje</th><th>Pedido</th><th></th></tr></thead><tbody>${cola.map(c => `<tr><td><button class="btn link" data-abrir="${esc(c.id)}">${esc(c.nombre)}</button></td><td>${esc(C.canales[c.cola.canal] || c.cola.canal)}</td><td><div class="msg">${esc(c.cola.texto)}</div></td><td class="small">${esc(c.cola.por || '')}<br>${fecha(c.cola.f)}</td><td><button class="btn mini" data-descolar="${esc(c.id)}">Quitar</button></td></tr>`).join('')}</tbody></table></div>` : ''}
+    </div>
+    ${C.plantillas.map(p => `<div class="card"><h3>${esc(p.n)} <span class="chip">${p.para === 'familia' ? 'Familias' : 'Creadoras'}</span> <span class="chip info">${esc(C.canales[p.canal])}</span></h3>
+      ${Object.entries(p.textos).map(([l, x]) => `<div><div class="acc"><b>${esc({ es: 'Español', pt: 'Portugués', en: 'Inglés', fr: 'Francés' }[l])}</b>${x.de === 'claude' ? '<span class="chip warn">Escrito por Claude, sin revisar</span>' : '<span class="chip ok">El que ya usaba el equipo</span>'}<button class="btn mini" data-copiar-pl="${esc(p.id)}|${esc(l)}">Copiar</button></div><div class="msg">${esc(x.t)}</div></div>`).join('')}</div>`).join('')}`;
+}
+function pintarGuia() {
+  $('#v-guia').innerHTML = `
+    <div class="card"><h3>Cómo se usa</h3><ul class="guia">
+      <li><b>Cada creadora o familia es una ficha.</b> Se abre pulsando su nombre. La fase se cambia en la ficha, o con los botones «Marcar enviado», «Ha contestado» y «Acuerdo cerrado», que además apuntan la fecha.</li>
+      <li><b>«Hoy» es la lista de trabajo:</b> a quién toca escribir, qué vídeo no ha llegado, quién no viene a clase y qué acuerdo caduca. Elige arriba «Quién la lleva» para ver solo lo tuyo.</li>
+      <li><b>Mensajes:</b> en cada ficha sale el mensaje que toca, ya con su nombre. «Copiar y abrir» lo copia y abre su Instagram o su WhatsApp; al volver, «Marcar enviado». «Personalizar con Claude» lo reescribe con lo que pongas en «Qué hemos visto en su perfil».</li>
+      <li><b>Condiciones del acuerdo:</b> tipo, importe, vídeos al mes, fechas, derechos de uso en anuncios, plazas gratis y el enlace al contrato firmado. «Crear fechas de entrega» reparte las fechas según lo acordado.</li>
+      <li><b>Vídeos:</b> cada entrega tiene la fecha acordada y la fecha en que llegó. Si pasa la fecha sin vídeo, sale en rojo en «Hoy».</li>
+      <li><b>Clases:</b> la asistencia y los descuentos se leen de la plataforma cada lunes; no se apuntan a mano. Cada barrita es una semana: verde vino, ámbar faltó a alguna sin avisar, rojo no vino a ninguna, azul avisó, gris no tenía clase.</li>
+    </ul></div>
+    <div class="card"><h3>Fases</h3><ul class="guia">${C.fases.map(f => `<li><b>${esc(f.n)}.</b> ${esc(f.d)}</li>`).join('')}</ul></div>
+    <div class="card"><h3>Cuándo avisa</h3><ul class="guia">
+      <li>Seguimiento 1 a los ${R.seguimiento1} días del primer mensaje; seguimiento 2, ${R.seguimiento2} días después; ${R.cierre} días más tarde propone pasarla a «Sin respuesta».</li>
+      <li>Conversación parada ${R.conversacionParada} días; acuerdo cerrado sin arrancar ${R.arranqueParado} días.</li>
+      <li>Vídeo: ${R.entregaAviso} días antes de la fecha acordada (azul) y desde el día siguiente si no ha llegado (rojo).</li>
+      <li>Clases: ${R.faltasSeguidas} faltas seguidas sin avisar, o el ${R.faltasPct} % de las clases de 8 semanas perdidas sin avisar.</li>
+      <li>Familias del programa: recordatorio a los ${R.famRecordar} días sin contenido y revisar el descuento a los ${R.famRevisar}.</li>
+      <li>Acuerdo: ${R.acuerdoCaduca} días antes de que acabe, y en rojo si acabó y la ficha sigue activa.</li>
+      <li>Colaboración terminada o descartada que sigue con plazas sin cobro en el panel.</li>
+    </ul><p class="small">Estas cifras las puso Claude el 24 dic 2026 sin dato propio; se cambian en la configuración de la herramienta.</p></div>`;
+}
+function pintar() {
+  $('#estado').textContent = { cargando: 'Cargando…', sin: 'No se ha podido leer la base. Recarga la página.', local: 'Vista previa local', db: `${Object.keys(S.colabs).length} fichas` }[S.modo] || '';
+  pintarTabs(); pintarHoy(); pintarEmbudo(); pintarActivas(); pintarFamilias(); pintarMensajes();
+  if ($('#dlg').open && ui.abierta && !editando()) pintarFicha();
+}
+const editando = () => { const a = document.activeElement; return a && $('#fic').contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName); };
+
+/* ---------- Ficha ---------- */
+const CAMPOS = ['nombre', 'tipo', 'usuario', 'idioma', 'lleva', 'pais', 'hijos', 'hijo', 'email', 'tel', 'seguidores', 'fase', 'origen', 'fUltimo', 'fProximo', 'drive', 'motivo', 'nota', 'gancho'];
+const CAMPOS_AC = ['tipo', 'importe', 'moneda', 'descuentoPct', 'videosMes', 'videosTotal', 'plazas', 'desde', 'hasta', 'publica', 'derechos', 'contrato', 'firmado', 'texto'];
+const NUM = ['seguidores', 'importe', 'descuentoPct', 'videosMes', 'videosTotal', 'plazas'];
+function abrir(id) { ui.abierta = id; ui.borrador = null; ui.msg = {}; pintarFicha(); if (!$('#dlg').open) $('#dlg').showModal(); }
+function leerForm() {
+  const o = { acuerdo: {} };
+  for (const k of CAMPOS) { const el = $('#c-' + k); if (el) o[k] = NUM.includes(k) ? (el.value === '' ? null : +el.value) : el.value.trim(); }
+  for (const k of CAMPOS_AC) { const el = $('#a-' + k); if (el) o.acuerdo[k] = NUM.includes(k) ? (el.value === '' ? null : +el.value) : el.value.trim(); }
+  return o;
+}
+const opts = (obj, v, vacio) => (vacio != null ? `<option value="">${esc(vacio)}</option>` : '') + Object.entries(obj).map(([k, n]) => `<option value="${esc(k)}"${k === v ? ' selected' : ''}>${esc(n)}</option>`).join('');
+const inp = (id, et, v, tipo = 'text', extra = '') => `<label ${extra}>${et}<input type="${tipo}" id="${id}" value="${esc(v ?? '')}"></label>`;
+function pintarFicha() {
+  const id = ui.abierta, nueva = id === '+', b = ui.borrador || {};
+  const c0 = nueva ? { tipo: 'creadora', idioma: ui.idioma || (C.equipo.find(e => e.id === ui.soy) || { idiomas: ['es'] }).idiomas[0], lleva: ui.soy && ui.soy !== 'Lucia' ? ui.soy : 'Daniela', fase: 'prospecto', origen: 'contactamos', red: 'instagram', acuerdo: {}, entregas: [], historial: [], nombre: '' } : { id, ...S.colabs[id] };
+  if (!nueva && !S.colabs[id]) { $('#dlg').close(); return; }
+  const c = { ...c0, ...b, acuerdo: { ...(c0.acuerdo || {}), ...(b.acuerdo || {}) } }, a = c.acuerdo, fam = c.tipo === 'familia', av = nueva ? [] : avisos(c0), P = c0.prod;
+  const pid = ui.msg.pl || (nueva ? 'primer' : siguienteMsg(c0)), pl = plantilla(pid) || C.plantillas[0], li = ui.msg.lang || idiomaMsg(c0, pl);
+  const texto = ui.msg.texto ?? rellenar(pl.textos[li].t, { ...c0, nombre: c.nombre || 'nombre' }), canal = ui.msg.canal || pl.canal;
+  const fases = Object.fromEntries(C.fases.map(f => [f.id, f.n]));
+  $('#fic').innerHTML = `
+    <div class="top"><div><span class="eyebrow">${nueva ? 'Ficha nueva' : fam ? 'Familia del programa de contenidos' : 'Creadora'}</span><h2>${esc(c.nombre || 'Sin nombre')}</h2>
+      <div class="chips" style="margin-top:6px">${nueva ? '' : `<span class="chip info">${esc(FASE[c0.fase] ? FASE[c0.fase].n : c0.fase)}</span>`}${av.map(x => `<span class="chip ${x.nivel}">${esc(x.t)}</span>`).join('')}</div></div>
+      <button class="x" value="cerrar" aria-label="Cerrar">×</button></div>
+
+    ${nueva ? '' : `<div class="sec"><h3>Mensaje que toca</h3>
+      <div class="grid"><label>Plantilla<select id="m-pl">${C.plantillas.map(p => `<option value="${p.id}"${p.id === pid ? ' selected' : ''}>${esc(p.n)}</option>`).join('')}</select></label>
+        <label>Idioma<select id="m-lang">${Object.keys(pl.textos).map(l => `<option value="${l}"${l === li ? ' selected' : ''}>${esc({ es: 'Español', pt: 'Portugués', en: 'Inglés', fr: 'Francés' }[l])}</option>`).join('')}</select></label>
+        <label>Canal<select id="m-canal">${opts(C.canales, canal)}</select></label>
+        <label class="ancho">Qué hemos visto en su perfil (para personalizar)<input type="text" id="c-gancho" value="${esc(c.gancho || '')}" placeholder="Ej.: cría a dos niñas entre español y alemán; reel sobre el «alemañol»"></label></div>
+      <textarea id="m-texto" rows="7" aria-label="Texto del mensaje">${esc(texto)}</textarea>
+      <div class="acc"><button class="btn pri" type="button" data-acc="copiar-abrir">Copiar y abrir ${esc(C.canales[canal])}</button><button class="btn" type="button" data-acc="enviado">Marcar enviado</button><button class="btn" type="button" data-acc="personalizar" ${sample ? '' : 'hidden'}>Personalizar con Claude</button><button class="btn" type="button" data-acc="encolar">${c0.cola ? 'Cambiar lo que hay en cola' : 'Que lo envíe Claude'}</button><span class="small" id="m-estado"></span></div>
+      <div class="acc"><span class="small">Después:</span>${fam ? '' : `<button class="btn mini" type="button" data-acc="respondio">Ha contestado</button><button class="btn mini" type="button" data-acc="acuerdo">Acuerdo cerrado</button><button class="btn mini" type="button" data-acc="activar">Ya está activa</button><button class="btn mini" type="button" data-acc="sinrespuesta">Sin respuesta</button>`}<button class="btn mini" type="button" data-acc="terminar">Terminar colaboración</button></div></div>`}
+
+    <div class="sec"><h3>Datos</h3><div class="grid">
+      ${inp('c-nombre', 'Nombre', c.nombre)}
+      <label>Tipo<select id="c-tipo">${opts({ creadora: 'Creadora', familia: 'Familia del programa' }, c.tipo)}</select></label>
+      ${inp('c-usuario', 'Usuario de Instagram (sin @)', c.usuario)}
+      <label>Idioma de las clases<select id="c-idioma">${opts(C.idiomas, c.idioma)}</select></label>
+      <label>Quién la lleva<select id="c-lleva">${opts(Object.fromEntries(C.equipo.map(e => [e.id, e.id])), c.lleva)}</select></label>
+      <label>Fase<select id="c-fase">${opts(fases, c.fase)}</select></label>
+      ${inp('c-pais', 'País', c.pais)}${inp('c-hijos', 'Hijos', c.hijos)}${inp('c-hijo', 'Nombre del hijo en clase', c.hijo)}
+      ${inp('c-email', 'Email (el del panel, para cruzar las clases)', c.email, 'email')}${inp('c-tel', 'WhatsApp', c.tel)}${inp('c-seguidores', 'Seguidores', c.seguidores, 'number')}
+      <label>Cómo llegó<select id="c-origen">${opts(C.origenes, c.origen, '—')}</select></label>
+      ${inp('c-fUltimo', 'Último contacto', c.fUltimo, 'date')}${inp('c-fProximo', 'Próximo paso el', c.fProximo, 'date')}
+      ${inp('c-drive', 'Carpeta de vídeos (enlace)', c.drive, 'url', 'class="ancho"')}
+      ${inp('c-motivo', 'Motivo si se descarta o termina', c.motivo, 'text', 'class="ancho"')}
+      <label class="ancho">Notas<textarea id="c-nota" rows="2">${esc(c.nota || '')}</textarea></label>
+    </div></div>
+
+    <div class="sec"><h3>Condiciones del acuerdo</h3><div class="grid">
+      <label>Tipo<select id="a-tipo">${opts(C.tiposAcuerdo, a.tipo, 'Sin acuerdo todavía')}</select></label>
+      ${inp('a-importe', 'Importe por vídeo', a.importe, 'number')}
+      <label>Moneda<select id="a-moneda">${opts({ USD: 'USD', EUR: 'EUR', GBP: 'GBP', AUD: 'AUD' }, a.moneda, '—')}</select></label>
+      ${inp('a-descuentoPct', '% de descuento en clases', a.descuentoPct, 'number')}${inp('a-plazas', 'Plazas gratis acordadas', a.plazas, 'number')}
+      ${inp('a-videosMes', 'Vídeos al mes', a.videosMes, 'number')}${inp('a-videosTotal', 'Vídeos en total', a.videosTotal, 'number')}
+      ${inp('a-desde', 'Empieza', a.desde, 'date')}${inp('a-hasta', 'Acaba', a.hasta, 'date')}
+      <label>Cómo se publica<select id="a-publica">${opts({ 'colaboración': 'Colaboración entre las dos cuentas', 'su perfil': 'En su perfil, etiquetándonos', 'solo fichero': 'Solo nos manda el fichero' }, a.publica, '—')}</select></label>
+      ${inp('a-derechos', 'Uso en anuncios (permiso y días)', a.derechos)}
+      ${inp('a-contrato', 'Contrato firmado (enlace)', a.contrato, 'url')}${inp('a-firmado', 'Firmado el', a.firmado, 'date')}
+      <label class="ancho">Lo acordado, con palabras<textarea id="a-texto" rows="2">${esc(a.texto || '')}</textarea></label>
+    </div></div>
+
+    ${nueva ? '' : `<div class="sec"><h3><span>Vídeos: acordado y entregado</span><span class="acc"><button class="btn mini" type="button" data-acc="fechas">Crear fechas de entrega</button><button class="btn mini" type="button" data-acc="entrega-nueva">+ Entrega</button></span></h3>
+      ${entregas(c0).map((e, i) => `<div class="ent"><span class="chip ${e.entregada ? 'ok' : e.vence && dias(e.vence) > 0 ? 'bad' : ''}">${e.entregada ? 'Entregado' : e.vence && dias(e.vence) > 0 ? 'Vencido' : 'Pendiente'}</span>
+        <label class="f">Acordado para<input type="date" data-ent="${i}|vence" value="${esc(e.vence || '')}"></label><label class="f">Llegó el<input type="date" data-ent="${i}|entregada" value="${esc(e.entregada || '')}"></label>
+        <label class="f">Enlace o nota<input type="text" data-ent="${i}|url" value="${esc(e.url || e.nota || '')}"></label>
+        <span class="acc">${e.entregada ? '' : `<button class="btn mini" type="button" data-acc="entregado" data-i="${i}">Entregado hoy</button>`}<button class="btn mini" type="button" data-acc="entrega-quitar" data-i="${i}" aria-label="Quitar entrega">×</button></span></div>`).join('') || '<span class="small">Ninguna entrega apuntada.</span>'}</div>
+
+    <div class="sec"><h3>Clases <span class="small">${P ? 'leído del panel el ' + fecha(P.actualizado) : ''}</span></h3>
+      ${!P ? `<span class="small">${c0.email ? 'No hay ninguna familia con este email en el panel (o todavía no se ha leído: se lee cada lunes).' : 'Pon el email con el que está dada de alta en el panel para cruzar sus clases.'}</span>` : `
+      <div>${clases(c0)}</div>
+      <div class="small">${(P.plazas || []).map(z => `${esc(z.alumno)} · ${esc(C.idiomas[z.idioma] || z.idioma)} · ${esc(z.dia)} con ${esc(z.profe)}${z.hasta ? ' (hasta el ' + fecha(z.hasta) + ')' : ''}`).join('<br>') || 'Sin plazas activas.'}</div>
+      <div class="small">En el panel: ${(P.acuerdos || []).map(g => `${esc(txtAcuerdoPanel(g))} (${esc(g.estado)}, «${esc(g.motivo)}», desde ${fecha(g.desde)}${g.por ? ', lo puso ' + esc(g.por) : ''})`).join(' · ') || (P.cobros === 'sin-ficha' ? 'sin acuerdo, y la familia no está en el cobro automático' : 'sin ningún acuerdo')}.${P.cobro ? ` Próximo cobro: ${esc(P.cobro.importe)} ${esc(P.cobro.moneda)} el ${fecha(P.cobro.fecha)}.` : ''}</div>`}</div>
+
+    <div class="sec"><h3>Historial</h3><div class="log">${(c0.historial || []).slice().reverse().map(h => `<div><b>${fecha(h.f)}</b> · ${esc(h.q || '')} · ${esc(h.t)}</div>`).join('') || '<span class="small">Vacío.</span>'}</div>
+      <div class="acc"><input type="text" id="h-nota" placeholder="Apunta algo: qué contestó, qué se habló…" style="flex:1"><button class="btn" type="button" data-acc="nota">Apuntar</button></div></div>`}
+
+    <div class="pie"><span>${nueva ? '' : '<button class="btn" type="button" data-acc="borrar">Borrar ficha</button>'}</span><span class="acc"><button class="btn" value="cerrar">Cerrar</button><button class="btn pri" type="button" data-acc="guardar">${nueva ? 'Crear ficha' : 'Guardar cambios'}</button></span></div>`;
+}
+const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+async function accion(acc, el) {
+  const id = ui.abierta, c = S.colabs[id], f = leerForm();
+  const msg = () => ({ texto: $('#m-texto').value.trim(), canal: $('#m-canal').value, pl: $('#m-pl').value });
+  const fase = (nueva, k, t, extra = {}) => guardar(id, { fase: nueva, fUltimo: HOY, historial: apunte(c, k, t), ...extra });
+  if (acc === 'guardar') {
+    if (!f.nombre) { avisar('Falta el nombre'); return; }
+    if (id === '+') {
+      let nid = (f.tipo === 'familia' ? 'fam-' : f.idioma + '-') + slug(f.usuario || f.nombre); if (!nid || S.colabs[nid]) nid += '-' + Date.now().toString(36);
+      await guardar(nid, { ...f, red: 'instagram', creada: HOY, entregas: [], historial: [{ f: HOY, q: ui.soy || '—', k: 'nota', t: 'Ficha creada' }] }, true);
+      ui.abierta = nid; ui.borrador = null; pintarFicha(); avisar('Ficha creada'); return;
+    }
+    const cambios = {}; for (const k of CAMPOS) if (k in f && (f[k] ?? '') !== (c[k] ?? '')) cambios[k] = f[k];
+    if (JSON.stringify(f.acuerdo) !== JSON.stringify(Object.fromEntries(CAMPOS_AC.map(k => [k, (c.acuerdo || {})[k] ?? (NUM.includes(k) ? null : '')])))) cambios.acuerdo = { ...(c.acuerdo || {}), ...f.acuerdo };
+    if (cambios.fase) cambios.historial = apunte(c, 'fase', `Fase: ${FASE[c.fase] ? FASE[c.fase].n : c.fase} → ${FASE[cambios.fase].n}`);
+    if (c.revisar && (cambios.fase || cambios.fUltimo)) cambios.revisar = '';
+    if (!Object.keys(cambios).length) { avisar('Nada que guardar'); return; }
+    if (await guardar(id, cambios)) avisar('Guardado'); ui.borrador = null; pintarFicha(); return;
+  }
+  if (acc === 'copiar-abrir') { const m = msg(); await copiar(m.texto); const u = enlaceCanal({ ...c, ...f }, m.canal); if (u) window.open(u, '_blank', 'noopener'); else if (m.canal === 'email') avisar('Copiado: pégalo en un correo a ' + (c.email || 'su email')); return; }
+  if (acc === 'enviado') { const m = msg(), p = plantilla(m.pl), primera = c.fase === 'prospecto';
+    await guardar(id, { fUltimo: HOY, ...(primera ? { fase: 'contactada', fContacto1: HOY } : {}), revisar: '', historial: apunte(c, m.pl === 'primer' ? 'contacto' : ['seg1', 'seg2'].includes(m.pl) ? 'seguimiento' : 'mensaje', `Enviado por ${C.canales[m.canal]}: ${p ? p.n : 'mensaje'}`) });
+    ui.msg = {}; pintarFicha(); avisar('Apuntado'); return; }
+  if (acc === 'encolar') { const m = msg(); if (!m.texto) return; await guardar(id, { cola: { canal: m.canal, texto: m.texto, pl: m.pl, por: ui.soy || '—', f: HOY } }); pintarFicha(); avisar('En cola para Claude'); return; }
+  if (acc === 'personalizar') {
+    if (!sample) return; const m = msg(), est = $('#m-estado'); est.textContent = 'Claude está escribiendo…';
+    try {
+      const r = await sample(`Reescribe este mensaje de Diluu (clases en directo de ${C.idiomas[c.idioma] || 'idiomas'} para niños de 4 a 12 años de familias que viven fuera) para enviarlo por ${C.canales[m.canal]} a una creadora de contenido o a una familia. Mantén el idioma, el tono cercano y la misma propuesta; no inventes condiciones, precios ni datos; no prometas nada que no esté en el mensaje. Personaliza la primera frase con lo que sabemos de ella. Máximo 90 palabras. Devuelve solo el mensaje.\n\nNombre: ${f.nombre || c.nombre}\nPaís: ${f.pais || ''}\nHijos: ${f.hijos || ''}\nLo que hemos visto en su perfil: ${f.gancho || '(nada apuntado: no inventes detalles)'}\n\nMensaje base:\n${m.texto}`, { modelTier: 'default' });
+      ui.msg = { ...ui.msg, texto: (r.text || '').trim(), canal: m.canal, pl: m.pl }; ui.borrador = f; pintarFicha(); $('#m-estado').textContent = 'Revísalo antes de enviarlo.';
+    } catch (e) { est.textContent = e && e.code === 'rate_limited' ? 'Límite alcanzado: prueba en un rato.' : 'Claude no ha podido escribirlo.'; }
+    return; }
+  if (acc === 'respondio') { await fase('negociacion', 'respuesta', 'Ha contestado'); pintarFicha(); return; }
+  if (acc === 'acuerdo') { await fase('arranque', 'acuerdo', 'Acuerdo cerrado'); pintarFicha(); avisar('Rellena las condiciones y el contrato'); return; }
+  if (acc === 'activar') { await fase('activa', 'fase', 'Colaboración activa'); pintarFicha(); return; }
+  if (acc === 'sinrespuesta') { await fase('sinrespuesta', 'fase', 'Cerrada sin respuesta', { fUltimo: c.fUltimo || HOY }); pintarFicha(); return; }
+  if (acc === 'terminar') { await fase('terminada', 'fase', 'Colaboración terminada' + (f.motivo ? ': ' + f.motivo : ''), { motivo: f.motivo || c.motivo || '' }); pintarFicha(); avisar('Si tenía plazas gratis o descuento, hay que quitarlos en el panel'); return; }
+  if (acc === 'nota') { const t = $('#h-nota').value.trim(); if (!t) return; await guardar(id, { historial: apunte(c, 'nota', t) }); pintarFicha(); return; }
+  if (acc === 'entrega-nueva') { await guardar(id, { entregas: [...entregas(c), { id: 'e' + Date.now().toString(36), vence: '', entregada: '', url: '' }] }); pintarFicha(); return; }
+  if (acc === 'entregado') { const es = entregas(c).map((e, i) => i === +el.dataset.i ? { ...e, entregada: HOY } : e); await guardar(id, { entregas: es, historial: apunte(c, 'entrega', 'Vídeo entregado') }); pintarFicha(); return; }
+  if (acc === 'entrega-quitar') { await guardar(id, { entregas: entregas(c).filter((e, i) => i !== +el.dataset.i) }); pintarFicha(); return; }
+  if (acc === 'fechas') {
+    const a = f.acuerdo, porMes = a.videosMes || 1, paso = Math.round(30 / porMes), ini = a.desde && a.desde > HOY ? a.desde : HOY;
+    const meses = a.hasta ? Math.max(1, Math.round(dias(ini, a.hasta) / 30)) : 1, n = Math.min(24, a.videosTotal ? Math.max(0, a.videosTotal - entregas(c).length) : porMes * meses);
+    if (!n) { avisar('Ya hay tantas entregas como vídeos acordados'); return; }
+    const nuevas = Array.from({ length: n }, (x, i) => ({ id: 'e' + Date.now().toString(36) + i, vence: masDias(ini, paso * (i + 1)), entregada: '', url: '' }));
+    await guardar(id, { acuerdo: { ...(c.acuerdo || {}), ...a }, entregas: [...entregas(c), ...nuevas] }); pintarFicha(); avisar(`${n} fecha${n > 1 ? 's' : ''} creada${n > 1 ? 's' : ''}: una cada ${paso} días. Ajústalas si hace falta.`); return; }
+  if (acc === 'borrar') {
+    if (el.dataset.seguro !== '1') { el.dataset.seguro = '1'; el.textContent = '¿Seguro? Pulsa otra vez'; return; }
+    delete S.colabs[id]; $('#dlg').close(); pintar();
+    if (db) { try { await db.doc('colabs/' + id).delete(); avisar('Ficha borrada'); } catch { avisar('No se pudo borrar'); } } return; }
+}
+
+/* ---------- Eventos ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab],[data-abrir],[data-acc],[data-cerradas],[data-mas],[data-copiar-pl],[data-descolar],[data-stop]'); if (!t) return;
+  if (t.dataset.stop != null) return;
+  if (t.dataset.tab) ver(t.dataset.tab);
+  else if (t.dataset.abrir) abrir(t.dataset.abrir);
+  else if (t.dataset.acc) accion(t.dataset.acc, t);
+  else if (t.dataset.cerradas != null) { ui.cerradas = !ui.cerradas; pintarEmbudo(); }
+  else if (t.dataset.mas) { ui['mas-' + t.dataset.mas] = true; pintarHoy(); }
+  else if (t.dataset.copiarPl) { const [p, l] = t.dataset.copiarPl.split('|'); copiar(plantilla(p).textos[l].t); }
+  else if (t.dataset.descolar) guardar(t.dataset.descolar, { cola: null });
+});
+$('#nueva').addEventListener('click', () => abrir('+'));
+$('#dlg').addEventListener('close', () => { ui.abierta = null; ui.borrador = null; });
+$('#fic').addEventListener('change', async e => {
+  const t = e.target;
+  if (t.dataset.ent) { const [i, k] = t.dataset.ent.split('|'), c = S.colabs[ui.abierta]; if (!c) return;
+    const antes = entregas(c)[+i] || {}, es = entregas(c).map((x, j) => j === +i ? { ...x, [k]: t.value.trim() } : x);
+    const cambios = { entregas: es }; if (k === 'entregada' && t.value && !antes.entregada) cambios.historial = apunte(c, 'entrega', 'Vídeo entregado el ' + fecha(t.value));
+    await guardar(ui.abierta, cambios); return; }
+  if (['m-pl', 'm-lang', 'm-canal'].includes(t.id)) { ui.borrador = leerForm(); ui.msg = t.id === 'm-canal' ? { ...ui.msg, pl: $('#m-pl').value, lang: $('#m-lang').value, texto: $('#m-texto').value, canal: t.value } : t.id === 'm-pl' ? { pl: t.value } : { pl: $('#m-pl').value, lang: t.value }; pintarFicha(); }
+});
+$('#fic').addEventListener('input', e => { if (!e.target.dataset.ent && !/^m-|^h-/.test(e.target.id)) ui.borrador = leerForm(); if (e.target.id === 'm-texto') ui.msg.texto = e.target.value; });
+for (const [id, k] of [['f-idioma', 'idioma'], ['f-lleva', 'lleva']]) $('#' + id).addEventListener('change', e => { ui[k] = e.target.value; pintar(); });
+$('#f-q').addEventListener('input', e => { ui.q = e.target.value; pintar(); });
+$('#soy').addEventListener('change', e => { ui.soy = e.target.value; try { localStorage.setItem('colab-soy', ui.soy); } catch {} const p = C.equipo.find(x => x.id === ui.soy); if (p && ui.soy !== 'Lucia') { ui.lleva = ui.soy; $('#f-lleva').value = ui.soy; } pintar(); });
+addEventListener('hashchange', () => ver(location.hash.slice(1)));
+
+$('#soy').innerHTML = '<option value="">Elige</option>' + C.equipo.map(e => `<option${e.id === ui.soy ? ' selected' : ''}>${esc(e.id)}</option>`).join('');
+$('#f-idioma').innerHTML = opts(C.idiomas, '', 'Todos');
+$('#f-lleva').innerHTML = '<option value="">Todas</option>' + C.equipo.filter(e => e.id !== 'Lucia').map(e => `<option>${esc(e.id)}</option>`).join('');
+if (ui.soy && ui.soy !== 'Lucia') { ui.lleva = ui.soy; $('#f-lleva').value = ui.soy; }
+pintarGuia(); pintar(); ver(location.hash.slice(1));
+
+/* Lo que se estaba escribiendo sobrevive a una versión nueva de la página */
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ tab: ui.tab, idioma: ui.idioma, lleva: ui.lleva, q: ui.q, abierta: $('#dlg').open ? ui.abierta : null, borrador: $('#dlg').open ? leerForm() : null, msg: ui.msg }));
+function retomar(d) {
+  if (!d || !d.tab) return;
+  Object.assign(ui, { idioma: d.idioma || '', lleva: d.lleva || '', q: d.q || '' }); $('#f-idioma').value = ui.idioma; $('#f-lleva').value = ui.lleva; $('#f-q').value = ui.q;
+  ver(d.tab); pintar(); if (d.abierta) ui.pendiente = d;
+}
+if (hot && hot.ready) hot.ready(retomar);
+
+(async () => {
+  if (['localhost', '127.0.0.1'].includes(location.hostname)) {   // vista previa en local, con la semilla (fuera de git)
+    try { const s = await (await fetch('colaboraciones-semilla.json')).json(); S.colabs = s.colabs || {}; S.ajustes = s.ajustes || {}; } catch {}
+    S.modo = 'local'; pintar(); return;
+  }
+  const use = n => window.claude && typeof window.claude.use === 'function' ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
+  const sin = () => { if (S.modo === 'cargando') { S.modo = 'sin'; pintar(); } };
+  const reloj = setTimeout(sin, 10000);
+  use('sample').then(s => { sample = s; if ($('#dlg').open && !editando()) pintarFicha(); });
+  db = await use('db');
+  if (!db) { clearTimeout(reloj); sin(); return; }
+  const oir = (col, k) => db.collection(col).onSnapshot(snap => {
+    clearTimeout(reloj);
+    const o = {}; snap.docs.forEach(d => { if (d.exists) o[d.id] = d.data(); });
+    S[k] = o; S.modo = 'db'; pintar();
+    if (k === 'colabs' && ui.pendiente) { const d = ui.pendiente; ui.pendiente = null; if (d.abierta === '+' || S.colabs[d.abierta]) { ui.abierta = d.abierta; ui.borrador = d.borrador; ui.msg = d.msg || {}; pintarFicha(); if (!$('#dlg').open) $('#dlg').showModal(); } }
+  }, () => { clearTimeout(reloj); sin(); });
+  oir('colabs', 'colabs'); oir('ajustes', 'ajustes');
+})();
+</script>
+</body>
+</html>

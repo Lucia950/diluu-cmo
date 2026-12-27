@@ -60,19 +60,32 @@ horas en hora de Bali e indica la zona.
 - docs/registros/: registro semanal de canales y revisiones mensuales (los escriben las skills).
 - dashboard/semana-cmo.html: fuente del artefacto "Semana CMO Diluu" (se republica cada lunes).
 - dashboard/plan-2027.html y plan-2027-data.js: artefacto "Plan 2027 de Diluu" (seguimiento del objetivo de 8.000:
-  cómo vamos, pendientes con casillas, lanzamientos, líneas y calendario). Cada lunes se actualizan `hoy` y `canales`
+  cómo vamos, pendientes con casillas, lanzamientos, líneas, calendario y la pestaña Herramientas, con un botón a cada
+  herramienta del equipo: contenido orgánico de español y de portugués, colaboraciones y SEO Diluu). Cada lunes se actualizan `hoy` y `canales`
   (pruebas, familias nuevas y coste por canal, mes y acumulado; scripts/canales-datos.cjs) y cada día 1 el
   `real` del mes. El plan de cada lanzamiento (libro, idioma, evento) va en su pestaña «Lanzamientos», no en un documento aparte.
 - dashboard/contenido-2027.html y contenido-2027-data.js: artefacto "Contenido orgánico de Diluu" (gestor de contenido de
   las redes de español, solo de español, compartido con Daniela: metas mensuales de pruebas y familias, calendario de piezas y qué contenido convierte).
   Las piezas viven en la base del artefacto (colección `piezas`; el id de la pieza es el `utm_content` de su enlace);
-  cada pieza lleva `media` (enlace de Drive del vídeo final) y `texto` (texto de la publicación);
+  cada pieza lleva `media` (enlace de Drive del vídeo final), `texto` (texto de la publicación) y, si sale de un
+  anuncio ya rodado, `origen: 'anuncio'` (distintivo «De anuncio» en el calendario, el feed y Métricas);
   `meses` y `metas` solo los escribe Lucia. Cada lunes registro-semanal escribe las pruebas del mes y de cada pieza,
   comprueba los enlaces de Drive (scripts/contenido-media.py) y lee de Instagram las métricas de lo publicado (nadie las
   apunta a mano). Publicar y programar: Supermetrics (plan Growth desde el 20 dic 2026; Instagram `IGI` 17841414941035664,
   Facebook `FB` 703735490069252, TikTok `TIKBA` diluu.espanol), siempre con el OK de Lucia por tanda. Los carruseles se
   montan con scripts/contenido-carrusel.py a partir de un anuncio.
-- .claude/skills/: registro-semanal, revision-mensual, seo-lunes, unit-economics, clasificar-canal, google-ads-diaria
+- dashboard/contenido-pt-2027.html y contenido-pt-2027-data.js: artefacto "Contenido orgánico de portugués · Diluu" (el
+  mismo gestor para las redes de portugués, que lleva Evelyn; objetivo: 10 pruebas pagadas desde redes entre enero y
+  marzo de 2027; sus pruebas son las de Stripe con landing `/trial-pt/`). La página no se edita a mano: se genera
+  desde la de español con scripts/contenido-pt-generar.py. Enlazado desde la pestaña Herramientas del Plan 2027.
+- dashboard/colaboraciones.html y colaboraciones-data.js: artefacto "Colaboraciones de Diluu" (creadoras y familias del
+  programa de contenidos: embudo por fases, condiciones del acuerdo, vídeos acordados y entregados, asistencia a clase y
+  plantillas de mensajes; lo usan Daniela, Morgane y Evelyn). Las fichas viven en la base del artefacto (colección
+  `colabs`) y no se suben a git. Cada lunes registro-semanal escribe en cada ficha su campo `prod` (plazas, asistencia
+  de 8 semanas y acuerdo del panel) con scripts/colaboraciones-datos.cjs. Reglas de los avisos y plantillas, en
+  colaboraciones-data.js. Los mensajes que el equipo deja en la cola los envía Claude solo con el OK de Lucia por tanda.
+- .claude/skills/: registro-semanal, revision-mensual, redes-mensual (día 1: redes orgánicas del mes anterior y reels
+  para republicar), seo-lunes, unit-economics, clasificar-canal, google-ads-diaria
   y commit (subir el trabajo de la sesión, solo si Lucia lo pide).
 - scripts/: consultas repetibles (base de producción, Stripe). data/: extractos, fuera de git.
 - Tablero de Marta en Notion: "Marketing · Proyectos y entregas de Marta" (ver enlaces.md).

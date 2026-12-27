@@ -8,6 +8,10 @@
 -- comentario: utm_source=manychat; historia: utm_source=ig; creadora: utm_source=creadora y utm_campaign=<nombre>):
 -- las pruebas de una pieza son las filas con ucont = id de la pieza. La bio sigue siendo ucont = link_in_bio.
 
+-- Desde el 23 dic 2026 hay dos gestores: las filas con lp = '/trial-pt/' son del de portugués («Contenido orgánico de
+-- portugués · Diluu», objetivo: 10 pruebas entre enero y marzo de 2027) y no cuentan en el de español; el resto, español.
+-- La columna lp (metadato `landing` del pago) está sin probar en Sigma: si sale vacía, sepáralas por uc (empieza por pt).
+
 -- 1. Pruebas pagadas de redes orgánicas, una fila por pago (para cruzar con la base).
 with m as (
   select charge_id,
@@ -18,9 +22,10 @@ with m as (
     max(case when key = 'utm_source' then value end) us,
     max(case when key = 'utm_medium' then value end) um,
     max(case when key = 'utm_campaign' then value end) uc,
-    max(case when key = 'utm_content' then value end) ucont
+    max(case when key = 'utm_content' then value end) ucont,
+    max(case when key = 'landing' then value end) lp
   from charges_metadata group by 1)
-select c.payment_intent pi, cast(date(c.created) as varchar) d, m.us, m.um, m.uc, m.ucont, m.co, c.currency
+select c.payment_intent pi, cast(date(c.created) as varchar) d, m.us, m.um, m.uc, m.ucont, m.lp, m.co, c.currency
 from charges c join m on m.charge_id = c.id
 where c.created >= timestamp '2026-09-01 00:00:00' and c.created < timestamp '2026-12-01 00:00:00'
   and c.status = 'succeeded' and c.refunded = false and m.dt = 'true'

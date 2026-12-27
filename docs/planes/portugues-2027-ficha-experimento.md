@@ -13,22 +13,49 @@ Lo previo de creatividades está en el proyecto FACEBOOK ADS (`informes/portugue
 | Variante y mercados | Portugués de Brasil. Dos campañas: EE. UU. y Europa (Lucia, 10 dic). **Europa = todos los países menos Portugal** (Lucia, 18 dic); se lee por país. Búsqueda de Google en portugués, sí (Lucia, 18 dic) |
 | Gasto diario | £20 al día en EE. UU. y £20 al día en Europa, para comparar el coste de adquisición (Lucia, 11 dic). **Sin límite de gasto diario ni punto de lectura por importe; se mira cada día** (Lucia, 18 dic) |
 
-## Arranque: 31 dic 2026 (Lucia, 22 dic)
+## Arranque: 29 dic 2026 (Lucia, 26 dic; antes 31 dic)
 
-Las campañas de Meta arrancan el jueves 31 dic (antes, 5 ene). Calendario de Claude; Lucia confirmó el 22 dic
-que las campañas se crean el lunes 28:
+**26 dic: las dos campañas están creadas y programadas para el martes 29 dic a las 00:00 de Londres (08:00 Bali)**,
+con el OK de Lucia: EE. UU. `120251904434940115` y Europa (30 países sin Portugal) `120251904962670115`, £20 al día
+cada una, 4 anuncios por campaña, los 8 en revisión de Meta. Detalle y lo que puso Claude sin confirmar, en
+decisiones.md (26 dic). El calendario de abajo es el del 22 dic, con lo que cambia:
 
 | Fecha | Qué |
 | --- | --- |
 | Mié 23 dic | utm comprobado en Stripe: alguien llega al paso de pago de `/trial-pt/` desde un enlace con utm y Claude lee el intento (`landing`, `utm_campaign`, `utm_id`). El 22 dic no hay ninguno |
-| Jue 24 dic | Piezas y textos elegidos (10 vídeos y 4 carteles en la hoja de Evelyn; 3 o 4 por campaña) y convención de utm fijada |
-| Lun 28 dic | Dos campañas creadas en Meta, en la sesión de `meta/` y con el OK de Lucia, con inicio programado el 31 dic. Margen de tres días para la revisión de Meta y una segunda vuelta si rechaza algo |
-| Mié 30 dic | Anuncios aprobados, reserva de prueba de punta a punta, huecos de enero visibles con horario de Europa y de EE. UU., búsqueda de Google preparada |
-| Jue 31 dic | Arranque y lectura diaria (pruebas de Stripe con `landing = /trial-pt/`) |
-| Jue 14 ene | Primera lectura a 14 días y decisión sobre Japón, Australia y Canadá (antes, 19 ene) |
+| Jue 24 dic | ~~Piezas y textos elegidos y convención de utm fijada~~: **hecho el 24 dic**, ver «Piezas del arranque» |
+| ~~Lun 28 dic~~ Sáb 26 dic | ~~Dos campañas creadas en Meta con inicio programado el 31 dic~~: **hecho el 26 dic, con inicio el 29 dic**. Margen de tres días para la revisión de Meta y una segunda vuelta si rechaza algo |
+| Lun 28 dic | Anuncios aprobados (se mira el 27–28) y reserva de prueba de punta a punta, con huecos de enero visibles con horario de Europa y de EE. UU. (antes, 29–30 dic; fecha de Claude) |
+| Mar 29 dic | Arranque (08:00 Bali) y lectura diaria (pruebas de Stripe con `landing = /trial-pt/`) |
+| Mié 30 dic | Búsqueda de Google preparada (se enciende el 31 dic, sin cambios) |
+| Jue 14 ene | Primera lectura a 14 días y decisión sobre Japón, Australia y Canadá (los 14 días se cumplen el 11 ene; se queda en el jueves 14, de Claude) |
 
 Profes (Lucia, 22 dic): Evelyn cubre Europa con su disponibilidad de enero; otra profe pondrá la suya para EE. UU.
 La página «Diluu Português» ya sale en la cuenta act_2456974117647730 (22 dic), sin Instagram vinculado.
+
+## Piezas del arranque (Lucia, 24 dic)
+
+Las mismas cuatro piezas en las dos campañas, para comparar país y no anuncio. Filas de la pestaña «VIDEOS A REPLICAR
+EN 🇵🇹» del tracker de creativos.
+
+| Pieza | Fila | Original y dato (tracker, leído el 24 dic) |
+| --- | --- | --- |
+| Vídeo «nunca foi útil» | 2 | Britney V1: 258 reservas a £53; matriculan 72 de 193 familias (base de producción) |
+| Vídeo «Minha meta para 2027», hasta el 30 ene | 17 | Sin dato: el original 226 lleva £70 y 2 reservas |
+| Cartel «Buscamos pais» | 12 | 133: 27 reservas a £45 |
+| Cartel en inglés «Portuguese classes for kids» | 13 | 174 (francés): 17 reservas a £49. Versión USD en EE. UU. y EUR en Europa (de Claude, sin confirmar) |
+
+- Texto de cada anuncio: el de Evelyn (columna H). Titular, con su visto bueno: «Aulas de português ao vivo para
+  crianças de 4 a 12 anos». Destino `https://diluu.com/trial-pt/`.
+- Primer relevo (de Claude, sin confirmar): vídeo «…responde no idioma de onde vocês vivem» (3) y cartel «Oi, vovó!»
+  (14). Fuera: «50 países» (9), porque afirma que 2.000 familias decidieron no perder el portugués.
+- Utm: la plantilla de la cuenta
+  (`utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{adset.name}}&utm_term={{ad.name}}&utm_id={{campaign.id}}`).
+  Campañas `PT — Prospecting — USA — Compra de prueba` y `PT — Prospecting — Europa — Compra de prueba`; anuncios
+  `PT <pieza> (fila N) - <video|imagen> - <USA|Europa>`, sin «+», tildes ni emojis. En Stripe: `landing = /trial-pt/`,
+  campaña por `utm_id`, anuncio por `utm_term`, país por el del pago.
+- La primera lectura (14 ene) es por campaña y por país: con ≈ 4–6 pruebas por campaña no se lee anuncio a anuncio.
+- Las piezas que se usen se pasan a la pestaña CREATIVOS del tracker al crear los anuncios (Lucia, 24 dic).
 
 ## Cómo se mide
 
@@ -92,16 +119,19 @@ si seguir invirtiendo, no el tamaño final de la línea.
   proyecto GOOGLE ADS (palabras clave, países, anuncios); nada se crea sin el OK de Lucia.
 - ~~Horarios~~: los grupos se abren según entran reservas (Lucia, 18 dic). El 18 dic no hay ningún grupo de portugués en
   la base de producción.
-- **Email a las familias activas el 7 ene** (Lucia, 11 dic; fecha puesta por Claude): lanzamos portugués, prueba gratis
+- **Email a las familias activas el 30 dic** (Lucia, 25 dic; antes 3 ene, y antes 7 ene, fecha de Claude): lanzamos portugués, prueba gratis
   **con el código de referido de su panel**, y que lo compartan con las familias amigas. Solo activas (2.016 el 10 dic).
   Preparado el 23 dic: texto, lista y una comprobación: que el código propio valga para la familia que lo tiene (hasta
   ahora se ha usado para familias nuevas) y qué pasa con los 30 $ de recompensa si esa familia se matricula en portugués.
   Se envía con el OK de Lucia.
-- **Crear la página de Facebook «Diluu Português»** (Lucia, 19 dic; pendiente en el artefacto «Plan 2027 de Diluu» para el
-  23 dic, fecha puesta por Claude): hace falta antes del primer anuncio.
+- ~~Crear la página de Facebook «Diluu Português»~~: **creada el 20 dic** (`facebook.com/profile.php?id=61597931756165`,
+  «Language school», con foto, bio y enlace a `/trial-pt/`) **y añadida al portfolio de negocio «Diluu»** (id de activo
+  `1567439233116447`; acceso total solo de Lucia). Falta: portada, Instagram de portugués y comprobar que sale al crear
+  un anuncio en las dos cuentas publicitarias.
 - Landing `/trial-pt/`: **ya responde 200** (18 dic; en portugués de Brasil, con
   conmutador PT/EN; el 10 dic daba 404).
-- Convención de utm y comprobar que llega a los metadatos del cargo de la prueba en Stripe.
+- ~~Convención de utm y comprobar que llega a los metadatos del cargo de la prueba en Stripe~~: utm comprobado el
+  23 dic y convención fijada el 24 dic (ver «Piezas del arranque»).
 - Repaso de competidores en la biblioteca de anuncios de Meta.
 - Profes y temario (fuera de este presupuesto: estimación de 200–300 horas y £5.000–8.000 el primer año con los medios).
 
@@ -134,3 +164,14 @@ Supermetrics, cuenta act_2456974117647730). Es el público que Meta dice poder a
   impresiones (19 oct). La campaña de Europa se optimiza a «Compra de prueba» desde el primer día y se lee por país.
 
 Nada se crea ni se edita en Meta, Google Ads, Stripe o Brevo sin el OK explícito de Lucia en la conversación.
+
+## Redes orgánicas de portugués: objetivo del primer trimestre (Lucia, 23 dic 2026)
+
+**10 pruebas pagadas desde redes de portugués entre enero y marzo** (Stripe, `landing = /trial-pt/` con utm de redes
+sin anuncio: bio, colaboraciones y grupos de Facebook). Va aparte de la métrica del experimento, que no cambia
+(prueba pagada ≤ £45 y ≥ 25 familias; revisión el 6 abr). Sirve para saber si existe un canal sin anuncio: nadie del
+nicho tiene alcance orgánico vendiendo clases y @diluu.portugues tenía 27 seguidores el 22 dic. Análisis y vías
+propuestas por Claude (seis colaboraciones con madres brasileñas que viven fuera, grupos de madres de Facebook desde
+un perfil personal, la cuenta como escaparate), sin aprobar, en docs/analisis/competidores-redes-portugues-2026-12-22.md.
+Depende de que el utm de `/trial-pt/` llegue al cargo de Stripe (pendiente `u-261222-pt-utm`).
+

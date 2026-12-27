@@ -31,6 +31,7 @@ SITEMAPS = ["/sitemap-static.xml", "/sitemap_index.xml"]
 API_PRECIOS = "https://platform.diluu.com/api/public/class-prices"
 # Páginas de clases (misma regla que la métrica de clics de padres, sin blog)
 RE_CLASES = re.compile(r"classes-for-kids|cours-de-francais|cours-despagnol|clases-de-espanol|clases-de-frances|"
+                       r"clases-de-portugues|cours-de-portugais|aulas-de-portugues|"
                        r"espanol-para|espagnol-pour|frances-para|lectoescritura|literacy|lire-et-ecrire|heritage|"
                        r"kindergartners|bilingues|cours-flam")
 RE_LECTO = re.compile(r"literacy|lectoescritura|lire-et-ecrire")
@@ -83,7 +84,10 @@ def idioma(u):
     r = ruta(u)
     if r.startswith(("/en/es/", "/en/fr/")):  # rutas antiguas de Polylang: el idioma es el segundo segmento
         r = r[3:]
-    return "es" if r.startswith("/es/") or r == "/es" else "fr" if r.startswith("/fr/") or r == "/fr" else "en"
+    for cod in ("es", "fr", "pt"):
+        if r.startswith(f"/{cod}/") or r == f"/{cod}":
+            return cod
+    return "en"
 
 
 def urls_sitemaps():

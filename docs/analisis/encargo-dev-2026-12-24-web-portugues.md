@@ -357,3 +357,34 @@ la inglesa hasta que esté.
 ## Respuestas posteriores
 
 (Lo que Lucia conteste después del 24 dic se escribe aquí.)
+
+## Auditoría de lo publicado (Claude, proyecto CMO, 24 dic ≈ 17:50–18:00 Bali)
+
+Publicado el 24 dic por orden de Lucia (no el 2 ene). Releído en vivo con curl y en Chrome, sin mirar el informe del
+developer hasta tener los datos propios. **Todo lo del encargo está y coincide:** las cuatro páginas en 200 con su
+`lang`, título, meta, og, canonical, un H1, 8 preguntas = 8 `Question`, cinco hreflang idénticos (`pt`, no `pt-BR`);
+`/pt/` → 302 conservando los parámetros; sitemap 188 URL, las 188 en 200 (205 con el de Yoast, `auditoria-web.py
+--rapido`: 0 rotas); `llms.txt` con su sección; landing en `index, follow`; portadas con título, meta, tercera tarjeta,
+ventana con tres opciones (la de portugués abre `/trial-pt/?book=1&embed=1&lang=en`, paso 1 de 4 visto en Chrome),
+schema con `knowsLanguage` y los dos `sameAs`, y «decides si sigues»; menú en 49 páginas; precios iguales a la API del
+16 dic (£10,50 / 12,75 € / 13,75 $; mínimo £7,50 / 9 € / 9,75 $; individual £13,25 / 16 € / 17,25 $), sin reales;
+0 palabras vetadas y 0 «CONFIRMAR»; GA4, píxel y Clarity en las cuatro; 80 enlaces internos de las siete páginas, todos
+200. Diferencia con el texto del encargo: dice «56 countries» y la web dice 71, que es el contador vivo (correcto).
+
+**Correcciones propuestas por Claude, sin aprobar (no aplicar hasta que Lucia lo diga):**
+1. **Párrafo del pie de las otras 46 páginas**: sigue diciendo «Spanish & French» / «español y francés» / «d'espagnol
+   et de français». Pasarlo a los tres idiomas, como en las portadas. El encargo no lo pedía.
+2. **Pregunta 4 de las cuatro páginas** (heredada del molde de francés, que la tiene igual): «¿La profesora hablará su
+   idioma?» se contesta «Sí» y a continuación dice que la clase es íntegramente en portugués. Empezar por «No, y no
+   hace falta: …» / «No, and they won't need it: …» / «Non, et ce n'est pas nécessaire : …» / «Não, e nem precisa: …»
+   y dejar el resto. Lo mismo en las páginas de francés y de español que lleven esa pregunta.
+3. **Fichas de Evelyn y Sylvain en `/our-teachers/`** (tres idiomas): estaba en «Después»; el menú «Teachers» de las
+   páginas de portugués lleva a una página donde no salen.
+4. **Para la revisión de Evelyn**: en la línea de precios en portugués, «13,75 $ / 12,75 € / 10,50 £» frente al formato
+   de Brasil del widget («US$ 13,75»).
+
+**Fuera del developer:** menú del blog (repo `diluu-blog`; hoy `/blog/` no nombra el portugués y es donde entra casi
+todo el tráfico de Google); Rich Results Test y «Request indexing» de las cuatro páginas y las tres portadas; reserva
+de portugués hasta el paso de pago (30 dic, `t-261230-pt-comprobar`); revisión de Evelyn; bio del Instagram de
+portugués, que sigue en un formulario de Google. Hecho: las cuatro páginas ya entran en `scripts/auditoria-web.py`
+(39 → 43 páginas de clases; las cuatro pasan sin problemas).

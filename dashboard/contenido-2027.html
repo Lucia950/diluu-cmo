@@ -14,7 +14,7 @@
 :root{
   --bg:#FAF9F7; --surface:#FFFFFF; --ink:#2B2B2B; --ink2:#5F5F5F; --line:#E5E2DA;
   --accent:#1E64C9; --accent-soft:#E7EDF6; --yellow:#F5D057;
-  --ok:#1A7F5A; --ok-bg:#E1F4EB; --warn:#8A5A00; --warn-bg:#FCF0CC; --bad:#B4381F; --bad-bg:#FBE9E3; --off:#5F5F5F; --off-bg:#EFEDE7;
+  --ok:#1A7F5A; --ok-bg:#E1F4EB; --warn:#8A5A00; --warn-bg:#FCF0CC; --bad:#B4381F; --bad-bg:#FBE9E3; --off:#5F5F5F; --off-bg:#EFEDE7; --ad:#6B3A8C; --ad-bg:#F1E6F7;
   --display:'Nunito',Arial,sans-serif; --body:'DM Sans',Helvetica,Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
@@ -22,14 +22,14 @@
     color-scheme:dark;
     --bg:#16181C; --surface:#1F2228; --ink:#ECEAE4; --ink2:#A9A69E; --line:#33363D;
     --accent:#7FB0F5; --accent-soft:#22324A; --yellow:#F5D057;
-    --ok:#6FD3A8; --ok-bg:#1B3A2E; --warn:#F0C95A; --warn-bg:#3D3317; --bad:#F2997F; --bad-bg:#44261E; --off:#B5B2AA; --off-bg:#2A2D33;
+    --ok:#6FD3A8; --ok-bg:#1B3A2E; --warn:#F0C95A; --warn-bg:#3D3317; --bad:#F2997F; --bad-bg:#44261E; --off:#B5B2AA; --off-bg:#2A2D33; --ad:#D9B3F2; --ad-bg:#3B2A4A;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#16181C; --surface:#1F2228; --ink:#ECEAE4; --ink2:#A9A69E; --line:#33363D;
   --accent:#7FB0F5; --accent-soft:#22324A; --yellow:#F5D057;
-  --ok:#6FD3A8; --ok-bg:#1B3A2E; --warn:#F0C95A; --warn-bg:#3D3317; --bad:#F2997F; --bad-bg:#44261E; --off:#B5B2AA; --off-bg:#2A2D33;
+  --ok:#6FD3A8; --ok-bg:#1B3A2E; --warn:#F0C95A; --warn-bg:#3D3317; --bad:#F2997F; --bad-bg:#44261E; --off:#B5B2AA; --off-bg:#2A2D33; --ad:#D9B3F2; --ad-bg:#3B2A4A;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -66,6 +66,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .chip{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
 .c-ok{color:var(--ok);background:var(--ok-bg)} .c-warn{color:var(--warn);background:var(--warn-bg)}
 .c-bad{color:var(--bad);background:var(--bad-bg)} .c-info{color:var(--accent);background:var(--accent-soft)} .c-off{color:var(--off);background:var(--off-bg)}
+/* Distintivo de origen: la pieza sale de un anuncio. Color propio, para que no se confunda con un estado ni con un aviso. */
+.c-ad{color:var(--ad);background:var(--ad-bg)}
 .bar{height:8px;border-radius:4px;background:var(--off-bg);overflow:hidden;margin-top:4px}
 .bar i{display:block;height:100%;border-radius:4px;background:var(--accent)}
 
@@ -143,6 +145,7 @@ select,.ed input[type=text],.ed input[type=date],.ed input[type=number],.ed text
 .ft .ic{position:absolute;right:5px;top:5px;width:16px;height:16px;fill:#fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.7))}
 .ft .fd{position:absolute;left:4px;bottom:4px;font-size:11px;font-weight:700;background:rgba(0,0,0,.68);color:#fff;border-radius:4px;padding:1px 5px;font-variant-numeric:tabular-nums}
 .ft .pb{position:absolute;right:4px;bottom:4px;font-size:10px;font-weight:700;border-radius:4px;padding:1px 5px;background:#B4381F;color:#fff}
+.ft .ad{position:absolute;left:4px;top:4px;font-size:10px;font-weight:700;border-radius:4px;padding:1px 5px;background:#fff;color:#6B3A8C}
 .phone.sinfechas .fd{display:none}
 .ph-fin{padding:10px 14px 14px;margin:0;text-align:center}
 .feednota{flex:1 1 300px;max-width:520px}
@@ -217,6 +220,7 @@ ol.pasos{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;m
       <label>Quién la hace<select id="f-quien"></select></label>
       <label>Campaña del plan<select id="f-camp"></select></label>
       <label>Estado<select id="f-estado"></select></label>
+      <label>Origen<select id="f-origen"></select></label>
       <label class="sw" style="flex-direction:row;align-self:flex-end;padding-bottom:6px"><input type="checkbox" id="f-pasadas">Ver semanas pasadas</label>
       <span class="grow"></span>
       <button type="button" class="btn pri" id="nueva">+ Nueva pieza</button>
@@ -246,6 +250,10 @@ ol.pasos{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;m
     <div class="two">
       <div class="panel"><h2>Por formato</h2><div class="tablewrap"><table id="t-formato" style="min-width:420px"></table></div></div>
       <div class="panel"><h2>Por pilar</h2><div class="tablewrap"><table id="t-pilar" style="min-width:420px"></table></div></div>
+    </div>
+    <div class="panel">
+      <div class="phead"><h2>Por origen</h2><span class="small">Lo que sale de un anuncio frente al contenido nuevo</span></div>
+      <div class="tablewrap"><table id="t-origen" style="min-width:420px"></table></div>
     </div>
     <div class="panel">
       <div class="phead"><h2>Pieza a pieza</h2><span class="small" id="conv-pie"></span></div>
@@ -282,7 +290,7 @@ const IDS_MES = (() => { const a = []; for (let y = 2026, m = 10; y < 2028; m++)
 
 /* ---------- Estado ---------- */
 const S = { piezas: {}, meses: {}, metas: {}, modo: 'cargando' };
-const ui = { quien: '', cuenta: '', camp: '', estado: '', pasadas: false, ed: null, metasEd: false, emb: null };
+const ui = { quien: '', cuenta: '', camp: '', estado: '', origen: '', pasadas: false, ed: null, metasEd: false, emb: null };
 let db = null;
 // Quién hace cada pieza: `quien` es texto libre («Laura», «Lucia y Daniela»); se parte en personas para el filtro.
 const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
@@ -315,8 +323,11 @@ function mediaEstado(enlace, chk) {   // null si no hay enlace; para: no se pued
 }
 // Una pieza que reutiliza el contenido de otra (`de`): entre las dos tienen que pasar C.reutilizar.dias. null si no reutiliza nada.
 const REUSO = (C.reutilizar || {}).dias || 21;
+// Una pieza de un fijo cuya variante con ese origen pide decir de qué pieza sale (`de: true`): la historia del martes que sube un anuncio.
+const PIDE_DE = p => !!p.fijo && !!p.origen && ((by(C.fijos || [], p.fijo) || {}).alterna || []).some(a => a.de && a.origen === p.origen);
 function reusoEstado(p) {
-  if (!p.de) return p.fijo === 'carrusel' ? { c: 'warn', corto: 'Falta el anuncio de origen', largo: 'Di de qué anuncio o reel sale este carrusel, para comprobar que no se publica pegado a su vídeo.' } : null;
+  if (!p.de) return p.fijo === 'carrusel' ? { c: 'warn', corto: 'Falta el anuncio de origen', largo: 'Di de qué anuncio o reel sale este carrusel, para comprobar que no se publica pegado a su vídeo.' }
+    : PIDE_DE(p) ? { c: 'warn', corto: 'Falta el anuncio de origen', largo: 'Di de qué anuncio sale, para comprobar que no se publica pegada a su reel. Si el anuncio no está en el calendario, déjalo así.' } : null;
   const o = S.piezas[p.de];
   if (!o) return { c: 'off', corto: '', largo: 'La pieza de origen ya no está en el calendario.' };
   if (o.estado === 'descartado') return { c: 'ok', corto: '', largo: '«' + o.t + '» no se publica en orgánico (descartada): no hay que esperar.' };
@@ -324,6 +335,12 @@ function reusoEstado(p) {
   return dd < REUSO ? { c: 'warn', corto: 'A ' + dd + ' días de su vídeo', largo: '«' + o.t + '» sale el ' + fch(o.f) + ', a ' + dd + ' días de esta pieza. Deja al menos ' + REUSO + ' entre el vídeo y el mismo contenido en otro formato.' }
     : { c: 'ok', corto: '', largo: '«' + o.t + '» sale el ' + fch(o.f) + ', a ' + dd + ' días de esta pieza (el mínimo son ' + REUSO + ').' };
 }
+// De dónde sale el contenido (`origen`): 'anuncio' si el vídeo o la idea son de un anuncio ya rodado; vacío, contenido nuevo.
+// Una pieza que reutiliza otra (`de`, un carrusel sacado de un reel) hereda el origen de esa si no tiene el suyo.
+const ORIGENES = C.origenes || [];
+const origenDe = p => p.origen || (S.piezas[p.de] || {}).origen || '';
+const origenInfo = p => by(ORIGENES, origenDe(p));
+const chipOrigen = p => { const o = origenInfo(p); return o ? `<span class="chip c-ad">${esc(o.chip || o.n)}</span>` : ''; };
 const miniDe = p => { const c = p.mediaCheck; return typeof p.mini === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.mini) && c && c.fid === driveIds(mediaDe(p)).join(',') ? p.mini : ''; };
 function hechoMes(id) {
   const ps = lista().filter(p => p.estado === 'publicado' && p.f.slice(0, 7) === id);
@@ -346,6 +363,8 @@ function aviso(t) { const a = $('#aviso'); a.textContent = t || ''; a.hidden = !
 // Un fijo por cada cuenta que lo lleva. Está cubierto la semana en que hay una pieza (no descartada) de esa cuenta con su formato y su pilar.
 const FIJOS = (C.fijos || []).flatMap(f => (f.cuentas || []).map(id => ({ f, c: by(C.cuentas, id) })).filter(x => x.c));
 const fijosSem = k => FIJOS.filter(x => mas(k, 6) >= x.c.desde);
+// Un fijo con `alterna` se turna por semanas entre sus variantes, contando desde la semana en que arranca la cuenta: la variante pisa los campos que trae.
+const varFijo = (x, k) => { const a = x.f.alterna; if (!a || !a.length) return x.f; const n = Math.round((D(k) - D(lunes(x.c.desde))) / 6048e5); return Object.assign({}, x.f, a[((n % a.length) + a.length) % a.length]); };
 // Una pieza cubre un fijo si lleva su id en `fijo`; sin él, si tiene su formato y su pilar (o solo su formato, en un fijo `suelto`).
 const DIASEM = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
 const piezasFijo = (x, k) => lista().filter(p => lunes(p.f) === k && p.cuenta === x.c.id && p.estado !== 'descartado' && (p.fijo ? p.fijo === x.f.id : p.formato === x.f.formato && (x.f.pilar ? p.pilar === x.f.pilar : !!x.f.suelto)))
@@ -356,14 +375,14 @@ const cadaFijo = f => f.dia != null ? 'Cada ' + DIASEM[f.dia] : (f.veces || 1) >
 const btnFijo = (x, k, cls, txt) => `<button type="button" class="${cls}" data-fijo="${esc(x.f.id)}" data-c="${esc(x.c.id)}" data-k="${esc(k)}">${esc(txt)}</button>`;
 function filaFijo(x, k) {
   const pas = mas(k, 6) < HOY;
-  return `<div class="fj"><span class="f">Fijo</span><span class="tag f-${esc(x.f.formato)}">${esc(nom(C.formatos, x.f.formato))}</span><span class="t"><b>${esc(x.f.n)}</b><span>${esc(cadaFijo(x.f) + ' · ' + x.c.quien + (x.f.manual ? ' · desde el móvil' : ''))}</span></span><span class="ch">${pas ? `<span class="chip c-bad">${(x.f.veces || 1) > 1 ? 'Faltaron ' + faltanFijo(x, k) : 'No se publicó'}</span>` : `<span class="chip c-warn">${(x.f.veces || 1) > 1 ? 'Faltan ' + faltanFijo(x, k) + ' de ' + x.f.veces : 'Falta'}</span>` + btnFijo(x, k, 'btn', '+ Añadir')}</span></div>`;
+  return `<div class="fj"><span class="f">Fijo</span><span class="tag f-${esc(x.f.formato)}">${esc(nom(C.formatos, x.f.formato))}</span><span class="t"><b>${esc(varFijo(x, k).n)}</b><span>${esc(cadaFijo(x.f) + ' · ' + x.c.quien + (x.f.manual ? ' · desde el móvil' : ''))}</span></span><span class="ch">${pas ? `<span class="chip c-bad">${(x.f.veces || 1) > 1 ? 'Faltaron ' + faltanFijo(x, k) : 'No se publicó'}</span>` : `<span class="chip c-warn">${(x.f.veces || 1) > 1 ? 'Faltan ' + faltanFijo(x, k) + ' de ' + x.f.veces : 'Falta'}</span>` + btnFijo(x, k, 'btn', '+ Añadir')}</span></div>`;
 }
 function abrirFijo(fid, cid, k) {
-  const f = by(C.fijos || [], fid), c = by(C.cuentas, cid);
+  const f0 = by(C.fijos || [], fid), c = by(C.cuentas, cid), f = f0 && c ? varFijo({ f: f0, c }, k) : null;
   if (!f || !c || !/^\d{4}-\d{2}-\d{2}$/.test(k || '')) return;
   let d = mas(k, f.dia != null ? f.dia : 2);   // su día de la semana (miércoles si no tiene), salvo que la cuenta empiece después o ya haya pasado
   [c.desde, HOY].forEach(m => { if (d < m && m <= mas(k, 6)) d = m; });
-  abrir(null, { t: f.t || f.n, f: d, cuenta: c.id, formato: f.formato, pilar: f.pilar || '', camp: 'siempre', estado: 'idea', redes: f.redes || ['ig'], cta: f.cta || 'ninguna', palabra: f.palabra || '', destino: f.cta === 'historia' || f.cta === 'comentario' || f.cta === 'dm' ? c.prueba : '', quien: c.quien, nota: f.nota || '', fijo: f.id });
+  abrir(null, { t: f.t || f.n, f: d, cuenta: c.id, formato: f.formato, pilar: f.pilar || '', camp: 'siempre', estado: 'idea', redes: f.redes || ['ig'], cta: f.cta || 'ninguna', palabra: f.palabra || '', destino: f.cta === 'historia' || f.cta === 'comentario' || f.cta === 'dm' ? c.prueba : '', quien: c.quien, nota: f.nota || '', fijo: f.id, origen: f.origen || '' });
 }
 
 /* ---------- Enlace medido de una pieza ---------- */
@@ -435,7 +454,7 @@ function renderSemana() {
   const k0 = lunes(HOY), fs = fijosSem(k0), ini = FIJOS.map(x => x.c.desde).sort()[0];
   const fijos = !FIJOS.length ? '' : `<div><h3>Fijos de esta semana</h3>` + (fs.length ? `<ul class="lista">${fs.map(x => {
     const p = piezaFijo(x, k0), fl = faltanFijo(x, k0), v = x.f.veces || 1;
-    return `<li><span class="f">${esc(nom(C.formatos, x.f.formato) || '')}</span><span>${!fl ? `<button type="button" class="lnk" data-pz="${esc(p.id)}" style="text-align:left">${esc(x.f.n)}</button> · ${esc(v > 1 ? 'las ' + v + ' están en el calendario' : p.estado === 'publicado' ? 'publicado' : 'previsto el ' + fch(p.f))}` : `${esc(x.f.n)} · <b>${v > 1 ? 'faltan ' + fl + ' de ' + v : 'falta'}</b> · ${btnFijo(x, k0, 'lnk', 'Añadir')}`}</span></li>`;
+    return `<li><span class="f">${esc(nom(C.formatos, x.f.formato) || '')}</span><span>${!fl ? `<button type="button" class="lnk" data-pz="${esc(p.id)}" style="text-align:left">${esc(varFijo(x, k0).n)}</button> · ${esc(v > 1 ? 'las ' + v + ' están en el calendario' : p.estado === 'publicado' ? 'publicado' : 'previsto el ' + fch(p.f))}` : `${esc(varFijo(x, k0).n)} · <b>${v > 1 ? 'faltan ' + fl + ' de ' + v : 'falta'}</b> · ${btnFijo(x, k0, 'lnk', 'Añadir')}`}</span></li>`;
   }).join('')}</ul>` : `<p class="vacio">${esc(C.fijos.map(f => f.n).join(', ') + ': desde la semana del ' + D(lunes(ini)).getDate() + ' de ' + MESES[D(lunes(ini)).getMonth()] + '.')}</p>`) + '</div>';
   $('#semana').innerHTML = `<div class="view" style="gap:14px">${fijos}<div>${blq('Se publican en los próximos siete días', prox, sigP ? 'Nada hasta el ' + fch(sigP.f) + '.' : 'No hay piezas con fecha.')}</div><div>${blq('Con la fecha pasada y sin publicar', tarde, 'Ninguna.')}</div><div>${blq('Publicadas hace más de siete días, sin métricas', sinM, 'Ninguna.')}</div></div>`;
 }
@@ -461,7 +480,7 @@ function filaPz(p) {
   const me = viva(p) ? mediaEstado(mediaDe(p), p.mediaCheck) : null;
   const mat = me ? (me.c === 'ok' ? '' : `<span class="chip c-${me.c}">${esc(me.corto)}</span>`) : viva(p) && p.estado === 'listo' && p.formato !== 'historia' ? '<span class="chip c-warn">Falta el vídeo</span>' : '';
   const ru = viva(p) ? reusoEstado(p) : null, reu = ru && ru.c === 'warn' ? `<span class="chip c-warn">${esc(ru.corto)}</span>` : '';
-  return `<button type="button" class="pz${viva(p) && p.f < HOY ? ' late' : ''}" data-pz="${esc(p.id)}"><span class="f">${esc(fch(p.f))}</span><span class="tag f-${esc(p.formato)}">${esc(nom(C.formatos, p.formato) || 'Pieza')}</span><span class="t"><b>${esc(p.t)}</b><span>${esc(sub)}</span></span><span class="ch">${camp}${dato}${mat}${reu}<span class="chip c-${e.c}">${esc(e.n)}</span></span></button>`;
+  return `<button type="button" class="pz${viva(p) && p.f < HOY ? ' late' : ''}" data-pz="${esc(p.id)}"><span class="f">${esc(fch(p.f))}</span><span class="tag f-${esc(p.formato)}">${esc(nom(C.formatos, p.formato) || 'Pieza')}</span><span class="t"><b>${esc(p.t)}</b><span>${esc(sub)}</span></span><span class="ch">${chipOrigen(p)}${camp}${dato}${mat}${reu}<span class="chip c-${e.c}">${esc(e.n)}</span></span></button>`;
 }
 function personas() {   // las del fichero, quien lleva cada cuenta y quien figure en alguna pieza, sin repetir
   const m = new Map(), suma = x => { const k = norm(x); if (k && !/por confirmar|por asignar/.test(k) && !m.has(k)) m.set(k, x.trim()); };
@@ -476,14 +495,14 @@ function renderQuien() {   // el desplegable se rehace al cargar las piezas; el 
 function renderCal() {
   renderQuien();
   const desde = lunes(HOY);
-  let ps = lista().filter(p => (!ui.quien || hace(p, ui.quien)) && (!ui.cuenta || p.cuenta === ui.cuenta) && (!ui.camp || p.camp === ui.camp) && (!ui.estado || p.estado === ui.estado));
+  let ps = lista().filter(p => (!ui.quien || hace(p, ui.quien)) && (!ui.cuenta || p.cuenta === ui.cuenta) && (!ui.camp || p.camp === ui.camp) && (!ui.estado || p.estado === ui.estado) && (!ui.origen || (ui.origen === 'nuevo' ? !origenDe(p) : origenDe(p) === ui.origen)));
   const total = ps.length;
   if (!ui.pasadas) ps = ps.filter(p => p.f >= desde || (viva(p) && p.f < HOY));
   ps.sort((a, b) => a.f.localeCompare(b.f) || a.t.localeCompare(b.t));
   const sems = {};
   ps.forEach(p => { (sems[lunes(p.f)] = sems[lunes(p.f)] || []).push(p); });
-  // Fijos de cada semana: se enseñan como hueco en la semana en que falta la pieza. Con filtro de estado o de otra campaña no salen.
-  const verFijos = !ui.estado && (!ui.camp || ui.camp === 'siempre');
+  // Fijos de cada semana: se enseñan como hueco en la semana en que falta la pieza. Con filtro de estado, de origen o de otra campaña no salen.
+  const verFijos = !ui.estado && !ui.origen && (!ui.camp || ui.camp === 'siempre');
   const huecos = k => verFijos ? fijosSem(k).filter(x => (!ui.cuenta || x.c.id === ui.cuenta) && (!ui.quien || norm(x.c.quien) === norm(ui.quien)) && faltanFijo(x, k)) : [];
   for (let i = 0; i < 4; i++) { const k = mas(desde, 7 * i); if (huecos(k).length) sems[k] = sems[k] || []; }   // las cuatro semanas que vienen salen aunque no tengan piezas
   const ks = Object.keys(sems).sort();
@@ -499,18 +518,19 @@ const ICO = { reel: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><pat
 function renderFeed() {
   const ps = lista().filter(p => viva(p) && p.formato !== 'historia' && p.formato !== 'directo').sort((a, b) => b.f.localeCompare(a.f) || a.t.localeCompare(b.t));
   const pil = C.pilares.map(x => x.id);
-  let con = 0, mal = 0;
+  let con = 0, mal = 0, ads = 0;
   $('#feed').innerHTML = ps.map(p => {
-    const m = miniDe(p), me = mediaEstado(mediaDe(p), p.mediaCheck), d = D(p.f);
-    if (m) con++; if (me && me.c === 'bad') mal++;
+    const m = miniDe(p), me = mediaEstado(mediaDe(p), p.mediaCheck), d = D(p.f), og = origenInfo(p);
+    if (m) con++; if (me && me.c === 'bad') mal++; if (og) ads++;
     const k = pil.indexOf(p.pilar);
-    return `<button type="button" class="ft${m ? '' : ' p' + (k < 0 ? 0 : 1 + k % 5)}" data-pz="${esc(p.id)}" title="${esc(fch(p.f) + ' · ' + p.t)}">${m ? `<img src="${esc(m)}" alt="${esc(p.t)}" loading="lazy">` : `<span class="sin">${esc(p.t)}</span>`}${ICO[p.formato === 'colab' ? 'reel' : p.formato] || ''}<span class="fd">${d.getDate()} ${M3[d.getMonth()]}</span>${me && me.c === 'bad' ? '<span class="pb">Revisar</span>' : ''}</button>`;
+    return `<button type="button" class="ft${m ? '' : ' p' + (k < 0 ? 0 : 1 + k % 5)}" data-pz="${esc(p.id)}" title="${esc(fch(p.f) + ' · ' + p.t + (og ? ' · ' + og.n : ''))}">${m ? `<img src="${esc(m)}" alt="${esc(p.t)}" loading="lazy">` : `<span class="sin">${esc(p.t)}</span>`}${ICO[p.formato === 'colab' ? 'reel' : p.formato] || ''}${og ? `<span class="ad">${esc(og.chip || og.n)}</span>` : ''}<span class="fd">${d.getDate()} ${M3[d.getMonth()]}</span>${me && me.c === 'bad' ? '<span class="pb">Revisar</span>' : ''}</button>`;
   }).join('') || `<p class="vacio" style="grid-column:1 / -1;padding:14px">${S.modo === 'cargando' ? 'Cargando las piezas…' : 'No hay piezas sin publicar en el calendario.'}</p>`;
   $('#feed-n').textContent = ps.length ? ps.length + (ps.length === 1 ? ' pieza programada' : ' piezas programadas') : '';
   const por = {}; ps.forEach(p => { por[p.formato] = (por[p.formato] || 0) + 1; });
   $('#feed-res').innerHTML = ps.length ? [
     ['Piezas', Object.entries(por).map(([f, n]) => n + ' ' + (nom(C.formatos, f) || f).toLowerCase()).join(' · ')],
     ['Con imagen', con + ' de ' + ps.length + '. El resto no tiene todavía vídeo en Drive, o Claude no lo ha comprobado.'],
+    ...(ads ? [['De anuncio', ads + ' de ' + ps.length + (ads === 1 ? ' sale' : ' salen') + ' de un anuncio ya rodado (llevan el distintivo arriba a la izquierda). El resto es contenido nuevo.']] : []),
     ...(mal ? [['Revisar', mal + (mal === 1 ? ' pieza tiene' : ' piezas tienen') + ' un enlace que Claude no puede subir: ábrela para ver por qué.']] : [])
   ].map(([a, b]) => `<li><span class="f">${esc(a)}</span><span>${esc(b)}</span></li>`).join('') : '';
 }
@@ -519,18 +539,18 @@ function renderFeed() {
 const mediana = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2); };
 function renderConv() {
   const pub = lista().filter(p => p.estado === 'publicado');
-  const grupo = (campo, arr, sel) => {
-    const filas = [...arr, { id: '', n: 'Sin clasificar' }].map(x => {
-      const ps = pub.filter(p => (p[campo] || '') === x.id); if (!ps.length) return '';
+  const grupo = (val, arr, sel, resto) => {
+    const filas = [...arr, { id: '', n: resto || 'Sin clasificar' }].map(x => {
+      const ps = pub.filter(p => val(p) === x.id); if (!ps.length) return '';
       const cp = ps.filter(p => p.pruebas != null);
       return `<tr><td>${esc(x.n)}</td><td class="n">${ps.length}</td><td class="n">${fmt(mediana(ps.filter(p => p.vistas != null).map(p => p.vistas)))}</td><td class="n">${cp.length ? fmt(cp.reduce((a, p) => a + p.pruebas, 0)) : '—'}</td><td class="n">${cp.length}</td></tr>`;
     }).join('');
     $(sel).innerHTML = '<thead><tr><th></th><th class="n">Piezas</th><th class="n">Vistas (mediana)</th><th class="n">Pruebas</th><th class="n">Con enlace medido</th></tr></thead><tbody>' + (filas || '<tr><td colspan="5" class="muted">Todavía no hay piezas publicadas.</td></tr>') + '</tbody>';
   };
-  grupo('formato', C.formatos, '#t-formato'); grupo('pilar', C.pilares, '#t-pilar');
+  grupo(p => p.formato || '', C.formatos, '#t-formato'); grupo(p => p.pilar || '', C.pilares, '#t-pilar'); grupo(origenDe, ORIGENES, '#t-origen', 'Contenido nuevo');
   const ord = [...pub].sort((a, b) => (b.pruebas ?? -1) - (a.pruebas ?? -1) || (b.vistas ?? -1) - (a.vistas ?? -1));
   $('#t-piezas').innerHTML = '<thead><tr><th>Fecha</th><th>Pieza</th><th>Formato</th><th class="n">Vistas</th><th class="n">Interacciones</th><th class="n">Guardados</th><th class="n">Compartidos</th><th class="n">Seguidores</th><th class="n">Sesiones</th><th class="n">Pruebas</th><th class="n">Familias</th><th class="n">Pruebas por 10.000 vistas</th></tr></thead><tbody>' +
-    (ord.length ? ord.map(p => `<tr><td class="muted" style="white-space:nowrap">${esc(D(p.f).getDate() + ' ' + M3[D(p.f).getMonth()] + ' ' + p.f.slice(2, 4))}</td><td><button type="button" class="lnk" data-pz="${esc(p.id)}" style="text-align:left;font-size:14px">${esc(p.t)}</button>${p.creadora ? `<div class="small">con ${esc(p.creadora)}</div>` : ''}</td><td>${esc(nom(C.formatos, p.formato))}</td><td class="n">${fmt(p.vistas)}</td><td class="n">${fmt(p.inter)}</td><td class="n">${fmt(p.guard)}</td><td class="n">${fmt(p.comp)}</td><td class="n">${fmt(p.seg)}</td><td class="n">${fmt(p.ses)}</td><td class="n"><b>${fmt(p.pruebas)}</b></td><td class="n">${fmt(p.familias)}</td><td class="n">${p.pruebas != null && p.vistas ? (p.pruebas / p.vistas * 10000).toFixed(1).replace('.', ',') : '—'}</td></tr>`).join('') : '<tr><td colspan="12" class="muted">Todavía no hay piezas publicadas.</td></tr>') + '</tbody>';
+    (ord.length ? ord.map(p => `<tr><td class="muted" style="white-space:nowrap">${esc(D(p.f).getDate() + ' ' + M3[D(p.f).getMonth()] + ' ' + p.f.slice(2, 4))}</td><td><button type="button" class="lnk" data-pz="${esc(p.id)}" style="text-align:left;font-size:14px">${esc(p.t)}</button>${origenInfo(p) ? ' ' + chipOrigen(p) : ''}${p.creadora ? `<div class="small">con ${esc(p.creadora)}</div>` : ''}</td><td>${esc(nom(C.formatos, p.formato))}</td><td class="n">${fmt(p.vistas)}</td><td class="n">${fmt(p.inter)}</td><td class="n">${fmt(p.guard)}</td><td class="n">${fmt(p.comp)}</td><td class="n">${fmt(p.seg)}</td><td class="n">${fmt(p.ses)}</td><td class="n"><b>${fmt(p.pruebas)}</b></td><td class="n">${fmt(p.familias)}</td><td class="n">${p.pruebas != null && p.vistas ? (p.pruebas / p.vistas * 10000).toFixed(1).replace('.', ',') : '—'}</td></tr>`).join('') : '<tr><td colspan="12" class="muted">Todavía no hay piezas publicadas.</td></tr>') + '</tbody>';
   const conEnl = pub.filter(p => p.pruebas != null).length;
   $('#conv-pie').textContent = pub.length ? conEnl + ' de ' + pub.length + ' piezas publicadas tienen enlace medido' : '';
 }
@@ -549,9 +569,10 @@ function promptClaude() {
     '- cta: ' + C.ctas.map(x => x.id).join(' | ') + '. palabra: la palabra que se pide comentar o escribir por mensaje. destino: página a la que lleva (https://…).',
     '- creadora, guion, nota: texto. media: enlace de Drive al vídeo o imagen final (el del fichero, no el de la carpeta; compartido como «cualquier persona con el enlace»; 300 MB como máximo); en un carrusel o unas historias seguidas, un enlace por línea. texto: el texto de la publicación.',
     '- fijo: id del fijo semanal que cubre la pieza (' + (C.fijos || []).map(f => f.id).join(' | ') + '). de: id de la pieza cuyo contenido reutiliza (un carrusel sacado de un reel); entre las dos, al menos ' + REUSO + ' días.',
+    ...(ORIGENES.length ? ['- origen: ' + ORIGENES.map(o => o.id + ' si ' + o.n.toLowerCase()).join('; ') + ' (el mismo vídeo, o su idea en otro formato); vacío si es contenido nuevo. Se ve como distintivo «' + (ORIGENES[0].chip || ORIGENES[0].n) + '» en el calendario.'] : []),
     '- mediaCheck y mini los escribe el Claude de Lucia al comprobar el enlace de Drive: no los toques.',
     '- url, vistas, alcance, inter, guard, comp, seg y mFecha los escribe el Claude de Lucia cada lunes con los datos de Instagram: no los toques.',
-    ...(C.fijos || []).map(f => 'Fijo de cada semana: «' + f.n + '» (fijo: ' + f.id + '). ' + cadaFijo(f) + ', formato ' + f.formato + (f.pilar ? ', pilar ' + f.pilar : '') + ', cta ' + f.cta + (f.palabra ? ' (palabra ' + f.palabra + ')' : '') + (f.manual ? '; se sube desde el móvil' : '') + '. Si al planificar una semana falta, créala o avísame.'),
+    ...(C.fijos || []).map(f => 'Fijo de cada semana: «' + f.n + '» (fijo: ' + f.id + '). ' + cadaFijo(f) + ', formato ' + f.formato + (f.pilar ? ', pilar ' + f.pilar : '') + ', cta ' + f.cta + (f.palabra ? ' (palabra ' + f.palabra + ')' : '') + (f.manual ? '; se sube desde el móvil' : '') + '.' + (f.alterna ? ' Se turna por semanas entre ' + f.alterna.map(a => '«' + a.n + '»' + (a.origen ? ' (origen: ' + a.origen + (a.de ? ', y en «de» la pieza del anuncio' : '') + ')' : '')).join(' y ') + ', empezando por la primera la semana en que arranca la cuenta; el hueco del calendario dice cuál toca.' : '') + ' Si al planificar una semana falta, créala o avísame.'),
     'Reglas: el id de una pieza nueva es AAMMDD más tres o cuatro palabras con guiones (ejemplo: 270121-comenta-leer) y no se cambia nunca, porque va en el enlace medido. No borres piezas: pásalas a «descartado». No toques las colecciones «meses» ni «metas», ni los campos ses, pruebas y familias: los rellena Lucia con los datos de Stripe. Una colaboración que la creadora ya publicó etiquetando a Diluu no se vuelve a subir a la cuenta.',
     'Al terminar, dime qué piezas has creado o cambiado, con su fecha.'
   ].join('\n');
@@ -571,6 +592,7 @@ function renderGuia() {
         <li>Cuando el vídeo está terminado se pega en la ficha su <b>enlace de Drive</b> (el del fichero, compartido como «cualquier persona con el enlace») y el <b>texto de la publicación</b>. Un carrusel o unas historias seguidas llevan un enlace por línea. Claude comprueba cada lunes que puede abrirlo y que no pesa más de 300 MB; si algo falla, la pieza lo dice en el calendario. En <b>Feed</b> se ve cómo quedará la cuadrícula del perfil.</li>
         <li>Una colaboración que la creadora ya publicó etiquetando a Diluu no se vuelve a subir a la cuenta.</li>
         <li>Un carrusel sacado de un anuncio dice en su ficha <b>de qué pieza sale</b>. Entre el vídeo y el mismo contenido en otro formato tienen que pasar al menos ${REUSO} días; si no, el calendario avisa.</li>
+        <li>Una pieza que sale de un anuncio ya rodado (el mismo vídeo, o su idea en otro formato) lo dice en su ficha, en <b>Origen del contenido</b>. Se ve con el distintivo <span class="chip c-ad">De anuncio</span> en el calendario, en el feed y en Métricas, donde se compara lo que rinde frente al contenido nuevo. El calendario se puede filtrar por origen.</li>
         <li>Lo que se sube a mano se marca «Publicado» al subirlo. Lo que programa Claude lo marca Claude.</li>
         <li><b>Nadie apunta métricas.</b> Cada lunes Claude lee de Instagram las vistas, el alcance y las interacciones de cada pieza publicada, y de Stripe las sesiones, las pruebas pagadas y las familias. Se ven en <b>Métricas</b>.</li>
       </ol>
@@ -618,6 +640,7 @@ function abrir(id, pre) {   // pre: datos de partida de una pieza nueva (la de u
       <label>Estado${sel('estado', C.estados, p.estado)}</label>
       <label>Pilar${sel('pilar', C.pilares, p.pilar, 'Sin clasificar')}</label>
       <label>Campaña del plan${sel('camp', C.campanas, p.camp)}</label>
+      <label>Origen del contenido${sel('origen', ORIGENES, p.origen || '', 'Contenido nuevo')}</label>
       <label>Quién la hace<input type="text" id="ed-quien" name="quien" list="dl-quien" value="${esc(p.quien)}" maxlength="60"><datalist id="dl-quien">${personas().map(x => `<option value="${esc(x)}">`).join('')}</datalist></label>
       <label>Creadora (si es colaboración)<input type="text" id="ed-creadora" name="creadora" value="${esc(p.creadora)}" maxlength="60"></label>
     </div>
@@ -657,7 +680,7 @@ function abrir(id, pre) {   // pre: datos de partida de una pieza nueva (la de u
 function leerFicha() {
   const f = $('#ed-form'), v = k => f.elements[k].value.trim();
   const d = { t: v('t'), f: v('f'), cuenta: C.cuentas[0].id, formato: v('formato'), estado: v('estado'), pilar: v('pilar'), camp: v('camp'), quien: v('quien'), creadora: v('creadora'),
-    redes: [...f.querySelectorAll('input[name=redes]:checked')].map(x => x.value), guion: v('guion'), cta: v('cta'), palabra: v('palabra'), destino: v('destino'), media: v('media').split(/\s+/).filter(Boolean).join('\n'), de: v('de'), texto: v('texto'), nota: v('nota') };
+    redes: [...f.querySelectorAll('input[name=redes]:checked')].map(x => x.value), guion: v('guion'), cta: v('cta'), palabra: v('palabra'), destino: v('destino'), media: v('media').split(/\s+/).filter(Boolean).join('\n'), de: v('de'), origen: v('origen'), texto: v('texto'), nota: v('nota') };
   return d;
 }
 function pintarEnlace() {
@@ -667,7 +690,8 @@ function pintarEnlace() {
   $('#ed-enlace').textContent = e.url || 'Sin enlace medido.'; $('#ed-enlace-por').textContent = e.por; $('#ed-copiar').hidden = !e.url;
   $('#ed-palabra').disabled = d.cta !== 'comentario' && d.cta !== 'dm';
   const re = reusoEstado(Object.assign({ fijo: ui.ed.fijo }, d)), elr = $('#ed-de-estado');
-  elr.textContent = re ? re.largo : ''; elr.className = 'small' + (re ? ' m-' + re.c : '');
+  const her = !d.origen && by(ORIGENES, (S.piezas[d.de] || {}).origen);   // sin origen propio, hereda el de la pieza que reutiliza
+  elr.textContent = (re ? re.largo : '') + (her ? ' Esa pieza ' + her.n.toLowerCase() + ': esta lleva también el distintivo «' + (her.chip || her.n) + '».' : ''); elr.className = 'small' + (re ? ' m-' + re.c : '');
   const me = mediaEstado(d.media, ui.ed.chk), el = $('#ed-media-estado');
   el.textContent = me ? me.largo : ''; el.className = 'small' + (me ? ' m-' + me.c : '');
 }
@@ -752,13 +776,14 @@ document.addEventListener('submit', e => { if (e.target.id === 'ed-form') { e.pr
 document.addEventListener('input', e => { if (ui.ed && e.target.closest('#ed-form')) pintarEnlace(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.ed) cerrar(); });
 document.addEventListener('change', e => {
-  const m = { 'f-quien': 'quien', 'f-camp': 'camp', 'f-estado': 'estado' }[e.target.id];
+  const m = { 'f-quien': 'quien', 'f-camp': 'camp', 'f-estado': 'estado', 'f-origen': 'origen' }[e.target.id];
   if (m) { ui[m] = e.target.value; renderCal(); }
   else if (e.target.id === 'f-pasadas') { ui.pasadas = e.target.checked; renderCal(); }
   else if (e.target.id === 'feed-fechas') $('#phone').classList.toggle('sinfechas', !e.target.checked);
 });
 
 opciones($('#f-camp'), C.campanas, 'Todas'); opciones($('#f-estado'), C.estados, 'Todos');
+$('#f-origen').innerHTML = '<option value="">Todos</option>' + ORIGENES.map(o => `<option value="${esc(o.id)}">${esc(o.chip || o.n)}</option>`).join('') + '<option value="nuevo">Contenido nuevo</option>';
 renderGuia(); pintar(); ver(location.hash.slice(1));
 
 (async () => {

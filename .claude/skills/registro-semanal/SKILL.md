@@ -176,7 +176,7 @@ a la semana anterior. Cada punto con la cifra que lo justifica.
    pieza con más pruebas. (d) Reescribe `contenido.foto` en `dashboard/plan-2027-data.js` (se publica con el paso 2 bis):
    `fecha`, `resumen` (pruebas del mes frente a la meta, familias del último mes cerrado, piezas totales y publicadas) y
    `camps.<id de lanzamiento>` (piezas, publicadas, vistas y pruebas o clics de cada lanzamiento con piezas). Es lo que
-   Plan 2027 enseña en Líneas y en cada lanzamiento cuando la vista en directo del gestor no carga.
+   Plan 2027 enseña en Herramientas (plegado, «Última lectura») y, en cada lanzamiento, cuando la vista en directo del gestor no carga.
    (e) Material de cada pieza (desde el 20 dic 2026): guarda `piezas` con `db_list` y `as_file: true` y ejecuta
    `python3 scripts/contenido-media.py <ese fichero>`. Comprueba el enlace de Drive (`media`) de las piezas sin publicar
    que no estén ya comprobadas: que el fichero se abre sin sesión, tipo, peso (Instagram admite 300 MB), duración, y saca
@@ -195,6 +195,27 @@ a la semana anterior. Cada punto con la cifra que lo justifica.
    registro con el anuncio del que saldría (un reel del calendario a 21 días o más: `reutilizar.dias`). Se monta con
    `python3 scripts/contenido-carrusel.py scripts/carruseles/<id>.json` (fotogramas del anuncio recortados por encima de
    los subtítulos, texto con la tipografía de Diluu) y se enseña a Lucia antes de pasarlo a «listo».
+   (h) Portugués (artefacto «Contenido orgánico de portugués · Diluu», slug 5a1aad6e-ad42-4775-ba08-957f1dc7b4a7, desde el
+   23 dic 2026; redes de portugués, las lleva Evelyn). Misma base (`piezas`, `meses`) y mismos pasos (a), (b) y (e),
+   con las filas de `scripts/stripe-redes.sql` cuya landing es `/trial-pt/` (columna `lp`); esas filas no se cuentan en
+   el gestor de español. El objetivo no es mensual: 10 pruebas entre enero y marzo de 2027 (`objetivo.periodo` de
+   `dashboard/contenido-pt-2027-data.js`); la página suma los meses. Sin paso (f): el Instagram de portugués no está
+   en Supermetrics (23 dic); si sigue sin estar, dilo en el registro. Reescribe `contenidoPt.foto` en
+   `dashboard/plan-2027-data.js` (`fecha` y `resumen`: pruebas del trimestre frente a 10, piezas y publicadas). La
+   página se genera desde la de español: tras cambiar `dashboard/contenido-2027.html`, ejecuta
+   `python3 scripts/contenido-pt-generar.py` y publica `contenido-pt-2027.html` como `index.html` de ese artefacto.
+2 quinquies. Colaboraciones (artefacto «Colaboraciones de Diluu», slug e848705e-c464-4f4c-8e23-fac45407eab3, desde el
+   24 dic 2026; creadoras y familias del programa de contenidos; lo usan Daniela, Morgane y Evelyn). No se publica nada:
+   solo se escribe el campo `prod` de cada ficha. (a) Guarda `colabs` con `db_list` (`as_file: true`, limit 1000) en
+   `data/colaboraciones/` y ejecuta `node scripts/colaboraciones-datos.cjs <ese fichero>`: cruza cada ficha con la base
+   de producción por email (plazas activas, asistencia de 8 semanas, acuerdo del panel, próximo cobro) y deja
+   `data/colaboraciones/escribir/_escribir.json` (si la salida va a `--salida data/colaboraciones/prod.json`). (b) Escríbelo con `db_write_files` en tandas de 50 (op merge; `ajustes/prod` con su
+   ifVersion, que da `db_get`). No toques ningún otro campo: son del equipo. (c) En el registro, dentro de «Social
+   orgánico», cuatro líneas: creadoras contactadas en la semana y respuestas (apuntes `contacto` y `respuesta` del
+   `historial`), vídeos vencidos, quién no viene a clase (2 faltas seguidas sin avisar o más) y familias del programa
+   con más de 45 días sin contenido, más los descuentos por contenido del panel sin ficha (`sinFicha`). (d) Si alguna
+   ficha lleva `cola` (un mensaje que el equipo ha pedido que envíe Claude), dilo en «Pendientes para Lucia» con el
+   número de mensajes; no se envía nada sin su OK en la conversación.
 2 quater. SEO en Plan 2027 (desde el 20 dic 2026): tras `git pull` (la rutina seo-lunes del domingo sube su registro
    desde la nube), reescribe `seo.foto` en `dashboard/plan-2027-data.js` con la última entrada de
    `docs/registros/seo-semanal.md`: `fecha` (último día con datos), hasta cuatro `cifras` ({k, v, s}: clics de padres

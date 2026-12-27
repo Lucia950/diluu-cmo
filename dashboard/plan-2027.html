@@ -78,6 +78,18 @@ header{display:flex;flex-direction:column;gap:10px}
 .note{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px}
 .phead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .embc{min-width:0}
+/* Herramientas: una tarjeta por herramienta del equipo, todas a la vista; el resumen de la última lectura va plegado. */
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;align-items:start}
+.hz{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--hc,var(--accent));border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.hz .hq{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--hc,var(--accent))}
+.hz h3{font-size:20px;line-height:1.2}
+.hz p{font-size:14px;color:var(--ink2)}
+.hz a.habrir{display:block;text-align:center;font-weight:800;font-size:15px;color:var(--bg);background:var(--accent);border-radius:9px;padding:10px 14px;text-decoration:none;margin-top:4px}
+.hz a.habrir:hover{filter:brightness(1.08)}
+.hz a.habrir:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hz details summary{font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer}
+.hz details p{margin-top:6px;color:var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .embc a,.lnk-co{color:var(--accent);font-weight:700}
 svg text{font-family:var(--body);fill:var(--ink2);font-size:11px}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink2)}
@@ -271,6 +283,7 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
   <button role="tab" data-v="ofertas" aria-selected="false">Ofertas</button>
   <button role="tab" data-v="lineas" aria-selected="false">Líneas</button>
   <button role="tab" data-v="calendario" aria-selected="false">Calendario</button>
+  <button role="tab" data-v="herramientas" aria-selected="false">Herramientas</button>
 </nav>
 
 <!-- ============ CÓMO VAMOS ============ -->
@@ -372,14 +385,14 @@ footer{font-size:13px;color:var(--ink2);max-width:90ch}
   </section>
 </div>
 
+<!-- ============ HERRAMIENTAS ============ -->
+<div class="view" id="v-herramientas" hidden>
+  <div class="lz-res"><h2>Herramientas del equipo</h2><span class="small">Cada una se abre en una pestaña nueva.</span></div>
+  <div class="hgrid" id="hgrid"></div>
+</div>
+
 <!-- ============ LÍNEAS ============ -->
 <div class="view" id="v-lineas" hidden>
-  <section class="panel" id="p-contenido" hidden>
-    <div class="phead"><h2>Contenido orgánico, en directo</h2><a class="lnk-co" data-co target="_blank" rel="noopener">Abrir la herramienta</a></div>
-    <p class="small">Metas mensuales de pruebas y familias desde redes, y lo que se publica esta semana. Es la herramienta que rellena Daniela: lo que cambie allí se ve aquí.</p>
-    <p id="co-foto" hidden></p>
-    <div class="embc" data-emb='{"vista":"resumen"}' title="Contenido orgánico de Diluu: cómo vamos"><p class="small">Aquí se ve el resumen cuando la página se abre en Claude. <a data-co target="_blank" rel="noopener">Abrir Contenido orgánico de Diluu</a></p></div>
-  </section>
   <section class="panel" id="p-seo" hidden>
     <div class="phead"><h2>SEO y asistentes de IA</h2><a class="lnk-co" id="seo-url" target="_blank" rel="noopener">Abrir SEO Diluu</a></div>
     <p class="small" id="seo-que"></p>
@@ -823,7 +836,7 @@ function avance(id) {
   const t = P.tareas.filter(x => x.l === id).sort(porFecha), h = t.filter(x => hecha(x.id)).length;
   return { t, n: t.length, h, pct: t.length ? Math.round(100 * h / t.length) : 0, falta: t.filter(x => !hecha(x.id)) };
 }
-// Gestor de contenido de redes (artefacto aparte): se enlaza y se incrusta en directo en Líneas y en cada lanzamiento.
+// Gestor de contenido de redes (artefacto aparte): se enlaza en Herramientas y se incrusta en directo en cada lanzamiento.
 const CO = P.contenido && /^https:\/\//.test(P.contenido.url || '') ? P.contenido : null;
 const briefTexto = z => 'Brief para desarrollo · ' + z.web.url + ' (' + z.n + ')\n\n' + z.web.brief.map(([h, l]) => h.toUpperCase() + '\n' + l.map(x => '- ' + x).join('\n')).join('\n\n') + '\n';
 const TAGL = { Oferta: 't-camp', Libro: 't-libro', Idioma: 't-idioma', Evento: 't-evento' };
@@ -863,9 +876,9 @@ function renderLanz() {
     ${w ? sec('Web por crear', w.estado + ' · lista el ' + w.fecha, `<div class="lz-web"><b>${esc(w.url)}</b><span class="chip c-warn">${esc(w.estado)}</span><span class="small">Lista el ${esc(w.fecha)} · ${esc(w.quien)}</span></div>${lista(w.que)}<p class="note">${esc(w.porque)}</p>`
           + (w.brief ? `<details class="brief" id="brief-${id}"><summary>Brief para desarrollo</summary><div class="brief-in"><div class="brief-acc"><button type="button" class="btn" data-copiar="${id}">Copiar el brief</button><span class="small" role="status" data-copiado="${id}"></span></div>${w.brief.map(([h, l]) => `<h3>${esc(h)}</h3>${lista(l)}`).join('')}</div></details>` : '')) : ''}
     ${(z.estudios || []).map(e => sec(e.h, e.chip || '', `<p class="small">${esc(e.intro)}</p>${e.filas ? tabla(e.cab, e.filas) : ''}${lista(e.puntos)}`)).join('')}
-    ${CO && !z.sinRedes ? sec('Redes: las piezas de este lanzamiento', 'en directo desde «' + CO.n + '»', `<div class="phead"><p class="small">Lo que se va a publicar, en qué estado está y lo que consiguió.</p><a class="lnk-co" data-co target="_blank" rel="noopener">Abrir la herramienta</a></div>
+    ${CO && !z.sinRedes ? sec('Redes: las piezas de este lanzamiento', 'en directo desde «' + CO.n + '»', `<div class="phead"><p class="small">Lo que se va a publicar, en qué estado está y lo que consiguió.</p><a class="lnk-co" href="${esc(CO.url)}" target="_blank" rel="noopener">Abrir la herramienta</a></div>
       ${CO.foto && CO.foto.camps && CO.foto.camps[z.id] ? `<p><b>Al ${esc(corta(CO.foto.fecha))}:</b> ${esc(CO.foto.camps[z.id])}</p>` : ''}
-      <div class="embc" data-emb='${esc(JSON.stringify({ camp: z.id }))}' title="Piezas de redes de ${esc(z.corto || z.n)}"><p class="small">Aquí se ven las piezas cuando la página se abre en Claude. <a data-co target="_blank" rel="noopener">Abrir ${esc(CO.n)}</a></p></div>`) : ''}
+      <div class="embc" data-emb='${esc(JSON.stringify({ camp: z.id }))}' title="Piezas de redes de ${esc(z.corto || z.n)}"><p class="small">Aquí se ven las piezas cuando la página se abre en Claude. <a href="${esc(CO.url)}" target="_blank" rel="noopener">Abrir ${esc(CO.n)}</a></p></div>`) : ''}
     ${sec('Cómo sabremos si ha funcionado', z.medida.length + ' medidas', `<div class="two"><div class="col"><dl class="lz-kv">${z.medida.map(m => `<dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd>`).join('')}</dl></div><div class="col"><h3>${esc(z.reglasT || 'Valoraciones: qué se puede pedir')}</h3>${lista(z.reglas)}</div></div>`)}
     ${sec('Riesgos y lo que falta por saber', (z.riesgos || []).length + ' riesgos · ' + (z.falta || []).length + ' sin saber', `<div class="two"><div class="col"><h3>Riesgos</h3>${lista(z.riesgos)}</div><div class="col"><h3>Lo que falta por saber</h3>${lista(z.falta)}</div></div>`)}
     </div>
@@ -964,8 +977,8 @@ function renderCal() {
   </article>`).join('');
 }
 
-/* ---------- Pestañas (#vamos, #pendientes, #lanzamientos, #ofertas, #lineas, #calendario) ---------- */
-const VISTAS = ['vamos', 'pendientes', 'lanzamientos', 'ofertas', 'lineas', 'calendario'];
+/* ---------- Pestañas (#vamos, #pendientes, #lanzamientos, #ofertas, #lineas, #calendario, #herramientas) ---------- */
+const VISTAS = ['vamos', 'pendientes', 'lanzamientos', 'ofertas', 'lineas', 'calendario', 'herramientas'];
 function ver(v) {
   const [base, sub] = String(v || '').split('/');
   v = base; if (v === 'lanzamientos' && sub) elegirL(decodeURIComponent(sub), false);
@@ -1108,22 +1121,30 @@ if (SEO) {   // herramienta de SEO (artefacto aparte, la de Bárbara): enlace y 
   $('#seo-tiles').innerHTML = (f.cifras || []).map(c => `<div class="tile"><span class="k">${esc(c.k)}</span><b>${esc(c.v)}</b><span class="s">${esc(c.s)}</span></div>`).join('');
   if (f.resumen) { const p = $('#seo-foto'), b = document.createElement('b'); b.textContent = 'Al ' + corta(f.fecha) + ': '; p.append(b, f.resumen); p.hidden = false; }
 }
-if (CO) {
-  $('#p-contenido').hidden = false; document.querySelectorAll('a[data-co]').forEach(a => { a.href = CO.url; });
-  if (CO.foto && CO.foto.resumen) { const p = $('#co-foto'), b = document.createElement('b'); b.textContent = 'Al ' + corta(CO.foto.fecha) + ': '; p.append(b, CO.foto.resumen); p.hidden = false; }
-}
+// Herramientas del equipo (artefactos aparte): una tarjeta con botón por cada una. `k` es la clave del fichero de datos que
+// guarda su dirección y, si la hay, la foto que deja la rutina de los lunes (se ve plegada, para que quepan todas a la vista).
+(() => {
+  const H = (P.herramientas || []).map(h => ({ ...h, d: P[h.k] })).filter(h => h.d && /^https:\/\//.test(h.d.url || ''));
+  if (!H.length) { document.querySelector('.tabs button[data-v="herramientas"]').hidden = true; return; }
+  $('#hgrid').innerHTML = H.map(h => { const f = h.d.foto || {}; return `<article class="hz" style="--hc:var(--${esc(h.c || 'accent')})">
+    <span class="hq">${esc(h.quien)}</span><h3>${esc(h.t)}</h3><p>${esc(h.que)}</p>
+    <a class="habrir" href="${esc(h.d.url)}" target="_blank" rel="noopener">Abrir<span class="vh"> ${esc(h.t)}</span></a>
+    ${f.resumen ? `<details><summary>Última lectura · ${esc(corta(f.fecha))}</summary><p>${esc(f.resumen)}</p></details>` : ''}
+  </article>`; }).join('');
+})();
 
-(async () => {   // incrusta el gestor de contenido; donde no se puede, queda la línea con el enlace
+(async () => {   // incrusta las piezas de cada lanzamiento desde el gestor de contenido; donde no se puede, queda la línea con el enlace
   if (!CO || !window.claude || typeof window.claude.use !== 'function') return;
   const embed = await window.claude.use('embed').catch(() => null);
   if (!embed || typeof embed.render !== 'function') return;
   document.querySelectorAll('.embc[data-emb]').forEach(async el => {
     let input; try { input = JSON.parse(el.dataset.emb); } catch { return; }
+    const de = CO;
     const no = document.createElement('p'); no.className = 'small'; no.textContent = 'La vista en directo no se puede mostrar aquí ahora: ábrela con «Abrir la herramienta».';
     const suelta = s => { if (s !== 'fallback' && s !== 'blocked') return; el.style.height = ''; if (!el.hidden) { el.hidden = true; el.after(no); } };
     el.style.height = input.camp ? '560px' : '620px';   // la página incrustada ajusta después la altura a su contenido
     try {
-      const r = await embed.render(el, { server: 'Artifacts', tool: 'render_artifact', input: { slug: CO.url, input } });
+      const r = await embed.render(el, { server: 'Artifacts', tool: 'render_artifact', input: { slug: de.url, input } });
       if (r) { suelta(r.status); if (typeof r.onStatus === 'function') r.onStatus(x => suelta(x && x.status)); }
     } catch { el.style.height = ''; }
   });
