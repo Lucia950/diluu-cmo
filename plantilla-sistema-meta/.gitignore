@@ -1,0 +1,7 @@
+# Datos con identificadores de cliente: nunca al repositorio
+datos/cruce/
+datos/*.csv
+datos/*.json
+*.mp4
+*.mov
+.env
