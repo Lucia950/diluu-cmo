@@ -3,6 +3,146 @@
 Formato de cada entrada: periodo, plazas, tabla de canales, foco de la semana, Marta y Bárbara,
 avisos de datos. La entrada más reciente va arriba. Lo escribe la skill registro-semanal.
 
+## Semana 52 · del 21 al 27 de diciembre de 2026 (lectura del lunes 28 dic, 14:45–15:30 Bali, UTC+8)
+
+**Objetivo Q4.** 3.000 plazas (suelo) / 3.100 el 31 dic; ≥ 700 altas (oct 261, nov 298; dic ≥ 140). Quedan 4 días (hoy incluido), todos
+dentro de la pausa de Navidad (clases paradas del 22 dic al 5 ene). **Los dos objetivos del trimestre están cumplidos: 729 altas el
+27 dic (700) y 3.449 plazas (3.100).** Desde enero el seguimiento pasa a los hitos del plan de 8.000: 4.950 plazas el 31 mar (suelo 4.300).
+
+**Plazas (base de producción, 28 dic).** **3.449 activas** (definición oficial, con pausadas; 3.404 el 21 dic): 349 por encima del
+objetivo y 149 por encima de las 3.300 de apertura que supone el plan de 8.000. Semana 21–27 dic: 53 nuevas (7,6/día; la anterior 63,
+−16 %) y 17 canceladas (58 la anterior, −71 %: con las clases paradas casi no se tramitan bajas): saldo +36. El stock sube 45: 9 plazas
+de diferencia sin explicar. **35 de las 53 plazas nuevas se crearon el 24 dic** (el resto de días, 1–7); sin mirar qué son (posible carga
+en bloque). 46 cancelaciones ya programadas. Motivos de la semana: cancelan una de sus clases 5; no lo necesitan, dinero, tiempo y no
+responde, 2 cada uno. Del 1 oct al 27 dic: 1.332 nuevas y 603 canceladas netas. Pérdida medida por stock (2.882 el 2 oct → 3.449 con 1.332
+nuevas: 765 perdidas en 87 días): ≈ 8,3 % al mes (9,0 % el 21 dic; baja porque la pausa retrasa bajas, no porque se pierda menos).
+Proyección al 31 dic: ≈ 3.400–3.450. Pruebas en la base: 37 (104 la anterior, −64 %: son clases de prueba dadas y solo hubo clase el 21,
+el 22 y el 23: 27, 9 y 1). No presentados: 5 de 36 con resultado (13,9 %; trimestre 14,4 %).
+
+**Altas (base de producción).** 35 familias con matrícula nueva (34 la anterior); familias nuevas 26 (26); añadidos y vueltas 9. Bajas de
+familias (aprox.) 14 (41). **Diciembre: 170 altas del 1 al 27 (729 − 261 − 298) frente a ≥ 140: cumplido con 30 de margen**; cierre
+≈ 175–185. Por el embudo: 26 familias nuevas sobre las 69 pruebas pagadas de la semana anterior (**38 %**; 30 % la semana pasada; objetivo
+48 %). Familias nuevas de diciembre por canal (scripts/canales-datos.cjs, 1–27 dic): 153 (Meta 76, búsqueda y directo 40, sin origen 14,
+Google 10, email 8, redes 4, referidos 1).
+
+| Canal | Inversión 21–27 dic | Ritmo de diciembre | Resultado | Coste | Semana anterior | Clasificación |
+| --- | --- | --- | --- | --- | --- | --- |
+| Meta Ads | £1.674 (−17 %; la consulta por día y la de campaña dan la misma cifra) | 1–27 dic £10.639 → ≈ £11.900 con portugués desde el 29 (£40/día) y la vuelta del 31 | **49 pruebas pagadas en Stripe** (28 con origen Meta, 2 de ellas de la bio; 14 orgánico; 4 directo; 2 de la página de Facebook; 1 Google) · 28 compras de píxel · CTR 1,33 % · frecuencia máx. 1,78 | **£34,2 por prueba pagada** | £2.014 · 69 pruebas · £29,2 | MANTENER (CAC Stripe £66,1: tramo de mantener) |
+| Google Ads | £15 (−85 %: las tres genéricas están en pausa desde el 23 dic, como se programó; solo Marca) | 1–27 dic £337 → ≈ £345 | 0 conversiones · 1 prueba pagada con origen Google en Stripe (26 dic, enlace guardado, fuera de ventana) | — | £102 · 0 conv. · 1 prueba | MANTENER; genéricas vuelven el 2 ene; cambios del 4 ene |
+| SEO | £0 | — | Clics de padres 13 (26 − 13 de marca; la anterior, releída hoy, 19) · 251 clics totales de Search Console (628, −60 %: Navidad) | — | 19 · 628 | ARREGLAR |
+| Email (Brevo) | £0 | — | «Enero al 50 %», segunda ronda: 8 campañas el 26 y el 27 dic (37 envíos). **Por el enlace de pago, 1–27 dic: 15 familias nuevas y 1 que volvió** (email 11 + 1, WhatsApp 4); eran 3 + 1 el 20 dic. GA4: 61 sesiones, 8 conv. | — | 70 sesiones | CAMBIAR DE FUNCIÓN |
+| Referidos | £0 | — | 25 códigos nuevos · 0 amigos invitados · 0 pruebas · 0 altas | 30 $ por alta | 48 códigos · 0 | ARREGLAR: 5 altas de 25 en el trimestre (1.006 códigos, 13 amigos): objetivo no cumplido |
+| Social orgánico | £0 | — | 5 pruebas pagadas en la semana (2 de la bio y **3 de la página de Facebook, que lleva enlace medido desde el 22 dic**); **13 del 1 al 27 dic** (4 % de 316; EE. UU. 10). GA4: 71 sesiones (37) | — | 4 en la semana; 8 del 1 al 20 dic | MANTENER; objetivo de 2027, 50 al mes |
+| Asistentes de IA | £0 | — | GA4: 27 sesiones y 20 conversiones (57 la anterior); 237 sesiones del 1 al 27 dic (objetivo 220: cumplido) | — | 57 | MANTENER |
+
+**CAC y guardrail (Stripe Sigma por el conector, datos hasta el 28 dic 04:54 UTC).** Suscripciones creadas del 1 al 27 dic y vivas: **166**
+(165 trialing + 1 active; 2 canceladas, 46 incompletas); 21 son de la semana. Paid 1–27 dic: £10.976 (Meta £10.639 + Google £337).
+**CAC de medios £66,1 → tramo «mantener» (£65–73)**; el 20 dic era £64,0. LTV:CAC 12 m = 248 / (66,1 + 10) = **3,3:1**. La semana sola:
+£1.689 / 21 = £80. **Cierre de diciembre (estimación de Claude):** con ≈ £1.300 más de paid del 28 al 31 (portugués desde mañana y la
+vuelta del 31), ≤ £65 pide 189 suscripciones, 23 más en cuatro días; al ritmo de la semana (3 al día) cierra en ≈ £69: **mantener**. La
+vuelta a £450 comprometidos del 31 dic ya está aprobada (26 dic) y no depende de esto; lo que no se puede usar en enero es el +20 % semanal
+hasta que el CAC vuelva a ≤ £65. Contraste (no es la misma cifra): atribuyendo por la prueba, cada familia nueva de Meta desde el 1 oct
+cuesta **£162** (£43.375 / 268; £165 el 20 dic) y, repartiendo todo el gasto entre las 575 familias nuevas de la base, £80.
+
+**Meta, por campaña (21–27 dic, CPA de píxel, no es vara).** USA TEST Conversión ES £639 / 14 (£46; CTR 1,22 %); USA Prospecting ES
+£529 / 8 (£66; CTR 1,55 %); ES Europa+AU pool £351 / 3 (£117; la anterior £350 / 9: en 14 días, £701 / 12 = £58); Retargeting £144 / 3
+(£48); FR £11 (en pausa). El pool pasa de £80 de píxel con solo 3 compras: muestra pequeña; su lectura a 14 días con pruebas de Stripe
+(≤ £50 → sube a £65 el 31; si no, se queda en £50) la hace hoy la rutina de Meta. Gasto real ≈ £239 al día frente a £215 comprometidos
+más retargeting. Las dos campañas de portugués están programadas para mañana, martes 29 dic, a las 08:00 Bali; no aparecen todavía en
+el gasto.
+
+**Google (21–27 dic).** Marca £7 / 14 clics / 0 conversiones; keywords EN £3,5, Francés idioma inglés £3,1 y keywords FR £1,2 hasta el
+22 dic y nada desde el 23: **la regla de pausa navideña se ejecutó**. La reactivación está programada para el 2 ene.
+
+**GA4 (21–27 dic, sesiones / conversiones).** Paid Social 1.511 / 241 (la anterior 1.484); Direct 547 / 46; Organic Search 427 / 54
+(980: Navidad); Unassigned 81 / 34 (38 sesiones y 15 conversiones el domingo 27); Organic Social 71 / 15; Email 61 / 8; Referral 59 / 4;
+Paid Search 36 / 7; AI Assistant 27 / 20. Total 2.820 sesiones (3.737).
+
+**Guardrails.** CAC en tramo de mantener (arriba). CTR del núcleo 1,33 % (≥ 1,1 %). Frecuencia máx. 1,78. Tests con CPA de píxel > £80:
+solo el pool, con 3 compras (lo decide la lectura de Stripe de hoy). Google: genérica sin subir y en pausa. Ningún cambio con menos de 14 días.
+
+**Cesta abandonada.** (a) Semana 52: 1 familia abrió cesta de curso directo y pagó en menos de 2 h; nada que medir (línea base sem.
+40–44: 91,1 % pagan y 64,1 % de las abiertas a las 2 h se recuperan solas). (b) **WhatsApp: 0 enviados**; n8n no registra ninguna
+ejecución de «Cestas › 2 h sin pagar» en el rango. Ocho semanas después del 4 nov el mensaje sigue sin salir. (c) Matrículas
+atribuibles: 0. (d) Panel de familias: 22 familias, 19 pagaron (86,4 %), 3 abiertas a las 2 h y ninguna recuperada.
+
+**Contenido orgánico (gestores).** Español: 55 piezas (8 publicadas de sep–nov, 24 listas, 21 ideas, 2 descartadas); nada publicado en la
+semana y la primera sale el 5 ene. Diciembre: 13 pruebas desde redes (meta de 2027: 50 al mes); `meses/2026-12` actualizado. Testimonio
+en historias: no aplica (fijo desde el 5 ene). **Siguen con error las dos piezas de más de 300 MB: «Si le hablas en español…» (6 ene,
+469 MB) y «Top 5 canciones» (16 ene, 306 MB y 101 s)**; `mediaCheck` escrito. Instagram por Supermetrics (60 días): sin filas. Carrusel:
+el del 10 ene sigue como idea por revisar por Lucia; el del 17 ene no existe (propuesta de la semana pasada, sin contestar: sacarlo de
+«Videollamada con los abuelos»). Portugués: 23 piezas, todas como idea; 0 pruebas pagadas de `/trial-pt/` en diciembre (Stripe); su
+Instagram sigue sin estar en Supermetrics. Colaboraciones: 64 fichas, 17 con familia en producción y 13 con plaza activa; campo `prod`
+actualizado en las 64; ninguna ficha tocada por el equipo desde el 24 dic (0 contactos y 0 respuestas apuntados), sin vídeos con fecha
+vencida, asistencia sin cambios por la pausa; siguen 2 descuentos por contenido del panel sin ficha; cola de mensajes para Claude: 0.
+
+**Foco de la semana.**
+1. **Portugués arranca mañana (29 dic, 08:00 Bali) y el email a las familias sale el 30, con tres cosas sin cerrar:** la reserva de punta
+   a punta de `/trial-pt/` y la aprobación de los 8 anuncios siguen sin comprobar (pendiente del 28); el código OLA2027 no está probado
+   (pendiente del 29); y los borradores del email en Brevo se llaman «CÓDIGO SIN HABILITAR» y no tienen lista asignada (leído hoy).
+2. **CAC de diciembre £66,1: tramo de mantener** (cierre ≈ £69). La vuelta del 31 dic está aprobada; el +20 % semanal no se usa en
+   enero hasta que el CAC baje de £65. Falta aprobar la lectura del 18 ene (CAC del 1 al 17 ene) que propuse el 26 dic.
+3. **«Enero al 50 %» lleva 15 familias nuevas y 1 que volvió por enlace medido** (4 el 20 dic). Quedan la tanda 3 de email (hoy, 23:00
+   Bali), el email final (30) y el WhatsApp y el SMS del 31. Los dos SMS dependen del número de Brevo, rechazado el 22 dic y sin volver a
+   comprobar: decidir hoy si se sustituyen por email.
+4. **Ventana de retargeting del 5 al 17 ene, a 8 días y sin plan aprobado:** el plan de quienes cancelaron venció ayer (27 dic); el de
+   quienes probaron es mañana y el de quienes no llegaron a probar, el 2 ene. Una plantilla nueva de WhatsApp necesita varios días de Meta.
+5. **El orgánico de español arranca el 5 ene:** reunión hoy con Daniela (falta el plan de eventos de Laura), el reel del 6 ene pesa
+   469 MB y no se puede publicar así, y ManyChat sigue sin comprobar (4 ene). El WhatsApp de cesta abandonada, ocho semanas a cero.
+
+**Pendientes para Lucia** (fechas del artefacto «Plan 2027 de Diluu», con lo que has movido tú, y del repo).
+- **Vencido:** plan de retargeting para quienes cancelaron (27 dic; tu nota: «Uso de SMS para USA si no vieron el mail de la oferta»).
+- **Hoy, 28 dic:** reunión de orgánico con Daniela (nota: «falta que Laura mande el plan de eventos»); reunión con la profe y madre de
+  Escocia (llevas 50 € por vídeo más 50 € por reel de más de 10.000 vistas); decidir cómo se regala la clase de portugués a las familias
+  (landing con código o a mano); tanda 3 del email de «Enero al 50 %» (15:00 UTC); SMS a las 93 familias de EE. UU. (depende de Brevo);
+  brief de creativos del lunes (vídeo de la profe en francés, para Morgane); lectura a 14 días del pool de Europa (rutina de Meta).
+- **29 dic:** arrancan las dos campañas de portugués y su lectura diaria (Claude); comprobar OLA2027 con una reserva de punta a punta;
+  plan de retargeting para quienes probaron y no se apuntaron.
+- **30 dic:** email de portugués a las familias activas; email final de «Enero al 50 %»; búsqueda de Google de portugués preparada (los
+  cambios en Google Ads los aplicas tú o Claude desde tu Chrome); alta de SMS de EE. UU. y plantillas de WhatsApp en versión SMS.
+- **31 dic:** vuelta de Meta a £450 comprometidos (reparto aprobado el 26 dic); WhatsApp y SMS de último día de «Enero al 50 %».
+- **Semana siguiente:** 1 ene, cierre mensual, revisión de redes y auditoría de Meta (primeras en la nube); 2 ene, cierre de «Enero al
+  50 %» (Claude), plan de retargeting de quienes no llegaron a probar y vuelta de las genéricas de Google; 3 ene, WhatsApp de portugués y
+  vuelta a clase; 4 ene, vuelta a clase, creatividades de enero, plan de orgánico con Evelyn, Google Ads sin marca, ManyChat, Linktree,
+  perfiles, lista de creadoras; 5 ene, arranque del orgánico, modelo con la apertura real (Claude) y familias embajadoras del libro;
+  7–8 ene, email de lanzamiento del libro (si la ficha tiene 5 valoraciones), auditorías de landings y de embudo, Bing.
+- **Sin decidir (de decisiones.md):** qué recibe cada público de la ventana de enero; lectura del CAC el 18 ene; a qué línea van los £70 de
+  Meta sin asignar (7–8 ene); fijo de Yoandy (propuesta: 150 €); Italia en el A+ del libro; carrusel del 17 ene; lista de artículos de
+  enero de Bárbara.
+- **Lanzamientos:** libro de lectoescritura, 14 pasos hechos de 28; «Enero al 50 %», 12 de 19.
+- **Falta la revisión mensual de noviembre** en docs/registros: el LTV12 de £248 no se recalcula desde el 4 nov y el umbral de £73 depende
+  de él. El cierre de diciembre (1 ene) tiene que recalcularlo.
+
+**Marta** (docs/equipo/marta-plan-entregas.md; el estado lo confirma Lucia). Informe de resultados de BF (10 dic / límite 15 dic) y email 2
+«su primer mes» (11 dic / 15 dic): estado sin confirmar. Siguientes: foto del libro en uso y tres carteles, 7 ene (Plan 2027); email 3
+de win-back, 12 ene / 15 ene; primer experimento propio, 15 ene. Las creatividades de enero ya no son suyas (Lucia, 22 dic).
+
+**Bárbara / SEO** (copiado de docs/registros/seo-semanal.md, seo-lunes del domingo 27).
+- SEO sem. 52: clics de padres 8 (649 impr.; sem. 51: 19); 1–26 dic: 59 clics (2,3 al día; ≈ 62–65 en el mes, objetivo 110: no se cumple,
+  es Navidad) y 235 sesiones desde IA del 1 al 27 dic (107 eventos; objetivo 220 cumplido el 22–23 dic); IA a mano (30 nov): Diluu en
+  17 de 36; sin lectura por API.
+- Bárbara: segunda semana seguida sin actividad (14–27 dic): 0 pasos, 0 notas, 0 tarjetas; propuesta de las 9 vías (18 dic) no entregada;
+  6 preguntas sin contestar; 10 «Sin respuesta» automáticos; fichas 10/10 por confirmar (TCKHub); menciones 0/3: el objetivo de
+  diciembre no se cumple.
+- Para Lucia: si Bárbara está de vacaciones y cuándo vuelve (tu mensaje de hoy le pide retomar esta semana); declaraciones para El
+  Ibérico y llamada de SBS; lista de artículos de enero (sin ella no hay brief para el 4 ene); si la rutina puede cerrar también
+  seguimientos 1 y contactados parados más de 21 días; `ia/2026-12` sin hacer.
+
+**Avisos de datos.**
+- Google Ads, CSV de conversiones: regenerados y subidos (commit «google ads: CSV de conversiones 2026-12-28»); 80 filas en la hoja de
+  conversiones offline (releída: 80). Pruebas de Google de la semana según `google/pruebas_google_por_dia.csv`: 1 (26 dic, sin utm). Al
+  subir ese commit se subieron también a GitHub los dos commits locales que estaban sin subir (a129bd7 y 32bf2b0) y la fusión con lo que
+  la nube había subido (seo-lunes y el diario de Google); el conflicto de decisiones.md se resolvió conservando las entradas de los dos lados.
+- Stripe: el script no tiene clave; todo sale de Sigma por el conector (frescura 28 dic 04:54 UTC). La consulta semanal cuenta la bio de
+  Instagram (`utm_source=ig`) como Meta: 2 de las 28 de la semana. La semana 51 releída hoy da 69, igual que el 21 dic.
+- Cambios de más del 25 % releídos o explicados: pruebas de la base (−64 %: solo tres días de clase; Stripe, −29 %), canceladas (−71 %:
+  pausa), Google (−85 %: genéricas en pausa), Search Console (−60 %: Navidad; seo-lunes ve lo mismo).
+- Clics de padres: esta lectura da 13 (A − B) y seo-lunes 8 con un día menos de datos; la semana 51 da hoy 19 (17 el 21 dic).
+- Gestor de contenido: familias de redes de diciembre, sin leer (la consulta de hoy no trajo los identificadores de pago para cruzarlos
+  con la base). `fuentes` lleva una clave nueva, `facebook`, para las 3 pruebas de la página de Facebook.
+- Colaboraciones: no se han recalculado las reglas de faltas (clases paradas desde el 23 dic).
+- Altas de diciembre = 729 del trimestre − 261 − 298. Las 35 plazas nuevas del 24 dic, sin explicar.
+
 ## Semana 51 · del 14 al 20 de diciembre de 2026 (lectura del lunes 21 dic, 15:15 Bali, UTC+8)
 
 **Objetivo Q4.** 3.000 plazas (suelo) / 3.100 el 31 dic; ≥ 700 altas (oct 261, nov 298; dic ≥ 140). Quedan 11 días (hoy incluido), todos
