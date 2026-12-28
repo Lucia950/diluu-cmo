@@ -1,10 +1,4 @@
 fecha (UTC),campaña (utm),pruebas compradas,con gclid
-2026-09-28,marca,2,2
-2026-09-30,marca,2,2
-2026-10-01,(sin utm),1,1
-2026-10-01,busqueda-español,1,1
-2026-10-02,(sin utm),1,1
-2026-10-02,busqueda-english-online,1,1
 2026-10-04,busqueda-español,1,1
 2026-10-05,busqueda-english,1,1
 2026-10-06,marca,1,1
@@ -52,3 +46,4 @@ fecha (UTC),campaña (utm),pruebas compradas,con gclid
 2026-12-10,marca-es,1,1
 2026-12-12,busqueda-frances-online,1,1
 2026-12-13,marca-es,1,1
+2026-12-26,(sin utm),1,1
