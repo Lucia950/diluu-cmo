@@ -62,7 +62,7 @@ Embudo de producción a 85 días (4-oct a 28-dic), por `utm_campaign`:
 | busqueda-español | 1 | 1 | 0 |
 | pmax-spanish-en | 1 | 0 | 0 |
 | (sin utm) | 1 | 0 | 0 |
-| **Total** | **55** | **49** | **33** |
+| **Total** | **55** | **50** | **31** |
 
 La prueba de Francés - idioma Inglés del 12-dic sigue sin matrícula en el CSV (las 2 matrículas de `busqueda-frances-online` son anteriores): diciembre va sin matrículas en esa campaña, que es su punto de control del cierre de enero.
 
