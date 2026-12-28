@@ -120,7 +120,9 @@ semana del 28 dic); avisos y fuentes (Supermetrics desde el 27 ago 2025). HTML s
 (100, octubre) sigue sin la cifra de noviembre (la da la revisión mensual, que no está en docs/registros).
 
 ### Semana del 28 dic al 1 ene: sin pieza nueva
-- Si Bárbara vuelve: contestar las 7 «Preguntas para ti» (5 del 14 dic, 1 del 21 y 1 del 28); guardar las dos URL de la comparativa y confirmar su
+- **Lucia (lunes 28 dic, por la mañana en Bali): si Bárbara ha estado de vacaciones, retoma esta semana.** La pregunta del 28 dic en «Preguntas
+  para ti» ya se lo dice (firmada «Lucia y Claude») y le deja el orden de lo pendiente; la tarea de la semana en la herramienta pasa a «En curso».
+- Al retomar: contestar las 7 «Preguntas para ti» (5 del 14 dic, 1 del 21 y 1 del 28); guardar las dos URL de la comparativa y confirmar su
   indexación; correo a Marcia (SBS) y a Keith (020.co.uk); 16 seguimientos 2 y 6 seguimientos 1 vencidos, sin contactos nuevos; la propuesta de las 9 vías.
 - Lista de artículos de enero: la decide Lucia (solo compra o comparativas); el brief lo hace Claude en cuanto exista. Si no hay lista el 4 ene, la primera
   semana de enero se queda en enlaces y en la propuesta de las 9 vías.
@@ -128,8 +130,8 @@ semana del 28 dic); avisos y fuentes (Supermetrics desde el 27 ago 2025). HTML s
 ### Pendientes para Lucia
 - **Bárbara lleva dos semanas sin tocar la herramienta (14–27 dic): ni pasos, ni notas, ni tarjetas, ni respuestas a 6 preguntas.** La segunda era
   Navidad, pero la primera no, y nadie ha dicho si está de vacaciones. **La propuesta de las 9 vías del 18 dic no consta entregada.** Le he dejado una
-  tercera pregunta (si vuelve el 28 dic o el 4 ene). Si tú sabes algo, díselo a la rutina en decisiones.md; si no, pregúntaselo por Slack: la herramienta
-  no se lo va a sacar.
+  tercera pregunta (si vuelve el 28 dic o el 4 ene). **Resuelto por Lucia el 28 dic: si ha estado de vacaciones, retoma esta semana**; la pregunta
+  queda reescrita con esa instrucción.
 - **Menciones en medios: 0 de 3 y el objetivo de diciembre no se cumple.** Lo único con recorrido sigue dependiendo de ti: declaraciones y fecha para
   El Ibérico (desde el 10 nov) y la llamada previa con Marcia (SBS, 24 días). Propuesta de Claude: en enero, un objetivo de 2 menciones a 31 mar con las
   cinco conversaciones abiertas, y nada de contactos nuevos hasta que una se cierre.
