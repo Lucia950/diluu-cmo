@@ -1,5 +1,34 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-28** · **Daniela: balance del Q4 y objetivos del Q1, escritos en el Notion de la reunión como propuesta** (Lucia lo pide,
+  ≈ 20:30–21:20 Bali: «Sí, añádelos» e «incluye también cómo ha ido el Q4 junto con los vídeos que hay de diciembre»).
+  (1) **En ninguna reunión con Daniela se habló de un plan del Q4** (Notion, Daniela › Reuniones, leído desde el Chrome de Lucia: 29 sep,
+  prioridades creativas a dos semanas, con su réplica; 25 nov, dinámica, bonus por inscripciones y orgánico; 11 dic, ángulos de enero;
+  28 dic, plan 2027). Nunca ha tenido un objetivo trimestral con cifra. Sin abrir: las cuatro reuniones de mayo a julio.
+  (2) **Sección nueva «12. Cómo ha ido el Q4 y objetivos para el Q1»**, al final de «28/12/26 - Plan 2027 - Español» (página que ve
+  Daniela; sin presupuestos, CAC ni bonus). Balance: piezas del tracker, oct 46, nov 35, dic 36 (30 vídeos y 6 imágenes; 19 de español);
+  ganadoras, 4 en octubre y 4 en noviembre, 6 de las 8 carteles; el vídeo de Navidad (203), 30 reservas a £51; Britney V1 sin relevo;
+  orgánico, 14, 15 y 13 pruebas al mes. **Vídeos de español de diciembre (tracker, filas 205–240): 17, 9 publicados y 8 sin publicar,
+  ninguno con entrega suficiente para leerse**; 4 son versiones de la oferta «Propósito 2027», parada el 15 dic con 0 matrículas.
+  (3) **Objetivos del Q1, propuesta de Claude, sin aprobar ni hablada todavía con Daniela:** resultado compartido, 3.000 plazas activas
+  de español el 31 mar (hoy 2.483, base de producción con pausadas; al ritmo del Q4, ≈ 2.750–2.800, estimación de Claude con 293 plazas
+  nuevas de español al mes y pérdida del 8,3 %); orgánico, 50 pruebas pagadas desde redes en marzo con enero ≥ 25; anuncios, 6 ganadoras
+  de español y 1 vídeo que releve a Britney V1; colaboraciones, 6 madres nuevas publicadas con enlace medido y permiso de anuncio de
+  colaboración; entrega, ≥ 90 % de piezas publicables tal cual.
+  (4) **Lucia duda de las 50 en marzo** («¿no crees que pasar de 15 a 50 es demasiado?»). Opinión de Claude: sí como compromiso; 40 en
+  marzo (el listón del plan de redes del 3 dic y el «en camino» del 15 feb) y 50 como reto para junio. **Decidido por Lucia (≈ 21:30
+  Bali: «Sí, cámbialo a 40»): el objetivo de orgánico del Q1 es 40 pruebas pagadas desde redes en marzo; las 50 quedan como reto para
+  junio.** Cambiado en la página («40 … en marzo, con 25 en enero y 30 en febrero»). **Puesto por Claude, sin confirmar:** 25 en enero
+  (y no 20–25, para no contradecir el umbral del 15 feb) y 30 en febrero. **Sin cambiar:** la cabecera de esa página («reto: 50 pruebas
+  al mes»), los umbrales del 15 feb y la tarjeta del gestor en el Plan 2027 («objetivo de 50 pruebas al mes»). **Gestor «Contenido
+  orgánico de Diluu», actualizado** (Lucia: «Sí, ponla»; versión 1798464773-37b8, solo `contenido-2027-data.js`): metas de 25 (enero),
+  30 (febrero) y 40 (marzo), 50 desde abril, y nota del objetivo reescrita; la cabecera pasa a decir «de 25 a 50 pruebas pagadas al
+  mes». La colección `metas` de la base sigue vacía. Comprobado que el fichero servido es el del repo; sin abrir la página en vivo.
+  (5) **Avisos de Claude a Lucia, sin resolver:** el tramo de 2.500 del bonus está a 17 plazas con la definición oficial, y las 2.244
+  que se le dieron el 25 nov no salen de esa definición (ese día, ≈ 2.280): falta fijar la fuente; la cifra de 2.483 ya está en la
+  página que ve Daniela. **Corrección de Claude:** dijo primero que ningún vídeo a cámara nuevo de español había ganado en el trimestre;
+  el de Navidad (203) sí funcionó en diciembre (quedó fuera del bonus de noviembre por 14 peniques).
+
 - **2026-12-28** · **Bárbara: si ha estado de vacaciones, retoma esta semana (28 dic–1 ene)** (Lucia, por la mañana en Bali, al leer el
   registro SEO de la semana 52: del 14 al 27 dic no hubo ningún paso, nota ni tarjeta en la herramienta «SEO Diluu» y la propuesta de las 9 vías del
   18 dic no consta entregada). Puesto en «Preguntas para ti» (`preguntasLucia/2026-12-28-01-dos-semanas-sin-actividad`, firmada «Lucia y Claude»)

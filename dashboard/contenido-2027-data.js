@@ -117,8 +117,10 @@ window.CONT = {
   // enero hasta 80 en otoño; 645 pruebas y 258 familias en el año), que Lucia vio enrevesada. pruebas = pruebas pagadas de
   // Stripe con origen en esas redes sin anuncio. Familias y piezas publicadas se siguen enseñando como dato, sin objetivo.
   objetivo: { pruebas: 50, redes: 'Instagram, Facebook y TikTok' },
-  metas: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'].map(m => ({ id: '2027-' + m, pruebas: 50 })),
-  metasNota: 'Objetivo de Lucia (20 dic 2026): 50 pruebas pagadas al mes desde redes, sumando Instagram, Facebook y TikTok. Hoy son 14–15 al mes, casi todas desde la bio de Instagram.',
+  // Rampa del primer trimestre (Lucia, 28 dic 2026): 25 en enero, 30 en febrero y 40 en marzo; 50 al mes desde abril, como
+  // reto para junio. Pasar de 13–15 a 50 en diez semanas no tiene precedente; 40 era el listón del plan de redes del 3 dic.
+  metas: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'].map(m => ({ id: '2027-' + m, pruebas: { '01': 25, '02': 30, '03': 40 }[m] || 50 })),
+  metasNota: 'Objetivo del primer trimestre (Lucia, 28 dic 2026): 25 pruebas pagadas desde redes en enero, 30 en febrero y 40 en marzo, sumando Instagram, Facebook y TikTok. Las 50 al mes quedan como reto para junio. Hoy son 13–15 al mes, casi todas desde la bio de Instagram.',
   // Personas del desplegable «Quién la hace» del calendario (Lucia, 20 dic 2026): solo quien hace contenido de español. Se suman solas quien lleva la cuenta y
   // quien figure en el campo `quien` de alguna pieza.
   personas: ['Daniela', 'Laura']
