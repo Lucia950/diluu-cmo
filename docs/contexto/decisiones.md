@@ -1,5 +1,13 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-28** · **Bárbara: si ha estado de vacaciones, retoma esta semana (28 dic–1 ene)** (Lucia, por la mañana en Bali, al leer el
+  registro SEO de la semana 52: del 14 al 27 dic no hubo ningún paso, nota ni tarjeta en la herramienta «SEO Diluu» y la propuesta de las 9 vías del
+  18 dic no consta entregada). Puesto en «Preguntas para ti» (`preguntasLucia/2026-12-28-01-dos-semanas-sin-actividad`, firmada «Lucia y Claude»)
+  con el orden de lo pendiente: las preguntas del 14 y del 21 dic (indexación y URL de la comparativa de español, TCKHub, correo a Keith de 020.co.uk,
+  correo a Marcia de SBS), fecha de entrega de la propuesta pieza a pieza de los 4 artículos, y los seguimientos vencidos (16 seg. 2 y 6 seg. 1), sin
+  contactos nuevos hasta que Lucia reabra los enlaces en enero. **Sin decidir:** la lista de artículos de enero (sin ella no hay brief para el 4 ene),
+  si la rutina puede cerrar también lo parado más de 21 días en «Contactado» o «Seguimiento 1 enviado», y el objetivo de menciones en medios para el
+  primer trimestre (diciembre cierra en 0 de 3).
 - **2026-12-27** · **Google Ads, etiqueta de conversión de `/thank-you`: revisada por Claude, no está rota; sin compra
   real de prueba** (Lucia: «mírame esto», sobre el pendiente `u-261221-google-marca-pago`; ≈ 16:00–16:45 Bali; nada
   cambiado en Google Ads, en la web ni en el Plan 2027).
