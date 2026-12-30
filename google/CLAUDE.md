@@ -54,7 +54,8 @@ se escriben desde la raíz del repo.
   `busqueda-english-online` = keywords EN, grupo Online (por confirmar); `busqueda-frances-online` =
   Francés - idioma Inglés, grupo Online (por confirmar); `busqueda-frances` y «(sin utm)» = Francés -
   idioma Inglés, grupo Estándar; `busqueda-frances-fr` = Francés - keywords FR; `busqueda-español` =
-  keywords ES; `pmax-spanish-en` = PMax.
+  keywords ES; `pmax-spanish-en` = PMax; `busqueda-portugues-pt` y `busqueda-portugues-en` = Búsqueda - Portugués;
+  `marca-pt` = Marca - Diluu, grupo «Marca - Português» (desde el 29 dic).
 - Hoja de conversiones offline: `10cEUm1NyA5tZQOWJvt4pQmmhkXESwmFWzs16zzaQSZM`, pestaña «Untitled»,
   cabecera en A1 y datos desde A2 (sin la línea «Parameters»). Google Ads la importa a diario con Data
   Manager; los duplicados (mismo clic, acción y hora) los ignora.
@@ -63,7 +64,7 @@ se escriben desde la raíz del repo.
 
 ## Estado de la cuenta (actualizar con cada cambio aprobado)
 
-Última actualización: 22 dic 2026.
+Última actualización: 30 dic 2026.
 
 - **Pausa navideña, programada el 21 dic (Lucia: «OK, aplícalo tú»):** dos reglas automáticas de una
   sola ejecución, creadas por Claude en la interfaz (Tools › Bulk actions › Rules), sobre keywords EN,
@@ -76,6 +77,15 @@ se escriben desde la raíz del repo.
   **Comprobado el 23 dic (≈ 13:25 Bali):** las tres están en pausa (leído en la campaña; la pausa no sale
   en el historial de cambios) y Marca sigue activa. **24 dic:** la pausa ya sale en el historial (23 dic 00:11, hora del
   conector, autor «Bulk Actions»: es la regla).
+
+- **Portugués, creado el 29 dic en la interfaz web con el usuario de Lucia (leído en el historial el 30 dic; la
+  sesión no dejó nota en el repo):** campaña «Búsqueda - Portugués» (24675276630), £10/día, Maximizar clics con CPC
+  máximo £2,50, 30 países de Europa sin Portugal (sin EE. UU.), inicio 31 dic, **en pausa el 30 dic**; grupos
+  «Português - Aulas para crianças» (`utm_campaign=busqueda-portugues-pt`) y «Portuguese - Classes for kids»
+  (`busqueda-portugues-en`), destino `/trial-pt/`; lista nueva «Diluu · No comercial PT». En Marca - Diluu, grupo
+  «Marca - Português» (`marca-pt`) y enlace de sitio «Aulas de português», los dos creados y pausados. Decidido por
+  Lucia el 18 dic (búsqueda de portugués, £10/día). **Para la rutina:** esos cambios no son una alerta; que la campaña
+  pase a activa el 31 dic o después, tampoco. Sin CPA objetivo: se lee por coste por prueba de Stripe con su utm.
 
 - **Activas y presupuesto:** «Búsqueda - Español - keywords EN» £12/día (grupos Online, Heritage e
   «Inglés - Genérico»; sin partners de búsqueda; sin Canadá, Australia ni Francia); «Búsqueda - Francés
