@@ -186,6 +186,9 @@
   horas antes del 31 de Londres** (5 palabras clave exactas de marca, CPC máx. £0,65, dentro de los £6 al día de
   Marca; la campaña de Meta de portugués corre desde el 29 dic). **Sin hacer:** la revisión de Evelyn de los textos
   en portugués y decidir cómo entra EE. UU. Lecturas: 14 ene (términos y países, sin CPA) y 28 ene.
+  **Subido a GitHub el 30 dic con el OK de Lucia («Sí, súbelo», ≈ 22:10 Bali):** `diluu-cmo` (commit ef6db3d) y la
+  nota de `diluu-meta-ads` (7fffb32), antes de las rutinas del 31 dic. Sin subir, por ser de otra sesión:
+  `dashboard/plan-2027-data.js` y `plan-2027-objetivo-8000.md` aquí, y `CLAUDE.md` y el backlog en `meta/`.
 
 - **2026-12-29** · **Profe y madre en Escocia: piloto de 5 vídeos en enero, acordado; contrato en borrador, sin firmar**
   (Lucia, ≈ 17:20 Bali, tras la reunión del 28 dic; redactado por Claude hasta ≈ 17:45; pendiente
