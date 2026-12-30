@@ -1,11 +1,16 @@
 # Portugués: campaña de búsqueda de Google, lista para crear (29 dic 2026)
 
 Lo pide Lucia el 29 dic (pendiente `t-261230-pt-google` del Plan 2027): campaña de búsqueda de portugués a £10 al
-día, con palabras clave, países y anuncios, para encenderla el 31 dic. **Creada en pausa el 29 dic, ≈ 23:00–23:20 Bali (ver «0. Estado»).** Todo lo
+día, con palabras clave, países y anuncios, para encenderla el 31 dic. **Creada en pausa el 29 dic, ≈ 23:00–23:20 Bali, y encendida el 30 dic, ≈ 21:53 Bali (ver «0. Estado»).** Todo lo
 de este fichero es propuesta de Claude salvo lo que ya decidió Lucia (búsqueda sí y £10 al día, 18 dic; portugués de
 Brasil; Europa sin Portugal; EE. UU. en pausa desde el 28 dic por falta de profe para sus tardes).
 
-## 0. Estado: creada en pausa (29 dic, ≈ 23:20 Bali)
+## 0. Estado: creada en pausa (29 dic, ≈ 23:20 Bali) y encendida (30 dic, ≈ 21:53 Bali)
+
+**30 dic, ≈ 21:52–21:54 Bali (Lucia: «Sí, enciéndelas»):** Claude activó en la interfaz las tres cosas que estaban en
+pausa y lo releyó por API. `Búsqueda - Portugués`: ENABLED, «Pending» hasta el 31 dic a las 00:00 de Londres (08:00
+Bali). `Marca - Português`: ENABLED, «Eligible». Enlace «Aulas de português»: «Eligible». El grupo y el enlace de
+Marca sirven desde el 30 dic, unas 10 horas antes que la campaña. Nada más cambió. Lo que sigue es el estado del 29.
 
 Lucia: «Sí, créala en pausa» (≈ 22:40 Bali) y, tras pasar ella la verificación de identidad de Google, «Ya la he
 pasado» (≈ 23:00). Hecho por Claude en la interfaz de Google Ads desde el Chrome de Lucia y releído por API

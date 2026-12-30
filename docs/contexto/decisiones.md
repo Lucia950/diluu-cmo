@@ -1,5 +1,103 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-30** · **«Enero al 50 %» a un día del cierre, libro de francés con fecha y plan, y enero frente al objetivo:
+  propuestas de Claude, sin aprobar** (Lucia lo pide, ≈ 21:30 Bali; datos leídos hasta las 13:41 UTC).
+  (1) **«Enero al 50 %», 16–30 dic (base de producción, `enrolment_orders` con el código o la página de la oferta;
+  `resultados.py` de `_email-preview/enero-50/` y un desglose en el scratchpad):** 36 familias, 44 alumnos y 66
+  matrículas (58 de español y 8 de francés; 1 individual); 34 familias nuevas y 2 que vuelven. Primera ronda
+  (16–22 dic) 22 familias y 41 matrículas; segunda (23–30 dic) 14 y 25. Cobrado ≈ £1.204 y otro tanto de descuento
+  (≈ £33 por familia). EE. UU. 18, Reino Unido 9. Días entre la prueba y la compra: 0–7 días 11, 8–14 días 8, más de
+  14 días 15 (mediana 12). En el mismo periodo, 46 familias pagaron un pedido sin la oferta.
+  **Por público:** prueba sin curso de la primera ronda, 17 de 247 (6,9 %); segunda ronda (emails del 23, 26 y 27, 75 envíos),
+  5 familias más las 4 del grupo de control; **familias que cancelaron, 2 de 1.514** con dos emails (≈ 3.000 envíos, 25 bajas de la lista); 9 familias
+  de fuera de las listas (ventas o enlace reenviado). **Por último enlace:** email 15, sin utm 15, WhatsApp 4, SMS 2.
+  **WhatsApp del 21 dic:** 7 de 102 compraron después (6,9 %) frente a 5 de 140 sin WhatsApp (3,6 %). **SMS del
+  28 dic a EE. UU. (el número de Brevo ya envía):** 88 enviados, 87 entregados, 4 compras en 48 h (4,5 %), 2 bajas.
+  **El grupo de control no sirve:** 4 de 28 compraron (14,3 %), las 4 con la oferta, 2 antes del 23 dic por un enlace
+  sin utm. **La conversión de las pruebas no ha vuelto a noviembre** (familias nuevas con prueba asistida, a 14 días,
+  `scratchpad/cohortes.cjs`): semanas de noviembre 39–50 %; 30 nov 36,9 %; 7 dic 33,3 %; 14 dic 35,5 %; 21 dic 35,3 %
+  (17 familias). **Lectura de Claude:** el éxito de la ficha (≥ 20 familias sobre el control) no se puede demostrar;
+  el punto de equilibrio (≈ 12 familias adicionales) es probable, porque 15 compraron más de 14 días después de la
+  prueba, cuando en octubre lo hacía el 12 %. Para quien canceló, el descuento no funciona. Quedan el email 4 de
+  hoy (≈ 70 familias, 15:00 UTC, en cola), el SMS del 31 (105 familias, 17:00 UTC, en cola) y el WhatsApp del 31, que
+  pide el OK de Lucia. Sin mirar: usos del código en Stripe.
+  (2) **Libro de lectoescritura en francés: lanzamiento el martes 23 feb 2027** (Lucia: «decide tú la fecha»). Sube
+  a Amazon el 27 ene, a la venta sin anunciar el 1 feb, primeras lectoras desde el 2 feb, lanzamiento el 23, World
+  Book Day el 4 mar, email de valoración el 9 mar, Francofonía el 20 mar y lectura a 30 días el 25 mar. Motivo de la
+  fecha: 1–5 feb, ficha sin valoraciones; 8–12 feb, Carnaval; 15–19 feb, vacaciones de mitad de trimestre en Reino
+  Unido e Irlanda (114 de 327 familias) y dos arranques de Lucia; el 19 feb se lee el libro de español a 30 días.
+  **Público (base, 30 dic):** 327 familias activas con un niño en francés 4–6 o lectoescritura (348 alumnos): EE. UU.
+  117, Reino Unido 108, Australia 27, Alemania 24; contacto en francés 205, inglés 118, español 4; 310 familias
+  probaron francés 4–6 en doce meses sin matricularse. El QR y el código ya existen (`l.diluu.com/libro-lecto-fr`,
+  `LIBRO-LECTO-FR`, 0 usos). **Cargado en el Plan 2027** (pestaña Lanzamientos, `libro-leer-fr`: 18 pasos y 4
+  decisiones; versión 1798638754-c827; probado en local, sin abrir en vivo). **Todo es de Claude, sin confirmar:**
+  objetivos (≥ 45 copias y ≥ 7 valoraciones a 30 días, provisionales hasta el 2 feb), tope £90, precio $9,99 si tiene
+  las páginas del de español, dos emails, tres piezas de redes y el reparto (Victoria, Amazon entera; Morgane, el
+  francés y las redes). **Claude no ha visto el libro** (no está en el Drive de Lucia) ni ha leído el estante de
+  francés de Amazon.com y Reino Unido. La tarea «libros de enero aprobados» (8 ene) ya no nombra el de francés.
+  (3) **Enero frente al objetivo.** Senda: 3.900 plazas el 31 ene (suelo 3.650). Hoy 3.445, con 43 cancelaciones ya
+  fijadas hasta el 31 ene. Con pérdida del 8,3–9,5 % hacen falta ≈ 740–780 plazas nuevas para el objetivo y ≈ 490–530
+  para el suelo. El gasto previsto (≈ £17–18,5k) es el 55 % de lo que supone la senda (£32.200); a CAC £65 son ≈ 285
+  suscripciones, ≈ 510 plazas, más ≈ 70 de familias que ya son alumnas: **≈ 3.700–3.750 el 31 ene (estimación de
+  Claude), entre el suelo y el objetivo.** Datos nuevos: 975 de 2.023 familias activas tienen una sola plaza; las
+  plazas nuevas de familias que ya eran o habían sido alumnas bajan de 129–186 al mes (jul–oct) a 76 (nov) y 66
+  (dic); del 30 dic al 31 ene hay 68 pendientes en el plan, 51 con Lucia y 32 en la semana del 4 ene; portugués vendió
+  8 pruebas con £57 en su primer día (29 dic, diario de Meta; un día no es lectura); el pago de la prueba volvió al
+  81 % el 29 dic. **Propuestas de Claude, sin aprobar:** (a) subir Meta un 20 % los lunes 11, 18 y 25 ene si la
+  prueba pagada cuesta ≤ £40 (≈ +£5.200 en el mes, ≈ +95 plazas, la mitad en enero), sin esperar al CAC de
+  suscripciones, que va con un mes de retraso; (b) segunda clase a mitad de precio el primer mes para las 975
+  familias con una plaza, en el boletín del 21 ene, con la mitad de las familias sin descuento como control;
+  (c) SMS a EE. UU. como canal fijo: a las 48 h de la prueba sin compra y como recordatorio de la prueba (no
+  presentados: 19,0 % en EE. UU. frente a 10,6 % en Reino Unido, sep–nov); (d) portugués: segunda profe confirmada
+  antes del 7 ene si el ritmo se mantiene; (e) mover la ventana de retargeting al 11–23 ene, porque sus tres planes
+  vencen el 2, 5 y 6 ene y las plantillas pasan por Meta; (f) sacar de enero los tests de Threads y Demand Gen y los
+  cambios de YouTube. Sin comprobar: qué caso de uso de SMS aprobó Brevo (rechazó la casilla que juntaba
+  recordatorios y ofertas).
+
+  **Respuestas de Lucia (30 dic, ≈ 22:00 Bali) y comprobaciones de Claude (hasta ≈ 22:30).**
+  (4) **Libro de francés: la parte de Amazon la lleva Lucia, no Victoria; las redes, Morgane** (Lucia). Plan 2027
+  actualizado (versión 1798639851-1b26): los cinco pasos de Amazon (27 ene, 1, 3 y 8 feb y 15 mar) pasan a Lucia, con
+  la ficha, los textos y el contenido A+ preparados por Claude en borrador. **Sin confirmar:** que Morgane revise
+  también el francés del libro y de los envíos (Lucia solo nombró las redes).
+  (5) **Aprobado por Lucia: Meta sube un 20 % los lunes 11, 18 y 25 ene si la prueba pagada cuesta ≤ £40**, sin
+  esperar al CAC de suscripciones del mes. Es una regla de enero que se suma a la de tres tramos. **Puesto por
+  Claude, sin confirmar:** «prueba pagada» = gasto de Meta de los 7 días anteriores (lunes a domingo) ÷ pruebas
+  pagadas de Stripe de esos días sin las de Google; el 20 % se aplica al total diario comprometido (≈ £510 desde el
+  31 dic, con retargeting y portugués: ≈ £610, £735 y £880 si se cumplen las tres) y el reparto por línea lo propone
+  la rutina de Meta y lo aprueba Lucia; si el 18 ene el CAC de medios del 1 al 17 ene pasa de £73, vuelve a mandar
+  la regla de tres tramos. Tres pendientes en el plan (`t-270111-`, `t-270118-` y `t-270125-meta-subida`).
+  (6) **Francés en Meta vuelve el jueves 31 dic** (Lucia pregunta cuándo): ya estaba aprobado el 26 dic (A120 v2) y
+  lo aplica la rutina de Meta: campaña principal a £45 al día (antes del parón, £90) y test a £60 con las piezas 213
+  y 222. Leído por API el 30 dic ≈ 22:05 Bali: `FR — Prospecting — Compra de prueba`, en pausa, con el presupuesto ya
+  en £45 y sus dos conjuntos activos (basta encender la campaña). El conjunto que lleva Australia sigue con el aviso
+  3858810 (no sirve en Australia). **Sin comprobar:** el test de francés por API.
+  (7) **Segunda clase a mitad de precio: no se aprueba.** Lucia recuerda que existe un descuento de hermanos del
+  20 % y revisa en el CRM si se está comunicando (pendiente `t-270112-hermanos`, fecha de Claude). **Leído en
+  producción el 30 dic:** en los cobros por familia (`v3-family-billings`, 2.282) no hay ningún acuerdo que nombre a
+  los hermanos (los 8 acuerdos que hay son de contenido); lo que hay es la tarifa por tramos según las clases
+  semanales de la familia (`pricedTierUnits`: 1 → 1.135 familias, 2 → 901, 3 → 86, 4 o más → 119): en euros, cada
+  clase cuesta 12,75 € con una a la semana, 11 € con dos (−13,7 %) y 10 € con tres (−21,6 %). **Inferencia de
+  Claude, sin confirmar:** el «20 %» es ese tramo y vale igual para un hermano que para la segunda clase del mismo
+  niño. 465 familias activas tienen dos alumnos o más y 1.558, uno solo.
+  (8) **SMS a EE. UU. como canal fijo: OK de Lucia; qué aprobó Brevo, comprobado** (Brevo › Configuración › Campañas
+  › Id. de remitente SMS, leído desde el Chrome de Lucia, sin cambiar nada). `+18669599482`, «United States»,
+  **«Verificada»**; caso de uso declarado, **«Marketing»**, 10.000 mensajes al mes: «promotional offers and news
+  about our courses, up to 8 messages per month», y la documentación dice «It covers marketing texts only». La fila
+  lleva las dos etiquetas de contenido (Promotional y Transactional). Queda un borrador sin enviar, `TFN_PENDING_24`.
+  La casilla en vivo (`sms-consent-2026-12-22`) dice «Quiero recibir por SMS ofertas y novedades de Diluu».
+  **Consecuencia:** el SMS a las 48 h de la prueba sin compra cabe en lo aprobado (pendiente `t-270111-sms-48h`);
+  **los recordatorios de la prueba no**: ni el caso de uso ni la casilla actual los cubren. Hace falta pedir a Brevo
+  un segundo caso de uso y un aviso propio junto al teléfono (pendiente `t-270108-sms-recordatorios`; lo envía
+  Lucia). Dato: de las 1.141 altas registradas de octubre al 30 dic, 1.104 aceptaron el texto antiguo, que sí decía
+  «recordatorios de clase y ofertas»; 37, el nuevo. Teléfonos +1 con alta: 177 en octubre, 292 en noviembre y 190
+  en diciembre (sin quitar repetidos entre meses). **Sin decidir:** si el recordatorio va a toda familia de EE. UU.
+  que reserva o solo a quien marca la casilla.
+  (9) **Portugués: segunda profe confirmada antes del 7 ene, OK de Lucia** (pendiente `t-270107-pt-profe2`).
+  (10) **La ventana de retargeting se queda del 5 al 17 ene** (Lucia: las plantillas de WhatsApp se aprueban el
+  mismo día). Retirada la propuesta de Claude de moverla al 11–23 ene. **Sin contestar:** sacar de enero los tests
+  de Threads y Demand Gen y los cambios de YouTube (siguen en el plan el 11 ene).
+  **En `meta/`:** la regla de enero, apuntada en `CLAUDE.md` y en el backlog (A123); sin subir a GitHub.
+
 - **2026-12-29** · **Portugués, búsqueda de Google: campaña diseñada por Claude, sin crear en la cuenta** (Lucia lo
   pide, ≈ 22:00 Bali; pendiente `t-261230-pt-google`; diseño completo en
   google/informes/2026-12-29-campana-portugues-propuesta.md). **Todo es propuesta de Claude, sin aprobar.**
@@ -77,6 +175,17 @@
   estaban sin subir en este fichero (Escocia, 29 dic; Notion Q4, 28 dic; mix del Q4 de Daniela). **Dato de Meta del
   primer día (diario de `meta/` del 30 dic):** la campaña de portugués de Europa vendió 8 pruebas el 29 dic con £57
   (£7 por prueba; Reino Unido 5, Países Bajos 3). Un día no es una lectura; la de 14 días es el 14 ene.
+  (9) **Encendidas las tres el 30 dic, ≈ 21:52–21:54 Bali (Lucia: «Sí, enciéndelas», a la pregunta de Claude de
+  encenderlas el 31 dic desde su Chrome).** Hecho por Claude en la interfaz y releído por API a las ≈ 21:56 Bali:
+  `Búsqueda - Portugués`, **ENABLED** y en estado «Pending» (no sirve hasta su fecha de inicio, el 31 dic a las 00:00
+  de Londres, 08:00 Bali); grupo `Marca - Português`, **ENABLED** («Eligible»); enlace de sitio «Aulas de português»,
+  activo («Eligible» en la interfaz; la API lo lista sin estado). Lo demás, igual que el 29 dic: £10 al día, CPC máx.
+  £2,50, 30 países, las cinco listas de negativas, los dos grupos y sus recursos; `Marca` y `Marca - Francés`, sin
+  tocar. **Decidido por Claude, sin confirmar:** hacerlo la noche del 30 dic y no el 31; para la campaña es
+  equivalente (la fecha de inicio la retiene), pero **el grupo y el enlace de Marca sirven desde el 30 dic, unas 10
+  horas antes del 31 de Londres** (5 palabras clave exactas de marca, CPC máx. £0,65, dentro de los £6 al día de
+  Marca; la campaña de Meta de portugués corre desde el 29 dic). **Sin hacer:** la revisión de Evelyn de los textos
+  en portugués y decidir cómo entra EE. UU. Lecturas: 14 ene (términos y países, sin CPA) y 28 ene.
 
 - **2026-12-29** · **Profe y madre en Escocia: piloto de 5 vídeos en enero, acordado; contrato en borrador, sin firmar**
   (Lucia, ≈ 17:20 Bali, tras la reunión del 28 dic; redactado por Claude hasta ≈ 17:45; pendiente

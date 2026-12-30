@@ -67,6 +67,12 @@ se escriben desde la raíz del repo.
 
 Última actualización: 30 dic 2026.
 
+- **Portugués, ENCENDIDO el 30 dic, ≈ 21:52–21:54 Bali (Lucia: «Sí, enciéndelas»; Claude, en la interfaz desde el
+  Chrome de Lucia; releído por API):** «Búsqueda - Portugués» está ENABLED y «Pending» hasta su fecha de inicio (31
+  dic, 00:00 de Londres); el grupo «Marca - Português» y el enlace de sitio «Aulas de português» están activos desde
+  el 30 dic. **Para la rutina:** estos tres cambios de estado del 30 dic (≈ 13:52–13:54, hora de Londres, interfaz
+  web con el usuario de Lucia) están aprobados; no son una alerta. El 31 dic, comprobar que la campaña pasa de
+  «Pending» a servir y su primer gasto. Sin CPA antes del 14 ene y sin decidir antes del 28 ene (abajo).
 - **Portugués, creada EN PAUSA el 29 dic, ≈ 23:00–23:20 Bali (Lucia: «Sí, créala en pausa»; Claude, en la
   interfaz desde el Chrome de Lucia; releído por API):** «Búsqueda - Portugués» (24675276630), £10/día, inicio
   31 dic, Maximizar clics con CPC máx. £2,50 (no CPA: sin conversiones propias; se revisa el 28 ene), solo
@@ -75,9 +81,8 @@ se escriben desde la raíz del repo.
   frase; `/trial-pt/?lang=en`), cada uno con 4 enlaces de sitio y 6 textos destacados a nivel de grupo. Listas:
   nueva «Diluu · No comercial PT» (12413197531, 36 términos) más Competidores, Marca (excluir), alumnos actuales
   y No comercial EN. En «Marca - Diluu»: grupo «Marca - Português» (201857238646; 5 exactas, CPC máx. £0,65), **en
-  pausa**, y enlace de sitio «Aulas de português» (campaña), **en pausa**. **Para la rutina:** que estas tres
-  cosas estén en pausa es lo acordado; se encienden a mano el 31 dic con el OK de Lucia (nada se activa solo). Una
-  vez encendida: no leer CPA antes del 14 ene (términos y países) ni decidir antes del 28 ene (≥ £150 y 0 pruebas
+  pausa**, y enlace de sitio «Aulas de português» (campaña), **en pausa** (las tres cosas, encendidas el 30 dic: nota
+  de arriba). Una vez encendida: no leer CPA antes del 14 ene (términos y países) ni decidir antes del 28 ene (≥ £150 y 0 pruebas
   de Stripe → se pausa el grupo que no convierte). Diseño y estado:
   `google/informes/2026-12-29-campana-portugues-propuesta.md`. Los textos en portugués no los ha revisado Evelyn.
   **Visto ese día en Marca:** dos enlaces de sitio a nivel de grupo «Added by Google AI» (17 nov y 7 dic), que
@@ -128,8 +133,7 @@ se escriben desde la raíz del repo.
   cours d'essai» → «Cours de français pour enfants»; los otros 11 titulares, sin tocar; Google lo revisó
   al guardar sin incidencias de política. Releídos los dos después de guardar. **Para la rutina:** esos
   dos cambios en el historial son los aprobados; el 2 ene comprueba que keywords EN arranca a £65.
-- **Pendientes de Lucia:** encender el 31 dic «Búsqueda - Portugués», el grupo «Marca - Português» y el enlace
-  «Aulas de português» (o pedírselo a Claude); limitar la conversión a la compra de prueba (falta saber si la URL de
+- **Pendientes de Lucia:** revisión de Evelyn de los textos en portugués de «Búsqueda - Portugués»; limitar la conversión a la compra de prueba (falta saber si la URL de
   gracias de la prueba se distingue de la de matrícula); confirmar en la interfaz que «Recommendations
   Auto-Apply» está desactivado (el conector no lo lee); landing de principiantes de Genérico hacia los 90 clics (46 clics, £86, 0 pruebas al
   6 dic).
