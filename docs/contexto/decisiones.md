@@ -1,5 +1,131 @@
 # Decisiones (más reciente arriba)
 
+- **2026-12-29** · **Portugués, búsqueda de Google: campaña diseñada por Claude, sin crear en la cuenta** (Lucia lo
+  pide, ≈ 22:00 Bali; pendiente `t-261230-pt-google`; diseño completo en
+  google/informes/2026-12-29-campana-portugues-propuesta.md). **Todo es propuesta de Claude, sin aprobar.**
+  (1) **Datos (planificador de Google por Supermetrics, 29 dic):** en portugués, todas las búsquedas con «crianças»
+  están en el tramo más bajo (10 al mes) en EE. UU., Reino Unido, Irlanda, España, Italia, Francia, Alemania y Suiza;
+  **Google no da cifra de ninguna búsqueda con «for kids», «para niños» ni «pour enfants»**, tampoco de español ni
+  de francés (oculta los términos sobre menores: corrige la lectura del 24 dic de que «no hay búsqueda en inglés»).
+  Términos de adultos: «portuguese classes» 720 en EE. UU. y 140 en Reino Unido frente a 5.400 y 720 de «french
+  classes» (portugués = 10–30 % del francés; EE. UU. = 3–5 veces Reino Unido). Molde, 23 oct–22 dic: Francés -
+  keywords FR, 969 impresiones, 137 clics, £198, 3 pruebas (£66), y gastó £3,24 al día de £10; Francés - idioma
+  Inglés, 3.481, 223, £602, 3 pruebas (£201).
+  (2) **Veredicto de Claude:** la campaña no gastará £10 al día ni llegará a ≤ £45 por prueba. Estimación para enero,
+  solo Europa: £50–170, 25–95 clics, 0–3 pruebas. Sirve para recoger a quien ve el anuncio de Meta y luego busca, y
+  para leer los términos de búsqueda.
+  (3) **Diseño:** una campaña, `Búsqueda - Portugués`, £10 al día, solo red de búsqueda, presencia, todos los
+  idiomas, **los 30 países de Europa de la campaña de Meta y sin EE. UU.** (su campaña de Meta está en pausa desde el
+  28 dic por falta de profe para sus tardes); **Maximizar clics con CPC máximo £2,50** hasta el 28 ene (el resto de
+  genéricas va con CPA £65); dos grupos, portugués (18 palabras clave de frase → `/trial-pt/`,
+  `utm_campaign=busqueda-portugues-pt`) e inglés (15 → `/trial-pt/?lang=en`, `busqueda-portugues-en`), cada uno con
+  15 titulares, 4 descripciones, 4 enlaces de sitio y 6 textos destacados; lista nueva «Diluu · No comercial PT».
+  Sin términos de adultos, sin precio y sin cifra de reseñas en los anuncios. **Añadido de Claude, sin pedirlo
+  Lucia:** grupo `Marca - Português` (`marca-pt`) y enlace de sitio «Aulas de português» en la campaña de Marca,
+  porque hoy quien busca «diluu» tras ver el anuncio de portugués acaba en `/trial-sp/?lang=es`.
+  (4) **Lectura:** 14 ene (términos y países, sin CPA) y 28 ene (≥ £150 y 0 pruebas de Stripe → se pausa el grupo que
+  no convierte). Pruebas por Stripe, `landing = /trial-pt/` con `utm_source = google`.
+  (5) **Avisos:** en Francia, Suiza y Luxemburgo quien busca en portugués es sobre todo de Portugal (de memoria, sin
+  cifra) y las clases son de portugués de Brasil: los anuncios dicen «Professoras brasileiras» y «Português do
+  Brasil»; el grupo en inglés trae familias que empiezan de cero (en español, ≈ 20 % de matrícula frente a ≈ 60 %);
+  **los textos en portugués no los ha revisado Evelyn**; la lectura diaria de Meta cuenta como suyas las pruebas con
+  `landing = /trial-pt/` y tendrá que separar por `utm_source` cuando Google esté encendido (sin escribir todavía en
+  `meta/`). Comprobado: `/trial-pt/` carga la etiqueta `AW-722667474` y no lee `ws_message`.
+  **Sin hacer:** crear la campaña (pide el OK de Lucia), los añadidos de Marca y decidir cómo entra EE. UU. (propuesta:
+  campaña aparte).
+  (6) **Lucia (≈ 22:40 Bali): «Sí, créala en pausa».** Claude la montó en el asistente de Google Ads desde el Chrome
+  de Lucia y a las ≈ 22:50 Bali **sigue siendo un borrador sin publicar** (borrador 10228554292): nombre, solo
+  búsqueda, 30 países en «Presence», Maximizar clics con CPC máx. £2,50, inicio 31 dic, £10 al día, las 18 palabras
+  clave de frase, 15 titulares y 4 descripciones del grupo en portugués. **Parado en el paso de revisión: Google pide
+  «Confirm that it's you»** (verificación de identidad de la cuenta de Google) y, hasta que Lucia la pase, no guarda
+  ni publica nada («Changes failed to save»). Claude no la pasa: es la contraseña o el segundo factor de Lucia.
+  **Sin hacer:** publicar y pausar, renombrar el grupo, grupo en inglés, lista «Diluu · No comercial PT», enlaces de
+  sitio, textos destacados y los dos añadidos de Marca. **Incidencia de Claude:** al escribir un titular sin el
+  cursor en el campo, Google Ads tomó las teclas como atajos y salió del asistente; el historial de cambios del 28–29
+  dic está vacío y las campañas siguen igual (Marca activa, genéricas en pausa): no cambió nada. El borrador traía
+  además 24 palabras clave amplias que Claude no escribió («curso frances», «aulas online»…; sugerencias de Google):
+  quitadas. Con ellas la estimación de Google era de 289–431 clics a la semana; con las 18 de frase, **65 clics a la
+  semana a £1,08 (£70)**, por encima de la estimación de Claude (25–95 clics en todo enero).
+  (7) **Lucia pasó la verificación (≈ 23:00 Bali: «Ya la he pasado») y Claude publicó la campaña y la dejó en pausa;
+  comprobado por API a las ≈ 23:20 Bali.** `Búsqueda - Portugués` (id 24675276630): **en pausa**, £10 al día, inicio
+  31 dic, Maximizar clics con CPC máx. £2,50, solo búsqueda, presencia, los 30 países, todos los idiomas. Grupos
+  `Português - Aulas para crianças` (203866787460; 18 palabras clave de frase, anuncio 836151573480) y
+  `Portuguese - Classes for kids` (208294601012; 15 de frase, anuncio 836286191189); los dos anuncios, aprobados sin
+  incidencias de política; cada grupo, con sus 4 enlaces de sitio y sus 6 textos destacados. Lista nueva «Diluu · No
+  comercial PT» (12413197531, 36 términos) y las de competidores, marca, alumnos actuales y No comercial EN, aplicadas
+  a la campaña (leídas antes: ninguna bloquea las palabras clave). En `Marca - Diluu`: grupo `Marca - Português`
+  (201857238646; 5 exactas, CPC máx. £0,65, `marca-pt`, anuncio 836152060305), **en pausa**, y enlace de sitio «Aulas
+  de português» a nivel de campaña, **en pausa**. **Nada se enciende solo el 31 dic:** hay que activar tres cosas
+  (campaña, grupo de Marca y enlace de sitio) y pide el OK de Lucia. **Puesto por Claude, sin confirmar:** dejar en
+  pausa también los dos añadidos de Marca (el «en pausa» de Lucia era de la campaña); enlaces de sitio y textos
+  destacados a nivel de grupo; «No comercial EN» aplicada a toda la campaña. **Incidencias:** el grupo de Marca estuvo
+  activo ≈ 20 segundos entre guardarlo y pausarlo (0 impresiones) y el enlace, ≈ 1 minuto y en revisión; un clic de
+  Claude abrió el editor de puja del grupo `Marca` y se canceló sin cambios (sigue en £0,65, leído por API). El
+  historial de cambios del conector seguía vacío a las 23:20 (tarda en listar). **Visto de paso:** `Marca` lleva dos
+  enlaces de sitio a nivel de grupo «Added by Google AI» (17 nov y 7 dic), recursos automáticos que nadie aprobó
+  (alerta abierta de «Recommendations Auto-Apply»); y la campaña de Marca se sirve también en Portugal. **Sin
+  hacer:** encenderla; la revisión de Evelyn de los textos en portugués; decidir cómo entra EE. UU. **En `meta/`:**
+  apuntado en `contexto/negocio.md` que, con Google encendido, las pruebas de `/trial-pt/` se separan por
+  `utm_source`; sin subir a GitHub.
+
+- **2026-12-29** · **Profe y madre en Escocia: piloto de 5 vídeos en enero, acordado; contrato en borrador, sin firmar**
+  (Lucia, ≈ 17:20 Bali, tras la reunión del 28 dic; redactado por Claude hasta ≈ 17:45; pendiente
+  `u-261221-alba-contenido`).
+  (1) **Acordado en la reunión (Lucia):** piloto de **5 vídeos entregados en enero de 2027, a £50 por vídeo, más las
+  clases de su hijo gratis**; a ella le parece bien que el niño salga en los vídeos. Cambia la propuesta del 26 dic:
+  5 vídeos y no 8, libras y no euros (£50 ≈ 58 €; tope del piloto £250), enero y no 11 ene–7 mar. **Lucia no nombró
+  el extra de 50 € por reel de más de 10.000 vistas ni los dos primeros vídeos como prueba: no están en el contrato.**
+  (2) **Contrato, borrador de Claude en un documento editable:** «Acuerdo de colaboración de contenido: piloto de enero
+  de 2027» (https://claude.ai/artifact/DUd4PEyqGst37uznWEQoTH; privado de Lucia). Siete cláusulas (partes, entregables,
+  pago, derechos, participación del menor, duración y terminación, ley y firmas), Anexo I (temas y fechas) y Anexo II
+  (consentimiento de los progenitores para la imagen y la voz del menor, con tres casillas: cara, nombre de pila y
+  uso en publicidad de pago). **Sin enviar ni firmar. Claude no es abogado: nadie con formación jurídica lo ha revisado.**
+  (3) **Puesto por Claude, sin confirmar** (entre corchetes en el documento): clases gratis = la plaza que el niño
+  tiene hoy, del 4 al 31 ene; pago con la liquidación de clases de enero y, como muy tarde, el 15 feb; licencia
+  exclusiva de dos años, mundial, para redes, web, email y anuncios; una regrabación por vídeo y revisión en cinco
+  días hábiles; un vídeo aceptado se paga aunque no se publique; retirada del consentimiento del menor en cualquier
+  momento, con siete días para retirar las piezas; grabar con el niño como mucho 30 minutos al día y fuera del horario
+  escolar; terminación con siete días de aviso; los cinco temas (cinco de los ocho del 26 dic) y sus fechas de entrega
+  (8, 8, 15, 22 y 29 ene).
+  (4) **Huecos que solo puede rellenar Lucia:** la sociedad de Diluu que firma, su número de registro y su domicilio
+  (en el repo no consta qué sociedad factura); ley aplicable (Inglaterra y Gales o Escocia); domicilio y documento de
+  ella; apellidos y fecha de nacimiento del niño; nombre del otro progenitor y si firma; email para la retirada.
+  (5) **Avisos de Claude, sin comprobar:** (a) en Escocia la participación de un menor en contenido grabado con pago
+  puede necesitar licencia del ayuntamiento (normas de actuación infantil; dicho de memoria, sin leer la norma): la
+  cláusula 5.7 obliga a comprobarlo antes de grabar con él; (b) las clases gratis «para el niño» pueden leerse como
+  pago por su participación y son pago en especie para ella; (c) los vídeos con el niño en anuncios dependen de la
+  casilla del Anexo II: sin ella, solo orgánico.
+  (6) **Coste del piloto:** £250 de vídeos más un mes de clases a tarifa (51 € cada 4 semanas, ≈ £44): ≈ £294.
+  **Sin hacer:** cargar las cinco piezas en el gestor de contenido, decidir cómo se mide (el 26 dic: mediana ≥ 5.000
+  vistas orgánicas; con 5 piezas la muestra es menor) y avisar a Daniela, que edita y publica.
+  (7) **Decidido por Lucia (≈ 22:45 Bali: «Solo £50 por vídeo»): el pago es £50 por vídeo aceptado, sin extra por
+  vistas.** Deja sin efecto, para este piloto, el extra de 50 € por reel de más de 10.000 vistas del 26 dic. El
+  contrato ya lo recoge así (cláusula 3.1, tope £250): no cambia.
+
+- **2026-12-28** · **Página «Q4 2026» de Notion: balance de objetivos hecho en una página nueva, porque la original es de solo
+  lectura** (Lucia pide reordenarla para ver qué objetivos se han cumplido, ≈ 22:20 Bali; hecho por Claude hasta ≈ 23:10).
+  (1) **La página original no se ha tocado:** está en un espacio de Notion donde la cuenta del Chrome de Lucia entra como invitada,
+  sin edición (y el conector da 404). Leída entera desde Chrome (127 bloques: marketing, ventas, operaciones, contenido y finanzas).
+  (2) **Página nueva, privada:** «Q4 2026 · Balance de objetivos» (https://app.notion.com/p/444ba622eef18143a2c4f96403f634f1; quedó
+  en el espacio «HeySpanish's Notion», sin compartir). Arriba, el balance por estado; debajo, el plan original copiado por área, con
+  el resultado en cada punto. Sin copiar: la imagen de la sección de ventas.
+  (3) **Balance a 28 dic (38 objetivos): 5 conseguidos, 1 al límite, 13 no conseguidos, 5 en curso o aplazados y 10 sin dato.**
+  Conseguidos: 730 altas (≥ 700), 3.452 plazas (3.000), pérdida de plazas ≈ 8,3 % al mes (≤ 9,5 %; la pausa retrasa bajas), bajas
+  en los primeros 30 días 6,5 % (familias de octubre) y 6,0 % (noviembre) (≤ 14 %) y Black Friday para familias nuevas (121 altas a
+  £54). Al límite: LTV:CAC 3,4 / 3,2 / 3,3 (≥ 3,3; LTV sin recalcular desde el 4 nov). No conseguidos: medios ≈ £46.100 frente a
+  £27.500 (oct 14.821, nov 20.295, dic 10.976 hasta el 27); CAC de medios £62 / £69 / £66 (≤ £60) y completo £72 / £79 / £76
+  (≤ £70); conversión de prueba a curso a 30 días 37,9 % (pruebas de octubre) y 32,5 % (noviembre) (≥ 48 %); referidos 5 de 25;
+  trimestral de Black Friday 8 de 80; tarjeta regalo, no consta lanzada; emails tras la baja, sin configurar; WhatsApp de cesta
+  abandonada, 0 envíos; plan de enero de ventas (noviembre 32,5 % frente a 40 %); asistencia 74 % / 76 % / 70 % (80 %; sin contar
+  pausas, 76 % / 79 % / 77 %); cobros adelantados (trimestral, 8 % de las matrículas frente a 45 %); subida de precios en enero.
+  **Datos nuevos de hoy:** `scripts/mes-datos.cjs 2026-12` (data/mes-2026-12.json) y la asistencia por mes de
+  `v3-student-attendances` (clases con asistencia ÷ todas las clases registradas; cálculo de Claude en el scratchpad).
+  (4) **De Claude, sin revisar:** el estado asignado a cada objetivo; que el gasto por encima de £27.500 cuente como «no conseguido»
+  (se decidió subirlo el 4 y el 9 nov); «no hay subida de precios en enero», tomado de lo que dijo Lucia el 14 dic sobre las ofertas;
+  y la nota de que el objetivo de 2027 cambió a 8.000. **Sin dato desde aquí:** todo finanzas salvo los cobros adelantados, Kommo,
+  reversiones, ocupación de grupos y productividad de operaciones. **Sin hacer:** pasar el balance a la página original (necesita
+  permiso de edición o que Lucia lo pegue).
+
 - **2026-12-28** · **Daniela: balance del Q4 y objetivos del Q1, escritos en el Notion de la reunión como propuesta** (Lucia lo pide,
   ≈ 20:30–21:20 Bali: «Sí, añádelos» e «incluye también cómo ha ido el Q4 junto con los vídeos que hay de diciembre»).
   (1) **En ninguna reunión con Daniela se habló de un plan del Q4** (Notion, Daniela › Reuniones, leído desde el Chrome de Lucia: 29 sep,
@@ -28,6 +154,19 @@
   que se le dieron el 25 nov no salen de esa definición (ese día, ≈ 2.280): falta fijar la fuente; la cifra de 2.483 ya está en la
   página que ve Daniela. **Corrección de Claude:** dijo primero que ningún vídeo a cámara nuevo de español había ganado en el trimestre;
   el de Navidad (203) sí funcionó en diciembre (quedó fuera del bonus de noviembre por 14 peniques).
+  (6) **Mix del Q4 por formato, añadido a esa página** (Lucia lo pide, ≈ 21:45 Bali: «añádelo debajo de Cómo ha ido el Q4»).
+  **Lucia había recortado antes la sección:** ahora es la 11, y «Cómo ha ido el Q4» tiene solo el párrafo de plazas y la tabla de
+  octubre a diciembre (fuera «Lo que ha funcionado», «Lo que no» y la tabla de vídeos de diciembre; diciembre dice «Todavía sin
+  confirmar» en ganadoras y «100 %» en publicables). El mix va debajo de esa tabla y antes de «Objetivos para el Q1»: un párrafo,
+  una tabla de siete formatos y cinco puntos. **Datos** (tracker de creativos, filas 124–240, reservas de Stripe con utm hasta el
+  27 dic; 117 piezas, 21 de promo aparte): vídeo a cámara 52 entregadas (44 %), 23 publicadas sin promo, 4 con ≥ 5 reservas, 97
+  reservas a £71; imagen 37 (32 %), 21, 8, 129 a £57; colaboración 15 (13 %), 12, 3, 51 a £57; testimonio 5, 2, 1, 7 a £47;
+  carrusel 4 y trend 2, sin probar; animación 2. Imagen frente a vídeo: español £45 y £57, francés £65 y £78 (sesgo: los carteles
+  de español corren sobre todo en Canadá y el pool de Europa). Reparto del gasto sin promos: vídeo a cámara 81,5 % (oct), 57,7 %
+  (nov) y 68,5 % (1–27 dic); imagen 15,4 %, 29,6 % y 22,5 %; colaboración 0,7 %, 10,1 % y 7,9 % (oct y nov, auditorías de Meta;
+  dic, Supermetrics, £10.639, calculado por Claude). **De Claude, sin revisar:** la clasificación de cada fila (carruseles y
+  animaciones aparte; «Noelia – My kid is Latino» como colaboración), los textos y que la página lleve el coste por reserva y el
+  reparto en porcentaje, sin importes de gasto. Cuentas en el scratchpad de la sesión, sin script en el repo.
 
 - **2026-12-28** · **Bárbara: si ha estado de vacaciones, retoma esta semana (28 dic–1 ene)** (Lucia, por la mañana en Bali, al leer el
   registro SEO de la semana 52: del 14 al 27 dic no hubo ningún paso, nota ni tarjeta en la herramienta «SEO Diluu» y la propuesta de las 9 vías del

@@ -54,8 +54,9 @@ se escriben desde la raíz del repo.
   `busqueda-english-online` = keywords EN, grupo Online (por confirmar); `busqueda-frances-online` =
   Francés - idioma Inglés, grupo Online (por confirmar); `busqueda-frances` y «(sin utm)» = Francés -
   idioma Inglés, grupo Estándar; `busqueda-frances-fr` = Francés - keywords FR; `busqueda-español` =
-  keywords ES; `pmax-spanish-en` = PMax; `busqueda-portugues-pt` y `busqueda-portugues-en` = Búsqueda - Portugués;
-  `marca-pt` = Marca - Diluu, grupo «Marca - Português» (desde el 29 dic).
+  keywords ES; `pmax-spanish-en` = PMax; `busqueda-portugues-pt` y `busqueda-portugues-en` = Búsqueda -
+  Portugués (grupo en portugués y grupo en inglés); `marca-pt` = Marca - Diluu, grupo Marca - Português. Las
+  pruebas de portugués se cuentan en Stripe por `landing = /trial-pt/` con `utm_source = google`.
 - Hoja de conversiones offline: `10cEUm1NyA5tZQOWJvt4pQmmhkXESwmFWzs16zzaQSZM`, pestaña «Untitled»,
   cabecera en A1 y datos desde A2 (sin la línea «Parameters»). Google Ads la importa a diario con Data
   Manager; los duplicados (mismo clic, acción y hora) los ignora.
@@ -65,6 +66,22 @@ se escriben desde la raíz del repo.
 ## Estado de la cuenta (actualizar con cada cambio aprobado)
 
 Última actualización: 30 dic 2026.
+
+- **Portugués, creada EN PAUSA el 29 dic, ≈ 23:00–23:20 Bali (Lucia: «Sí, créala en pausa»; Claude, en la
+  interfaz desde el Chrome de Lucia; releído por API):** «Búsqueda - Portugués» (24675276630), £10/día, inicio
+  31 dic, Maximizar clics con CPC máx. £2,50 (no CPA: sin conversiones propias; se revisa el 28 ene), solo
+  búsqueda, presencia, 30 países de Europa sin Portugal ni EE. UU., todos los idiomas. Grupos «Português - Aulas
+  para crianças» (203866787460; 18 de frase; `/trial-pt/`) y «Portuguese - Classes for kids» (208294601012; 15 de
+  frase; `/trial-pt/?lang=en`), cada uno con 4 enlaces de sitio y 6 textos destacados a nivel de grupo. Listas:
+  nueva «Diluu · No comercial PT» (12413197531, 36 términos) más Competidores, Marca (excluir), alumnos actuales
+  y No comercial EN. En «Marca - Diluu»: grupo «Marca - Português» (201857238646; 5 exactas, CPC máx. £0,65), **en
+  pausa**, y enlace de sitio «Aulas de português» (campaña), **en pausa**. **Para la rutina:** que estas tres
+  cosas estén en pausa es lo acordado; se encienden a mano el 31 dic con el OK de Lucia (nada se activa solo). Una
+  vez encendida: no leer CPA antes del 14 ene (términos y países) ni decidir antes del 28 ene (≥ £150 y 0 pruebas
+  de Stripe → se pausa el grupo que no convierte). Diseño y estado:
+  `google/informes/2026-12-29-campana-portugues-propuesta.md`. Los textos en portugués no los ha revisado Evelyn.
+  **Visto ese día en Marca:** dos enlaces de sitio a nivel de grupo «Added by Google AI» (17 nov y 7 dic), que
+  nadie aprobó.
 
 - **Pausa navideña, programada el 21 dic (Lucia: «OK, aplícalo tú»):** dos reglas automáticas de una
   sola ejecución, creadas por Claude en la interfaz (Tools › Bulk actions › Rules), sobre keywords EN,
@@ -78,14 +95,11 @@ se escriben desde la raíz del repo.
   en el historial de cambios) y Marca sigue activa. **24 dic:** la pausa ya sale en el historial (23 dic 00:11, hora del
   conector, autor «Bulk Actions»: es la regla).
 
-- **Portugués, creado el 29 dic en la interfaz web con el usuario de Lucia (leído en el historial el 30 dic; la
-  sesión no dejó nota en el repo):** campaña «Búsqueda - Portugués» (24675276630), £10/día, Maximizar clics con CPC
-  máximo £2,50, 30 países de Europa sin Portugal (sin EE. UU.), inicio 31 dic, **en pausa el 30 dic**; grupos
-  «Português - Aulas para crianças» (`utm_campaign=busqueda-portugues-pt`) y «Portuguese - Classes for kids»
-  (`busqueda-portugues-en`), destino `/trial-pt/`; lista nueva «Diluu · No comercial PT». En Marca - Diluu, grupo
-  «Marca - Português» (`marca-pt`) y enlace de sitio «Aulas de português», los dos creados y pausados. Decidido por
-  Lucia el 18 dic (búsqueda de portugués, £10/día). **Para la rutina:** esos cambios no son una alerta; que la campaña
-  pase a activa el 31 dic o después, tampoco. Sin CPA objetivo: se lee por coste por prueba de Stripe con su utm.
+- **Portugués, lectura de la rutina del 30 dic:** el historial muestra los 29 cambios del 29 dic (15:03–15:20, hora
+  del conector, interfaz web con el usuario de Lucia): son la sesión de la nota de arriba, que no se subió a GitHub
+  hasta el 30 dic. Comprobado ese día por curl: los destinos de `/trial-pt/` y las páginas de los enlaces de sitio
+  responden 200. **Para la rutina:** esos cambios no son una alerta; que la campaña pase a activa el 31 dic o
+  después, tampoco. Sin CPA objetivo: se lee por coste por prueba de Stripe con su utm.
 
 - **Activas y presupuesto:** «Búsqueda - Español - keywords EN» £12/día (grupos Online, Heritage e
   «Inglés - Genérico»; sin partners de búsqueda; sin Canadá, Australia ni Francia); «Búsqueda - Francés
@@ -114,7 +128,8 @@ se escriben desde la raíz del repo.
   cours d'essai» → «Cours de français pour enfants»; los otros 11 titulares, sin tocar; Google lo revisó
   al guardar sin incidencias de política. Releídos los dos después de guardar. **Para la rutina:** esos
   dos cambios en el historial son los aprobados; el 2 ene comprueba que keywords EN arranca a £65.
-- **Pendientes de Lucia:** limitar la conversión a la compra de prueba (falta saber si la URL de
+- **Pendientes de Lucia:** encender el 31 dic «Búsqueda - Portugués», el grupo «Marca - Português» y el enlace
+  «Aulas de português» (o pedírselo a Claude); limitar la conversión a la compra de prueba (falta saber si la URL de
   gracias de la prueba se distingue de la de matrícula); confirmar en la interfaz que «Recommendations
   Auto-Apply» está desactivado (el conector no lo lee); landing de principiantes de Genérico hacia los 90 clics (46 clics, £86, 0 pruebas al
   6 dic).

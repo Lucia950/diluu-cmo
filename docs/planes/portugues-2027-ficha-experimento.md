@@ -27,7 +27,7 @@ decisiones.md (26 dic). El calendario de abajo es el del 22 dic, con lo que camb
 | ~~Lun 28 dic~~ Sáb 26 dic | ~~Dos campañas creadas en Meta con inicio programado el 31 dic~~: **hecho el 26 dic, con inicio el 29 dic**. Margen de tres días para la revisión de Meta y una segunda vuelta si rechaza algo |
 | Lun 28 dic | Anuncios aprobados (se mira el 27–28) y reserva de prueba de punta a punta, con huecos de enero visibles con horario de Europa y de EE. UU. (antes, 29–30 dic; fecha de Claude) |
 | Mar 29 dic | Arranque (08:00 Bali) y lectura diaria (pruebas de Stripe con `landing = /trial-pt/`) |
-| Mié 30 dic | Búsqueda de Google preparada (se enciende el 31 dic, sin cambios) |
+| Mié 30 dic | ~~Búsqueda de Google preparada~~ (creada en pausa el 29 dic; se enciende el 31 dic a mano, con el OK de Lucia) |
 | Jue 14 ene | Primera lectura a 14 días y decisión sobre Japón, Australia y Canadá (los 14 días se cumplen el 11 ene; se queda en el jueves 14, de Claude) |
 
 Profes (Lucia, 22 dic): Evelyn cubre Europa con su disponibilidad de enero; otra profe pondrá la suya para EE. UU.
@@ -115,8 +115,14 @@ si seguir invirtiendo, no el tamaño final de la línea.
   las 06:00 de Brasil (sin dato de dónde viven las profes). Propuesta de Claude: fuera de la campaña de Europa, para no
   mezclar la comparación; si entran, como tercera campaña con conjuntos por país. Canadá (70–82 mil, más que Australia y
   con el horario de EE. UU.) no está en ninguna de las dos campañas.
-- **Búsqueda de Google en portugués: sí** (Lucia, 18 dic), £10 al día como en el plan (sección 7). Falta montarla en el
-  proyecto GOOGLE ADS (palabras clave, países, anuncios); nada se crea sin el OK de Lucia.
+- **Búsqueda de Google en portugués: sí** (Lucia, 18 dic), £10 al día como en el plan (sección 7). **Diseñada el
+  29 dic** (palabras clave, países, anuncios, negativas y medición) en
+  google/informes/2026-12-29-campana-portugues-propuesta.md: Europa sin Portugal y sin EE. UU. mientras su campaña de
+  Meta esté en pausa; estimación de Claude para enero, £50–170 y 0–3 pruebas. **Creada en pausa el 29 dic, ≈ 23:00–
+  23:20 Bali** (Lucia: «Sí, créala en pausa»; Claude, en la interfaz desde su Chrome): `Búsqueda - Portugués`
+  (24675276630), dos grupos (portugués e inglés), negativas, enlaces de sitio y textos destacados; en Marca, grupo
+  `Marca - Português` y enlace «Aulas de português», también en pausa. **No se enciende sola el 31 dic:** hay que
+  activar las tres cosas, con el OK de Lucia. Los textos en portugués, sin revisar por Evelyn.
 - ~~Horarios~~: los grupos se abren según entran reservas (Lucia, 18 dic). El 18 dic no hay ningún grupo de portugués en
   la base de producción.
 - **Email a las familias activas el 30 dic** (Lucia, 25 dic; antes 3 ene, y antes 7 ene, fecha de Claude): lanzamos portugués, prueba gratis
