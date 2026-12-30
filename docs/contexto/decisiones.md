@@ -67,6 +67,16 @@
   hacer:** encenderla; la revisión de Evelyn de los textos en portugués; decidir cómo entra EE. UU. **En `meta/`:**
   apuntado en `contexto/negocio.md` que, con Google encendido, las pruebas de `/trial-pt/` se separan por
   `utm_source`; sin subir a GitHub.
+  (8) **Subido a GitHub el 30 dic con el OK de Lucia («Sí, súbelo»):** `diluu-cmo` (commit 0cea295) y la nota de
+  `diluu-meta-ads` (50e2c30). **Llegó tarde para la rutina de Google del 30 dic (15:33 Bali):** vio los 29 cambios
+  del 29 dic en el historial sin nota en el repo y los describió como alerta de integridad en su diario
+  (`google/informes/diario/2026-12-30.md`); no cambió nada en la cuenta y dio por bueno que encajan con la decisión
+  del 18 dic. Sus dos avisos están contestados aquí: sin EE. UU. es a propósito (punto 3) y la pausa también (punto
+  7). `google/CLAUDE.md` y `google/memoria` chocaban con lo que escribió la rutina: resueltos conservando los dos
+  lados, con la nota de la sesión como la que manda. El commit lleva además las entradas de otras sesiones que
+  estaban sin subir en este fichero (Escocia, 29 dic; Notion Q4, 28 dic; mix del Q4 de Daniela). **Dato de Meta del
+  primer día (diario de `meta/` del 30 dic):** la campaña de portugués de Europa vendió 8 pruebas el 29 dic con £57
+  (£7 por prueba; Reino Unido 5, Países Bajos 3). Un día no es una lectura; la de 14 días es el 14 ene.
 
 - **2026-12-29** · **Profe y madre en Escocia: piloto de 5 vídeos en enero, acordado; contrato en borrador, sin firmar**
   (Lucia, ≈ 17:20 Bali, tras la reunión del 28 dic; redactado por Claude hasta ≈ 17:45; pendiente
