@@ -124,9 +124,20 @@ se escriben desde la raíz del repo.
   en genéricas)», «Diluu · No comercial EN/ES/FR» y «Diluu - alumnos actuales (heyspanish)»); en
   campañas y grupos solo quedan 13 de enrutamiento. Las nuevas se proponen como altas en la lista que
   toque, nunca por campaña.
-- **Alerta abierta desde el 16 nov:** el 13 nov «Recommendations Auto-Apply» eliminó
-  [Spanish course for kids] (exacta) de keywords EN. Mientras Lucia no confirme que ha desactivado la
-  aplicación automática de recomendaciones, busca en el historial cambios de ese autor y márcalos.
+- **Alerta cerrada el 1 ene 2027 (abierta desde el 16 nov): «Recommendations Auto-Apply», desactivado.** El
+  13 nov había eliminado [Spanish course for kids] (exacta) de keywords EN. Leído en la interfaz el 1 ene,
+  ≈ 11:05 Bali (Recommendations › Auto-apply settings): estaba activo para 9 tipos desde el 20 abr 2023, los 6
+  de «Maintain your ads» (rotación optimizada, mejorar anuncios adaptables, quitar palabras clave redundantes,
+  quitar negativas en conflicto, segmentación optimizada, actualizar el seguimiento de conversiones) y 3 de
+  «Grow your business» (ajustar CPA objetivo, ajustar ROAS objetivo, visitas a tienda como objetivo de cuenta);
+  aplicaciones registradas: redundantes 25 (última, 13 nov 2026), anuncios adaptables 4 (24 ago 2026) y
+  negativas en conflicto 3 (24 oct 2026). **Desactivados los 9 por Claude en la interfaz desde el Chrome de
+  Lucia, ≈ 11:13 Bali (Lucia: «Sí, desactívalos»)** y releído tras recargar: Manage, 0 de 6 y 0 de 14; History,
+  «Auto-apply is on for 0 recommendation types», los 9 en «Off». **Para la rutina:** ese cambio de ajustes es
+  el aprobado; desde el 1 ene cualquier cambio del autor «Recommendations Auto-Apply» en el historial es una
+  incidencia (alguien lo ha vuelto a activar) y se marca. Sin mirar: el ajuste de recursos creados
+  automáticamente, del que probablemente salen los enlaces de sitio «Added by Google AI» de Marca (17 nov y
+  7 dic; no coinciden con ninguna fecha de Auto-Apply).
 - **Aplicado el 22 dic, ≈ 15:05 Bali (07:05 de Londres), por Claude en la interfaz desde el Chrome de
   Lucia (aprobado por Lucia ese día):** keywords EN, CPA objetivo £80 → £65; Francés FR, grupo «Français -
   Enfants en ligne», anuncio adaptable 829400582765 (editado en sitio, mismo id), titular 4 «Réservez un
@@ -134,8 +145,8 @@ se escriben desde la raíz del repo.
   al guardar sin incidencias de política. Releídos los dos después de guardar. **Para la rutina:** esos
   dos cambios en el historial son los aprobados; el 2 ene comprueba que keywords EN arranca a £65.
 - **Pendientes de Lucia:** revisión de Evelyn de los textos en portugués de «Búsqueda - Portugués»; limitar la conversión a la compra de prueba (falta saber si la URL de
-  gracias de la prueba se distingue de la de matrícula); confirmar en la interfaz que «Recommendations
-  Auto-Apply» está desactivado (el conector no lo lee); landing de principiantes de Genérico hacia los 90 clics (46 clics, £86, 0 pruebas al
+  gracias de la prueba se distingue de la de matrícula); mirar el ajuste de recursos creados
+  automáticamente (enlaces «Added by Google AI» de Marca); landing de principiantes de Genérico hacia los 90 clics (46 clics, £86, 0 pruebas al
   6 dic).
 - **Puntos de control:** cierre de enero, Francés - idioma Inglés si diciembre queda sin matrículas;
   keywords EN, de vuelta a CPA £65 desde el 22 dic: primera lectura con 14 días tras la reactivación del

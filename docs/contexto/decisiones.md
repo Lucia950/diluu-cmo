@@ -1,5 +1,29 @@
 # Decisiones (más reciente arriba)
 
+- **2027-01-01** · **Google Ads: «Recommendations Auto-Apply» estaba activo para 9 tipos; desactivado** (Lucia: «me miras esto», sobre el pendiente abierto desde el 16 nov; Claude, desde su Chrome,
+  ≈ 11:05 Bali; Recommendations › Auto-apply settings de la cuenta 458-420-8097). Activo para **9 tipos, todos
+  desde el 20 abr 2023**: los 6 de «Maintain your ads» (rotación optimizada, mejorar anuncios adaptables, quitar
+  palabras clave redundantes, quitar negativas en conflicto, segmentación optimizada, actualizar el seguimiento
+  de conversiones) y 3 de los 14 de «Grow your business» (ajustar CPA objetivo, ajustar ROAS objetivo, visitas a
+  tienda como objetivo de cuenta). Aplicaciones que registra la pestaña History: redundantes 25 (última, 13 nov
+  2026: es la que quitó [Spanish course for kids]), anuncios adaptables 4 (24 ago 2026) y negativas en conflicto
+  3 (24 oct 2026); los otros seis, ninguna. Sin marcar: añadir palabras clave, concordancia amplia, Display y
+  los cambios de estrategia de puja. **Riesgos, lectura de Claude:** «ajustar CPA objetivo» puede mover el £65
+  de las genéricas cuando vuelvan el 2 ene; «quitar negativas en conflicto» toca las listas compartidas;
+  «mejorar anuncios adaptables» reescribe titulares (también los de portugués). **Propuesta de Claude:** desactivar los 9
+  (aprobada, ver abajo). **Inferencia, sin comprobar:** los enlaces de sitio «Added by Google AI» de Marca
+  (17 nov y 7 dic) no salen de aquí (ninguna fecha coincide), sino del ajuste de recursos creados
+  automáticamente, que no se ha mirado. Apuntado en `google/CLAUDE.md`.
+  **Desactivados los 9 (Lucia, ≈ 11:10 Bali: «Sí, desactívalos»; hecho por Claude en la interfaz, ≈ 11:13 Bali).**
+  Releído tras recargar la página: Manage, 0 de 6 y 0 de 14; History, «Auto-apply is on for 0 recommendation
+  types», los 9 en «Off». Cierra la alerta abierta desde el 16 nov (`google/CLAUDE.md`, al día: desde hoy un cambio
+  de ese autor en el historial es una incidencia). **Cómo se guarda:** esa página no tiene botón de guardar; el
+  diálogo «Save changes to your auto-apply settings?» solo sale al ir a otra pestaña de Recommendations (cambiar
+  entre Manage y History descarta lo desmarcado sin avisar). Nada más tocado en la cuenta. **Sin hacer:** mirar el
+  ajuste de recursos creados automáticamente. **Subido a GitHub el 1 ene con el OK de Lucia** («Sí, súbelo»), antes
+  de la rutina de Google de las 15:30 Bali; de este fichero solo esta entrada (las demás del 30 dic al 1 ene son de
+  otras sesiones y siguen sin subir).
+
 - **2026-12-30** · **«Enero al 50 %» a un día del cierre, libro de francés con fecha y plan, y enero frente al objetivo:
   propuestas de Claude, sin aprobar** (Lucia lo pide, ≈ 21:30 Bali; datos leídos hasta las 13:41 UTC).
   (1) **«Enero al 50 %», 16–30 dic (base de producción, `enrolment_orders` con el código o la página de la oferta;
