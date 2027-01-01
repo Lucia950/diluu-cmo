@@ -92,5 +92,5 @@ Ninguna nueva. Se mantienen: no pausar keywords; Genérico sin tocar hasta los 9
 
 ## Para Lucia
 
-1. **`google/CLAUDE.md` en GitHub sigue con la alerta de Auto-Apply del 16-nov abierta** (leído en `origin/main` a las 11:25 Bali): el cierre que has anotado no está subido. Hasta que se suba, la rutina de las 15:30 la seguirá tratando como abierta.
+1. **Auto-Apply:** el cierre de la alerta ya está en GitHub (commit c30f5e6, subido mientras se escribía este informe); la rutina de las 15:30 lo leerá cerrado. Nada que hacer.
 2. **Portugués, «perdida por presupuesto 68,75 %» con £0 gastados:** lo vigilo el 2 y el 3-ene; si sigue, habrá que mirar en la interfaz el estado de la campaña («Limited by budget» o «Learning»).
