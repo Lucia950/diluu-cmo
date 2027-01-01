@@ -170,7 +170,7 @@ El porqué y la fecha de cada cambio desde octubre están en `google/memoria/goo
 
 ## Rutina
 
-Una sola rutina diaria en la nube (15:30 Bali desde el 21 dic 2026), skill `google-ads-diaria` (`.claude/skills/google-ads-diaria/SKILL.md` de la
+Una sola rutina diaria en la nube (desde el 1 ene 2027: 11:30 Bali de martes a domingo y 15:30 Bali los lunes, después del registro semanal del CMO; del 21 al 31 dic 2026, 15:30 todos los días), skill `google-ads-diaria` (`.claude/skills/google-ads-diaria/SKILL.md` de la
 raíz): cada día la pasada corta; los lunes añade la revisión semanal, los días 1 y 15 la quincenal de
 keywords y anuncios, y el día 2 el cierre mensual. Sustituye a las tres tareas locales
 `google-ads-revision-semanal`, `-quincenal` y `-mensual` (retiradas el 26 dic 2026; sus encargos están en

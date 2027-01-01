@@ -1,5 +1,13 @@
 # Decisiones (más reciente arriba)
 
+- **2027-01-01** · **Rutina diaria de Google Ads: 11:30 Bali de martes a domingo y 15:30 Bali los lunes** (Lucia,
+  ≈ 11:50 Bali: «ok lo hacemos así»; pidió primero las 08:30). Motivo de no ir a las 08:30: son las 00:30 de Londres
+  y Google tarda ≈ 3 h en cerrar el día de la cuenta; los lunes sigue a las 15:30 porque el registro semanal regenera
+  los CSV de conversiones ≈ 14:45 Bali. Textos al día en `google/CLAUDE.md` y en las skills `google-ads-diaria` y
+  `registro-semanal`. **Sin hacer: el horario, el nombre y el encargo de la rutina en la nube**
+  (`trig_01R1AFFw2HC8MJG3hCdw8rEc`), que la sesión en la nube no puede editar: los cambia Lucia en claude.ai/code ›
+  Rutinas (`CRON_TZ=Asia/Makassar 30 11 * * 0,2-6` y `30 15 * * 1`). Hasta entonces sigue a las 15:30 todos los días.
+
 - **2027-01-01** · **Google Ads: «Recommendations Auto-Apply» estaba activo para 9 tipos; desactivado** (Lucia: «me miras esto», sobre el pendiente abierto desde el 16 nov; Claude, desde su Chrome,
   ≈ 11:05 Bali; Recommendations › Auto-apply settings de la cuenta 458-420-8097). Activo para **9 tipos, todos
   desde el 20 abr 2023**: los 6 de «Maintain your ads» (rotación optimizada, mejorar anuncios adaptables, quitar
